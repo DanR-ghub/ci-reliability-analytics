@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "source": {
+    "kind": "github_actions",
+    "repository": "microsoft/TypeScript",
+    "workflow_path": ".github/workflows/ci.yml",
+    "workflow_id": 73,
+    "retrieved_on": "2026-11-28"
+  },
+  "runs": [
+    {
+      "run_id": 45299141445,
+      "head_sha": "399a95c9715b0cdf77aa8a23cf9cf557d8585b41",
+      "created_at": "2026-11-24T00:40:59Z",
+      "latest_attempt": 2
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "run_started_at": "2026-11-24T00:40:59Z"
+    },
+    {
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-11-24T16:07:29Z"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": 138126971211,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:45:58Z",
+      "completed_at": "2026-11-24T01:08:01Z"
+    },
+    {
+      "job_id": 138126971451,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:44:55Z"
+    },
+    {
+      "job_id": 138126971515,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:45:50Z"
+    },
+    {
+      "job_id": 138126971521,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T01:02:37Z"
+    },
+    {
+      "job_id": 138126971552,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:41:27Z"
+    },
+    {
+      "job_id": 138126971577,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:42:04Z"
+    },
+    {
+      "job_id": 138126971610,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:57:16Z"
+    },
+    {
+      "job_id": 138126971617,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T01:01:57Z"
+    },
+    {
+      "job_id": 138126971623,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:46:58Z",
+      "completed_at": "2026-11-24T01:06:52Z"
+    },
+    {
+      "job_id": 138126971650,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:42:00Z"
+    },
+    {
+      "job_id": 138126971692,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:42:01Z"
+    },
+    {
+      "job_id": 138126971734,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:41:37Z"
+    },
+    {
+      "job_id": 138126971742,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T01:11:16Z"
+    },
+    {
+      "job_id": 138126971757,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:45:41Z"
+    },
+    {
+      "job_id": 138126971818,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:56:11Z"
+    },
+    {
+      "job_id": 138126971851,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:06Z",
+      "completed_at": "2026-11-24T00:54:54Z"
+    },
+    {
+      "job_id": 138126971852,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:50:55Z"
+    },
+    {
+      "job_id": 138126971874,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:51:20Z"
+    },
+    {
+      "job_id": 138126971875,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:55:42Z"
+    },
+    {
+      "job_id": 138126971882,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:47:51Z"
+    },
+    {
+      "job_id": 138126971910,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:52:36Z"
+    },
+    {
+      "job_id": 138126971933,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:42:01Z"
+    },
+    {
+      "job_id": 138126971943,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:47:30Z"
+    },
+    {
+      "job_id": 138126971962,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T01:03:20Z"
+    },
+    {
+      "job_id": 138126971981,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:51:02Z"
+    },
+    {
+      "job_id": 138126972022,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:51:14Z"
+    },
+    {
+      "job_id": 138126972121,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:51:19Z"
+    },
+    {
+      "job_id": 138126972143,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:05Z",
+      "completed_at": "2026-11-24T00:53:59Z"
+    },
+    {
+      "job_id": 138140274161,
+      "run_id": 45299141445,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-24T01:11:20Z",
+      "completed_at": "2026-11-24T01:11:24Z"
+    },
+    {
+      "job_id": 138584750405,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T16:07:38Z",
+      "completed_at": "2026-11-24T16:08:27Z"
+    },
+    {
+      "job_id": 138584753330,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:05Z",
+      "completed_at": "2026-11-24T00:53:59Z"
+    },
+    {
+      "job_id": 138584754094,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T01:11:16Z"
+    },
+    {
+      "job_id": 138584754991,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:42:01Z"
+    },
+    {
+      "job_id": 138584755615,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:06Z",
+      "completed_at": "2026-11-24T00:54:54Z"
+    },
+    {
+      "job_id": 138584755831,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:55:42Z"
+    },
+    {
+      "job_id": 138584755880,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:56:11Z"
+    },
+    {
+      "job_id": 138584755982,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:51:14Z"
+    },
+    {
+      "job_id": 138584756071,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:51:02Z"
+    },
+    {
+      "job_id": 138584811929,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:47:30Z"
+    },
+    {
+      "job_id": 138584814180,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:46:58Z",
+      "completed_at": "2026-11-24T01:06:52Z"
+    },
+    {
+      "job_id": 138584822614,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:51:20Z"
+    },
+    {
+      "job_id": 138584829782,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:52:36Z"
+    },
+    {
+      "job_id": 138584833454,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:42:01Z"
+    },
+    {
+      "job_id": 138584833749,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:51:19Z"
+    },
+    {
+      "job_id": 138584835161,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:45:58Z",
+      "completed_at": "2026-11-24T01:08:01Z"
+    },
+    {
+      "job_id": 138584840502,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T01:01:57Z"
+    },
+    {
+      "job_id": 138584843820,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:50:55Z"
+    },
+    {
+      "job_id": 138584845100,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:45:50Z"
+    },
+    {
+      "job_id": 138584846389,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:57:16Z"
+    },
+    {
+      "job_id": 138584850631,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T01:02:37Z"
+    },
+    {
+      "job_id": 138584851202,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:47:51Z"
+    },
+    {
+      "job_id": 138584854011,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:42:00Z"
+    },
+    {
+      "job_id": 138584856287,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:44:55Z"
+    },
+    {
+      "job_id": 138584856936,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T01:03:20Z"
+    },
+    {
+      "job_id": 138584858778,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:04Z",
+      "completed_at": "2026-11-24T00:42:04Z"
+    },
+    {
+      "job_id": 138584860842,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:45:41Z"
+    },
+    {
+      "job_id": 138584862819,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T00:41:03Z",
+      "completed_at": "2026-11-24T00:41:27Z"
+    },
+    {
+      "job_id": 138585355711,
+      "run_id": 45299141445,
+      "run_attempt": 2,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-24T16:08:31Z",
+      "completed_at": "2026-11-24T16:08:35Z"
+    }
+  ]
+}
