@@ -1,0 +1,31 @@
+name: Local pilot pipeline
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/local-pipeline.yml'
+      - 'data/pilot/**'
+      - 'dbt/**'
+      - 'requirements.txt'
+      - 'scripts/run_pilot.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code and fixtures
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install pilot dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build and verify the recovery KPI
+        run: python scripts/run_pilot.py
