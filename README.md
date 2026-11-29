@@ -1,17 +1,14 @@
 # CI Reliability Analytics
 
-Where does GitHub Actions CI lose time, and can we measure the effect of a specific improvement?
+CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answers which workflows fail, how often a rerun restores a passing build, and whether a targeted change improves CI.
 
-This project will collect GitHub Actions run, attempt, and job metadata, model it with Python, DuckDB, and dbt, and surface reliability and latency metrics in Power BI. A controlled experiment will test an improvement on a selected workflow.
+## Pilot
 
-## Status
+The pilot uses selected public workflows from Microsoft TypeScript, Google Guava, and Docker Compose. The first metric is the share of initially failed runs that succeed on a later attempt. The selected cases validate the calculation. Comparing recovery rates across repositories will require a defined time window and all qualifying runs.
 
-The project is starting with a data source pilot. The pilot will compare public repositories for data coverage and reproducibility, then select workflows for analysis.
+- [Pilot findings](docs/pilot/workflow-linkage.md)
+- [Product roadmap](docs/roadmap.md)
 
-## First release
+## Project use
 
-Version 0.1 will reproduce the local pipeline from a checked-in sample with one command. CI will run the same path. A Power BI Import report will open offline, and selected metrics will be checked against SQL.
-
-See the [issues](https://github.com/DanR-ghub/ci-reliability-analytics/issues) and [milestones](https://github.com/DanR-ghub/ci-reliability-analytics/milestones) for work in progress and acceptance criteria.
-
-The [roadmap](docs/roadmap.md) describes the release gates. The [contribution guide](CONTRIBUTING.md) describes branch, review, and recovery conventions.
+You can read the published findings and use any demo made available through its public interface. Reuse of original project materials requires prior written permission as described in the [rights notice](LICENSE). Contact the [project owner](https://github.com/DanR-ghub) to request permission or discuss a collaboration.
