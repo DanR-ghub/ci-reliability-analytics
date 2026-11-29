@@ -1,0 +1,47 @@
+{
+  "typescript.json": {
+    "runs": 1,
+    "attempts": 2,
+    "jobs": 58,
+    "invalid_duration_rows": 0,
+    "initially_failed_runs": 1,
+    "recovered_runs": 1,
+    "rerun_job_rows": {"carried_forward": 27, "started_in_attempt": 2, "unknown_start": 0}
+  },
+  "guava.json": {
+    "runs": 1,
+    "attempts": 2,
+    "jobs": 22,
+    "invalid_duration_rows": 1,
+    "initially_failed_runs": 1,
+    "recovered_runs": 1,
+    "rerun_job_rows": {"carried_forward": 1, "started_in_attempt": 10, "unknown_start": 0}
+  },
+  "docker-compose.json": {
+    "runs": 1,
+    "attempts": 2,
+    "jobs": 114,
+    "invalid_duration_rows": 2,
+    "initially_failed_runs": 1,
+    "recovered_runs": 1,
+    "rerun_job_rows": {"carried_forward": 53, "started_in_attempt": 4, "unknown_start": 0}
+  },
+  "observed.json": {
+    "runs": 1,
+    "attempts": 2,
+    "jobs": 64,
+    "invalid_duration_rows": 0,
+    "initially_failed_runs": 1,
+    "recovered_runs": 1,
+    "rerun_job_rows": {"carried_forward": 30, "started_in_attempt": 2, "unknown_start": 0}
+  },
+  "synthetic.json": {
+    "runs": 4,
+    "attempts": 6,
+    "jobs": 7,
+    "invalid_duration_rows": 0,
+    "initially_failed_runs": 2,
+    "recovered_runs": 1,
+    "rerun_job_rows": {"carried_forward": 0, "started_in_attempt": 2, "unknown_start": 1}
+  }
+}
