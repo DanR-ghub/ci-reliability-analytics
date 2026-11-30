@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "recoveryheading",
   "position": {
-    "x": 0,
-    "y": 0,
-    "width": 1280,
-    "height": 88,
-    "z": 0,
-    "tabOrder": 0
+    "x": 24,
+    "y": 9,
+    "width": 455,
+    "height": 37,
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -17,28 +17,13 @@
           "properties": {
             "paragraphs": [
               {
-                "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
                     "value": "CI workflow recovery",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "29pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "horizontalTextAlignment": "left",
-                "textRuns": [
-                  {
-                    "value": "Selected GitHub Actions runs from TypeScript, Guava and Docker Compose, with control cases",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
-                      "color": "#A9C4CC"
+                      "fontSize": "23pt",
+                      "color": "#142237"
                     }
                   }
                 ]
@@ -49,7 +34,7 @@
       ]
     },
     "visualContainerObjects": {
-      "visualHeader": [
+      "title": [
         {
           "properties": {
             "show": {
@@ -62,7 +47,7 @@
           }
         }
       ],
-      "title": [
+      "visualHeader": [
         {
           "properties": {
             "show": {
@@ -81,25 +66,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#142B38'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -112,28 +79,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "24L"
+                  "Value": "0L"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8L"
+                  "Value": "0L"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "24L"
+                  "Value": "0L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "0L"
                 }
               }
             }

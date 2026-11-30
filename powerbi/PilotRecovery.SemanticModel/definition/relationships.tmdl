@@ -2,3 +2,7 @@ relationship 21c8469b-db61-4dd6-b29b-574773f2e486
 	joinOnDateBehavior: datePartOnly
 	fromColumn: 'Pilot Runs'.'UTC Date'
 	toColumn: LocalDateTable_57d64e1a-5a0e-4a89-b989-7ed2987cb653.Date
+
+relationship f7773550-aabb-4dd8-ab77-4a61278d7119
+	fromColumn: 'Pilot Runs'.'UTC Date'
+	toColumn: 'Pilot Dates'.'UTC Date'

@@ -1,0 +1,19 @@
+table 'Pilot Dates'
+
+	column 'UTC Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: UTCDate
+		formatString: MMM d, yyyy
+
+	partition 'Pilot Dates' = m
+		mode: import
+		source =
+				let
+				    Latest = List.Max(PilotRows[UTCDate]),
+				    First = List.Min({List.Min(PilotRows[UTCDate]), Date.AddDays(Latest, -89)}),
+				    Dates = List.Dates(First, Duration.Days(Latest - First) + 1, #duration(1, 0, 0, 0)),
+				    Result = Table.FromList(Dates, Splitter.SplitByNothing(), {"UTCDate"}),
+				    Typed = Table.TransformColumnTypes(Result, {{"UTCDate", type date}})
+				in
+				    Typed

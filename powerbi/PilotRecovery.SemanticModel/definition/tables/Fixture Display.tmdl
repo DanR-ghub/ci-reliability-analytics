@@ -1,0 +1,11 @@
+table 'Fixture Display'
+
+	column Validation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Validation
+
+	partition 'Fixture Display' = m
+		mode: import
+		source =
+				#table(type table [Validation = text], {{"Hide fixtures"}, {"Show validation fixtures"}})

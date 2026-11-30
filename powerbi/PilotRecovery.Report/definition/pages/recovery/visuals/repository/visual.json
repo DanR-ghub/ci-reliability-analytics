@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "repository",
   "position": {
-    "x": 323,
-    "y": 240,
-    "width": 294,
-    "height": 84,
-    "z": 8000,
-    "tabOrder": 8000
+    "x": 190,
+    "y": 87,
+    "width": 220,
+    "height": 55,
+    "z": 7000,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "slicer",
@@ -23,13 +23,13 @@
                       "Entity": "Pilot Runs"
                     }
                   },
-                  "Property": "Repository Display"
+                  "Property": "Repository"
                 }
               },
-              "queryRef": "Pilot Runs.Repository Display",
-              "nativeQueryRef": "Repository Display",
+              "queryRef": "Pilot Runs.Repository",
+              "nativeQueryRef": "Repository",
               "active": true,
-              "displayName": "Repository"
+              "displayName": "Repositories"
             }
           ]
         }
@@ -62,25 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'REPOSITORY'"
-                }
-              }
-            },
-            "textSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4F6471'"
-                    }
-                  }
+                  "Value": "'Repositories'"
                 }
               }
             },
@@ -91,25 +73,12 @@
                 }
               }
             },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "items": [
-        {
-          "properties": {
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#142B38'"
+                      "Value": "'#142237'"
                     }
                   }
                 }
@@ -121,11 +90,48 @@
                   "Value": "10D"
                 }
               }
-            },
-            "fontFamily": {
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142237'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -134,19 +140,6 @@
       ]
     },
     "visualContainerObjects": {
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "background": [
         {
           "properties": {
@@ -193,7 +186,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E3E6'"
+                      "Value": "'#D7DFE8'"
                     }
                   }
                 }
@@ -202,7 +195,20 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9L"
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -215,28 +221,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "5L"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "3L"
+                  "Value": "1L"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10L"
+                  "Value": "5L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "3L"
+                  "Value": "1L"
                 }
               }
             }
@@ -249,7 +255,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by repository'"
+                  "Value": "'Repositories'"
                 }
               }
             }
@@ -257,5 +263,66 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "repositoryfilter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pilot Runs"
+              }
+            },
+            "Property": "Repository"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Pilot Runs",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "Repository"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

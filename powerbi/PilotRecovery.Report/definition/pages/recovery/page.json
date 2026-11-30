@@ -3,8 +3,8 @@
   "name": "recovery",
   "displayName": "Pilot recovery",
   "displayOption": "FitToPage",
-  "width": 1280,
-  "height": 720,
+  "width": 1440,
+  "height": 1232,
   "objects": {
     "background": [
       {
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F3F6F7'"
+                    "Value": "'#F3F6F8'"
                   }
                 }
               }
@@ -30,5 +30,247 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "recoverytable",
+      "target": "recoveryheading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "samplebadge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "snapshotmetadata",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "clearfilters",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "filterpanel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "sample",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "repository",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "fixturetoggle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "fixturecount",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "windowpreset",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "utcdate",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "activewindow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "snapshotnotice",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "methodology",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "recoverypanel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "kpiheading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "recoveryinfo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "portfoliolabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "portfoliovalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "portfoliodetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "portfoliointerval",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "controllabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "controlvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "controldetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "controlinterval",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "overalllabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "overallvalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "overalldetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "overallinterval",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "differencelabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "differencevalue",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "differencedetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "differenceinterval",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "unavailable",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trendpanel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trendheading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trendgrain",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trendgroups",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trendci",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "trendlegend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "gapdates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "nofailuredates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "repositoryheading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "repositoryhelp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "repocount",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "validationdetails",
+      "type": "NoFilter"
+    },
+    {
+      "source": "recoverytable",
+      "target": "windowanchornote",
+      "type": "NoFilter"
+    }
+  ]
 }

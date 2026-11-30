@@ -1,0 +1,11 @@
+table 'Confidence Display'
+
+	column Interval
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Interval
+
+	partition 'Confidence Display' = m
+		mode: import
+		source =
+				#table(type table [Interval = text], {{"Hide 95% CI"}, {"Show 95% CI"}})

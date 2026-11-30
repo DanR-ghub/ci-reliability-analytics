@@ -1,0 +1,11 @@
+table 'Trend Settings'
+
+	column Grain
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Grain
+
+	partition 'Trend Settings' = m
+		mode: import
+		source =
+				#table(type table [Grain = text], {{"Daily"}, {"Weekly"}})

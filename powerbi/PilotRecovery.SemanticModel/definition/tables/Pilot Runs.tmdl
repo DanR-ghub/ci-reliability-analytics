@@ -17,24 +17,232 @@ table 'Pilot Runs'
 		formatString: 0.0%
 		lineageTag: 131fabb1-ce59-49b0-babd-66acf2ede5ef
 
-	measure 'No Later Success Runs' = [Initially Failed Runs] - [Recovered Runs]
+	measure 'Latest Snapshot UTC' = CALCULATE(MAX('Pilot Runs'[UTC Date]), REMOVEFILTERS())
+		formatString: MMM d, yyyy
+
+	measure 'Window Start UTC' = IF(ISFILTERED('Custom UTC Range'[UTC Date]), MIN('Custom UTC Range'[UTC Date]), [Latest Snapshot UTC] - SELECTEDVALUE('Window Preset'[Days], 7) + 1)
+		formatString: MMM d, yyyy
+
+	measure 'Window End UTC' = IF(ISFILTERED('Custom UTC Range'[UTC Date]), MAX('Custom UTC Range'[UTC Date]), [Latest Snapshot UTC])
+		formatString: MMM d, yyyy
+
+	measure 'Snapshot Metadata' = "GitHub Actions · Data through " & FORMAT([Latest Snapshot UTC], "MMM d, yyyy", "en-US") & " UTC · Last refresh: unavailable"
+
+	measure 'Active Window' = FORMAT([Window Start UTC], "MMM d", "en-US") & " – " & FORMAT([Window End UTC], "MMM d, yyyy", "en-US") & " UTC"
+
+	measure 'Window Anchor Note' = IF(NOT ISFILTERED('Custom UTC Range'[UTC Date]), "Ends at latest data date (UTC)")
+
+	measure 'Observed Runs' = CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Pilot Dates'[UTC Date], [Window Start UTC], [Window End UTC])))
 		formatString: 0
-		isHidden
 
-	measure 'Recovery Summary Label' = IF(ISBLANK([Recovery Rate]), "—", FORMAT([Recovered Runs], "0", "en-US") & " of " & FORMAT([Initially Failed Runs], "0", "en-US") & " (" & [Recovery Rate Display] & ")")
-		isHidden
+	measure 'Observed Failed' = CALCULATE([Initially Failed Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Pilot Dates'[UTC Date], [Window Start UTC], [Window End UTC])))
+		formatString: 0
 
-	measure 'Recovery Rate Display' = IF(ISBLANK([Recovery Rate]), BLANK(), FORMAT([Recovery Rate], "0.0%", "en-US"))
-		isHidden
+	measure 'Observed Recovered' = CALCULATE([Recovered Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Pilot Dates'[UTC Date], [Window Start UTC], [Window End UTC])))
+		formatString: 0
 
-	measure 'Recovery Rate Color' = SWITCH(TRUE(), ISBLANK([Recovery Rate]), "#4F6471", [Recovery Rate] = 0, "#B5483F", [Recovery Rate] = 1, "#00665B", "#142B38")
-		isHidden
+	measure 'Observed Rate' = DIVIDE([Observed Recovered], [Observed Failed])
+		formatString: 0.0%
 
-	measure 'Sample Composition Label' = FORMAT(CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")), "0", "en-US") & " portfolio · " & FORMAT(CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Sample] = "Control")), "0", "en-US") & " control"
-		isHidden
+	measure 'Observed Rate Text' = IF(ISBLANK([Observed Rate]), "—", FORMAT([Observed Rate], "0.0%", "en-US"))
 
-	measure 'Sample Scope Label' = VAR SampleThroughUtc = CALCULATE(MAX('Pilot Runs'[UTC Date]), REMOVEFILTERS()) RETURN IF(ISBLANK(SampleThroughUtc), "Pilot sample", "Pilot sample · through " & FORMAT(SampleThroughUtc, "yyyy-MM-dd", "en-US") & " UTC")
-		isHidden
+	measure 'Fixture Runs in Window' = CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Fixture] = "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Pilot Dates'[UTC Date], [Window Start UTC], [Window End UTC])))
+		formatString: 0
+
+	measure 'Fixture Display Label' = FORMAT([Fixture Runs in Window], "0", "en-US") & IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures", " fixture runs shown", " fixture runs hidden")
+
+	measure 'Show Fixture Row' = IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures" && [Fixture Runs in Window] > 0, 1, BLANK())
+		formatString: 0
+
+	measure 'Wilson Low' = VAR FailedCount = [Observed Failed]
+			VAR RateValue = [Observed Rate]
+			VAR Critical = 1.95996398454005
+			VAR CriticalSq = Critical ^ 2
+			RETURN IF(FailedCount > 0, MAX(0, DIVIDE(RateValue + DIVIDE(CriticalSq, 2 * FailedCount) - Critical * SQRT(DIVIDE(RateValue * (1 - RateValue), FailedCount) + DIVIDE(CriticalSq, 4 * FailedCount ^ 2)), 1 + DIVIDE(CriticalSq, FailedCount))))
+		formatString: 0.0%
+
+	measure 'Wilson High' = VAR FailedCount = [Observed Failed]
+			VAR RateValue = [Observed Rate]
+			VAR Critical = 1.95996398454005
+			VAR CriticalSq = Critical ^ 2
+			RETURN IF(FailedCount > 0, MIN(1, DIVIDE(RateValue + DIVIDE(CriticalSq, 2 * FailedCount) + Critical * SQRT(DIVIDE(RateValue * (1 - RateValue), FailedCount) + DIVIDE(CriticalSq, 4 * FailedCount ^ 2)), 1 + DIVIDE(CriticalSq, FailedCount))))
+		formatString: 0.0%
+
+	measure 'Wilson Text' = IF([Observed Failed] > 0, FORMAT([Wilson Low], "0.0%", "en-US") & "–" & IF([Wilson High] >= 0.999999999999, "100%", FORMAT([Wilson High], "0.0%", "en-US")), "—")
+
+	measure 'Recovery Evidence' = VAR FailedCount = [Observed Failed]
+			RETURN IF(FailedCount = 0, IF([Observed Runs] = 0, "No observed runs", "No initially failed runs"), FORMAT([Observed Recovered], "0", "en-US") & " of " & FORMAT(FailedCount, "0", "en-US") & IF(FailedCount = 1, " failed run recovered", " failed runs recovered"))
+
+	measure 'Recovery Interval Evidence' = IF([Observed Failed] > 0, "95% CI " & [Wilson Text] & IF([Observed Failed] < 5, " · Low n (<5)", ""), "Low n (<5)")
+
+	measure 'Portfolio Rate' = CALCULATE([Observed Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		formatString: 0.0%
+
+	measure 'Portfolio Rate Text' = CALCULATE([Observed Rate Text], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+
+	measure 'Portfolio Failed' = CALCULATE([Observed Failed], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		formatString: 0
+
+	measure 'Portfolio Wilson Low' = CALCULATE([Wilson Low], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		formatString: 0.0%
+
+	measure 'Portfolio Wilson High' = CALCULATE([Wilson High], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		formatString: 0.0%
+
+	measure 'Portfolio Evidence' = CALCULATE([Recovery Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+
+	measure 'Portfolio Interval Evidence' = CALCULATE([Recovery Interval Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+
+	measure 'Control Rate' = CALCULATE([Observed Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		formatString: 0.0%
+
+	measure 'Control Rate Text' = CALCULATE([Observed Rate Text], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+
+	measure 'Control Failed' = CALCULATE([Observed Failed], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		formatString: 0
+
+	measure 'Control Wilson Low' = CALCULATE([Wilson Low], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		formatString: 0.0%
+
+	measure 'Control Wilson High' = CALCULATE([Wilson High], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		formatString: 0.0%
+
+	measure 'Control Evidence' = CALCULATE([Recovery Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+
+	measure 'Control Interval Evidence' = CALCULATE([Recovery Interval Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+
+	measure 'Recovery Difference' = IF([Portfolio Failed] > 0 && [Control Failed] > 0, [Portfolio Rate] - [Control Rate])
+		formatString: 0.0%
+
+	measure 'Newcombe Low' = IF([Portfolio Failed] > 0 && [Control Failed] > 0, MAX(-1, [Recovery Difference] - SQRT(([Portfolio Rate] - [Portfolio Wilson Low]) ^ 2 + ([Control Wilson High] - [Control Rate]) ^ 2)))
+		formatString: 0.0%
+
+	measure 'Newcombe High' = IF([Portfolio Failed] > 0 && [Control Failed] > 0, MIN(1, [Recovery Difference] + SQRT(([Portfolio Wilson High] - [Portfolio Rate]) ^ 2 + ([Control Rate] - [Control Wilson Low]) ^ 2)))
+		formatString: 0.0%
+
+	measure 'Difference Verdict' = SWITCH(TRUE(), ISBLANK([Recovery Difference]), "—", [Newcombe Low] <= 0 && [Newcombe High] >= 0, "Inconclusive", [Recovery Difference] > 0, "Portfolio higher", "Control higher")
+
+	measure 'Difference Evidence' = IF(ISBLANK([Recovery Difference]), "Both groups need initial failures", FORMAT([Recovery Difference] * 100, "+0.0;-0.0;0.0", "en-US") & " pp · 95% CI " & FORMAT([Newcombe Low] * 100, "+0.0;-0.0;0.0", "en-US") & " to " & FORMAT([Newcombe High] * 100, "+0.0;-0.0;0.0", "en-US") & " pp")
+
+	measure 'Difference Sample Flag' = IF(MIN([Portfolio Failed], [Control Failed]) < 5, "Low n (<5)", "")
+
+	measure 'Trend Axis In Window' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+			RETURN IF(NOT ISBLANK(AxisDate) && AxisDate >= [Window Start UTC] && AxisDate <= [Window End UTC], 1)
+		formatString: 0
+
+	measure 'Trend Rate' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
+			VAR WeekStart = AxisDate - WEEKDAY(AxisDate, 2) + 1
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Observed Rate], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Observed Rate]))
+		formatString: 0.0%
+
+	measure 'Trend Failed' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
+			VAR WeekStart = AxisDate - WEEKDAY(AxisDate, 2) + 1
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Observed Failed], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Observed Failed]))
+		formatString: 0
+
+	measure 'Trend Wilson Low' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
+			VAR WeekStart = AxisDate - WEEKDAY(AxisDate, 2) + 1
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Wilson Low], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Wilson Low]))
+		formatString: 0.0%
+
+	measure 'Trend Wilson High' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
+			VAR WeekStart = AxisDate - WEEKDAY(AxisDate, 2) + 1
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Wilson High], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Wilson High]))
+		formatString: 0.0%
+
+	measure 'Portfolio Trend Rate' = IF("Portfolio" IN VALUES('Trend Groups'[Group]), CALCULATE([Trend Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")))
+		formatString: 0.0%
+
+	measure 'Portfolio Trend Failed' = IF("Portfolio" IN VALUES('Trend Groups'[Group]), CALCULATE([Trend Failed], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")))
+		formatString: 0
+
+	measure 'Portfolio Trend Lower CI' = IF("Portfolio" IN VALUES('Trend Groups'[Group]) && SELECTEDVALUE('Confidence Display'[Interval]) = "Show 95% CI", CALCULATE([Trend Wilson Low], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")))
+		formatString: 0.0%
+
+	measure 'Portfolio Trend Upper CI' = IF("Portfolio" IN VALUES('Trend Groups'[Group]) && SELECTEDVALUE('Confidence Display'[Interval]) = "Show 95% CI", CALCULATE([Trend Wilson High], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")))
+		formatString: 0.0%
+
+	measure 'Control Trend Rate' = IF("Control" IN VALUES('Trend Groups'[Group]), CALCULATE([Trend Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
+		formatString: 0.0%
+
+	measure 'Control Trend Failed' = IF("Control" IN VALUES('Trend Groups'[Group]), CALCULATE([Trend Failed], KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
+		formatString: 0
+
+	measure 'Control Trend Lower CI' = IF("Control" IN VALUES('Trend Groups'[Group]) && SELECTEDVALUE('Confidence Display'[Interval]) = "Show 95% CI", CALCULATE([Trend Wilson Low], KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
+		formatString: 0.0%
+
+	measure 'Control Trend Upper CI' = IF("Control" IN VALUES('Trend Groups'[Group]) && SELECTEDVALUE('Confidence Display'[Interval]) = "Show 95% CI", CALCULATE([Trend Wilson High], KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
+		formatString: 0.0%
+
+	measure 'No Observation Dates' = VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR InWindow = FILTER(ALL('Pilot Dates'[UTC Date]), 'Pilot Dates'[UTC Date] >= __StartDate && 'Pilot Dates'[UTC Date] <= __EndDate)
+			VAR Missing = FILTER(InWindow, CALCULATE([Observed Runs]) = 0)
+			VAR ShortList = TOPN(7, Missing, 'Pilot Dates'[UTC Date], ASC)
+			RETURN IF(COUNTROWS(Missing) = 0, "No observed runs in snapshot · none in this window", "No observed runs in snapshot · " & CONCATENATEX(ShortList, "○ " & FORMAT('Pilot Dates'[UTC Date], "MMM d", "en-US"), "  ", 'Pilot Dates'[UTC Date], ASC) & IF(COUNTROWS(Missing) > 7, "  · +" & (COUNTROWS(Missing) - 7) & " dates", ""))
+
+	measure 'No Failure Dates' = VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR InWindow = FILTER(ALL('Pilot Dates'[UTC Date]), 'Pilot Dates'[UTC Date] >= __StartDate && 'Pilot Dates'[UTC Date] <= __EndDate)
+			VAR NoFailures = FILTER(InWindow, CALCULATE([Observed Runs]) > 0 && CALCULATE([Observed Failed]) = 0)
+			RETURN IF(COUNTROWS(NoFailures) > 0, "No initially failed runs · — · " & CONCATENATEX(TOPN(7, NoFailures, 'Pilot Dates'[UTC Date], ASC), FORMAT('Pilot Dates'[UTC Date], "MMM d", "en-US"), " · ", 'Pilot Dates'[UTC Date], ASC), "No initially failed runs · no dates in this window")
+
+	measure 'Observed Workflows' = IF([Observed Runs] > 0, CALCULATE(COUNTROWS(SUMMARIZE('Pilot Runs', 'Pilot Runs'[Repository], 'Pilot Runs'[Workflow ID])), KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Pilot Dates'[UTC Date], [Window Start UTC], [Window End UTC]))))
+		formatString: 0
+
+	measure 'Repository Count' = VAR CountValue = COUNTROWS(FILTER(VALUES('Pilot Runs'[Repository]), CALCULATE([Observed Runs]) > 0))
+			RETURN FORMAT(COALESCE(CountValue, 0), "0", "en-US") & IF(CountValue = 1, " repository", " repositories")
+
+	measure 'Repository Runs' = IF([Observed Runs] > 0, [Observed Runs])
+		formatString: 0
+
+	measure 'Repository Failed' = IF([Observed Runs] > 0, [Observed Failed])
+		formatString: 0
+
+	measure 'Repository Recovered' = IF([Observed Runs] > 0, [Observed Recovered])
+		formatString: 0
+
+	measure 'Repository Recovery' = IF([Observed Runs] > 0, [Observed Rate])
+		formatString: 0.0%
+
+	measure 'Repository Group' = IF(ISINSCOPE('Pilot Runs'[Repository]) && [Observed Runs] > 0, SELECTEDVALUE('Pilot Runs'[Sample]))
+
+	measure 'Repository Rate Label' = IF([Observed Runs] > 0, [Observed Rate Text])
+
+	measure 'Repository Low n' = IF([Observed Runs] > 0 && [Observed Failed] < 5, "Low n")
+
+	measure 'Recovery Group Color' = SWITCH([Repository Group], "Portfolio", "#00665B", "Control", "#5947AE", "#596579")
+
+	measure 'Show Run Detail' = IF([Observed Runs] > 0, 1)
+		formatString: 0
+
+	measure 'Fixture Outcome' = IF([Show Fixture Row] = 1, SELECTEDVALUE('Pilot Runs'[Outcome]))
+
+	measure 'Run Detail Outcome' = IF([Show Run Detail] = 1, SELECTEDVALUE('Pilot Runs'[Outcome]))
+
+	measure 'Portfolio Point Tooltip' = VAR FailedCount = [Portfolio Trend Failed] RETURN IF(FailedCount > 0, "Portfolio · " & FORMAT([Portfolio Trend Rate], "0.0%", "en-US") & " · n=" & FORMAT(FailedCount, "0", "en-US") & " · 95% CI " & CALCULATE(FORMAT([Trend Wilson Low], "0.0%", "en-US") & "–" & FORMAT([Trend Wilson High], "0.0%", "en-US"), KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")))
+
+	measure 'Control Point Tooltip' = VAR FailedCount = [Control Trend Failed] RETURN IF(FailedCount > 0, "Control · " & FORMAT([Control Trend Rate], "0.0%", "en-US") & " · n=" & FORMAT(FailedCount, "0", "en-US") & " · 95% CI " & CALCULATE(FORMAT([Trend Wilson Low], "0.0%", "en-US") & "–" & FORMAT([Trend Wilson High], "0.0%", "en-US"), KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
+
+	measure 'Repository Recovery Indicator' = IF(NOT ISBLANK([Repository Recovery]), REPT(UNICHAR(9473), ROUND([Repository Recovery] * 16, 0)))
+
+	measure 'Selected Run URL' = SELECTEDVALUE('Pilot Runs'[Run URL])
 
 	column Sample
 		dataType: string
@@ -117,6 +325,17 @@ table 'Pilot Runs'
 		summarizeBy: none
 		sourceColumn: WorkflowLabel
 
+	column 'Run URL'
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: RunURL
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+
 	partition 'Pilot Runs' = m
 		mode: import
 		source =
@@ -124,6 +343,8 @@ table 'Pilot Runs'
 					Source = PilotRows,
 					WithSampleOrder = Table.AddColumn(Source, "SampleOrder", each if [Sample] = "Portfolio" then 0 else if [Sample] = "Control" then 1 else 2, Int64.Type),
 					WithRepositoryLabel = Table.AddColumn(WithSampleOrder, "RepositoryLabel", each if [Repository] = null then "Synthetic control" else [Repository], type text),
-					WithWorkflowLabel = Table.AddColumn(WithRepositoryLabel, "WorkflowLabel", each if [WorkflowID] = null then "—" else [WorkflowID], type text)
+					WithWorkflowLabel = Table.AddColumn(WithRepositoryLabel, "WorkflowLabel", each if [WorkflowID] = null then "—" else [WorkflowID], type text),
+					WithRunURL = Table.AddColumn(WithWorkflowLabel, "RunURL", each if [Repository] = null then null else "https://github.com/" & [Repository] & "/actions/runs/" & [RunID], type nullable text),
+					WithOutcome = Table.AddColumn(WithRunURL, "Outcome", each if [Recovered] = 1 then "Recovered" else if [InitiallyFailed] = 1 then "No later success" else "No initial failure", type text)
 				in
-					WithWorkflowLabel
+					WithOutcome
