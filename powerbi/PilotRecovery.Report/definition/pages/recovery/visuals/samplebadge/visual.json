@@ -3,9 +3,9 @@
   "name": "samplebadge",
   "position": {
     "x": 895,
-    "y": 27,
+    "y": 23,
     "width": 361,
-    "height": 33,
+    "height": 42,
     "z": 2000,
     "tabOrder": 2000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Pilot Runs.Sample Scope Label",
-              "nativeQueryRef": "Sample Scope Label"
+              "nativeQueryRef": "Sample Scope Label",
+              "active": true
             }
           ]
         }
@@ -157,6 +158,26 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "cardCalloutArea": [
+        {
+          "properties": {
+            "backgroundTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            },
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
           }
         }
       ]

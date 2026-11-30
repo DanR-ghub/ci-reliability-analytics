@@ -3,9 +3,9 @@
   "name": "sample",
   "position": {
     "x": 24,
-    "y": 228,
+    "y": 240,
     "width": 283,
-    "height": 64,
+    "height": 78,
     "z": 7000,
     "tabOrder": 7000
   },

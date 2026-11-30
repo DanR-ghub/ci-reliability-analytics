@@ -36,7 +36,7 @@ table 'Pilot Runs'
 	measure 'Sample Composition Label' = FORMAT(CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")), "0", "en-US") & " portfolio · " & FORMAT(CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Sample] = "Control")), "0", "en-US") & " control"
 		isHidden
 
-	measure 'Sample Scope Label' = VAR LastDate = CALCULATE(MAX('Pilot Runs'[UTC Date]), REMOVEFILTERS()) RETURN IF(ISBLANK(LastDate), "Pilot sample", "Pilot sample · through " & FORMAT(LastDate, "yyyy-MM-dd", "en-US") & " UTC")
+	measure 'Sample Scope Label' = VAR SampleThroughUtc = CALCULATE(MAX('Pilot Runs'[UTC Date]), REMOVEFILTERS()) RETURN IF(ISBLANK(SampleThroughUtc), "Pilot sample", "Pilot sample · through " & FORMAT(SampleThroughUtc, "yyyy-MM-dd", "en-US") & " UTC")
 		isHidden
 
 	column Sample

@@ -3,9 +3,9 @@
   "name": "outcomes",
   "position": {
     "x": 816,
-    "y": 308,
+    "y": 334,
     "width": 440,
-    "height": 218,
+    "height": 192,
     "z": 11000,
     "tabOrder": 11000
   },
@@ -47,7 +47,8 @@
               },
               "queryRef": "Pilot Runs.Recovered Runs",
               "nativeQueryRef": "Recovered Runs",
-              "displayName": "Later success"
+              "displayName": "Later success",
+              "active": true
             },
             {
               "field": {
@@ -62,7 +63,8 @@
               },
               "queryRef": "Pilot Runs.No Later Success Runs",
               "nativeQueryRef": "No Later Success Runs",
-              "displayName": "No later success"
+              "displayName": "No later success",
+              "active": true
             }
           ]
         }
@@ -134,13 +136,6 @@
                 }
               }
             },
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "labelPosition": {
               "expr": {
                 "Literal": {
@@ -191,6 +186,13 @@
               "expr": {
                 "Literal": {
                   "Value": "0L"
+                }
+              }
+            },
+            "enableValueDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

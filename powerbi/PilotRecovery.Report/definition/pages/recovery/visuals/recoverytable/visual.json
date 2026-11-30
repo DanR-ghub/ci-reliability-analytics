@@ -3,9 +3,9 @@
   "name": "recoverytable",
   "position": {
     "x": 24,
-    "y": 308,
+    "y": 334,
     "width": 776,
-    "height": 339,
+    "height": 313,
     "z": 10000,
     "tabOrder": 10000
   },
@@ -90,7 +90,8 @@
                 }
               },
               "queryRef": "Pilot Runs.Runs",
-              "nativeQueryRef": "Runs"
+              "nativeQueryRef": "Runs",
+              "active": true
             },
             {
               "field": {
@@ -105,7 +106,8 @@
               },
               "queryRef": "Pilot Runs.Initially Failed Runs",
               "nativeQueryRef": "Initially Failed Runs",
-              "displayName": "Failed first"
+              "displayName": "Failed first",
+              "active": true
             },
             {
               "field": {
@@ -120,7 +122,8 @@
               },
               "queryRef": "Pilot Runs.Recovered Runs",
               "nativeQueryRef": "Recovered Runs",
-              "displayName": "Recovered"
+              "displayName": "Recovered",
+              "active": true
             },
             {
               "field": {
@@ -135,7 +138,8 @@
               },
               "queryRef": "Pilot Runs.Recovery Rate Display",
               "nativeQueryRef": "Recovery Rate Display",
-              "displayName": "Recovery"
+              "displayName": "Recovery",
+              "active": true
             }
           ]
         }
