@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "samplebadge",
   "position": {
-    "x": 489,
-    "y": 21,
-    "width": 116,
-    "height": 32,
+    "x": 390,
+    "y": 21.666666666666668,
     "z": 2000,
+    "height": 32,
+    "width": 116,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,10 +23,11 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "10pt",
-                      "color": "#007F73"
+                      "color": "#007f73"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }
@@ -128,7 +129,7 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12L"
+                  "Value": "8D"
                 }
               }
             },

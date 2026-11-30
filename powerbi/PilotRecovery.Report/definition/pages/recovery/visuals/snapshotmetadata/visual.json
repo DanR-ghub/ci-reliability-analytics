@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "snapshotmetadata",
   "position": {
-    "x": 24,
-    "y": 58,
-    "width": 950,
-    "height": 30,
+    "x": 28.333333333333336,
+    "y": 58.333333333333336,
     "z": 3000,
+    "height": 30,
+    "width": 950,
     "tabOrder": 3000
   },
   "visual": {

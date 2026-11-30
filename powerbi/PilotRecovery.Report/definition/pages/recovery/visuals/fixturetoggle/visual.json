@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fixturetoggle",
   "position": {
     "x": 428,
     "y": 111,
-    "width": 217,
-    "height": 76,
     "z": 8000,
+    "height": 76,
+    "width": 217,
     "tabOrder": 8000
   },
   "visual": {
@@ -136,6 +136,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },

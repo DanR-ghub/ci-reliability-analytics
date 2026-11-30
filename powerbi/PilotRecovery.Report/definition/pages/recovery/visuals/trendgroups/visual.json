@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "trendgroups",
   "position": {
-    "x": 1013,
-    "y": 510,
-    "width": 174,
-    "height": 76,
+    "x": 1013.3333333333334,
+    "y": 491.66666666666669,
     "z": 38000,
+    "height": 76,
+    "width": 174,
     "tabOrder": 38000
   },
   "visual": {
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Visible trend groups'"
+                  "Value": "'Trend groups'"
                 }
               }
             },
@@ -136,6 +136,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },

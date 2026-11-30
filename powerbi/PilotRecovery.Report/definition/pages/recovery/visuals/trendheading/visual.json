@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "trendheading",
   "position": {
-    "x": 46,
-    "y": 513,
-    "width": 360,
-    "height": 36,
+    "x": 46.666666666666671,
+    "y": 530,
     "z": 36000,
+    "height": 36,
+    "width": 360,
     "tabOrder": 36000
   },
   "visual": {

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "repositoryheading",
   "position": {
-    "x": 30,
-    "y": 909,
-    "width": 390,
-    "height": 40,
+    "x": 46,
+    "y": 914,
     "z": 44000,
+    "height": 40,
+    "width": 260,
     "tabOrder": 44000
   },
   "visual": {

@@ -26,6 +26,7 @@
             "y": 410
           },
           "nodeIndex": "Confidence Display",
+          "nodeLineageTag": "906b041e-f26c-425a-9a87-5a777e94324a",
           "size": {
             "height": 104,
             "width": 234
@@ -38,6 +39,7 @@
             "y": 410
           },
           "nodeIndex": "Fixture Display",
+          "nodeLineageTag": "3b699a20-5bf8-4a19-a799-d5ddfeea30d4",
           "size": {
             "height": 104,
             "width": 234
@@ -50,6 +52,7 @@
             "y": 24
           },
           "nodeIndex": "Calendar",
+          "nodeLineageTag": "ad4edc15-e26d-4c2b-b446-1b129c6d66e2",
           "size": {
             "height": 128,
             "width": 234
@@ -62,6 +65,7 @@
             "y": 235
           },
           "nodeIndex": "Trend Settings",
+          "nodeLineageTag": "cf3295cd-3460-4124-ae0a-01ef43b83a62",
           "size": {
             "height": 104,
             "width": 234
@@ -74,6 +78,7 @@
             "y": 410
           },
           "nodeIndex": "Window Preset",
+          "nodeLineageTag": "94f9310f-5751-4dae-ac3a-d1b8d3d70c47",
           "size": {
             "height": 128,
             "width": 234

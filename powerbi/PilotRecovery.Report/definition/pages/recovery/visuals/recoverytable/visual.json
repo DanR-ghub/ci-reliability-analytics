@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "recoverytable",
   "position": {
     "x": 28,
     "y": 953,
-    "width": 1384,
-    "height": 230,
     "z": 46000,
+    "height": 230,
+    "width": 1384,
     "tabOrder": 46000
   },
   "visual": {
@@ -160,8 +160,8 @@
               },
               "queryRef": "Pilot Runs.Repository Recovery Indicator",
               "nativeQueryRef": "Repository Recovery Indicator",
-              "displayName": "Rate bar",
-              "active": true
+              "active": true,
+              "displayName": "Rate bar"
             },
             {
               "field": {
@@ -320,14 +320,14 @@
             }
           },
           "selector": {
-            "metadata": "Pilot Runs.Repository Rate Label",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 0
                 }
               }
-            ]
+            ],
+            "metadata": "Pilot Runs.Repository Rate Label"
           }
         },
         {
@@ -350,14 +350,14 @@
             }
           },
           "selector": {
-            "metadata": "Pilot Runs.Repository Recovery Indicator",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 0
                 }
               }
-            ]
+            ],
+            "metadata": "Pilot Runs.Repository Recovery Indicator"
           }
         }
       ],
@@ -402,13 +402,6 @@
       "total": [
         {
           "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "fontColor": {
               "solid": {
                 "color": {
@@ -424,24 +417,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "outlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D7DFE8'"
-                    }
-                  }
-                }
-              }
-            },
-            "outlineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
                 }
               }
             }
@@ -476,7 +451,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "background": [
         {
@@ -600,7 +574,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

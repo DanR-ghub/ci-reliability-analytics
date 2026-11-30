@@ -1,24 +1,30 @@
 table Calendar
+	lineageTag: ad4edc15-e26d-4c2b-b446-1b129c6d66e2
 
 	column Date
 		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1667a322-d2c8-45ed-bbb8-39a94fcdbb08
 		summarizeBy: none
 		sourceColumn: UTCDate
-		formatString: MMM d, yyyy
-
-	column 'Range Date'
-		dataType: dateTime
-		formatString: MMM d, yyyy
-		summarizeBy: none
-		sourceColumn: RangeDate
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Week Start'
 		dataType: dateTime
-		formatString: MMM d, yyyy
+		formatString: Short Date
+		lineageTag: 1fc5970e-84eb-4c05-a0ae-c29f6b5feea9
 		summarizeBy: none
 		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Range Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ee93f987-01aa-4c8d-bd64-0acc3d75ff8f
+		summarizeBy: none
+		sourceColumn: RangeDate
 
 		annotation UnderlyingDateTimeDataType = Date
 
@@ -35,3 +41,4 @@ table Calendar
 				    WithRange = Table.DuplicateColumn(WithWeek, "UTCDate", "RangeDate")
 				in
 				    WithRange
+

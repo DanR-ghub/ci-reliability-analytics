@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "rundetails",
   "position": {
-    "x": 28,
+    "x": 27.5,
     "y": 1230,
-    "width": 800,
-    "height": 236,
     "z": 48000,
+    "height": 245,
+    "width": 800,
     "tabOrder": 48000
   },
   "visual": {
@@ -207,14 +207,14 @@
             }
           },
           "selector": {
-            "metadata": "Pilot Runs.Run ID",
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
                 }
               }
-            ]
+            ],
+            "metadata": "Pilot Runs.Run ID"
           }
         }
       ],

@@ -1,13 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpiheading",
   "position": {
-    "x": 46,
-    "y": 284,
-    "width": 178,
-    "height": 36,
+    "x": 0,
+    "y": 0,
     "z": 16000,
-    "tabOrder": 16000
+    "height": 40,
+    "width": 156
   },
   "visual": {
     "visualType": "textbox",
@@ -108,5 +107,6 @@
         }
       ]
     }
-  }
+  },
+  "parentGroupName": "57cf14576e327e2b5277"
 }

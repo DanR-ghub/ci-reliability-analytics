@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "recoveryheading",
   "position": {
-    "x": 28,
-    "y": 14,
-    "width": 450,
-    "height": 48,
+    "x": 46.666666666666671,
+    "y": 15,
     "z": 1000,
+    "height": 48,
+    "width": 318,
     "tabOrder": 1000
   },
   "visual": {

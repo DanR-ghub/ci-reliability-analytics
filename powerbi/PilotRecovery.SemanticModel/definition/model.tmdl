@@ -12,7 +12,10 @@ annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'Pilot Runs'
 ref table Calendar
-ref table 'Window Preset'
 ref table 'Trend Settings'
 ref table 'Confidence Display'
 ref table 'Fixture Display'
+ref table 'Window Preset'
+
+ref cultureInfo en-US
+

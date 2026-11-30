@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "repository",
   "position": {
     "x": 196,
     "y": 111,
-    "width": 220,
-    "height": 76,
     "z": 7000,
+    "height": 76,
+    "width": 220,
     "tabOrder": 7000
   },
   "visual": {
@@ -136,6 +136,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },

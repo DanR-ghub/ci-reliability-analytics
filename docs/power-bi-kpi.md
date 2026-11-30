@@ -1,6 +1,6 @@
 # Power BI pilot recovery KPI
 
-Open [PilotRecovery.pbip](../powerbi/PilotRecovery.pbip) with its adjacent Report and SemanticModel folders in Power BI Desktop. Refresh the Import model on first open. The project loads the embedded pilot snapshot.
+Open [PilotRecovery.pbip](../powerbi/PilotRecovery.pbip) with its adjacent Report and SemanticModel folders in Power BI Desktop. Refresh the Import model on first open. The project loads the embedded pilot snapshot. [PilotRecovery.pbix](../powerbi/PilotRecovery.pbix) is the packaged report for offline viewing.
 
 ## Pilot methodology
 

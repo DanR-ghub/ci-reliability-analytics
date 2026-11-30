@@ -1,13 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "recoveryinfo",
   "position": {
-    "x": 230,
-    "y": 284,
-    "width": 55,
-    "height": 33,
+    "x": 150,
+    "y": 0,
     "z": 17000,
-    "tabOrder": 17000
+    "height": 33,
+    "width": 55
   },
   "visual": {
     "visualType": "actionButton",
@@ -434,5 +433,6 @@
         }
       ]
     }
-  }
+  },
+  "parentGroupName": "57cf14576e327e2b5277"
 }

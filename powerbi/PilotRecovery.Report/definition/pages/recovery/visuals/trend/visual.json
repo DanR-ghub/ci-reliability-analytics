@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "trend",
   "position": {
     "x": 46,
     "y": 594,
-    "width": 1348,
-    "height": 205,
     "z": 40000,
+    "height": 205,
+    "width": 1348,
     "tabOrder": 40000
   },
   "visual": {
@@ -30,6 +30,40 @@
               "nativeQueryRef": "Date",
               "active": true,
               "displayName": "UTC date"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Portfolio Point Tooltip"
+                }
+              },
+              "queryRef": "Pilot Runs.Portfolio Point Tooltip",
+              "nativeQueryRef": "Portfolio Point Tooltip",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Control Point Tooltip"
+                }
+              },
+              "queryRef": "Pilot Runs.Control Point Tooltip",
+              "nativeQueryRef": "Control Point Tooltip",
+              "active": true
             }
           ]
         },
@@ -132,40 +166,6 @@
               "displayName": "Control CI upper"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Pilot Runs"
-                    }
-                  },
-                  "Property": "Portfolio Point Tooltip"
-                }
-              },
-              "queryRef": "Pilot Runs.Portfolio Point Tooltip",
-              "nativeQueryRef": "Portfolio Point Tooltip",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Pilot Runs"
-                    }
-                  },
-                  "Property": "Control Point Tooltip"
-                }
-              },
-              "queryRef": "Pilot Runs.Control Point Tooltip",
-              "nativeQueryRef": "Control Point Tooltip",
-              "active": true
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -233,7 +233,7 @@
             "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scalar'"
+                  "Value": "'Categorical'"
                 }
               }
             },
