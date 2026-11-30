@@ -54,14 +54,16 @@ table 'Pilot Runs'
 	measure 'Show Fixture Row' = IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures" && [Fixture Runs in Window] > 0, 1, BLANK())
 		formatString: 0
 
-	measure 'Wilson Low' = VAR FailedCount = [Observed Failed]
+	measure 'Wilson Low' =
+			VAR FailedCount = [Observed Failed]
 			VAR RateValue = [Observed Rate]
 			VAR Critical = 1.95996398454005
 			VAR CriticalSq = Critical ^ 2
 			RETURN IF(FailedCount > 0, MAX(0, DIVIDE(RateValue + DIVIDE(CriticalSq, 2 * FailedCount) - Critical * SQRT(DIVIDE(RateValue * (1 - RateValue), FailedCount) + DIVIDE(CriticalSq, 4 * FailedCount ^ 2)), 1 + DIVIDE(CriticalSq, FailedCount))))
 		formatString: 0.0%
 
-	measure 'Wilson High' = VAR FailedCount = [Observed Failed]
+	measure 'Wilson High' =
+			VAR FailedCount = [Observed Failed]
 			VAR RateValue = [Observed Rate]
 			VAR Critical = 1.95996398454005
 			VAR CriticalSq = Critical ^ 2
@@ -70,7 +72,8 @@ table 'Pilot Runs'
 
 	measure 'Wilson Text' = IF([Observed Failed] > 0, FORMAT([Wilson Low], "0.0%", "en-US") & "–" & IF([Wilson High] >= 0.999999999999, "100%", FORMAT([Wilson High], "0.0%", "en-US")), "—")
 
-	measure 'Recovery Evidence' = VAR FailedCount = [Observed Failed]
+	measure 'Recovery Evidence' =
+			VAR FailedCount = [Observed Failed]
 			RETURN IF(FailedCount = 0, IF([Observed Runs] = 0, "No observed runs", "No initially failed runs"), FORMAT([Observed Recovered], "0", "en-US") & " of " & FORMAT(FailedCount, "0", "en-US") & IF(FailedCount = 1, " failed run recovered", " failed runs recovered"))
 
 	measure 'Recovery Interval Evidence' = IF([Observed Failed] > 0, "95% CI " & [Wilson Text] & IF([Observed Failed] < 5, " · Low n (<5)", ""), "Low n (<5)")
@@ -126,11 +129,13 @@ table 'Pilot Runs'
 
 	measure 'Difference Sample Flag' = IF(MIN([Portfolio Failed], [Control Failed]) < 5, "Low n (<5)", "")
 
-	measure 'Trend Axis In Window' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+	measure 'Trend Axis In Window' =
+			VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
 			RETURN IF(NOT ISBLANK(AxisDate) && AxisDate >= [Window Start UTC] && AxisDate <= [Window End UTC], 1)
 		formatString: 0
 
-	measure 'Trend Rate' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+	measure 'Trend Rate' =
+			VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
 			VAR __StartDate = [Window Start UTC]
 			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
@@ -139,7 +144,8 @@ table 'Pilot Runs'
 			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Observed Rate], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Observed Rate]))
 		formatString: 0.0%
 
-	measure 'Trend Failed' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+	measure 'Trend Failed' =
+			VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
 			VAR __StartDate = [Window Start UTC]
 			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
@@ -148,7 +154,8 @@ table 'Pilot Runs'
 			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Observed Failed], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Observed Failed]))
 		formatString: 0
 
-	measure 'Trend Wilson Low' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+	measure 'Trend Wilson Low' =
+			VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
 			VAR __StartDate = [Window Start UTC]
 			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
@@ -157,7 +164,8 @@ table 'Pilot Runs'
 			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Wilson Low], FILTER(ALL('Pilot Dates'), 'Pilot Dates'[UTC Date] >= MAX(__StartDate, WeekStart) && 'Pilot Dates'[UTC Date] <= WeekEnd))), [Wilson Low]))
 		formatString: 0.0%
 
-	measure 'Trend Wilson High' = VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
+	measure 'Trend Wilson High' =
+			VAR AxisDate = SELECTEDVALUE('Pilot Dates'[UTC Date])
 			VAR __StartDate = [Window Start UTC]
 			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
@@ -190,14 +198,16 @@ table 'Pilot Runs'
 	measure 'Control Trend Upper CI' = IF("Control" IN VALUES('Trend Groups'[Group]) && SELECTEDVALUE('Confidence Display'[Interval]) = "Show 95% CI", CALCULATE([Trend Wilson High], KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
 		formatString: 0.0%
 
-	measure 'No Observation Dates' = VAR __StartDate = [Window Start UTC]
+	measure 'No Observation Dates' =
+			VAR __StartDate = [Window Start UTC]
 			VAR __EndDate = [Window End UTC]
 			VAR InWindow = FILTER(ALL('Pilot Dates'[UTC Date]), 'Pilot Dates'[UTC Date] >= __StartDate && 'Pilot Dates'[UTC Date] <= __EndDate)
 			VAR Missing = FILTER(InWindow, CALCULATE([Observed Runs]) = 0)
 			VAR ShortList = TOPN(7, Missing, 'Pilot Dates'[UTC Date], ASC)
 			RETURN IF(COUNTROWS(Missing) = 0, "No observed runs in snapshot · none in this window", "No observed runs in snapshot · " & CONCATENATEX(ShortList, "○ " & FORMAT('Pilot Dates'[UTC Date], "MMM d", "en-US"), "  ", 'Pilot Dates'[UTC Date], ASC) & IF(COUNTROWS(Missing) > 7, "  · +" & (COUNTROWS(Missing) - 7) & " dates", ""))
 
-	measure 'No Failure Dates' = VAR __StartDate = [Window Start UTC]
+	measure 'No Failure Dates' =
+			VAR __StartDate = [Window Start UTC]
 			VAR __EndDate = [Window End UTC]
 			VAR InWindow = FILTER(ALL('Pilot Dates'[UTC Date]), 'Pilot Dates'[UTC Date] >= __StartDate && 'Pilot Dates'[UTC Date] <= __EndDate)
 			VAR NoFailures = FILTER(InWindow, CALCULATE([Observed Runs]) > 0 && CALCULATE([Observed Failed]) = 0)
@@ -206,7 +216,8 @@ table 'Pilot Runs'
 	measure 'Observed Workflows' = IF([Observed Runs] > 0, CALCULATE(COUNTROWS(SUMMARIZE('Pilot Runs', 'Pilot Runs'[Repository], 'Pilot Runs'[Workflow ID])), KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Pilot Dates'[UTC Date], [Window Start UTC], [Window End UTC]))))
 		formatString: 0
 
-	measure 'Repository Count' = VAR CountValue = COUNTROWS(FILTER(VALUES('Pilot Runs'[Repository]), CALCULATE([Observed Runs]) > 0))
+	measure 'Repository Count' =
+			VAR CountValue = COUNTROWS(FILTER(VALUES('Pilot Runs'[Repository]), CALCULATE([Observed Runs]) > 0))
 			RETURN FORMAT(COALESCE(CountValue, 0), "0", "en-US") & IF(CountValue = 1, " repository", " repositories")
 
 	measure 'Repository Runs' = IF([Observed Runs] > 0, [Observed Runs])
