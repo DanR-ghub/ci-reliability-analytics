@@ -7,8 +7,12 @@ on:
       - 'data/pilot/**'
       - 'dbt/**'
       - 'docs/releases/**'
-      - 'powerbi/validation/recovery-parity.sql'
+      - 'powerbi/PilotRecovery.pbip'
+      - 'powerbi/PilotRecovery.Report/**'
+      - 'powerbi/PilotRecovery.SemanticModel/**'
+      - 'powerbi/validation/**'
       - 'requirements.txt'
+      - 'scripts/export_powerbi_pilot.py'
       - 'scripts/github_actions_api.py'
       - 'scripts/ingest_github.py'
       - 'scripts/run_pilot.py'
@@ -49,5 +53,20 @@ jobs:
                         for name, runs, failed, recovered, rate in connection.execute(query).fetchall()}
           if totals["All fixtures"] != (8, 6, 5, 5 / 6):
               raise SystemExit(f"Unexpected overall recovery KPI: {totals['All fixtures']}")
-          print("Offline report baseline: 8 runs, 6 initially failed, 5 recovered (83.3%).")
+          print("Offline validation baseline: 8 runs, 6 initially failed, 5 recovered (83.3%).")
+          observed_sql = Path("powerbi/validation/pilot-observed.sql").read_text(encoding="utf-8")
+          with duckdb.connect("data/local/pilot.duckdb", read_only=True) as connection:
+              observed = {row[0]: row[1:] for row in connection.execute(observed_sql).fetchall()}
+          for cohort, count, low in (("Portfolio", 3, 43.9), ("Control", 1, 20.7), ("Overall", 4, 51.0)):
+              row = observed[cohort]
+              if row[:4] != (count, count, count, 1.0) or round(row[4] * 100, 1) != low or round(row[5] * 100, 1) != 100:
+                  raise SystemExit(f"Unexpected observed result for {cohort}: {row}")
+          difference = observed["Portfolio - Control"]
+          if tuple(round(v * 100, 1) for v in difference[3:]) != (0.0, -56.1, 79.3):
+              raise SystemExit(f"Unexpected Newcombe interval: {difference}")
+          print("Observed pilot counts and Wilson/Newcombe intervals match the report contract.")
           PY
+      - name: Verify the embedded Power BI snapshot can be reproduced
+        run: |
+          python scripts/export_powerbi_pilot.py data/local/pilot.duckdb
+          git diff --exit-code -- powerbi/PilotRecovery.SemanticModel/definition/expressions.tmdl

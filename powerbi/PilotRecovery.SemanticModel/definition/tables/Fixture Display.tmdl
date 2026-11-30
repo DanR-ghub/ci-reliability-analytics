@@ -1,0 +1,13 @@
+table 'Fixture Display'
+	lineageTag: 3b699a20-5bf8-4a19-a799-d5ddfeea30d4
+
+	column Validation
+		dataType: string
+		lineageTag: f44904be-62fe-409e-bf89-90182ec5da49
+		summarizeBy: none
+		sourceColumn: Validation
+
+	partition 'Fixture Display' = m
+		mode: import
+		source = #table(type table [Validation = text], {{"Hide fixtures"}, {"Show validation fixtures"}})
+

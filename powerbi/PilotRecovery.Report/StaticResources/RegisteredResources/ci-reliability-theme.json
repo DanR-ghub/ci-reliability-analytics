@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.159.json",
+  "name": "CI Reliability · Teal",
+  "dataColors": [
+    "#00665B",
+    "#B5483F",
+    "#142B38",
+    "#4F6471"
+  ],
+  "foreground": "#142B38",
+  "background": "#F3F6F7",
+  "secondaryBackground": "#FFFFFF",
+  "tableAccent": "#00665B",
+  "good": "#00665B",
+  "neutral": "#C98A1B",
+  "bad": "#B5483F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142B38"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142B38"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#4F6471"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#142B38"
+    }
+  }
+}
