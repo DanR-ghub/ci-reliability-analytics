@@ -1,0 +1,141 @@
+import json
+import math
+import re
+import time
+from datetime import timedelta
+from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+API_HOST = "api.github.com"
+RUN_LIMIT = 1000
+SECOND = timedelta(seconds=1)
+NEXT_LINK = re.compile(r'<([^>]+)>\s*;\s*rel="next"')
+
+
+def check_api_url(url):
+    target = urlsplit(url)
+    if target.scheme != "https" or target.netloc != API_HOST:
+        raise ValueError("Expected a GitHub REST API URL on https://api.github.com")
+
+
+class ApiRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_api_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class CappedRunWindow(Exception):
+    pass
+
+
+def retry_delay(error, attempt, now):
+    headers = error.headers
+    retry_after = headers.get("Retry-After")
+    if retry_after is not None:
+        if retry_after.isdecimal():
+            return int(retry_after)
+        try:
+            date = parsedate_to_datetime(retry_after)
+            if date.tzinfo is not None:
+                return max(0, math.ceil(date.timestamp() - now))
+        except (TypeError, ValueError, OverflowError):
+            pass
+
+    if error.code in {403, 429}:
+        if headers.get("X-RateLimit-Remaining") == "0":
+            reset = headers.get("X-RateLimit-Reset", "")
+            if reset.isdecimal():
+                return max(1, math.ceil(int(reset) - now))
+        if error.code == 429 or b"rate limit" in error.read(4096).lower():
+            return 60 * 2**attempt
+    if error.code in {500, 502, 503, 504}:
+        return 2**attempt
+    return None
+
+
+class GitHubActions:
+    def __init__(self, token=None, *, opener=None, sleep=time.sleep, clock=time.time):
+        self.opener = opener if opener is not None else build_opener(ApiRedirects())
+        self.sleep = sleep
+        self.clock = clock
+        self.headers = {
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "ci-reliability-analytics",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+        if token:
+            self.headers["Authorization"] = f"Bearer {token}"
+
+    def get(self, url):
+        check_api_url(url)
+        request = Request(url, headers=self.headers)
+        for attempt in range(4):
+            try:
+                with self.opener.open(request, timeout=20) as response:
+                    return json.load(response), response.headers.get("Link", "")
+            except HTTPError as error:
+                with error:
+                    delay = retry_delay(error, attempt, self.clock())
+                reason = f"HTTP {error.code}"
+            except (URLError, TimeoutError):
+                delay = 2**attempt
+                reason = "connection error"
+            if delay is None or delay > 120 or attempt == 3:
+                wait = f"; server wait is {delay} seconds" if delay is not None and delay > 120 else ""
+                raise RuntimeError(f"GitHub API request failed ({reason}{wait}): {urlsplit(url).path}")
+            self.sleep(delay)
+
+    def collect(self, url, item_key, *, limit=None):
+        items = {}
+        seen_pages = set()
+        total = None
+        while url:
+            if url in seen_pages:
+                raise RuntimeError("GitHub pagination returned the same page twice")
+            seen_pages.add(url)
+            response, links = self.get(url)
+            count = response["total_count"]
+            if limit is not None and count >= limit:
+                raise CappedRunWindow
+            if total is not None and total != count:
+                raise RuntimeError("GitHub result count changed during pagination; retry the batch")
+            total = count
+            for item in response[item_key]:
+                key = item["id"]
+                if key in items:
+                    raise RuntimeError(f"GitHub pagination repeated {item_key} ID {key}; retry the batch")
+                items[key] = item
+            next_page = NEXT_LINK.search(links)
+            url = next_page[1] if next_page else None
+        if len(items) != total:
+            raise RuntimeError(f"Expected {total} {item_key} from GitHub, received {len(items)}")
+        return items.values()
+
+    def completed_runs(self, source_url, workflow_id, start, end):
+        # GitHub's range is inclusive. Match the half-open UTC window in the checkpoint.
+        created = f"{start:%Y-%m-%dT%H:%M:%SZ}..{end - SECOND:%Y-%m-%dT%H:%M:%SZ}"
+        query = urlencode({"created": created, "status": "completed", "per_page": 100})
+        url = f"{source_url}/workflows/{workflow_id}/runs?{query}"
+        try:
+            rows = self.collect(url, "workflow_runs", limit=RUN_LIMIT)
+        except CappedRunWindow:
+            seconds = int((end - start).total_seconds())
+            if seconds <= 1:
+                raise RuntimeError(f"GitHub run cap reached in the one-second window starting {start}") from None
+            midpoint = start + timedelta(seconds=seconds // 2)
+            yield from self.completed_runs(source_url, workflow_id, start, midpoint)
+            yield from self.completed_runs(source_url, workflow_id, midpoint, end)
+        else:
+            yield from rows
+
+    def attempt(self, source_url, run_id, number):
+        url = f"{source_url}/runs/{run_id}/attempts/{number}"
+        payload, _ = self.get(url)
+        return payload
+
+    def jobs(self, source_url, run_id, number):
+        url = f"{source_url}/runs/{run_id}/attempts/{number}/jobs?per_page=100"
+        return self.collect(url, "jobs")
