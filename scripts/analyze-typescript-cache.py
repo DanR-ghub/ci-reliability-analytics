@@ -90,8 +90,13 @@ def main():
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    paths = sorted(args.evidence.rglob("P*-attempt-*.json"))
-    records = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+    if args.evidence.is_file():
+        records = json.loads(args.evidence.read_text(encoding="utf-8"))
+    elif args.evidence.is_dir():
+        paths = sorted(args.evidence.rglob("P*-attempt-*.json"))
+        records = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+    else:
+        parser.error("evidence must be a JSON ledger or a directory of pair records")
     result = json.dumps(analyze(records), indent=2, sort_keys=True)
     args.output.write_text(result + "\n", encoding="utf-8")
     print(result)
