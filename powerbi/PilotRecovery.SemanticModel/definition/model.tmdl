@@ -6,19 +6,12 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Pilot Runs","PilotRows"]
-
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation PBI_QueryOrder = ["Pilot Runs","PilotRows","Calendar","Trend Settings","Confidence Display","Fixture Display"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'Pilot Runs'
-ref table DateTableTemplate_04dd98c2-3d4c-4c90-a093-261ad029b8dc
-ref table LocalDateTable_57d64e1a-5a0e-4a89-b989-7ed2987cb653
-ref table 'Pilot Dates'
-ref table 'Custom UTC Range'
-ref table 'Window Preset'
+ref table Calendar
 ref table 'Trend Settings'
-ref table 'Trend Groups'
 ref table 'Confidence Display'
 ref table 'Fixture Display'

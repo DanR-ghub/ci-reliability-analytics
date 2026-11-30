@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "trendgrain",
   "position": {
-    "x": 858,
-    "y": 510,
+    "x": 1044,
+    "y": 614,
     "width": 143,
     "height": 76,
     "z": 37000,

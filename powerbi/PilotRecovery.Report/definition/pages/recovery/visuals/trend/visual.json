@@ -3,7 +3,7 @@
   "name": "trend",
   "position": {
     "x": 46,
-    "y": 594,
+    "y": 698,
     "width": 1348,
     "height": 205,
     "z": 40000,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Pilot Dates"
+                      "Entity": "Calendar"
                     }
                   },
-                  "Property": "UTC Date"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "Pilot Dates.UTC Date",
-              "nativeQueryRef": "UTC Date",
+              "queryRef": "Calendar.Date",
+              "nativeQueryRef": "Date",
               "active": true,
               "displayName": "UTC date"
             }
@@ -175,10 +175,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Pilot Dates"
+                    "Entity": "Calendar"
                   }
                 },
-                "Property": "UTC Date"
+                "Property": "Date"
               }
             },
             "direction": "Ascending"
@@ -769,57 +769,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "trendaxisinwindowfilter",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Pilot Runs"
-              }
-            },
-            "Property": "Trend Axis In Window"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "p",
-              "Entity": "Pilot Runs",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 0,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "p"
-                        }
-                      },
-                      "Property": "Trend Axis In Window"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "1L"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

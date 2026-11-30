@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "utcdate",
   "position": {
-    "x": 940,
-    "y": 111,
-    "width": 238,
-    "height": 76,
+    "x": 900,
+    "y": 112,
+    "width": 496,
+    "height": 240,
     "z": 11000,
     "tabOrder": 11000
   },
@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Custom UTC Range"
+                      "Entity": "Calendar"
                     }
                   },
-                  "Property": "UTC Date"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "Custom UTC Range.UTC Date",
-              "nativeQueryRef": "UTC Date",
+              "queryRef": "Calendar.Date",
+              "nativeQueryRef": "Date",
               "active": true,
-              "displayName": "Custom UTC date range"
+              "displayName": "UTC date range"
             }
           ]
         }
@@ -42,7 +42,21 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
+                  "Value": "'RelativeDatePicker'"
+                }
+              }
+            },
+            "startDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "datetime'2026-11-20T00:00:00'"
+                }
+              }
+            },
+            "endDate": {
+              "expr": {
+                "Literal": {
+                  "Value": "datetime'2026-11-26T00:00:00'"
                 }
               }
             }
@@ -62,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Custom UTC date range'"
+                  "Value": "'UTC date range'"
                 }
               }
             },
@@ -138,19 +152,6 @@
           }
         }
       ],
-      "slider": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "date": [
         {
           "properties": {
@@ -170,6 +171,72 @@
                 "Literal": {
                   "Value": "10D"
                 }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d",
+                    "Entity": "Calendar",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "And": {
+                        "Left": {
+                          "Comparison": {
+                            "ComparisonKind": 2,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "d"
+                                  }
+                                },
+                                "Property": "Date"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "datetime'2026-11-20T00:00:00'"
+                              }
+                            }
+                          }
+                        },
+                        "Right": {
+                          "Comparison": {
+                            "ComparisonKind": 3,
+                            "Left": {
+                              "Column": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "d"
+                                  }
+                                },
+                                "Property": "Date"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "datetime'2026-11-27T00:00:00'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -292,7 +359,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Custom UTC date range'"
+                  "Value": "'UTC date range. Select dates manually or choose a relative period anchored on Last date.'"
                 }
               }
             }

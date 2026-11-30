@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "activewindow",
   "position": {
-    "x": 1190,
-    "y": 120,
-    "width": 210,
+    "x": 37,
+    "y": 271,
+    "width": 400,
     "height": 28,
     "z": 12000,
     "tabOrder": 12000

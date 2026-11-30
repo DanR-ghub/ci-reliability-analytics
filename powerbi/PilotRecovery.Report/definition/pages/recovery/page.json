@@ -4,7 +4,7 @@
   "displayName": "Pilot recovery",
   "displayOption": "FitToPage",
   "width": 1440,
-  "height": 1494,
+  "height": 1598,
   "objects": {
     "background": [
       {
@@ -75,11 +75,6 @@
     {
       "source": "recoverytable",
       "target": "fixturecount",
-      "type": "NoFilter"
-    },
-    {
-      "source": "recoverytable",
-      "target": "windowpreset",
       "type": "NoFilter"
     },
     {
@@ -219,11 +214,6 @@
     },
     {
       "source": "recoverytable",
-      "target": "trendgroups",
-      "type": "NoFilter"
-    },
-    {
-      "source": "recoverytable",
       "target": "trendci",
       "type": "NoFilter"
     },
@@ -265,11 +255,6 @@
     {
       "source": "recoverytable",
       "target": "validationdetails",
-      "type": "NoFilter"
-    },
-    {
-      "source": "recoverytable",
-      "target": "windowanchornote",
       "type": "NoFilter"
     }
   ]

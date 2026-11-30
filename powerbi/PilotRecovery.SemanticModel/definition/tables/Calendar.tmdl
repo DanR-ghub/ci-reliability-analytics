@@ -1,12 +1,20 @@
-table 'Pilot Dates'
+table Calendar
 
-	column 'UTC Date'
+	column Date
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: UTCDate
 		formatString: MMM d, yyyy
 
-	partition 'Pilot Dates' = m
+	column 'Week Start'
+		dataType: dateTime
+		formatString: MMM d, yyyy
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Calendar = m
 		mode: import
 		source =
 				let
@@ -14,6 +22,7 @@ table 'Pilot Dates'
 				    First = List.Min({List.Min(PilotRows[UTCDate]), Date.AddDays(Latest, -89)}),
 				    Dates = List.Dates(First, Duration.Days(Latest - First) + 1, #duration(1, 0, 0, 0)),
 				    Result = Table.FromList(Dates, Splitter.SplitByNothing(), {"UTCDate"}),
-				    Typed = Table.TransformColumnTypes(Result, {{"UTCDate", type date}})
+				    Typed = Table.TransformColumnTypes(Result, {{"UTCDate", type date}}),
+				    WithWeek = Table.AddColumn(Typed, "WeekStart", each Date.StartOfWeek([UTCDate], Day.Monday), type date)
 				in
-				    Typed
+				    WithWeek
