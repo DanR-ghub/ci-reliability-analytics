@@ -1,0 +1,119 @@
+name: TypeScript smoke cache experiment
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - '.github/workflows/typescript-cache-experiment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.head_ref == 'issue-11-measure-typescript-cache' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pairs: ${{ steps.matrix.outputs.pairs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Load the preregistered pairs
+        id: matrix
+        run: |
+          pairs="$(python3 scripts/run-typescript-cache.py --matrix)"
+          printf 'pairs=%s\n' "$pairs" >> "$GITHUB_OUTPUT"
+
+  measure:
+    name: Measure ${{ matrix.pair_id }} (${{ matrix.order }})
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.pairs) }}
+    env:
+      PAIR_ID: ${{ matrix.pair_id }}
+      REVISION: ${{ matrix.revision }}
+      PAIR_ORDER: ${{ matrix.order }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: microsoft/TypeScript
+          ref: ${{ matrix.revision }}
+          path: upstream-typescript
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Set up npm
+        run: npm install --global npm@11.21.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.2'
+          go-download-base-url: https://aka.ms/golang/release/latest
+          cache: false
+      - name: Run the paired smoke sequence
+        run: |
+          python3 scripts/run-typescript-cache.py --pair "$PAIR_ID" \
+            --upstream upstream-typescript --output pair-evidence
+      - name: Preserve a setup failure before measurement
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          env = os.environ
+          attempt = int(env["GITHUB_RUN_ATTEMPT"])
+          pair_id = env["PAIR_ID"]
+          path = Path("pair-evidence") / f"{pair_id}-attempt-{attempt}.json"
+          if not path.exists():
+              path.parent.mkdir(exist_ok=True)
+              run_url = f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}/attempts/{attempt}"
+              record = {
+                  "pair_id": pair_id, "revision": env["REVISION"], "order": env["PAIR_ORDER"],
+                  "attempt": attempt, "job_run_url": run_url, "status": "setup_failed",
+                  "reason": "See the failed setup step in the job log.",
+              }
+              path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+              print("PAIR_EVIDENCE " + json.dumps(record))
+          PY
+      - name: Upload pair evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pair-${{ matrix.pair_id }}-attempt-${{ github.run_attempt }}
+          path: pair-evidence/
+          if-no-files-found: error
+
+  analyze:
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' }}
+    needs: [plan, measure]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          pattern: pair-*
+          path: pairs
+      - name: Apply the preregistered decision rule
+        run: python3 scripts/analyze-typescript-cache.py pairs --output summary.json
+      - name: Upload the decision
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: cache-decision-attempt-${{ github.run_attempt }}
+          path: summary.json
