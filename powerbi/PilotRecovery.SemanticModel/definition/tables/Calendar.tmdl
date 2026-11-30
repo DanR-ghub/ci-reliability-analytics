@@ -6,6 +6,14 @@ table Calendar
 		sourceColumn: UTCDate
 		formatString: MMM d, yyyy
 
+	column 'Range Date'
+		dataType: dateTime
+		formatString: MMM d, yyyy
+		summarizeBy: none
+		sourceColumn: RangeDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Week Start'
 		dataType: dateTime
 		formatString: MMM d, yyyy
@@ -23,6 +31,7 @@ table Calendar
 				    Dates = List.Dates(First, Duration.Days(Latest - First) + 1, #duration(1, 0, 0, 0)),
 				    Result = Table.FromList(Dates, Splitter.SplitByNothing(), {"UTCDate"}),
 				    Typed = Table.TransformColumnTypes(Result, {{"UTCDate", type date}}),
-				    WithWeek = Table.AddColumn(Typed, "WeekStart", each Date.StartOfWeek([UTCDate], Day.Monday), type date)
+				    WithWeek = Table.AddColumn(Typed, "WeekStart", each Date.StartOfWeek([UTCDate], Day.Monday), type date),
+				    WithRange = Table.DuplicateColumn(WithWeek, "UTCDate", "RangeDate")
 				in
-				    WithWeek
+				    WithRange

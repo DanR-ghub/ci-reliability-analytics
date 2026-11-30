@@ -20,17 +20,25 @@ table 'Pilot Runs'
 	measure 'Latest Snapshot UTC' = CALCULATE(MAX('Pilot Runs'[UTC Date]), REMOVEFILTERS())
 		formatString: MMM d, yyyy
 
+	measure 'Window Start UTC' = IF(ISFILTERED('Calendar'[Range Date]), CALCULATE(MIN('Calendar'[Range Date]), REMOVEFILTERS('Calendar'[Date])), [Latest Snapshot UTC] - SELECTEDVALUE('Window Preset'[Days], 7) + 1)
+		formatString: MMM d, yyyy
+
+	measure 'Window End UTC' = IF(ISFILTERED('Calendar'[Range Date]), CALCULATE(MAX('Calendar'[Range Date]), REMOVEFILTERS('Calendar'[Date])), [Latest Snapshot UTC])
+		formatString: MMM d, yyyy
+
 	measure 'Snapshot Metadata' = "GitHub Actions · Data through " & FORMAT([Latest Snapshot UTC], "MMM d, yyyy", "en-US") & " UTC · Last refresh: unavailable"
 
-	measure 'Active Window' = VAR FirstDate = MIN('Calendar'[Date]) VAR LastDate = MAX('Calendar'[Date]) RETURN IF(NOT ISBLANK(FirstDate), FORMAT(FirstDate, "MMM d", "en-US") & " – " & FORMAT(LastDate, "MMM d, yyyy", "en-US") & " UTC", "No dates in selection")
+	measure 'Active Window' = FORMAT([Window Start UTC], "MMM d", "en-US") & " – " & FORMAT([Window End UTC], "MMM d, yyyy", "en-US") & " UTC"
 
-	measure 'Observed Runs' = CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"))
+	measure 'Window Anchor Note' = IF(NOT ISFILTERED('Calendar'[Range Date]), "Ends at latest data date (UTC)")
+
+	measure 'Observed Runs' = CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Calendar'[Date], [Window Start UTC], [Window End UTC])))
 		formatString: 0
 
-	measure 'Observed Failed' = CALCULATE([Initially Failed Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"))
+	measure 'Observed Failed' = CALCULATE([Initially Failed Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Calendar'[Date], [Window Start UTC], [Window End UTC])))
 		formatString: 0
 
-	measure 'Observed Recovered' = CALCULATE([Recovered Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"))
+	measure 'Observed Recovered' = CALCULATE([Recovered Runs], KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Calendar'[Date], [Window Start UTC], [Window End UTC])))
 		formatString: 0
 
 	measure 'Observed Rate' = DIVIDE([Observed Recovered], [Observed Failed])
@@ -38,7 +46,7 @@ table 'Pilot Runs'
 
 	measure 'Observed Rate Text' = IF(ISBLANK([Observed Rate]), "—", FORMAT([Observed Rate], "0.0%", "en-US"))
 
-	measure 'Fixture Runs in Window' = CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Fixture] = "synthetic.json"))
+	measure 'Fixture Runs in Window' = CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Fixture] = "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Calendar'[Date], [Window Start UTC], [Window End UTC])))
 		formatString: 0
 
 	measure 'Fixture Display Label' = FORMAT([Fixture Runs in Window], "0", "en-US") & IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures", " fixture runs shown", " fixture runs hidden")
@@ -121,40 +129,49 @@ table 'Pilot Runs'
 
 	measure 'Difference Sample Flag' = IF(MIN([Portfolio Failed], [Control Failed]) < 5, "Low n (<5)", "")
 
+	measure 'Trend Axis In Window' =
+			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
+			RETURN IF(NOT ISBLANK(AxisDate) && AxisDate >= [Window Start UTC] && AxisDate <= [Window End UTC], 1)
+		formatString: 0
+
 	measure 'Trend Rate' =
 			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
-			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
-			VAR WeekDates = FILTER(ALLSELECTED('Calendar'[Date]), 'Calendar'[Date] >= WeekStart && 'Calendar'[Date] <= WeekStart + 6)
-			VAR BucketEnd = MAXX(WeekDates, 'Calendar'[Date])
-			RETURN IF(NOT IsWeekly, [Observed Rate], IF(NOT ISBLANK(AxisDate) && AxisDate = BucketEnd, CALCULATE([Observed Rate], WeekDates)))
+			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Observed Rate], FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= MAX(__StartDate, WeekStart) && 'Calendar'[Date] <= WeekEnd))), [Observed Rate]))
 		formatString: 0.0%
 
 	measure 'Trend Failed' =
 			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
-			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
-			VAR WeekDates = FILTER(ALLSELECTED('Calendar'[Date]), 'Calendar'[Date] >= WeekStart && 'Calendar'[Date] <= WeekStart + 6)
-			VAR BucketEnd = MAXX(WeekDates, 'Calendar'[Date])
-			RETURN IF(NOT IsWeekly, [Observed Failed], IF(NOT ISBLANK(AxisDate) && AxisDate = BucketEnd, CALCULATE([Observed Failed], WeekDates)))
+			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Observed Failed], FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= MAX(__StartDate, WeekStart) && 'Calendar'[Date] <= WeekEnd))), [Observed Failed]))
 		formatString: 0
 
 	measure 'Trend Wilson Low' =
 			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
-			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
-			VAR WeekDates = FILTER(ALLSELECTED('Calendar'[Date]), 'Calendar'[Date] >= WeekStart && 'Calendar'[Date] <= WeekStart + 6)
-			VAR BucketEnd = MAXX(WeekDates, 'Calendar'[Date])
-			RETURN IF(NOT IsWeekly, [Wilson Low], IF(NOT ISBLANK(AxisDate) && AxisDate = BucketEnd, CALCULATE([Wilson Low], WeekDates)))
+			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Wilson Low], FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= MAX(__StartDate, WeekStart) && 'Calendar'[Date] <= WeekEnd))), [Wilson Low]))
 		formatString: 0.0%
 
 	measure 'Trend Wilson High' =
 			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
-			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
 			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
-			VAR WeekDates = FILTER(ALLSELECTED('Calendar'[Date]), 'Calendar'[Date] >= WeekStart && 'Calendar'[Date] <= WeekStart + 6)
-			VAR BucketEnd = MAXX(WeekDates, 'Calendar'[Date])
-			RETURN IF(NOT IsWeekly, [Wilson High], IF(NOT ISBLANK(AxisDate) && AxisDate = BucketEnd, CALCULATE([Wilson High], WeekDates)))
+			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR WeekEnd = MIN(__EndDate, WeekStart + 6)
+			RETURN IF([Trend Axis In Window] = 1, IF(IsWeekly, IF(AxisDate = WeekEnd, CALCULATE([Wilson High], FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= MAX(__StartDate, WeekStart) && 'Calendar'[Date] <= WeekEnd))), [Wilson High]))
 		formatString: 0.0%
 
 	measure 'Portfolio Trend Rate' = CALCULATE([Trend Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
@@ -182,17 +199,21 @@ table 'Pilot Runs'
 		formatString: 0.0%
 
 	measure 'No Observation Dates' =
-			VAR InWindow = VALUES('Calendar'[Date])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR InWindow = FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= __StartDate && 'Calendar'[Date] <= __EndDate)
 			VAR Missing = FILTER(InWindow, CALCULATE([Observed Runs]) = 0)
 			VAR ShortList = TOPN(7, Missing, 'Calendar'[Date], ASC)
 			RETURN IF(COUNTROWS(Missing) = 0, "No observed runs in snapshot · none in this window", "No observed runs in snapshot · " & CONCATENATEX(ShortList, "○ " & FORMAT('Calendar'[Date], "MMM d", "en-US"), "  ", 'Calendar'[Date], ASC) & IF(COUNTROWS(Missing) > 7, "  · +" & (COUNTROWS(Missing) - 7) & " dates", ""))
 
 	measure 'No Failure Dates' =
-			VAR InWindow = VALUES('Calendar'[Date])
+			VAR __StartDate = [Window Start UTC]
+			VAR __EndDate = [Window End UTC]
+			VAR InWindow = FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= __StartDate && 'Calendar'[Date] <= __EndDate)
 			VAR NoFailures = FILTER(InWindow, CALCULATE([Observed Runs]) > 0 && CALCULATE([Observed Failed]) = 0)
 			RETURN IF(COUNTROWS(NoFailures) > 0, "No initially failed runs · — · " & CONCATENATEX(TOPN(7, NoFailures, 'Calendar'[Date], ASC), FORMAT('Calendar'[Date], "MMM d", "en-US"), " · ", 'Calendar'[Date], ASC), "No initially failed runs · no dates in this window")
 
-	measure 'Observed Workflows' = IF([Observed Runs] > 0, CALCULATE(COUNTROWS(SUMMARIZE('Pilot Runs', 'Pilot Runs'[Repository], 'Pilot Runs'[Workflow ID])), KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json")))
+	measure 'Observed Workflows' = IF([Observed Runs] > 0, CALCULATE(COUNTROWS(SUMMARIZE('Pilot Runs', 'Pilot Runs'[Repository], 'Pilot Runs'[Workflow ID])), KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Calendar'[Date], [Window Start UTC], [Window End UTC]))))
 		formatString: 0
 
 	measure 'Repository Count' =

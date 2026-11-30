@@ -6,12 +6,13 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Pilot Runs","PilotRows","Calendar","Trend Settings","Confidence Display","Fixture Display"]
+annotation PBI_QueryOrder = ["Pilot Runs","PilotRows","Calendar","Window Preset","Trend Settings","Confidence Display","Fixture Display"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'Pilot Runs'
 ref table Calendar
+ref table 'Window Preset'
 ref table 'Trend Settings'
 ref table 'Confidence Display'
 ref table 'Fixture Display'
