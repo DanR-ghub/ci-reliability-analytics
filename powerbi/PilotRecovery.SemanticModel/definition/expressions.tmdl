@@ -1,0 +1,24 @@
+expression PilotRows = ```
+	let
+		Source = #table(
+			type table [Sample = text, Fixture = text, Repository = nullable text,
+				WorkflowID = nullable text, RunID = text, UTCDate = date,
+				InitiallyFailed = number, Recovered = number],
+			{
+				{"Portfolio", "docker-compose.json", "docker/compose", "12764968", "45774420263", #date(2026, 11, 26), 1, 1},
+				{"Portfolio", "guava.json", "google/guava", "6794244", "45266696694", #date(2026, 11, 23), 1, 1},
+				{"Control", "observed.json", "pytest-dev/pytest", "22158026", "45890405054", #date(2026, 11, 26), 1, 1},
+				{"Control", "synthetic.json", null, null, "1", #date(2026, 11, 25), 1, 1},
+				{"Control", "synthetic.json", null, null, "2", #date(2026, 11, 26), 1, 0},
+				{"Control", "synthetic.json", null, null, "3", #date(2026, 11, 26), 0, 0},
+				{"Control", "synthetic.json", null, null, "4", #date(2026, 11, 26), 0, 0},
+				{"Portfolio", "typescript.json", "microsoft/TypeScript", "73", "45299141445", #date(2026, 11, 24), 1, 1}
+			}
+		),
+		Typed = Table.TransformColumnTypes(Source, {{"InitiallyFailed", Int64.Type}, {"Recovered", Int64.Type}})
+	in
+		Typed
+	```
+	lineageTag: 49855720-4794-48e6-b06d-10df2800ab81
+
+	annotation PBI_ResultType = Table

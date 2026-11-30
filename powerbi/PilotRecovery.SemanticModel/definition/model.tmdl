@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Pilot Runs","PilotRows"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Pilot Runs'
+ref table DateTableTemplate_04dd98c2-3d4c-4c90-a093-261ad029b8dc
+ref table LocalDateTable_57d64e1a-5a0e-4a89-b989-7ed2987cb653

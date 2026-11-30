@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "utcdate",
+  "position": {
+    "x": 790,
+    "y": 20,
+    "z": 2,
+    "height": 110,
+    "width": 420,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "UTC Date"
+                }
+              },
+              "queryRef": "Pilot Runs.UTC Date",
+              "nativeQueryRef": "UTC Date",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
