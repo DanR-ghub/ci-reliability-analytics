@@ -1,8 +1,30 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
-  "themeCollection": {},
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "ci-reliability-theme.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "visual": "2.7.0",
+        "report": "3.3.0",
+        "page": "1.0.0"
+      }
+    }
+  },
   "settings": {
     "useEnhancedTooltips": false
   },
-  "linguisticSchemaSyncVersion": 2
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ci-reliability-theme.json",
+          "path": "ci-reliability-theme.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ]
 }

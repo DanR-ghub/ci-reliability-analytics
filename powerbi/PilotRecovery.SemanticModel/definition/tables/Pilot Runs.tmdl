@@ -17,8 +17,31 @@ table 'Pilot Runs'
 		formatString: 0.0%
 		lineageTag: 131fabb1-ce59-49b0-babd-66acf2ede5ef
 
+	measure 'No Later Success Runs' = [Initially Failed Runs] - [Recovered Runs]
+		formatString: 0
+		isHidden
+
+	measure 'Recovery Count Label' = IF([Initially Failed Runs] = 0, "—", FORMAT([Recovered Runs], "0", "en-US") & " of " & FORMAT([Initially Failed Runs], "0", "en-US"))
+		isHidden
+
+	measure 'Recovery Rate Display' = IF(ISBLANK([Recovery Rate]), BLANK(), FORMAT([Recovery Rate], "0.0%", "en-US"))
+		isHidden
+
+	measure 'Recovery Rate Detail' = IF(ISBLANK([Recovery Rate]), "No initial failures", [Recovery Rate Display] & " · n = " & FORMAT([Initially Failed Runs], "0", "en-US"))
+		isHidden
+
+	measure 'Recovery Rate Color' = SWITCH(TRUE(), ISBLANK([Recovery Rate]), "#4F6471", [Recovery Rate] = 0, "#B5483F", [Recovery Rate] = 1, "#00665B", "#142B38")
+		isHidden
+
+	measure 'Sample Composition Label' = FORMAT(CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio")), "0", "en-US") & " portfolio · " & FORMAT(CALCULATE([Runs], KEEPFILTERS('Pilot Runs'[Sample] = "Control")), "0", "en-US") & " control"
+		isHidden
+
+	measure 'Sample Scope Label' = VAR LastDate = CALCULATE(MAX('Pilot Runs'[UTC Date]), REMOVEFILTERS()) RETURN IF(ISBLANK(LastDate), "Pilot sample", "Pilot sample · through " & FORMAT(LastDate, "yyyy-MM-dd", "en-US") & " UTC")
+		isHidden
+
 	column Sample
 		dataType: string
+		sortByColumn: 'Sample Order'
 		lineageTag: ba38a1b4-6a3e-4f23-bbc6-d4cd5dbce2ae
 		summarizeBy: none
 		sourceColumn: Sample
@@ -79,10 +102,31 @@ table 'Pilot Runs'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Sample Order'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SampleOrder
+
+	column 'Repository Display'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: RepositoryLabel
+
+	column 'Workflow ID Display'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: WorkflowLabel
+
 	partition 'Pilot Runs' = m
 		mode: import
 		source =
 				let
-					Source = PilotRows
+					Source = PilotRows,
+					WithSampleOrder = Table.AddColumn(Source, "SampleOrder", each if [Sample] = "Portfolio" then 0 else if [Sample] = "Control" then 1 else 2, Int64.Type),
+					WithRepositoryLabel = Table.AddColumn(WithSampleOrder, "RepositoryLabel", each if [Repository] = null then "Synthetic control" else [Repository], type text),
+					WithWorkflowLabel = Table.AddColumn(WithRepositoryLabel, "WorkflowLabel", each if [WorkflowID] = null then "—" else [WorkflowID], type text)
 				in
-					Source
+					WithWorkflowLabel

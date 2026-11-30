@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "recoverytable",
   "position": {
-    "x": 32,
-    "y": 366,
-    "z": 8000,
-    "height": 248,
-    "width": 1216,
-    "tabOrder": 8000
+    "x": 24,
+    "y": 308,
+    "width": 776,
+    "height": 339,
+    "z": 10000,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Pilot Runs.Sample",
-              "nativeQueryRef": "Sample"
+              "nativeQueryRef": "Sample",
+              "active": true
             },
             {
               "field": {
@@ -37,11 +38,13 @@
                       "Entity": "Pilot Runs"
                     }
                   },
-                  "Property": "Repository"
+                  "Property": "Repository Display"
                 }
               },
-              "queryRef": "Pilot Runs.Repository",
-              "nativeQueryRef": "Repository"
+              "queryRef": "Pilot Runs.Repository Display",
+              "nativeQueryRef": "Repository Display",
+              "active": true,
+              "displayName": "Repository"
             },
             {
               "field": {
@@ -51,11 +54,13 @@
                       "Entity": "Pilot Runs"
                     }
                   },
-                  "Property": "Workflow ID"
+                  "Property": "Workflow ID Display"
                 }
               },
-              "queryRef": "Pilot Runs.Workflow ID",
-              "nativeQueryRef": "Workflow ID"
+              "queryRef": "Pilot Runs.Workflow ID Display",
+              "nativeQueryRef": "Workflow ID Display",
+              "active": true,
+              "displayName": "Workflow ID"
             },
             {
               "field": {
@@ -69,7 +74,9 @@
                 }
               },
               "queryRef": "Pilot Runs.UTC Date",
-              "nativeQueryRef": "UTC Date"
+              "nativeQueryRef": "UTC Date",
+              "active": true,
+              "displayName": "UTC date"
             },
             {
               "field": {
@@ -97,7 +104,8 @@
                 }
               },
               "queryRef": "Pilot Runs.Initially Failed Runs",
-              "nativeQueryRef": "Initially Failed Runs"
+              "nativeQueryRef": "Initially Failed Runs",
+              "displayName": "Failed first"
             },
             {
               "field": {
@@ -111,7 +119,8 @@
                 }
               },
               "queryRef": "Pilot Runs.Recovered Runs",
-              "nativeQueryRef": "Recovered Runs"
+              "nativeQueryRef": "Recovered Runs",
+              "displayName": "Recovered"
             },
             {
               "field": {
@@ -121,25 +130,76 @@
                       "Entity": "Pilot Runs"
                     }
                   },
-                  "Property": "Recovery Rate"
+                  "Property": "Recovery Rate Display"
                 }
               },
-              "queryRef": "Pilot Runs.Recovery Rate",
-              "nativeQueryRef": "Recovery Rate"
+              "queryRef": "Pilot Runs.Recovery Rate Display",
+              "nativeQueryRef": "Recovery Rate Display",
+              "displayName": "Recovery"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pilot Runs"
+                  }
+                },
+                "Property": "Sample"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pilot Runs"
+                  }
+                },
+                "Property": "UTC Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "columnHeaders": [
         {
           "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -148,7 +208,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14243C'"
+                      "Value": "'#142B38'"
                     }
                   }
                 }
@@ -159,9 +219,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8EEF5'"
+                      "Value": "'#EAF1F3'"
                     }
                   }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -174,7 +241,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -183,22 +250,286 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14243C'"
+                      "Value": "'#142B38'"
                     }
                   }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142B38'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pilot Runs"
+                        }
+                      },
+                      "Property": "Recovery Rate Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pilot Runs.Recovery Rate Display",
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E3E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "7L"
                 }
               }
             }
           }
         }
       ],
-      "totals": [
+      "columnFormatting": [
         {
           "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pilot Runs.Runs"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pilot Runs.Initially Failed Runs"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pilot Runs.Recovered Runs"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Pilot Runs.Recovery Rate Display"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -207,9 +538,41 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#14243C'"
+                      "Value": "'#142B38'"
                     }
                   }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00665B'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             }
@@ -218,6 +581,19 @@
       ]
     },
     "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "background": [
         {
           "properties": {
@@ -264,7 +640,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E3ED'"
+                      "Value": "'#D9E3E6'"
                     }
                   }
                 }
@@ -273,7 +649,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "8L"
+                  "Value": "9L"
                 }
               }
             }
@@ -297,14 +673,10 @@
                 }
               }
             },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#14243C'"
-                    }
-                  }
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
@@ -315,10 +687,14 @@
                 }
               }
             },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142B38'"
+                    }
+                  }
                 }
               }
             },
@@ -338,7 +714,41 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recovery counts by sample, repository, workflow and UTC date'"
+                  "Value": "'Run counts and recovery by sample, repository, workflow ID and UTC date'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12L"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12L"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
                 }
               }
             }
