@@ -4,6 +4,7 @@ import platform
 import subprocess
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 TYPESCRIPT_SHA = "399a95c9715b0cdf77aa8a23cf9cf557d8585b41"
@@ -41,13 +42,23 @@ def run_baseline(checkout):
             raise SystemExit(f"Expected {label} {expected}, got {actual}")
         print(f"{label}: {actual}", flush=True)
 
-    for label, command in STEPS:
-        print(f"\n{label}", flush=True)
-        started = time.perf_counter()
-        try:
-            subprocess.run(command, cwd=checkout, check=True)
-        finally:
-            print(f"Wall time: {time.perf_counter() - started:.3f} seconds", flush=True)
+    with TemporaryDirectory(prefix="typescript-smoke-") as cache_dir:
+        cache_root = Path(cache_dir)
+        env = {
+            **os.environ,
+            "GOCACHE": str(cache_root / "go-build"),
+            "GOMODCACHE": str(cache_root / "go-modules"),
+            "npm_config_cache": str(cache_root / "npm"),
+        }
+        print("Starting with empty Go build, Go module, and npm caches.", flush=True)
+
+        for label, command in STEPS:
+            print(f"\n{label}", flush=True)
+            started = time.perf_counter()
+            try:
+                subprocess.run(command, cwd=checkout, env=env, check=True)
+            finally:
+                print(f"Wall time: {time.perf_counter() - started:.3f} seconds", flush=True)
 
 
 if __name__ == "__main__":
