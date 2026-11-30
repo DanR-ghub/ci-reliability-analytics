@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "recoverytable",
+  "position": {
+    "x": 24,
+    "y": 160,
+    "z": 3,
+    "height": 480,
+    "width": 1186,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Sample"
+                }
+              },
+              "queryRef": "Pilot Runs.Sample",
+              "nativeQueryRef": "Sample"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Repository"
+                }
+              },
+              "queryRef": "Pilot Runs.Repository",
+              "nativeQueryRef": "Repository"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Workflow ID"
+                }
+              },
+              "queryRef": "Pilot Runs.Workflow ID",
+              "nativeQueryRef": "Workflow ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "UTC Date"
+                }
+              },
+              "queryRef": "Pilot Runs.UTC Date",
+              "nativeQueryRef": "UTC Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Runs"
+                }
+              },
+              "queryRef": "Pilot Runs.Runs",
+              "nativeQueryRef": "Runs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Initially Failed Runs"
+                }
+              },
+              "queryRef": "Pilot Runs.Initially Failed Runs",
+              "nativeQueryRef": "Initially Failed Runs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Recovered Runs"
+                }
+              },
+              "queryRef": "Pilot Runs.Recovered Runs",
+              "nativeQueryRef": "Recovered Runs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Recovery Rate"
+                }
+              },
+              "queryRef": "Pilot Runs.Recovery Rate",
+              "nativeQueryRef": "Recovery Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

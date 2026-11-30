@@ -1,0 +1,53 @@
+EVALUATE
+UNION (
+    ROW (
+        "Slice", "All fixtures",
+        "Runs", [Runs],
+        "Initially Failed Runs", [Initially Failed Runs],
+        "Recovered Runs", [Recovered Runs],
+        "Recovery Rate", [Recovery Rate]
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Slice", "Portfolio",
+            "Runs", [Runs],
+            "Initially Failed Runs", [Initially Failed Runs],
+            "Recovered Runs", [Recovered Runs],
+            "Recovery Rate", [Recovery Rate]
+        ),
+        'Pilot Runs'[Sample] = "Portfolio"
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Slice", "TypeScript workflow 73",
+            "Runs", [Runs],
+            "Initially Failed Runs", [Initially Failed Runs],
+            "Recovered Runs", [Recovered Runs],
+            "Recovery Rate", [Recovery Rate]
+        ),
+        'Pilot Runs'[Repository] = "microsoft/TypeScript",
+        'Pilot Runs'[Workflow ID] = "73"
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Slice", "2026-11-26 UTC",
+            "Runs", [Runs],
+            "Initially Failed Runs", [Initially Failed Runs],
+            "Recovered Runs", [Recovered Runs],
+            "Recovery Rate", [Recovery Rate]
+        ),
+        'Pilot Runs'[UTC Date] = DATE ( 2026, 11, 26 )
+    ),
+    CALCULATETABLE (
+        ROW (
+            "Slice", "Zero initial failures",
+            "Runs", [Runs],
+            "Initially Failed Runs", [Initially Failed Runs],
+            "Recovered Runs", [Recovered Runs],
+            "Recovery Rate", [Recovery Rate]
+        ),
+        'Pilot Runs'[Fixture] = "synthetic.json",
+        'Pilot Runs'[Run ID] = "3"
+    )
+)
+ORDER BY [Slice]

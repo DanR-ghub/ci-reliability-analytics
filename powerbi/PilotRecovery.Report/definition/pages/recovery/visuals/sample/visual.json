@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "sample",
+  "position": {
+    "x": 24,
+    "y": 20,
+    "z": 0,
+    "height": 110,
+    "width": 250,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pilot Runs"
+                    }
+                  },
+                  "Property": "Sample"
+                }
+              },
+              "queryRef": "Pilot Runs.Sample",
+              "nativeQueryRef": "Sample",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

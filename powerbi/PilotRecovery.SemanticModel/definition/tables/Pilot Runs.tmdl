@@ -1,0 +1,88 @@
+table 'Pilot Runs'
+	lineageTag: f50e19c4-f4e2-4573-8f55-413758ae84f4
+
+	measure Runs = COALESCE(COUNTROWS('Pilot Runs'), 0)
+		formatString: 0
+		lineageTag: b9e8f806-9c98-4464-8957-100bd70eea04
+
+	measure 'Initially Failed Runs' = COALESCE(SUM('Pilot Runs'[Initially Failed]), 0)
+		formatString: 0
+		lineageTag: 7392e9e2-a266-49eb-8da8-56056b61c994
+
+	measure 'Recovered Runs' = COALESCE(SUM('Pilot Runs'[Recovered]), 0)
+		formatString: 0
+		lineageTag: d494f9c3-508b-4fd3-b1d9-3dcb4001f760
+
+	measure 'Recovery Rate' = DIVIDE([Recovered Runs], [Initially Failed Runs])
+		formatString: 0.0%
+		lineageTag: 131fabb1-ce59-49b0-babd-66acf2ede5ef
+
+	column Sample
+		dataType: string
+		lineageTag: ba38a1b4-6a3e-4f23-bbc6-d4cd5dbce2ae
+		summarizeBy: none
+		sourceColumn: Sample
+
+	column Fixture
+		dataType: string
+		lineageTag: 3c99dfad-5656-4aae-ba76-20cf57001d20
+		summarizeBy: none
+		sourceColumn: Fixture
+
+	column Repository
+		dataType: string
+		lineageTag: 4d403aae-65e6-4a03-bb80-debe5536341b
+		summarizeBy: none
+		sourceColumn: Repository
+
+	column 'Workflow ID'
+		dataType: string
+		lineageTag: a9c6ff7b-438e-4966-961b-36b03fa4507c
+		summarizeBy: none
+		sourceColumn: WorkflowID
+
+	column 'Run ID'
+		dataType: string
+		lineageTag: e72c1abf-729a-40a5-a862-6348f61bb226
+		summarizeBy: none
+		sourceColumn: RunID
+
+	column 'UTC Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 045c7da7-9559-4a3e-b113-2469195f7521
+		summarizeBy: none
+		sourceColumn: UTCDate
+
+		variation Variation
+			isDefault
+			relationship: 21c8469b-db61-4dd6-b29b-574773f2e486
+			defaultHierarchy: LocalDateTable_57d64e1a-5a0e-4a89-b989-7ed2987cb653.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Initially Failed'
+		dataType: int64
+		isHidden
+		lineageTag: ed9dc3db-9579-4221-a55e-dbf00bff124b
+		summarizeBy: sum
+		sourceColumn: InitiallyFailed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recovered
+		dataType: int64
+		isHidden
+		lineageTag: 5c59582f-c476-4f53-b5d6-42b2868bd70d
+		summarizeBy: sum
+		sourceColumn: Recovered
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pilot Runs' = m
+		mode: import
+		source =
+				let
+					Source = PilotRows
+				in
+					Source
