@@ -7,7 +7,8 @@ CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answ
 The pilot uses selected public workflows from Microsoft TypeScript, Google Guava, and Docker Compose. The first metric is the share of initially failed runs that succeed on a later attempt. The selected cases validate the calculation. Comparing recovery rates across repositories will require a defined time window and all qualifying runs.
 
 - [Pilot findings](docs/pilot/workflow-linkage.md)
-- [v0.1 release notes and offline report](docs/releases/v0.1.0.md)
+- [Download the Power BI preview](powerbi/PilotRecovery-preview.pbix)
+- [Report usage and reproducibility](docs/releases/v0.1.0.md)
 - [Product roadmap](docs/roadmap.md)
 
 ## Project use
