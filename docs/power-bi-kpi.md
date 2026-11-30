@@ -2,7 +2,7 @@
 
 [Open the Power BI project](../powerbi/PilotRecovery.pbip). Its PBIR report and TMDL semantic model are versioned as text. In Power BI Desktop, refresh the Import model to load the fixture snapshot. The snapshot is embedded in the project and works without a gateway, source credentials, or a local database.
 
-Use the Sample, Repository, and UTC Date slicers on the Pilot recovery page. The table shows counts and recovery rates by fixture group, repository, workflow ID, and UTC run creation date. Select **Portfolio** to view Microsoft TypeScript, Google Guava, and Docker Compose. **Control** includes the observed pytest example and the synthetic cases.
+Use the Sample, Repository, and UTC Date slicers on the Pilot recovery page. The KPI cards show the four measures for the selected runs. The table breaks those measures down by fixture group, repository, workflow ID, and UTC run creation date. Select **Portfolio** to view Microsoft TypeScript, Google Guava, and Docker Compose. **Control** includes the observed pytest example and the synthetic cases.
 
 A run counts toward the denominator when attempt 1 concluded with failure. It counts toward the numerator once when a later attempt succeeded. The measure divides the recovered count by the initially failed count within the current filter context. A zero denominator returns blank. The observed examples were selected to exercise the calculation. A repository-level estimate requires a cohort of all qualifying runs in a defined window.
 

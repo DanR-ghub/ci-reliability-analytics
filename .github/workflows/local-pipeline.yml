@@ -7,8 +7,12 @@ on:
       - 'data/pilot/**'
       - 'dbt/**'
       - 'docs/releases/**'
+      - 'powerbi/PilotRecovery.pbip'
+      - 'powerbi/PilotRecovery.Report/**'
+      - 'powerbi/PilotRecovery.SemanticModel/**'
       - 'powerbi/validation/recovery-parity.sql'
       - 'requirements.txt'
+      - 'scripts/export_powerbi_pilot.py'
       - 'scripts/github_actions_api.py'
       - 'scripts/ingest_github.py'
       - 'scripts/run_pilot.py'
@@ -51,3 +55,7 @@ jobs:
               raise SystemExit(f"Unexpected overall recovery KPI: {totals['All fixtures']}")
           print("Offline report baseline: 8 runs, 6 initially failed, 5 recovered (83.3%).")
           PY
+      - name: Verify the embedded Power BI snapshot can be reproduced
+        run: |
+          python scripts/export_powerbi_pilot.py data/local/pilot.duckdb
+          git diff --exit-code -- powerbi/PilotRecovery.SemanticModel/definition/expressions.tmdl
