@@ -21,13 +21,10 @@ table 'Pilot Runs'
 		formatString: 0
 		isHidden
 
-	measure 'Recovery Count Label' = IF([Initially Failed Runs] = 0, "—", FORMAT([Recovered Runs], "0", "en-US") & " of " & FORMAT([Initially Failed Runs], "0", "en-US"))
+	measure 'Recovery Summary Label' = IF(ISBLANK([Recovery Rate]), "—", FORMAT([Recovered Runs], "0", "en-US") & " of " & FORMAT([Initially Failed Runs], "0", "en-US") & " (" & [Recovery Rate Display] & ")")
 		isHidden
 
 	measure 'Recovery Rate Display' = IF(ISBLANK([Recovery Rate]), BLANK(), FORMAT([Recovery Rate], "0.0%", "en-US"))
-		isHidden
-
-	measure 'Recovery Rate Detail' = IF(ISBLANK([Recovery Rate]), "No initial failures", [Recovery Rate Display] & " · n = " & FORMAT([Initially Failed Runs], "0", "en-US"))
 		isHidden
 
 	measure 'Recovery Rate Color' = SWITCH(TRUE(), ISBLANK([Recovery Rate]), "#4F6471", [Recovery Rate] = 0, "#B5483F", [Recovery Rate] = 1, "#00665B", "#142B38")

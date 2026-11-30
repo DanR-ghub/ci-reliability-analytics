@@ -5,7 +5,7 @@
     "x": 972,
     "y": 113,
     "width": 272,
-    "height": 74,
+    "height": 103,
     "z": 6000,
     "tabOrder": 6000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Pilot Runs"
                     }
                   },
-                  "Property": "Recovery Count Label"
+                  "Property": "Recovery Summary Label"
                 }
               },
-              "queryRef": "Pilot Runs.Recovery Count Label",
-              "nativeQueryRef": "Recovery Count Label",
+              "queryRef": "Pilot Runs.Recovery Summary Label",
+              "nativeQueryRef": "Recovery Summary Label",
               "active": true
             }
           ]
