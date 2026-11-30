@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "gapdates",
   "position": {
-    "x": 52,
-    "y": 673,
-    "width": 1334,
-    "height": 22,
+    "x": 62,
+    "y": 832,
+    "width": 1320,
+    "height": 25,
     "z": 42000,
     "tabOrder": 42000
   },

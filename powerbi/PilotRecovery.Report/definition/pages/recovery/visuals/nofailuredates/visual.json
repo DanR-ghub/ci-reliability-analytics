@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "nofailuredates",
   "position": {
-    "x": 52,
-    "y": 696,
-    "width": 1334,
-    "height": 19,
+    "x": 62,
+    "y": 857,
+    "width": 1320,
+    "height": 24,
     "z": 43000,
     "tabOrder": 43000
   },

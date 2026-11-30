@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "trendpanel",
   "position": {
-    "x": 24,
-    "y": 391,
-    "width": 1392,
-    "height": 329,
+    "x": 28,
+    "y": 498,
+    "width": 1384,
+    "height": 397,
     "z": 35000,
     "tabOrder": 35000
   },

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "trendci",
   "position": {
-    "x": 1194,
-    "y": 402,
-    "width": 209,
-    "height": 49,
+    "x": 1199,
+    "y": 510,
+    "width": 195,
+    "height": 76,
     "z": 39000,
     "tabOrder": 39000
   },
@@ -87,7 +87,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }
@@ -221,28 +221,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "7L"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "3L"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "7L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "2L"
                 }
               }
             }

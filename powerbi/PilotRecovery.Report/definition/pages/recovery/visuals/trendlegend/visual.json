@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "trendlegend",
   "position": {
-    "x": 52,
-    "y": 651,
-    "width": 1340,
-    "height": 20,
+    "x": 62,
+    "y": 806,
+    "width": 1320,
+    "height": 23,
     "z": 41000,
     "tabOrder": 41000
   },

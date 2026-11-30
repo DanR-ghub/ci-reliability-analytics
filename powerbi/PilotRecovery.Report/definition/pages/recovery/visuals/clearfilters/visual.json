@@ -3,9 +3,9 @@
   "name": "clearfilters",
   "position": {
     "x": 1256,
-    "y": 19,
-    "width": 160,
-    "height": 34,
+    "y": 22,
+    "width": 156,
+    "height": 36,
     "z": 4000,
     "tabOrder": 4000
   },

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "validationdetails",
   "position": {
-    "x": 716,
-    "y": 1038,
-    "width": 700,
-    "height": 174,
+    "x": 848,
+    "y": 1230,
+    "width": 564,
+    "height": 236,
     "z": 49000,
     "tabOrder": 49000
   },
@@ -102,7 +102,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -144,7 +144,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "12D"
                 }
               }
             },
@@ -200,7 +200,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "7L"
                 }
               }
             }
@@ -296,7 +296,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "13D"
                 }
               }
             },
@@ -392,6 +392,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Validation fixtures · use the filter to show rows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12L"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "9L"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12L"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
                 }
               }
             }

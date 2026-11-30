@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "differenceinterval",
   "position": {
-    "x": 1070,
-    "y": 327,
-    "width": 316,
-    "height": 22,
+    "x": 1078,
+    "y": 416,
+    "width": 308,
+    "height": 24,
     "z": 33000,
     "tabOrder": 33000
   },

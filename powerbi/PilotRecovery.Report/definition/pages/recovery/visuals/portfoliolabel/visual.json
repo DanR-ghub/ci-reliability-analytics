@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "portfoliolabel",
   "position": {
-    "x": 38,
-    "y": 244,
-    "width": 316,
-    "height": 24,
+    "x": 46,
+    "y": 324,
+    "width": 308,
+    "height": 25,
     "z": 18000,
     "tabOrder": 18000
   },

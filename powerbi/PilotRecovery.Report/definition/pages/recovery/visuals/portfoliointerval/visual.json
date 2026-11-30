@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "portfoliointerval",
   "position": {
-    "x": 38,
-    "y": 327,
-    "width": 316,
-    "height": 22,
+    "x": 46,
+    "y": 416,
+    "width": 308,
+    "height": 24,
     "z": 21000,
     "tabOrder": 21000
   },

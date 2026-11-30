@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "controldetail",
   "position": {
-    "x": 382,
-    "y": 306,
-    "width": 316,
-    "height": 21,
+    "x": 390,
+    "y": 393,
+    "width": 308,
+    "height": 23,
     "z": 24000,
     "tabOrder": 24000
   },

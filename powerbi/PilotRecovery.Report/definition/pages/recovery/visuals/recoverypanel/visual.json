@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "recoverypanel",
   "position": {
-    "x": 24,
-    "y": 203,
-    "width": 1392,
-    "height": 148,
+    "x": 28,
+    "y": 271,
+    "width": 1384,
+    "height": 185,
     "z": 15000,
     "tabOrder": 15000
   },

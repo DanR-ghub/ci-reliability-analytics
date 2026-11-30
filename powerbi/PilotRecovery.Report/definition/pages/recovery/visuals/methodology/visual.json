@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "methodology",
   "position": {
-    "x": 1283,
-    "y": 161,
-    "width": 123,
-    "height": 29,
+    "x": 1240,
+    "y": 219,
+    "width": 154,
+    "height": 34,
     "z": 14000,
     "tabOrder": 14000
   },
@@ -41,7 +41,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Methodology ↗'"
+                  "Value": "'Methodology'"
                 }
               }
             },

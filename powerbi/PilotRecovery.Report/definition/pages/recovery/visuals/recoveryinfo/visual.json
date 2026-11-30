@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "recoveryinfo",
   "position": {
-    "x": 178,
-    "y": 210,
-    "width": 31,
-    "height": 28,
+    "x": 230,
+    "y": 284,
+    "width": 55,
+    "height": 33,
     "z": 17000,
     "tabOrder": 17000
   },
@@ -41,7 +41,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ⓘ'"
+                  "Value": "'Info'"
                 }
               }
             },

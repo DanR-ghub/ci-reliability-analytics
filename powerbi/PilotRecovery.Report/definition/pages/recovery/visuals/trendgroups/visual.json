@@ -3,9 +3,9 @@
   "name": "trendgroups",
   "position": {
     "x": 1013,
-    "y": 402,
-    "width": 171,
-    "height": 49,
+    "y": 510,
+    "width": 174,
+    "height": 76,
     "z": 38000,
     "tabOrder": 38000
   },
@@ -87,7 +87,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }
@@ -221,28 +221,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "7L"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "3L"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "7L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "2L"
                 }
               }
             }

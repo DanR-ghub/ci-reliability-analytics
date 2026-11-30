@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "recoverytable",
   "position": {
-    "x": 24,
-    "y": 771,
-    "width": 1392,
-    "height": 220,
+    "x": 28,
+    "y": 953,
+    "width": 1384,
+    "height": 230,
     "z": 46000,
     "tabOrder": 46000
   },
@@ -560,6 +560,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Observed repository summary, expandable by run ID. Totals represent the current selection.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
                 }
               }
             }
