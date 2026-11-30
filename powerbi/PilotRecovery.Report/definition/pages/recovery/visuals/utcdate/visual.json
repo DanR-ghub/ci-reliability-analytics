@@ -5,7 +5,7 @@
     "x": 633,
     "y": 240,
     "width": 623,
-    "height": 78,
+    "height": 84,
     "z": 9000,
     "tabOrder": 9000
   },
@@ -313,7 +313,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "3L"
+                  "Value": "10L"
                 }
               }
             }
