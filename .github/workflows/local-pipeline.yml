@@ -6,11 +6,13 @@ on:
       - '.github/workflows/local-pipeline.yml'
       - 'data/pilot/**'
       - 'dbt/**'
+      - 'docs/releases/**'
+      - 'powerbi/validation/recovery-parity.sql'
       - 'requirements.txt'
       - 'scripts/github_actions_api.py'
       - 'scripts/ingest_github.py'
       - 'scripts/run_pilot.py'
-      - 'tests/test_resumable_ingestion.py'
+      - 'tests/**'
 
 permissions:
   contents: read
@@ -33,4 +35,19 @@ jobs:
       - name: Build and verify the recovery KPI
         run: python scripts/run_pilot.py
       - name: Compare a resumed backfill with a full rebuild
-        run: python -m unittest discover -s tests -p test_resumable_ingestion.py -v
+        run: python -m unittest discover -s tests -v
+      - name: Verify the offline report's documented total against SQL
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          import duckdb
+
+          query = Path("powerbi/validation/recovery-parity.sql").read_text(encoding="utf-8")
+          with duckdb.connect("data/local/pilot.duckdb", read_only=True) as connection:
+              totals = {name: (runs, failed, recovered, rate)
+                        for name, runs, failed, recovered, rate in connection.execute(query).fetchall()}
+          if totals["All fixtures"] != (8, 6, 5, 5 / 6):
+              raise SystemExit(f"Unexpected overall recovery KPI: {totals['All fixtures']}")
+          print("Offline report baseline: 8 runs, 6 initially failed, 5 recovered (83.3%).")
+          PY
