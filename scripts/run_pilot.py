@@ -82,11 +82,26 @@ def load_fixtures(connection, directory, expected):
             )
 
 
+def load_ingested(connection, source):
+    quoted_path = str(source).replace("'", "''")
+    connection.execute(f"attach '{quoted_path}' as ingest_source (read_only)")
+    pending = connection.execute("select pending_mode from ingest_source.ingestion.progress").fetchone()
+    if pending is None or pending[0] is not None:
+        raise ValueError("Finish the pending ingestion batch before building its KPIs")
+    for statement in SCHEMA:
+        connection.execute(statement)
+    for table in ("runs", "attempts", "jobs"):
+        connection.execute(f"insert into raw.{table} select * from ingest_source.raw.{table}")
+    connection.execute("detach ingest_source")
+
+
 def verify_recovery_rates(connection, expected):
     rows = connection.execute(
         """select fixture, runs, initially_failed_runs, recovered_runs, recovery_rate
         from analytics.recovery_rate order by fixture"""
     ).fetchall()
+    if expected is None:
+        return rows
     if len(rows) != len(expected) or {row[0] for row in rows} != expected.keys():
         raise ValueError("Unexpected fixture coverage in the KPI table")
 
@@ -100,17 +115,22 @@ def verify_recovery_rates(connection, expected):
     return rows
 
 
-def run_pipeline(fixture_dir, output):
+def run_pipeline(fixture_dir, output, ingested=None):
     import duckdb
 
-    expected = read_json(fixture_dir / "expected.json")
+    if ingested is not None and (not ingested.is_file() or ingested == output):
+        raise ValueError("Choose an existing ingestion database and a separate output database")
+    expected = None if ingested is not None else read_json(fixture_dir / "expected.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="pilot-", dir=output.parent) as temporary:
         scratch = Path(temporary)
         database = scratch / output.name
         with duckdb.connect(str(database)) as connection:
             connection.execute("create schema raw")
-            load_fixtures(connection, fixture_dir, expected)
+            if ingested is None:
+                load_fixtures(connection, fixture_dir, expected)
+            else:
+                load_ingested(connection, ingested)
 
         profile = {
             "ci_reliability": {
@@ -139,13 +159,18 @@ def run_pipeline(fixture_dir, output):
 
 def main():
     parser = argparse.ArgumentParser(description="Build and verify the local pilot recovery KPI.")
-    parser.add_argument("--fixtures", type=Path, default=ROOT / "data" / "pilot")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--fixtures", type=Path, default=ROOT / "data" / "pilot")
+    source.add_argument("--ingested", type=Path, help="Build KPIs from a completed GitHub ingestion database")
     parser.add_argument("--output", type=Path, default=ROOT / "data" / "local" / "pilot.duckdb")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.suffix.lower() != ".duckdb":
         parser.error("--output must be a .duckdb file")
-    run_pipeline(args.fixtures.resolve(), output)
+    if args.ingested and output == (ROOT / "data" / "local" / "pilot.duckdb").resolve():
+        parser.error("--ingested requires a separate --output; keep the fixture database intact")
+    ingested = args.ingested.resolve() if args.ingested is not None else None
+    run_pipeline(args.fixtures.resolve(), output, ingested)
 
 
 if __name__ == "__main__":
