@@ -25,14 +25,14 @@ For a local Linux run, prepare the same tool versions, Python 3, and a working C
 python3 scripts/run-typescript-smoke.py /path/to/pinned-typescript-checkout
 ```
 
-A successful [controlled baseline run](https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46445286942) on November 30, 2026 verified the pinned revision in the portfolio repository. The GitHub-hosted runner logged `ubuntu24 20261122.23.1` on Linux `x86_64`. Node.js 24.22.1, npm 11.21.1, and Go 1.27.2 passed the version checks. The run started with empty Go build, Go module, and npm caches.
+A successful [controlled baseline run](https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614547032) on December 1, 2026 verified the pinned revision in the portfolio repository. The GitHub-hosted runner logged `ubuntu24 20261122.23.1` on Linux `x86_64`. Node.js 24.22.1, npm 11.21.1, and Go 1.27.2 passed the version checks. The run started with empty Go build, Go module, and npm caches.
 
 | Command | Outcome | Elapsed (seconds) |
 | --- | --- | ---: |
-| Install locked npm dependencies | Passed | 4.981 |
-| Build the compiler with race detection | Passed | 211.921 |
-| Check the fixture in single-threaded mode | Passed | 16.584 |
-| Check the fixture with default settings | Passed | 1.944 |
+| Install locked npm dependencies | Passed | 7.565 |
+| Build the compiler with race detection | Passed | 284.419 |
+| Check the fixture in single-threaded mode | Passed | 20.455 |
+| Check the fixture with default settings | Passed | 2.325 |
 
 GitHub Actions checks the baseline when its workflow or runner script changes in a pull request. To reproduce it on demand, select **Run workflow** in Actions. The baseline confirms the four commands run under the controlled settings. The [paired experiment protocol](../experiments/typescript-go-build-cache.md) defines how to measure the effect of restoring a Go build cache.
 

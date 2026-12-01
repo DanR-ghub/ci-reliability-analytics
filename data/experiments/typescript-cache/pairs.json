@@ -4,7 +4,7 @@
     "revision": "399a95c9715b0cdf77aa8a23cf9cf557d8585b41",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -19,10 +19,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 3829.958705,
-          "build": 190986.266524,
-          "single_threaded": 14238.07602,
-          "default": 1883.298239
+          "install": 3809.046036,
+          "build": 210026.067794,
+          "single_threaded": 16510.373715,
+          "default": 1933.923814
         },
         "exit_codes": {
           "install": 0,
@@ -30,7 +30,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 210937.800241,
+        "elapsed_ms": 232279.582484,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -41,11 +41,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 3122.657681,
-          "install": 4093.177766,
-          "build": 3323.260864,
-          "single_threaded": 15038.542102,
-          "default": 1919.752431
+          "restore": 2120.353193,
+          "install": 3801.8095,
+          "build": 3475.994953,
+          "single_threaded": 16590.69857,
+          "default": 1906.620665
         },
         "exit_codes": {
           "install": 0,
@@ -53,7 +53,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 27497.63877,
+        "elapsed_ms": 27895.662915,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -73,15 +73,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "5c84ce769d92ad42ba85951f599d41db7f344b40593f013d6c08937693814699",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472251"
+    "archive_sha256": "cfc0d0ef9fefd02eadabe251e6d9b01ee1bf3b202ee09e8ba22c0459d1510992",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272427"
   },
   {
     "pair_id": "P02",
     "revision": "399a95c9715b0cdf77aa8a23cf9cf557d8585b41",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -96,11 +96,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 6702.090044,
-          "install": 4752.240836,
-          "build": 3723.232033,
-          "single_threaded": 17501.420845,
-          "default": 2099.555473
+          "restore": 6966.724104,
+          "install": 4850.972516,
+          "build": 3750.773424,
+          "single_threaded": 17552.610304,
+          "default": 2054.024408
         },
         "exit_codes": {
           "install": 0,
@@ -108,7 +108,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 34778.754506,
+        "elapsed_ms": 35175.306493,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -119,10 +119,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 4600.109015,
-          "build": 232315.29061,
-          "single_threaded": 17880.582143,
-          "default": 2102.759451
+          "install": 4733.814549,
+          "build": 233660.505927,
+          "single_threaded": 18096.949153,
+          "default": 2106.966511
         },
         "exit_codes": {
           "install": 0,
@@ -130,7 +130,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 256898.942713,
+        "elapsed_ms": 258598.413691,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -150,15 +150,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "4523666623bff87350671a47cfd1f5e2b886ca0eac837bbf1ed2cde6c9e11a2e",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472193"
+    "archive_sha256": "808cef88f6201b9c9c6a19aadf7e37739013e414bbcd00d65b749ddcd4bb09dc",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272390"
   },
   {
     "pair_id": "P03",
     "revision": "399a95c9715b0cdf77aa8a23cf9cf557d8585b41",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -173,11 +173,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 3631.870932,
-          "install": 5283.535957,
-          "build": 4675.60364,
-          "single_threaded": 20289.588013,
-          "default": 2268.761712
+          "restore": 6115.759221,
+          "install": 3898.450711,
+          "build": 3281.944823,
+          "single_threaded": 16626.397881,
+          "default": 1918.243468
         },
         "exit_codes": {
           "install": 0,
@@ -185,7 +185,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 36149.551645,
+        "elapsed_ms": 31840.971918,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -196,10 +196,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 5322.695598,
-          "build": 280567.203056,
-          "single_threaded": 20567.963033,
-          "default": 2320.273003
+          "install": 3516.097516,
+          "build": 214719.108997,
+          "single_threaded": 16819.779768,
+          "default": 1929.298283
         },
         "exit_codes": {
           "install": 0,
@@ -207,7 +207,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 308778.324922,
+        "elapsed_ms": 236984.488736,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -227,15 +227,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "7c18e6b7387467494e973358f8b0d0290f1f7ff873770309209f2ef9c9614b93",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472207"
+    "archive_sha256": "81c02dfae589af37c5e4a8e9e09d3473b40f5fab8d748a206ea541bba29719da",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272403"
   },
   {
     "pair_id": "P04",
     "revision": "399a95c9715b0cdf77aa8a23cf9cf557d8585b41",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -250,10 +250,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 6625.140437,
-          "build": 310490.699851,
-          "single_threaded": 22712.592306,
-          "default": 2412.677005
+          "install": 3719.964525,
+          "build": 208866.034065,
+          "single_threaded": 16132.292107,
+          "default": 1913.282503
         },
         "exit_codes": {
           "install": 0,
@@ -261,7 +261,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 342241.297961,
+        "elapsed_ms": 230631.763452,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -272,11 +272,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 2349.501462,
-          "install": 6541.83164,
-          "build": 4299.489257,
-          "single_threaded": 22674.423401,
-          "default": 2363.061514
+          "restore": 2070.308478,
+          "install": 3716.23987,
+          "build": 3366.287267,
+          "single_threaded": 16382.924085,
+          "default": 1926.094334
         },
         "exit_codes": {
           "install": 0,
@@ -284,7 +284,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 38228.509563,
+        "elapsed_ms": 27462.009985,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -304,15 +304,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "9387891a0310d45cea5881c504f7868fab0edd3913491dd9efbf253776d93967",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472232"
+    "archive_sha256": "4a5f80fb719cf9a5954c7da3bc7965bb80271fb0e895df9fefcbc7e79a18dbde",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272297"
   },
   {
     "pair_id": "P05",
     "revision": "88071f4e84b1517c58429b4e10908275824c225c",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -327,11 +327,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 7650.149742,
-          "install": 4674.974074,
-          "build": 3860.129045,
-          "single_threaded": 17632.137752,
-          "default": 2073.295714
+          "restore": 6892.481718,
+          "install": 5749.535882,
+          "build": 4444.020845,
+          "single_threaded": 21744.895571,
+          "default": 2244.93639
         },
         "exit_codes": {
           "install": 0,
@@ -339,7 +339,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 35890.878817,
+        "elapsed_ms": 41076.071145,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -350,10 +350,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 4666.005701,
-          "build": 232929.549886,
-          "single_threaded": 17610.270749,
-          "default": 2087.422133
+          "install": 5515.44467,
+          "build": 281193.903662,
+          "single_threaded": 21516.571126,
+          "default": 2305.933744
         },
         "exit_codes": {
           "install": 0,
@@ -361,7 +361,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 257293.420367,
+        "elapsed_ms": 310532.057202,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -381,15 +381,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "866d4f072b3a602afc92e429244add5cbba6acfa018c6f65075ea58a6c6be6a1",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472294"
+    "archive_sha256": "67d1c29ee46fa1495e5eb8b26bd133fa08d7cb5b87d86e0a7502b5acf934551d",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272584"
   },
   {
     "pair_id": "P06",
     "revision": "88071f4e84b1517c58429b4e10908275824c225c",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -404,10 +404,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 3710.777595,
-          "build": 213743.384399,
-          "single_threaded": 16615.81114,
-          "default": 1943.741103
+          "install": 3858.136838,
+          "build": 202648.411252,
+          "single_threaded": 15935.908025,
+          "default": 1894.806148
         },
         "exit_codes": {
           "install": 0,
@@ -415,7 +415,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 236013.91071,
+        "elapsed_ms": 224337.414692,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -426,11 +426,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 2152.214211,
-          "install": 3891.073481,
-          "build": 3554.140806,
-          "single_threaded": 16682.220421,
-          "default": 1922.845066
+          "restore": 2324.079798,
+          "install": 3708.871689,
+          "build": 3624.707988,
+          "single_threaded": 16016.110426,
+          "default": 1888.738794
         },
         "exit_codes": {
           "install": 0,
@@ -438,7 +438,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 28202.682888,
+        "elapsed_ms": 27562.665158,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -458,15 +458,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "b393abc15aa55854d96a66a7c1b79f2854b8235246c7c58f5145a42e72a74461",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472384"
+    "archive_sha256": "5a44b2d64dcdc0994c7d55f764c7422a17b4acad51b269a587bb269091ee15a9",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272368"
   },
   {
     "pair_id": "P07",
     "revision": "88071f4e84b1517c58429b4e10908275824c225c",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -481,10 +481,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 3707.666869,
-          "build": 206835.385638,
-          "single_threaded": 16478.957532,
-          "default": 1927.660172
+          "install": 4649.157525,
+          "build": 230596.021273,
+          "single_threaded": 18295.556279,
+          "default": 2121.485035
         },
         "exit_codes": {
           "install": 0,
@@ -492,7 +492,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 228949.847557,
+        "elapsed_ms": 255662.4076,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -503,11 +503,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 2186.103273,
-          "install": 3794.36414,
-          "build": 3696.559751,
-          "single_threaded": 16475.177105,
-          "default": 1906.482609
+          "restore": 3640.810925,
+          "install": 4847.263459,
+          "build": 4274.031606,
+          "single_threaded": 18001.508883,
+          "default": 2029.187648
         },
         "exit_codes": {
           "install": 0,
@@ -515,7 +515,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 28058.867136,
+        "elapsed_ms": 32792.997408,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -535,15 +535,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "5ad44a5dd12d26aec4e2d0327bf76dc44a1f8940d1767f93f3a57b3dba2ed4b1",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472276"
+    "archive_sha256": "e47b9a2192c34c1533b6c3813a3d29465006b63a240f618e92ab8621928a7b98",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272673"
   },
   {
     "pair_id": "P08",
     "revision": "88071f4e84b1517c58429b4e10908275824c225c",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -558,11 +558,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 6869.436931,
-          "install": 4829.285257,
-          "build": 3855.214074,
-          "single_threaded": 17571.450986,
-          "default": 2101.883059
+          "restore": 7326.490237,
+          "install": 4871.931183,
+          "build": 4156.214738,
+          "single_threaded": 17582.536132,
+          "default": 2066.097361
         },
         "exit_codes": {
           "install": 0,
@@ -570,7 +570,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 35227.444353,
+        "elapsed_ms": 36003.485445,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -581,10 +581,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 4638.409451,
-          "build": 229095.794823,
-          "single_threaded": 17591.695134,
-          "default": 2078.159801
+          "install": 4714.71788,
+          "build": 233831.299025,
+          "single_threaded": 17567.650328,
+          "default": 2108.310145
         },
         "exit_codes": {
           "install": 0,
@@ -592,7 +592,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 253404.270422,
+        "elapsed_ms": 258222.193193,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -612,15 +612,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "22920c0fde271a172f62aadf1b3dcd0a33fcb29ce495ba62b2ca58689dc1f52f",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472317"
+    "archive_sha256": "7be62f73b8588dd4df66acad005ebdd7f65548601455758a7a5b0003506a41b5",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272656"
   },
   {
     "pair_id": "P09",
     "revision": "61cec26cecb219188dab509a8ea80560e83018a4",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -635,10 +635,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 4627.858252,
-          "build": 230466.862708,
-          "single_threaded": 17420.710647,
-          "default": 2077.972259
+          "install": 4649.221524,
+          "build": 230883.818796,
+          "single_threaded": 17627.737511,
+          "default": 2101.388109
         },
         "exit_codes": {
           "install": 0,
@@ -646,7 +646,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 254593.579993,
+        "elapsed_ms": 255262.355165,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -657,11 +657,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 4612.704287,
-          "install": 4933.901927,
-          "build": 3919.241883,
-          "single_threaded": 17387.440009,
-          "default": 2100.567625
+          "restore": 5336.513251,
+          "install": 4853.020476,
+          "build": 3898.904136,
+          "single_threaded": 17467.453823,
+          "default": 2110.957268
         },
         "exit_codes": {
           "install": 0,
@@ -669,7 +669,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 32954.0531,
+        "elapsed_ms": 33667.02421,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -689,15 +689,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "de75da36e9bd014c416468adf032759d96ae2a583c36aa5b9f3bb7769d7c5df0",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472339"
+    "archive_sha256": "9a82e0394b3aa4e3d2832214cfce1277f1fc53dd8840fcdf64ddb48500a50268",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272498"
   },
   {
     "pair_id": "P10",
     "revision": "61cec26cecb219188dab509a8ea80560e83018a4",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -712,11 +712,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 7345.573256,
-          "install": 5610.323196,
-          "build": 4623.442446,
-          "single_threaded": 22113.105519,
-          "default": 2219.351872
+          "restore": 3400.775137,
+          "install": 6247.282655,
+          "build": 4515.266977,
+          "single_threaded": 22272.581652,
+          "default": 2417.072709
         },
         "exit_codes": {
           "install": 0,
@@ -724,7 +724,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 41912.036258,
+        "elapsed_ms": 38853.180827,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -735,10 +735,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 5774.329811,
-          "build": 291529.773988,
-          "single_threaded": 21868.208511,
-          "default": 2300.338203
+          "install": 6208.57438,
+          "build": 296964.433947,
+          "single_threaded": 22600.720256,
+          "default": 2450.76582
         },
         "exit_codes": {
           "install": 0,
@@ -746,7 +746,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 321472.879548,
+        "elapsed_ms": 328224.676753,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -766,15 +766,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "93d8555b968d3ba847562a20e387edd7f9c1cea75e3ac1a070ce3e3b899338a3",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472233"
+    "archive_sha256": "268e8501af7a0eef71a85bbac4e60da68fdd35c96ef93d0d4866e55ccfdd6fbf",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272493"
   },
   {
     "pair_id": "P11",
     "revision": "61cec26cecb219188dab509a8ea80560e83018a4",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -789,11 +789,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 6975.758026,
-          "install": 4594.751648,
-          "build": 3503.5077,
-          "single_threaded": 17830.709245,
-          "default": 2034.863689
+          "restore": 6315.088782,
+          "install": 3699.829614,
+          "build": 3593.411598,
+          "single_threaded": 16192.998896,
+          "default": 1894.117516
         },
         "exit_codes": {
           "install": 0,
@@ -801,7 +801,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 34939.77547,
+        "elapsed_ms": 31695.619631,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -812,10 +812,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 4662.103754,
-          "build": 235725.721747,
-          "single_threaded": 18281.301635,
-          "default": 2049.526734
+          "install": 3441.976833,
+          "build": 207594.357113,
+          "single_threaded": 16247.919977,
+          "default": 1907.237925
         },
         "exit_codes": {
           "install": 0,
@@ -823,7 +823,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 260718.82584,
+        "elapsed_ms": 229191.648821,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -843,15 +843,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "7b9f6d56f995eb425f3c675b64b04a59b2934a02222d22e9c2f71355ec6776eb",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472373"
+    "archive_sha256": "11bb153bba3ccf0be45a372e7abfbd2d4d040bfcc1c351fd9d8ac710f6eb2ef5",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272700"
   },
   {
     "pair_id": "P12",
     "revision": "61cec26cecb219188dab509a8ea80560e83018a4",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -866,10 +866,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 3809.988142,
-          "build": 214510.399043,
-          "single_threaded": 16446.274331,
-          "default": 1848.285658
+          "install": 5767.467517,
+          "build": 273125.675917,
+          "single_threaded": 20848.279967,
+          "default": 2235.845401
         },
         "exit_codes": {
           "install": 0,
@@ -877,7 +877,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 236615.119579,
+        "elapsed_ms": 301977.444873,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -888,11 +888,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 1870.314848,
-          "install": 3773.155365,
-          "build": 3716.509587,
-          "single_threaded": 16415.83985,
-          "default": 1891.700751
+          "restore": 3415.70129,
+          "install": 5662.596075,
+          "build": 4320.880411,
+          "single_threaded": 21023.052065,
+          "default": 2245.323729
         },
         "exit_codes": {
           "install": 0,
@@ -900,7 +900,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 27667.703261,
+        "elapsed_ms": 36667.764481,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -920,15 +920,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "5ebd7fb2fc7e069c7de7497f03cd1da598a78485a78ccd4eb9f75bb2307d4f33",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472295"
+    "archive_sha256": "abe57a1c041627575db66a27d5dafb15f9a6dc9a6d4bf2c60b5948f7d41cfe10",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272513"
   },
   {
     "pair_id": "P13",
     "revision": "8e8b07711ad3896eac4b717239a20834363c34c5",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -943,11 +943,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 3741.74979,
-          "install": 5879.775144,
-          "build": 4171.396724,
-          "single_threaded": 21805.56315,
-          "default": 2398.730755
+          "restore": 3770.942732,
+          "install": 5990.016887,
+          "build": 4496.49768,
+          "single_threaded": 22203.404092,
+          "default": 2426.157322
         },
         "exit_codes": {
           "install": 0,
@@ -955,7 +955,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 37997.399704,
+        "elapsed_ms": 38887.200061,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -966,10 +966,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 6027.36364,
-          "build": 289527.677907,
-          "single_threaded": 21989.413118,
-          "default": 2365.170657
+          "install": 6105.629714,
+          "build": 298517.930388,
+          "single_threaded": 22062.322535,
+          "default": 2362.995158
         },
         "exit_codes": {
           "install": 0,
@@ -977,7 +977,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 319909.799286,
+        "elapsed_ms": 329049.108866,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -997,15 +997,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "a9a6249e5e1b3c86af97d78055474b0419ad24acf46c4db3f319ee1ed5f2d221",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472219"
+    "archive_sha256": "1853b402e8000141658e6c7aa8b93bec23ba91545ea942db6c348a9106a56866",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272528"
   },
   {
     "pair_id": "P14",
     "revision": "8e8b07711ad3896eac4b717239a20834363c34c5",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1020,10 +1020,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 3756.071312,
-          "build": 212456.914518,
-          "single_threaded": 16752.050555,
-          "default": 1949.933164
+          "install": 3996.980159,
+          "build": 205633.057291,
+          "single_threaded": 15012.935388,
+          "default": 1903.863758
         },
         "exit_codes": {
           "install": 0,
@@ -1031,7 +1031,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 234915.13827,
+        "elapsed_ms": 226547.047355,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -1042,11 +1042,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 1924.697468,
-          "install": 3823.177744,
-          "build": 3991.602655,
-          "single_threaded": 16867.230593,
-          "default": 1929.865508
+          "restore": 3124.848832,
+          "install": 3835.914418,
+          "build": 3775.773917,
+          "single_threaded": 15294.252772,
+          "default": 1954.097979
         },
         "exit_codes": {
           "install": 0,
@@ -1054,7 +1054,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 28536.772095,
+        "elapsed_ms": 27985.112038,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1074,15 +1074,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "d23f1e68c9cbcc89a3d59acd5e16f3f39c989e5e0ca767b19d18e38117e6cbcb",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472371"
+    "archive_sha256": "584c335e3a22b5647c4dc2e105639dffbfe3658465409876029f77eae91a9fad",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272533"
   },
   {
     "pair_id": "P15",
     "revision": "8e8b07711ad3896eac4b717239a20834363c34c5",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1097,10 +1097,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 5210.78251,
-          "build": 229229.779841,
-          "single_threaded": 17794.18937,
-          "default": 1927.032496
+          "install": 3925.997418,
+          "build": 209048.325468,
+          "single_threaded": 16202.239453,
+          "default": 1931.919645
         },
         "exit_codes": {
           "install": 0,
@@ -1108,7 +1108,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 254161.985334,
+        "elapsed_ms": 231108.670107,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -1119,11 +1119,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 3104.719139,
-          "install": 5178.398967,
-          "build": 3716.188751,
-          "single_threaded": 17755.017524,
-          "default": 2032.644822
+          "restore": 2147.867697,
+          "install": 3713.439559,
+          "build": 3267.704453,
+          "single_threaded": 16267.146154,
+          "default": 1890.618943
         },
         "exit_codes": {
           "install": 0,
@@ -1131,7 +1131,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 31787.194032,
+        "elapsed_ms": 27286.938576,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1151,15 +1151,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "ff0a86ac00b2f088d3ec8c216b5ea069c74b5733d9f457a25e342634c6da9efb",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472282"
+    "archive_sha256": "592d309c3fd472a790e0a0277be9fa2f3057512cc12cc457e034598783202376",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272530"
   },
   {
     "pair_id": "P16",
     "revision": "8e8b07711ad3896eac4b717239a20834363c34c5",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1174,11 +1174,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 3654.887983,
-          "install": 6150.180391,
-          "build": 4447.376692,
-          "single_threaded": 22534.472354,
-          "default": 2436.518642
+          "restore": 6600.576038,
+          "install": 3832.354185,
+          "build": 3670.696158,
+          "single_threaded": 16562.639392,
+          "default": 1923.316055
         },
         "exit_codes": {
           "install": 0,
@@ -1186,7 +1186,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 39223.664497,
+        "elapsed_ms": 32589.768118,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -1197,10 +1197,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 6289.419852,
-          "build": 307104.790793,
-          "single_threaded": 23324.247602,
-          "default": 2478.905019
+          "install": 3791.623834,
+          "build": 215094.48209,
+          "single_threaded": 16724.871775,
+          "default": 1910.540802
         },
         "exit_codes": {
           "install": 0,
@@ -1208,7 +1208,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 339197.565963,
+        "elapsed_ms": 237521.707015,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1228,15 +1228,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "ac381ae6512f001a6ea5a257f8a049d3c942cfd11aac238cee511ae69a5c6c00",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472613"
+    "archive_sha256": "fd9ccd75a7762f3a3b37cd9f8b7be4a4a223588d4f43af42984f3c4be9970098",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272562"
   },
   {
     "pair_id": "P17",
     "revision": "131c3d30c822ae044cfb5cc2dfe4cdb15fc5d6a4",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1251,10 +1251,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 3522.281281,
-          "build": 188908.389315,
-          "single_threaded": 14366.37425,
-          "default": 1969.188785
+          "install": 3624.620472,
+          "build": 185575.412054,
+          "single_threaded": 13857.855441,
+          "default": 1885.572589
         },
         "exit_codes": {
           "install": 0,
@@ -1262,7 +1262,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 208766.625573,
+        "elapsed_ms": 204943.663203,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -1273,11 +1273,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 3249.20973,
-          "install": 3715.975624,
-          "build": 3507.952162,
-          "single_threaded": 14279.240533,
-          "default": 1852.861044
+          "restore": 3358.521293,
+          "install": 3805.641399,
+          "build": 3172.007502,
+          "single_threaded": 13945.774686,
+          "default": 1869.581453
         },
         "exit_codes": {
           "install": 0,
@@ -1285,7 +1285,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 26605.43546,
+        "elapsed_ms": 26151.729961,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1305,15 +1305,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "aadafdafd509a3578617b1d4231d5de17f33ea5613b0be6f643c9f44ba163612",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472415"
+    "archive_sha256": "23d7c9cd5b1e9d787279d71303e82f4f227f2d6574e1282c6d32861fff84de34",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272557"
   },
   {
     "pair_id": "P18",
     "revision": "131c3d30c822ae044cfb5cc2dfe4cdb15fc5d6a4",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1328,11 +1328,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 7663.969111,
-          "install": 4992.707054,
-          "build": 3754.72576,
-          "single_threaded": 17813.290797,
-          "default": 2073.028223
+          "restore": 6214.822527,
+          "install": 3705.95977,
+          "build": 3321.339104,
+          "single_threaded": 16330.779942,
+          "default": 1920.029449
         },
         "exit_codes": {
           "install": 0,
@@ -1340,7 +1340,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 36297.923181,
+        "elapsed_ms": 31493.099589,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -1351,10 +1351,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 4605.106866,
-          "build": 240431.1022,
-          "single_threaded": 18131.167148,
-          "default": 2136.48686
+          "install": 3430.881359,
+          "build": 207958.154109,
+          "single_threaded": 16323.834905,
+          "default": 1857.344321
         },
         "exit_codes": {
           "install": 0,
@@ -1362,7 +1362,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 265304.06534,
+        "elapsed_ms": 229570.373102,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1382,15 +1382,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "899a453e2e69e52bcb733988690f40287afd071a189e275ace0b0d420642804d",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945472778"
+    "archive_sha256": "6d0b0d498bd7a9de90dad659f7b442e382ecc0693db9d87432e827cb5a972598",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528272934"
   },
   {
     "pair_id": "P19",
     "revision": "131c3d30c822ae044cfb5cc2dfe4cdb15fc5d6a4",
     "order": "BA",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1405,11 +1405,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 7442.097542,
-          "install": 5309.160325,
-          "build": 4336.093638,
-          "single_threaded": 21395.950599,
-          "default": 2216.428902
+          "restore": 3498.411031,
+          "install": 6107.383501,
+          "build": 4104.479489,
+          "single_threaded": 22057.686322,
+          "default": 2436.323194
         },
         "exit_codes": {
           "install": 0,
@@ -1417,7 +1417,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 40699.950011,
+        "elapsed_ms": 38204.491695,
         "compiler_version": "Version 7.1.0-dev"
       },
       "A": {
@@ -1428,10 +1428,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 5511.190881,
-          "build": 276359.070255,
-          "single_threaded": 21205.852089,
-          "default": 2220.382034
+          "install": 6061.361202,
+          "build": 300026.626158,
+          "single_threaded": 22047.621932,
+          "default": 2420.758224
         },
         "exit_codes": {
           "install": 0,
@@ -1439,7 +1439,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 305296.696886,
+        "elapsed_ms": 330556.577197,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1459,15 +1459,15 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "aee1ed94d3d1b53ab1f991690d5ec0984d26fcf13b91c254c7aae04b61bcc833",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945475630"
+    "archive_sha256": "dddda627780ee778d9ba10f77aa5e42b5bbd8556ca2fcf54851c3f6b32a57f84",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528277949"
   },
   {
     "pair_id": "P20",
     "revision": "131c3d30c822ae044cfb5cc2dfe4cdb15fc5d6a4",
     "order": "AB",
     "attempt": 1,
-    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/attempts/1",
+    "job_run_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/attempts/1",
     "runner": {
       "image": "ubuntu24",
       "version": "20261122.23.1",
@@ -1482,10 +1482,10 @@
           "default": ""
         },
         "phases_ms": {
-          "install": 6328.462357,
-          "build": 302333.03458,
-          "single_threaded": 22274.598082,
-          "default": 2397.360402
+          "install": 3956.844457,
+          "build": 203334.057834,
+          "single_threaded": 14414.25642,
+          "default": 1896.679128
         },
         "exit_codes": {
           "install": 0,
@@ -1493,7 +1493,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 333333.663835,
+        "elapsed_ms": 223602.055689,
         "compiler_version": "Version 7.1.0-dev"
       },
       "B": {
@@ -1504,11 +1504,11 @@
           "default": ""
         },
         "phases_ms": {
-          "restore": 2337.800055,
-          "install": 6693.437999,
-          "build": 4398.459796,
-          "single_threaded": 22147.230278,
-          "default": 2443.637466
+          "restore": 3219.001527,
+          "install": 3622.856777,
+          "build": 3586.192467,
+          "single_threaded": 14570.194234,
+          "default": 1902.710614
         },
         "exit_codes": {
           "install": 0,
@@ -1516,7 +1516,7 @@
           "single_threaded": 0,
           "default": 0
         },
-        "elapsed_ms": 38020.783826,
+        "elapsed_ms": 26901.165576,
         "compiler_version": "Version 7.1.0-dev"
       }
     },
@@ -1536,7 +1536,7 @@
       "go": "go1.27.2",
       "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
     },
-    "archive_sha256": "fa0468349979c9c819a64fd53078c93548a72daa6e90af1fcbc9e216c0eb504a",
-    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46446528115/job/141945475567"
+    "archive_sha256": "18702f8c0399aa4fe1b24259ceaf88ab79767aa47dd29358c9273fd74acf5add",
+    "job_url": "https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614553369/job/142528278248"
   }
 ]

@@ -26,10 +26,10 @@ UNION (
 
 EVALUATE
 SUMMARIZECOLUMNS (
-    'Pilot Dates'[UTC Date],
-    FILTER ( ALL('Pilot Dates'[UTC Date]), 'Pilot Dates'[UTC Date] >= [Window Start UTC] && 'Pilot Dates'[UTC Date] <= [Window End UTC] ),
+    'Calendar'[Date],
+    FILTER ( ALL('Calendar'[Date]), 'Calendar'[Date] >= [Window Start UTC] && 'Calendar'[Date] <= [Window End UTC] ),
     "Observed", [Observed Runs],
     "Portfolio", [Portfolio Trend Rate],
     "Control", [Control Trend Rate]
 )
-ORDER BY 'Pilot Dates'[UTC Date]
+ORDER BY 'Calendar'[Date]
