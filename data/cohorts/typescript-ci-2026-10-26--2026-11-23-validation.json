@@ -1,0 +1,97 @@
+{
+  "backfill": 818,
+  "backfill_seed": 760,
+  "captured_jobs": 32518,
+  "coverage": {
+    "attempts_by_cutoff": {
+      "first_at_or_after_cutoff": 0,
+      "first_before_cutoff": 1578,
+      "first_unknown_start": 0,
+      "later_at_or_after_cutoff": 0,
+      "later_before_cutoff": 123,
+      "later_unknown_start": 0
+    },
+    "before_vs_after": {
+      "added_run_ids": [],
+      "changed_run_ids": [],
+      "removed_run_ids": []
+    },
+    "completed_index_attempts_expected": 1701,
+    "completed_index_runs": 1578,
+    "completed_index_vs_after_completed": {
+      "added_run_ids": [],
+      "changed_run_ids": [],
+      "removed_run_ids": []
+    },
+    "completed_index_vs_before_completed": {
+      "added_run_ids": [],
+      "changed_run_ids": [],
+      "removed_run_ids": []
+    },
+    "independent_after_by_status": {
+      "completed": 1578
+    },
+    "independent_before_by_event": {
+      "merge_group": 216,
+      "pull_request": 1167,
+      "push": 195
+    },
+    "independent_before_by_status": {
+      "completed": 1578
+    },
+    "independent_week_counts": {
+      "after": [
+        336,
+        482,
+        365,
+        395
+      ],
+      "before": [
+        336,
+        482,
+        365,
+        395
+      ]
+    },
+    "job_ids_listed_in_multiple_attempts_of_the_same_run": 0,
+    "successful_empty_job_listings_by_attempt_conclusion": {
+      "action_required": 264,
+      "failure": 207
+    },
+    "unavailable_run_ids": []
+  },
+  "incremental_backfill_and_rebuild_match": true,
+  "incremental_bootstrap": 818,
+  "incremental_resume": 760,
+  "jobs_excluded_by_raw_schema": [
+    {
+      "conclusion": "success",
+      "job_id": 124221178219,
+      "run_attempt": 2,
+      "run_id": 41101853386,
+      "status": "in_progress"
+    }
+  ],
+  "raw_tables": {
+    "attempts": {
+      "rows": 1701,
+      "sha256": "201e865829bdc1436edd224aac7b913fa71eec48a97681612ec83c49a7557de2"
+    },
+    "jobs": {
+      "rows": 32517,
+      "sha256": "a10a9fb2baf827f95e0d0bb8ab6b24fa8e8dbc8614ef67b5d7325ea74b7de0ab"
+    },
+    "runs": {
+      "rows": 1578,
+      "sha256": "a1cebc33cdc8ef5a7f226896e4559d7112b0d889e9168a7e4554a7dd946df66d"
+    }
+  },
+  "rebuild": 1578,
+  "repeated_backfill": 0,
+  "snapshot_window": {
+    "attempt_start_cutoff": "2026-11-30T00:00:00Z",
+    "end": "2026-11-23T00:00:00Z",
+    "start": "2026-10-26T00:00:00Z"
+  },
+  "split_at": "2026-11-09T00:00:00+00:00"
+}
