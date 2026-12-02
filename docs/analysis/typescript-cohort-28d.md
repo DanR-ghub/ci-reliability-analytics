@@ -76,6 +76,10 @@ python scripts/run_rerun_kpis.py data/cohorts/typescript-ci-2026-10-26--2026-11-
 
 The command writes `data/local/rerun-kpis.duckdb`. Use `analytics.rerun_run_outcomes` to inspect individual runs and `analytics.rerun_workflow_kpis` for workflow totals, denominators, and rates. I checked the results against [independent SQL](../../dbt/tests/rerun_kpis_match_independent_sql.sql) and [fixture tests](../../tests/test_rerun_kpis.py).
 
+### API changes on a second read
+
+I repeated the full read on December 2, 2026 UTC. Run membership, attempt numbers, and all 32,518 captured job rows matched. GitHub revised the first attempt conclusion from `action_required` to `failure` for four runs with no rerun (`41442057406`, `41444682059`, `41448521357`, and `41494250018`). The newer read had 408 initial failures, giving 10/408 (2.45%) rerun and 9/408 (2.21%) recovery after initial failure. Recovery among reruns stayed at 9/10, and the job-time totals stayed the same. The tables on this page show the frozen December 1 snapshot.
+
 ## Job execution time on reruns
 
 | Scope | Rerun attempts | Eligible job rows | Job execution seconds |

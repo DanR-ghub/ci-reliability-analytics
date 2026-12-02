@@ -56,3 +56,34 @@ class TypeScriptCohortTests(unittest.TestCase):
         history["attempts"][1]["jobs"] = None
         with self.assertRaisesRegex(ValueError, "No captured job listing"):
             CapturedActions({**snapshot, "histories": [history]})
+
+    def test_backfill_refreshes_a_revised_conclusion_at_the_same_attempt_number(self):
+        with gzip.open(COHORT.with_suffix(".json.gz"), "rt", encoding="utf-8") as file:
+            snapshot = json.load(file)
+        history = next(item for item in snapshot["histories"] if item["run"]["id"] == 41442057406)
+        original = CapturedActions({**snapshot, "histories": [history]})
+        run = history["run"]
+        start = parse_utc(run["created_at"])
+        end = start + timedelta(seconds=1)
+        revised_run = {**run, "conclusion": "failure"}
+        revised_history = {**history, "run": revised_run}
+        inconsistent = CapturedActions({**snapshot, "histories": [revised_history]})
+        row = history["attempts"][0]
+        self.assertEqual(row["attempt"]["conclusion"], "action_required")
+        revised_history = {**revised_history, "attempts": [{**row, "attempt": {**row["attempt"], "conclusion": "failure"}}]}
+        revised = CapturedActions({**snapshot, "histories": [revised_history]})
+        with TemporaryDirectory() as directory:
+            database = Path(directory) / "ingest.duckdb"
+            args = (snapshot["repository"], snapshot["workflow_id"])
+            self.assertEqual(ingest(database, original, *args, "incremental", start, end)[0], 1)
+            with self.assertRaisesRegex(RuntimeError, "changed the latest conclusion"):
+                ingest(database, inconsistent, *args, "backfill", start, end)
+            with duckdb.connect(str(database), read_only=True) as db:
+                self.assertEqual(db.execute("select conclusion from raw.attempts").fetchall(), [("action_required",)])
+            self.assertEqual(ingest(database, revised, *args, "backfill", start, end)[0], 1)
+            self.assertEqual(ingest(database, revised, *args, "backfill", start, end)[0], 0)
+            with duckdb.connect(str(database), read_only=True) as db:
+                self.assertEqual(db.execute("select latest_attempt from raw.runs").fetchall(), [(1,)])
+                self.assertEqual(db.execute("select conclusion from raw.attempts").fetchall(), [("failure",)])
+                self.assertEqual(db.execute("select complete_through, pending_mode from ingestion.progress").fetchone(),
+                                 (end, None))

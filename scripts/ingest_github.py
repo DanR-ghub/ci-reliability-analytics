@@ -121,17 +121,24 @@ def add_run(connection, api, source_url, repository, workflow_id, run):
         raise ValueError(f"Unexpected run record for {run_id}")
     fixture = f"{repository}@{workflow_id}"
     stored = connection.execute(
-        "select latest_attempt from raw.runs where fixture = ? and run_id = ?", [fixture, run_id]
+        """select r.latest_attempt, a.conclusion
+        from raw.runs as r join raw.attempts as a
+            on a.fixture = r.fixture and a.run_id = r.run_id and a.run_attempt = r.latest_attempt
+        where r.fixture = ? and r.run_id = ?""", [fixture, run_id]
     ).fetchone()
-    first_new = (stored[0] if stored else 0) + 1
-    if first_new > latest:
+    conclusion = run.get("conclusion")
+    refresh_latest = stored is not None and stored[0] == latest and conclusion is not None and stored[1] != conclusion
+    first_attempt = latest if refresh_latest else (stored[0] if stored else 0) + 1
+    if first_attempt > latest:
         return False
 
     attempts, jobs, excluded_jobs = [], [], []
-    for number in range(first_new, latest + 1):
+    for number in range(first_attempt, latest + 1):
         attempt = api.attempt(source_url, run_id, number)
         if attempt["id"] != run_id or attempt["run_attempt"] != number:
             raise ValueError(f"Unexpected attempt payload for run {run_id}, attempt {number}")
+        if number == latest and conclusion is not None and attempt["conclusion"] != conclusion:
+            raise RuntimeError(f"GitHub changed the latest conclusion for run {run_id}; retry the batch")
         attempts.append((fixture, run_id, number, attempt["status"], attempt["conclusion"], attempt["run_started_at"]))
         for job in api.jobs(source_url, run_id, number):
             if job["run_id"] != run_id:
@@ -141,6 +148,10 @@ def add_run(connection, api, source_url, repository, workflow_id, run):
                                 job["started_at"], job["completed_at"]))
 
     with transaction(connection):
+        if refresh_latest:
+            for table in ("raw.jobs", "ingestion.job_exclusions", "raw.attempts"):
+                connection.execute(f"delete from {table} where fixture = ? and run_id = ? and run_attempt = ?",
+                                   [fixture, run_id, latest])
         connection.execute(
             """insert or replace into raw.runs values (?, 'github_actions', ?, ?, ?, ?, ?, ?)""",
             [fixture, repository, workflow_id, run_id, run["head_sha"], run["created_at"], latest],
