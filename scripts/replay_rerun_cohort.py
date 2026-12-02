@@ -10,7 +10,7 @@ from pathlib import Path
 
 import duckdb
 
-from ingest_github import ingest, parse_utc
+from ingest_github import ingest, is_loadable_job, parse_utc
 
 TABLE_KEYS = {
     "runs": "fixture, run_id",
@@ -28,6 +28,7 @@ class CapturedActions:
         self.attempts = {}
         self.loaded_jobs = 0
         self.excluded_jobs = []
+        self.excluded_job_details = []
         for record in snapshot["histories"]:
             run = record["run"]
             run_id = run["id"]
@@ -40,21 +41,24 @@ class CapturedActions:
             for row in record["attempts"]:
                 attempt, jobs = row["attempt"], row["jobs"]
                 key = (run_id, attempt["run_attempt"])
+                if not isinstance(jobs, list):
+                    raise ValueError(f"No captured job listing for attempt {key}")
                 if attempt["id"] != run_id or any(job["run_id"] != run_id for job in jobs):
                     raise ValueError(f"Mismatched captured run ID for attempt {key}")
                 if len({job["id"] for job in jobs}) != len(jobs):
                     raise ValueError(f"Duplicate captured job for attempt {key}")
-                loadable = []
                 for job in jobs:
-                    if job["status"] == "completed" and job["conclusion"] is not None:
-                        loadable.append(job)
+                    if is_loadable_job(job):
+                        self.loaded_jobs += 1
                     else:
                         self.excluded_jobs.append({
                             "run_id": run_id, "run_attempt": attempt["run_attempt"], "job_id": job["id"],
                             "status": job["status"], "conclusion": job["conclusion"],
                         })
-                self.attempts[key] = (attempt, loadable)
-                self.loaded_jobs += len(loadable)
+                        timestamps = (job["started_at"], job["completed_at"])
+                        self.excluded_job_details.append((*key, job["id"], job["status"], job["conclusion"],
+                                                          *(parse_utc(t) if t else None for t in timestamps)))
+                self.attempts[key] = (attempt, jobs)
 
     def completed_runs(self, _source_url, workflow_id, start, end):
         if workflow_id != self.workflow_id:
@@ -84,6 +88,15 @@ def fingerprint(database):
                     checksum.update((json.dumps(row, separators=(",", ":"), default=str) + "\n").encode())
             results[table] = {"rows": count, "sha256": checksum.hexdigest()}
     return results
+
+
+def stored_job_exclusions(database):
+    with duckdb.connect(str(database), read_only=True) as db:
+        db.execute("set timezone = 'UTC'")
+        return db.execute(
+            """select run_id, run_attempt, job_id, status, conclusion, started_at, completed_at
+            from ingestion.job_exclusions order by run_id, run_attempt, job_id"""
+        ).fetchall()
 
 
 def by_run_id(rows):
@@ -187,6 +200,9 @@ def replay(snapshot, destination):
     fingerprints = [fingerprint(path) for path in (incremental, backfill, rebuild)]
     if not fingerprints[0] == fingerprints[1] == fingerprints[2]:
         raise RuntimeError("Incremental load, backfill, and rebuild produced different raw tables")
+    expected_exclusions = sorted(api.excluded_job_details, key=lambda row: row[:3])
+    if any(stored_job_exclusions(path) != expected_exclusions for path in (incremental, backfill, rebuild)):
+        raise RuntimeError("Replayed job exclusions do not match the capture")
     run_count = len(api.runs)
     if (rebuilt != run_count or prefix + suffix != run_count
             or backfill_seed + backfilled != run_count or repeat_backfill != 0):

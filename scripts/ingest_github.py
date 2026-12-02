@@ -26,6 +26,19 @@ create table ingestion.progress (
            (pending_start is null) = (pending_end is null))
 )
 """
+JOB_EXCLUSIONS_SCHEMA = """
+create table if not exists ingestion.job_exclusions (
+    fixture varchar,
+    run_id bigint,
+    run_attempt integer,
+    job_id bigint,
+    status varchar,
+    conclusion varchar,
+    started_at timestamptz,
+    completed_at timestamptz,
+    primary key (fixture, run_id, run_attempt, job_id)
+)
+"""
 ATTEMPT_COLUMNS = ("fixture", "run_id", "run_attempt", "status", "conclusion", "run_started_at")
 JOB_COLUMNS = ("fixture", "run_id", "run_attempt", "job_id", "status",
                "conclusion", "started_at", "completed_at")
@@ -98,37 +111,57 @@ def select_window(progress, mode, since, until, lookback):
     return since, end
 
 
+def is_loadable_job(job):
+    return job["status"] == "completed" and job["conclusion"] is not None
+
+
 def add_run(connection, api, source_url, repository, workflow_id, run):
     run_id, latest = run["id"], run["run_attempt"]
     if run["workflow_id"] != workflow_id or run["status"] != "completed" or latest < 1:
         raise ValueError(f"Unexpected run record for {run_id}")
     fixture = f"{repository}@{workflow_id}"
     stored = connection.execute(
-        "select latest_attempt from raw.runs where fixture = ? and run_id = ?", [fixture, run_id]
+        """select r.latest_attempt, a.conclusion
+        from raw.runs as r join raw.attempts as a
+            on a.fixture = r.fixture and a.run_id = r.run_id and a.run_attempt = r.latest_attempt
+        where r.fixture = ? and r.run_id = ?""", [fixture, run_id]
     ).fetchone()
-    first_new = (stored[0] if stored else 0) + 1
-    if first_new > latest:
+    conclusion = run.get("conclusion")
+    refresh_latest = stored is not None and stored[0] == latest and conclusion is not None and stored[1] != conclusion
+    first_attempt = latest if refresh_latest else (stored[0] if stored else 0) + 1
+    if first_attempt > latest:
         return False
 
-    attempts, jobs = [], []
-    for number in range(first_new, latest + 1):
+    attempts, jobs, excluded_jobs = [], [], []
+    for number in range(first_attempt, latest + 1):
         attempt = api.attempt(source_url, run_id, number)
         if attempt["id"] != run_id or attempt["run_attempt"] != number:
             raise ValueError(f"Unexpected attempt payload for run {run_id}, attempt {number}")
+        if number == latest and conclusion is not None and attempt["conclusion"] != conclusion:
+            raise RuntimeError(f"GitHub changed the latest conclusion for run {run_id}; retry the batch")
         attempts.append((fixture, run_id, number, attempt["status"], attempt["conclusion"], attempt["run_started_at"]))
         for job in api.jobs(source_url, run_id, number):
             if job["run_id"] != run_id:
                 raise ValueError(f"Unexpected job payload for run {run_id}, attempt {number}")
-            jobs.append((fixture, run_id, number, job["id"], job["status"], job["conclusion"],
-                         job["started_at"], job["completed_at"]))
+            destination = jobs if is_loadable_job(job) else excluded_jobs
+            destination.append((fixture, run_id, number, job["id"], job["status"], job["conclusion"],
+                                job["started_at"], job["completed_at"]))
 
     with transaction(connection):
+        if refresh_latest:
+            for table in ("raw.jobs", "ingestion.job_exclusions", "raw.attempts"):
+                connection.execute(f"delete from {table} where fixture = ? and run_id = ? and run_attempt = ?",
+                                   [fixture, run_id, latest])
         connection.execute(
             """insert or replace into raw.runs values (?, 'github_actions', ?, ?, ?, ?, ?, ?)""",
             [fixture, repository, workflow_id, run_id, run["head_sha"], run["created_at"], latest],
         )
         insert_rows(connection, "attempts", ATTEMPT_COLUMNS, attempts)
         insert_rows(connection, "jobs", JOB_COLUMNS, jobs)
+        if excluded_jobs:
+            connection.executemany(
+                "insert into ingestion.job_exclusions values (?, ?, ?, ?, ?, ?, ?, ?)", excluded_jobs,
+            )
     return True
 
 
@@ -151,6 +184,7 @@ def ingest(database, api, repository, workflow_id, mode, since=None, until=None,
         start, end = select_window(progress, mode, since, until, timedelta(days=lookback_days))
         if mode == "rebuild" and not progress[2] and connection.execute("select count(*) from raw.runs").fetchone()[0]:
             raise ValueError("A full rebuild requires a new ingestion database")
+        connection.execute(JOB_EXCLUSIONS_SCHEMA)
         connection.execute(
             "update ingestion.progress set pending_mode = ?, pending_start = ?, pending_end = ?",
             [mode, start, end],
@@ -189,6 +223,10 @@ def main():
     except (ValueError, RuntimeError, duckdb.Error) as error:
         parser.exit(1, f"{error}\n")
     print(f"{args.mode}: {changed} runs added or updated in [{start.isoformat()}, {end.isoformat()})")
+    with duckdb.connect(str(args.database.resolve()), read_only=True) as db:
+        exclusions = db.execute("select count(*) from ingestion.job_exclusions").fetchone()[0]
+    if exclusions:
+        print(f"Excluded job rows in this store: {exclusions}. See ingestion.job_exclusions for details.")
 
 
 if __name__ == "__main__":

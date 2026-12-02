@@ -1,4 +1,4 @@
-"""Build the run-level dbt metrics from normalized Actions cohort snapshots."""
+"""Build dbt rerun metrics from normalized Actions cohort snapshots."""
 
 import argparse
 import gzip
@@ -41,9 +41,27 @@ create table rerun_input.attempts (
     run_attempt integer not null,
     run_started_at timestamptz,
     status varchar,
-    conclusion varchar
+    conclusion varchar,
+    has_job_listing boolean not null
+);
+create table rerun_input.jobs (
+    repository varchar,
+    workflow_id bigint,
+    run_id bigint,
+    run_attempt integer,
+    job_id bigint,
+    status varchar,
+    conclusion varchar,
+    started_at timestamptz,
+    completed_at timestamptz,
+    primary key (repository, workflow_id, run_id, run_attempt, job_id)
 );
 """
+
+JOB_TYPES = json.dumps([{
+    "run_id": "BIGINT", "run_attempt": "INTEGER", "job_id": "BIGINT", "status": "VARCHAR",
+    "conclusion": "VARCHAR", "started_at": "TIMESTAMPTZ", "completed_at": "TIMESTAMPTZ",
+}])
 
 
 def load_snapshot(db, path):
@@ -67,7 +85,7 @@ def load_snapshot(db, path):
             select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
         """, [*workflow, *zip(*run_rows)])
 
-    attempt_rows = []
+    attempt_rows, job_rows = [], []
     history_ids = set()
     for history in snapshot["histories"]:
         run = history["run"]
@@ -79,15 +97,34 @@ def load_snapshot(db, path):
             attempt = item["attempt"]
             if attempt["id"] != run_id:
                 raise ValueError(f"Attempt belongs to a different run than {run_id}")
+            number = attempt["run_attempt"]
             started_at = attempt["run_started_at"]
-            attempt_rows.append((run_id, attempt["run_attempt"],
+            jobs = item.get("jobs")
+            attempt_rows.append((run_id, number,
                                  parse_utc(started_at) if started_at is not None else None,
-                                 attempt["status"], attempt["conclusion"]))
+                                 attempt["status"], attempt["conclusion"], jobs is not None))
+            if number > 1:
+                for job in jobs or ():
+                    if job["run_id"] != run_id:
+                        raise ValueError(f"Job {job['id']} belongs to a different run than {run_id}")
+                    job_start, job_end = (job.get(field) for field in ("started_at", "completed_at"))
+                    job_rows.append(dict(
+                        run_id=run_id, run_attempt=number, job_id=job["id"], status=job["status"],
+                        conclusion=job["conclusion"],
+                        started_at=parse_utc(job_start).isoformat() if job_start is not None else None,
+                        completed_at=parse_utc(job_end).isoformat() if job_end is not None else None,
+                    ))
     if attempt_rows:
         db.execute("""
             insert into rerun_input.attempts
-            select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
+            select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
         """, [*workflow, *zip(*attempt_rows)])
+    if job_rows:
+        db.execute("""
+            insert into rerun_input.jobs by name
+            select ? as repository, ? as workflow_id,
+                unnest(from_json_strict(?, ?), recursive := true)
+        """, [*workflow, json.dumps(job_rows), JOB_TYPES])
 
 
 def build_kpis(snapshots, output):

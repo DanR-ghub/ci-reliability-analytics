@@ -20,7 +20,7 @@ I collected the data on December 1, 2026, from `19:28:57Z` to `19:43:35Z`. The t
 
 The empty listings came from 207 attempts with a `failure` conclusion and 264 with `action_required`. The one job excluded from the replay reported `status=in_progress` and `conclusion=success` with a completion timestamp. I confirmed the same values through the attempt listing and through the individual job endpoint. [Source job](https://github.com/microsoft/TypeScript/actions/runs/41101853386/job/124221178219)
 
-I kept that row in the snapshot. The offline replay reports its key and excludes it from DuckDB because the current `raw.jobs` schema requires a completed status and a recorded conclusion. I treat that row as a coverage exception for job-time analysis. A successful response with an empty job list means GitHub reported zero rows. I cannot use it to establish how much work ran.
+The snapshot retains that row. The collector and offline replay preserve it in `ingestion.job_exclusions` because `raw.jobs` requires a completed status and a recorded conclusion. It remains a coverage exception for job-time analysis. A successful empty listing confirms that GitHub returned zero rows. Actual job time for that attempt remains unknown.
 
 ## How I checked the cohort
 
@@ -75,3 +75,30 @@ python scripts/run_rerun_kpis.py data/cohorts/typescript-ci-2026-10-26--2026-11-
 ```
 
 The command writes `data/local/rerun-kpis.duckdb`. Use `analytics.rerun_run_outcomes` to inspect individual runs and `analytics.rerun_workflow_kpis` for workflow totals, denominators, and rates. I checked the results against [independent SQL](../../dbt/tests/rerun_kpis_match_independent_sql.sql) and [fixture tests](../../tests/test_rerun_kpis.py).
+
+### API changes on a second read
+
+I repeated the full read on December 2, 2026 UTC. Run membership, attempt numbers, and all 32,518 captured job rows matched. GitHub revised the first attempt conclusion from `action_required` to `failure` for four runs with no rerun (`41442057406`, `41444682059`, `41448521357`, and `41494250018`). The newer read had 408 initial failures, giving 10/408 (2.45%) rerun and 9/408 (2.21%) recovery after initial failure. Recovery among reruns stayed at 9/10, and the job-time totals stayed the same. The tables on this page show the frozen December 1 snapshot.
+
+## Job execution time on reruns
+
+| Scope | Rerun attempts | Eligible job rows | Job execution seconds |
+| --- | ---: | ---: | ---: |
+| All qualifying reruns | 123 | 3,014 | 1,843,712 |
+| Reruns after an initial failure | 10 | 38 | 20,669 |
+
+All 123 attempt listings returned job rows. All 3,435 rows had both timestamps. The model attributed 3,015 starts to their listed attempts and classified 420 rows as carried forward. The duration sum excludes those 420 rows and one job with status `in_progress` and conclusion `success`. The table sums execution time across jobs, including jobs that ran in parallel.
+
+Runs whose first attempt reported `action_required` accounted for 110 rerun attempts and 1,822,805 job execution seconds (98.87% of the total). GitHub returned an empty job listing for those first attempts. The aggregate measures execution in later attempts. Confirming that a job ran in an earlier attempt requires separate evidence.
+
+The model compares job and attempt start times even when a carried-forward row has a different Job ID. A missing start or one earlier than run creation leaves the attribution unknown. For jobs attributed to the attempt, durations require a completed status, a conclusion of `success`, `failure`, `cancelled`, or `timed_out`, and an end later than the start. A workflow with zero eligible job rows has a `NULL` duration total. The workflow summary tracks missing and empty listings separately.
+
+### Source example
+
+I compared all 24 job rows in attempt 3 of Run ID `40925931093` with the live API. The attempt started at `2026-11-09T20:29:07Z`. Of the 24 rows, 22 started earlier. Jobs `129418773769` and `129419489308` contributed 71 and 4 seconds, respectively. Independent SQL matched the job keys and the 75-second total. [TypeScript CI attempt 3](https://github.com/microsoft/TypeScript/actions/runs/40925931093/attempts/3)
+
+The build command above also produces `analytics.rerun_job_outcomes` and `analytics.rerun_workflow_job_time`. Query the first table with `run_id = 40925931093 and run_attempt = 3` to trace the example row by row. [Independent job-time SQL](../../dbt/tests/rerun_job_time_matches_independent_sql.sql)
+
+### Elapsed time to recovery
+
+I checked the attempt-detail endpoint for the first failure and first qualifying success in each of the 9 recovered runs. The API returned an attempt start and an `updated_at` value for all 18 attempts. It provided a verified attempt end for 0 of 18 attempts, leaving 0 of 9 pairs usable. The elapsed recovery metric is unavailable. Job completion and record update timestamps do not establish when the workflow attempt ended. [GitHub attempt endpoint](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run-attempt)
