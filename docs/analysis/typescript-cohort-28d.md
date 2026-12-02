@@ -85,6 +85,8 @@ The command writes `data/local/rerun-kpis.duckdb`. Use `analytics.rerun_run_outc
 
 All 123 attempt listings returned job rows. All 3,435 rows had both timestamps. The model attributed 3,015 starts to their listed attempts and classified 420 rows as carried forward. The duration sum excludes those 420 rows and one job with status `in_progress` and conclusion `success`. The table sums execution time across jobs, including jobs that ran in parallel.
 
+Runs whose first attempt reported `action_required` accounted for 110 rerun attempts and 1,822,805 job execution seconds (98.87% of the total). GitHub returned an empty job listing for those first attempts. The aggregate measures execution in later attempts. Confirming that a job ran in an earlier attempt requires separate evidence.
+
 The model compares job and attempt start times even when a carried-forward row has a different Job ID. A missing start or one earlier than run creation leaves the attribution unknown. For jobs attributed to the attempt, durations require a completed status, a conclusion of `success`, `failure`, `cancelled`, or `timed_out`, and an end later than the start. A workflow with zero eligible job rows has a `NULL` duration total. The workflow summary tracks missing and empty listings separately.
 
 ### Source example
