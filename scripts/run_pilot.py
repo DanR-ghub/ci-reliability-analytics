@@ -115,6 +115,27 @@ def verify_recovery_rates(connection, expected):
     return rows
 
 
+def build_dbt(database, scratch, *, selection=None, variables=None):
+    profile = {
+        "ci_reliability": {
+            "target": "local",
+            "outputs": {"local": {"type": "duckdb", "path": database.name, "schema": "analytics"}},
+        },
+    }
+    (scratch / "profiles.yml").write_text(json.dumps(profile), encoding="utf-8")
+    command = [
+        sys.executable, "-c", "from dbt.cli.main import cli; cli()", "build",
+        "--project-dir", str(ROOT / "dbt"), "--profiles-dir", str(scratch),
+        "--target-path", str(scratch / "target"), "--log-path", str(scratch / "logs"),
+        "--no-send-anonymous-usage-stats",
+    ]
+    if selection:
+        command.extend(["--select", selection])
+    if variables:
+        command.extend(["--vars", json.dumps(variables)])
+    subprocess.run(command, cwd=scratch, check=True)
+
+
 def run_pipeline(fixture_dir, output, ingested=None):
     import duckdb
 
@@ -132,20 +153,7 @@ def run_pipeline(fixture_dir, output, ingested=None):
             else:
                 load_ingested(connection, ingested)
 
-        profile = {
-            "ci_reliability": {
-                "target": "local",
-                "outputs": {"local": {"type": "duckdb", "path": str(database), "schema": "analytics"}},
-            },
-        }
-        (scratch / "profiles.yml").write_text(json.dumps(profile), encoding="utf-8")
-        subprocess.run(
-            [sys.executable, "-c", "from dbt.cli.main import cli; cli()", "build",
-             "--project-dir", str(ROOT / "dbt"), "--profiles-dir", str(scratch),
-             "--target-path", str(scratch / "target"), "--log-path", str(scratch / "logs"),
-             "--no-send-anonymous-usage-stats"],
-            check=True,
-        )
+        build_dbt(database, scratch)
         with duckdb.connect(str(database), read_only=True) as connection:
             rows = verify_recovery_rates(connection, expected)
         os.replace(database, output)

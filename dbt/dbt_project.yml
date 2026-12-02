@@ -8,3 +8,6 @@ test-paths: [tests]
 models:
   ci_reliability:
     +materialized: table
+    rerun:
+      +enabled: "{{ var('rerun_kpis', false) }}"
+      +tags: [rerun_kpis]

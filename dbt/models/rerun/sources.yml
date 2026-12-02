@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: rerun_input
+    schema: rerun_input
+    tables:
+      - name: cohorts
+      - name: runs
+      - name: attempts
