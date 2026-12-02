@@ -59,10 +59,13 @@ def load_snapshot(db, path):
     for run in snapshot["enumerations"]["after"]["runs"]:
         if run["workflow_id"] != workflow[1]:
             raise ValueError(f"Run {run['id']} belongs to a different workflow")
-        run_rows.append((*workflow, run["id"], parse_utc(run["created_at"]), run["status"],
+        run_rows.append((run["id"], parse_utc(run["created_at"]), run["status"],
                          run["conclusion"], run["run_attempt"]))
     if run_rows:
-        db.executemany("insert into rerun_input.runs values (?, ?, ?, ?, ?, ?, ?)", run_rows)
+        db.execute("""
+            insert into rerun_input.runs
+            select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
+        """, [*workflow, *zip(*run_rows)])
 
     attempt_rows = []
     history_ids = set()
@@ -77,11 +80,14 @@ def load_snapshot(db, path):
             if attempt["id"] != run_id:
                 raise ValueError(f"Attempt belongs to a different run than {run_id}")
             started_at = attempt["run_started_at"]
-            attempt_rows.append((*workflow, run_id, attempt["run_attempt"],
+            attempt_rows.append((run_id, attempt["run_attempt"],
                                  parse_utc(started_at) if started_at is not None else None,
                                  attempt["status"], attempt["conclusion"]))
     if attempt_rows:
-        db.executemany("insert into rerun_input.attempts values (?, ?, ?, ?, ?, ?, ?)", attempt_rows)
+        db.execute("""
+            insert into rerun_input.attempts
+            select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
+        """, [*workflow, *zip(*attempt_rows)])
 
 
 def build_kpis(snapshots, output):
