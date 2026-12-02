@@ -53,3 +53,25 @@ python scripts/replay_rerun_cohort.py data/cohorts/typescript-ci-2026-10-26--202
 I use a new or empty output directory. I compare a two-week incremental bootstrap followed by an incremental continuation (with the default seven-day lookback), a database seeded with the second half and backfilled with the first half, and a clean rebuild across all four weeks. I use the same frozen API responses for each mode and reapply the full-window backfill to check that it updates zero runs. The script writes `reconciliation.json` with membership differences, coverage counts, excluded job keys, and ordered row fingerprints for all three DuckDB tables.
 
 I loaded 818 runs in the incremental bootstrap and added 760 in the continuation. I seeded the backfill database with 760 runs and added the 818 earlier runs. Repeating the backfill changed zero runs. I matched the row counts and SHA-256 fingerprints of all three modes for 1,578 runs, 1,701 attempts, and 32,517 jobs.
+
+## Run-level rerun and recovery rates
+
+I counted each eligible Run ID once. In the 28-day TypeScript cohort I observed 1,578 runs and found all 1,578 eligible. I excluded zero runs and found zero unresolved runs. The first attempt concluded with `failure` in 404 runs, `success` in 905, `action_required` in 264, and `cancelled` in 5.
+
+| Metric | Numerator | Denominator | Rate |
+| --- | ---: | ---: | ---: |
+| Rerun after initial failure | 10 | 404 | 2.48% |
+| Recovery after initial failure | 9 | 404 | 2.23% |
+| Recovery among rerun initial failures | 9 | 10 | 90.00% |
+
+I observed only 10 rerun initial failures in this workflow and window. Each additional recovery among those 10 runs would change the third rate by 10 percentage points.
+
+I use the final unfiltered API listing as the run membership and join it to the captured attempt histories. I classify runs with an unfinished status at retrieval, an incomplete or inconsistent sequence, a missing or inconsistent attempt start, or an unresolved outcome before the cutoff as unresolved. I count them among exclusions alongside runs whose first attempt started at or after the cutoff. I report each reason separately. I use `NULL` for any rate with a zero denominator.
+
+I can rebuild these metrics and run the independent SQL comparison with the frozen snapshot alone.
+
+```sh
+python scripts/run_rerun_kpis.py data/cohorts/typescript-ci-2026-10-26--2026-11-23.json.gz
+```
+
+I read run-level classifications from `analytics.rerun_run_outcomes` and workflow totals, denominators, and rates from `analytics.rerun_workflow_kpis` in `data/local/rerun-kpis.duckdb`. I verify the results with [an independent SQL calculation](../../dbt/tests/rerun_kpis_match_independent_sql.sql) and [fixture tests](../../tests/test_rerun_kpis.py).
