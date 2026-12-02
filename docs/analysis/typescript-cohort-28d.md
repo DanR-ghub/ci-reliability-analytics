@@ -20,7 +20,7 @@ I collected the data on December 1, 2026, from `19:28:57Z` to `19:43:35Z`. The t
 
 The empty listings came from 207 attempts with a `failure` conclusion and 264 with `action_required`. The one job excluded from the replay reported `status=in_progress` and `conclusion=success` with a completion timestamp. I confirmed the same values through the attempt listing and through the individual job endpoint. [Source job](https://github.com/microsoft/TypeScript/actions/runs/41101853386/job/124221178219)
 
-I kept that row in the snapshot. The offline replay reports its key and excludes it from DuckDB because the current `raw.jobs` schema requires a completed status and a recorded conclusion. I treat that row as a coverage exception for job-time analysis. A successful response with an empty job list means GitHub reported zero rows. I cannot use it to establish how much work ran.
+The snapshot retains that row. The collector and offline replay preserve it in `ingestion.job_exclusions` because `raw.jobs` requires a completed status and a recorded conclusion. It remains a coverage exception for job-time analysis. A successful empty listing confirms that GitHub returned zero rows. Actual job time for that attempt remains unknown.
 
 ## How I checked the cohort
 

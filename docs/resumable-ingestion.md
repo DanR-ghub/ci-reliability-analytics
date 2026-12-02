@@ -28,10 +28,11 @@ The output is written after dbt's checks pass. While a batch is pending, the KPI
 
 ## Recovery guarantees
 
-- The database keeps stable keys for runs, attempts, and jobs listed per attempt. Completed new attempts and their jobs are committed together with the run's latest attempt number.
+- The database keeps stable keys for runs, attempts, and jobs listed per attempt. Each transaction writes the run's latest attempt number, its new attempts, and their job observations.
+- Job rows without completed status or a recorded conclusion go to `ingestion.job_exclusions` with their original keys, status, conclusion, and timestamps. The CLI reports how many exclusions the store contains. Use a fresh rebuild to re-read metadata for attempts that the store already committed.
 - An interrupted batch keeps its original time range and its previously committed runs. Repeat the command to resume. The collector skips attempts that are already committed and advances the incremental checkpoint only after the full range succeeds.
 - The client follows GitHub's pagination links and checks counts and keys before accepting a result list. It splits UTC time windows at the 1,000-run cap and reports an error if a one-second window still reaches it. Retries respect the server's rate-limit headers and stop after a bounded number of attempts. When a requested wait exceeds the retry budget, resume later.
-- Only completed runs are loaded. If retained GitHub metadata is incomplete, the batch reports the error and retains its checkpoint for retry.
+- The collector loads completed runs. If a listing fails or an attempt record cannot be loaded, the batch reports the error and retains its checkpoint for retry.
 
 The relevant GitHub API contracts are documented in [Workflow runs](https://docs.github.com/en/rest/actions/workflow-runs), [Workflow jobs](https://docs.github.com/en/rest/actions/workflow-jobs), and [REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
 
