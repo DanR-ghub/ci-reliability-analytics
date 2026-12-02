@@ -55,3 +55,5 @@ An initially failed run without a qualifying rerun remains in the initially fail
 ## Gate for expansion
 
 I validate the 28-day TypeScript cohort first. I reconcile Run IDs against the API, check all three rates and eligible job durations against independent SQL, and trace representative records back to the source. I include late reruns, incomplete histories, and carried-forward or skipped jobs in the validation cases. Once those checks pass, I use the same rules for all three workflows in the 56-day window and report their coverage and metrics separately.
+
+I recorded the [28-day TypeScript collection and reconciliation](typescript-cohort-28d.md) as the input for that validation.
