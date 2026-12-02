@@ -6,3 +6,4 @@ sources:
       - name: cohorts
       - name: runs
       - name: attempts
+      - name: jobs

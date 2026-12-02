@@ -27,7 +27,7 @@ def snapshot(workflow_id):
 
 
 def add_run(data, run_id, conclusions, *, starts=None, numbers=None, latest=None,
-            listed_conclusion=None, status="completed", created_at=START):
+            listed_conclusion=None, status="completed", created_at=START, job_listings=None):
     starts = [START] * len(conclusions) if starts is None else starts
     numbers = range(1, len(conclusions) + 1) if numbers is None else numbers
     run = {
@@ -39,21 +39,50 @@ def add_run(data, run_id, conclusions, *, starts=None, numbers=None, latest=None
     if conclusions:
         rows = [
             {"attempt": {"id": run_id, "run_attempt": number, "run_started_at": started_at,
-                         "status": "completed", "conclusion": conclusion}, "jobs": []}
+                         "status": "completed", "conclusion": conclusion},
+             "jobs": (job_listings or {}).get(number, [])}
             for number, started_at, conclusion in zip(numbers, starts, conclusions, strict=True)
         ]
         data["histories"].append({"run": run, "attempts": rows})
+
+
+def job(job_id, started_at, completed_at, *, run_id=2, status="completed", conclusion="success"):
+    return {"id": job_id, "run_id": run_id, "started_at": started_at, "completed_at": completed_at,
+            "status": status, "conclusion": conclusion}
 
 
 class RerunKpisTests(unittest.TestCase):
     def test_workflow_counts_rates_and_coverage_against_independent_sql(self):
         examples = snapshot(1)
         add_run(examples, 1, ["failure"])
-        add_run(examples, 2, ["failure", "failure", "success", "success"])
+        second = "2026-10-27T00:00:00Z"
+        ten_seconds = "2026-10-27T00:00:10Z"
+        third = "2026-11-29T23:59:55Z"
+        carried_end = "2026-10-26T00:00:30Z"
+        job_listings = {
+            1: [job(90, START, carried_end)],
+            2: [
+                job(201, second, ten_seconds),
+                job(202, second, "2026-10-27T00:00:20Z"),
+                job(203, START, carried_end),
+                job(204, None, ten_seconds),
+                job(205, second, None),
+                job(206, second, ten_seconds, conclusion="skipped"),
+                job(207, second, second),
+                job(208, second, START),
+                job(209, "2026-10-25T23:59:59Z", START),
+                job(210, second, ten_seconds, status="in_progress"),
+            ],
+            3: [job(211, third, "2026-11-30T00:00:10Z")],
+            4: None,
+        }
+        add_run(examples, 2, ["failure", "failure", "success", "success"],
+                starts=[START, second, third, "2026-11-29T23:59:56Z"], job_listings=job_listings)
         add_run(examples, 3, ["failure", "failure"])
         add_run(examples, 4, ["cancelled", "success"])
         add_run(examples, 5, ["failure", "cancelled"])
-        add_run(examples, 6, ["failure", "success"], starts=[START, CUTOFF])
+        add_run(examples, 6, ["failure", "success"], starts=[START, CUTOFF],
+                job_listings={2: [job(212, CUTOFF, "2026-11-30T00:00:10Z", run_id=6)]})
         add_run(examples, 7, ["failure"], starts=[CUTOFF])
         add_run(examples, 8, ["failure", "success"], numbers=[1, 3], latest=3)
         add_run(examples, 9, ["failure", "success"], starts=[START, None])
@@ -113,3 +142,43 @@ class RerunKpisTests(unittest.TestCase):
                     (1, True, False, False), (2, True, True, True), (3, True, True, False),
                     (4, False, False, False), (5, True, True, False), (6, True, False, False),
                 ])
+                self.assert_job_times(db)
+
+    def assert_job_times(self, db):
+        rows = db.execute("""
+            select job_id, start_attribution, duration_exclusion, job_execution_seconds
+            from analytics.rerun_job_outcomes where workflow_id = 1 order by job_id
+        """).fetchall()
+        self.assertEqual(rows, [
+            (201, "started_in_attempt", None, 10),
+            (202, "started_in_attempt", None, 20),
+            (203, "carried_forward", "carried_forward", None),
+            (204, "unknown", "unknown", None),
+            (205, "started_in_attempt", "missing_end", None),
+            (206, "started_in_attempt", "ineligible_conclusion", None),
+            (207, "started_in_attempt", "nonpositive_duration", None),
+            (208, "started_in_attempt", "nonpositive_duration", None),
+            (209, "unknown", "unknown", None),
+            (210, "started_in_attempt", "nonterminal_status", None),
+            (211, "started_in_attempt", None, 15),
+        ])
+        rows = db.execute("""
+            select workflow_id, qualifying_rerun_attempts, rerun_attempts_with_listing,
+                rerun_attempts_missing_listing, rerun_attempts_with_empty_listing, job_rows,
+                rows_with_both_timestamps, eligible_job_rows, excluded_job_rows, job_execution_seconds,
+                rerun_attempts_after_initial_failure, eligible_job_rows_after_initial_failure,
+                job_execution_seconds_after_initial_failure
+            from analytics.rerun_workflow_job_time where workflow_id in (1, 4, 73)
+            order by workflow_id
+        """).fetchall()
+        self.assertEqual(rows, [
+            (1, 6, 5, 1, 3, 11, 9, 3, 8, 45, 5, 3, 45),
+            (4, 0, 0, 0, 0, 0, 0, 0, 0, None, 0, 0, None),
+            (73, 123, 123, 0, 0, 3435, 3435, 3014, 421, 1843712, 10, 38, 20669),
+        ])
+        self.assertEqual(db.execute("""
+            select job_id, job_execution_seconds from analytics.rerun_job_outcomes
+            where workflow_id = 73 and run_id = 40925931093 and run_attempt = 3
+                and job_execution_seconds is not null
+            order by job_id
+        """).fetchall(), [(129418773769, 71), (129419489308, 4)])

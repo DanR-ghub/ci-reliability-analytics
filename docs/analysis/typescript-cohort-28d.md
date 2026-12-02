@@ -75,3 +75,24 @@ python scripts/run_rerun_kpis.py data/cohorts/typescript-ci-2026-10-26--2026-11-
 ```
 
 The command writes `data/local/rerun-kpis.duckdb`. Use `analytics.rerun_run_outcomes` to inspect individual runs and `analytics.rerun_workflow_kpis` for workflow totals, denominators, and rates. I checked the results against [independent SQL](../../dbt/tests/rerun_kpis_match_independent_sql.sql) and [fixture tests](../../tests/test_rerun_kpis.py).
+
+## Job execution time on reruns
+
+| Scope | Rerun attempts | Eligible job rows | Job execution seconds |
+| --- | ---: | ---: | ---: |
+| All qualifying reruns | 123 | 3,014 | 1,843,712 |
+| Reruns after an initial failure | 10 | 38 | 20,669 |
+
+All 123 attempt listings returned job rows. All 3,435 rows had both timestamps. The model attributed 3,015 starts to their listed attempts and classified 420 rows as carried forward. The duration sum excludes those 420 rows and one job with status `in_progress` and conclusion `success`. The table sums execution time across jobs, including jobs that ran in parallel.
+
+The model compares job and attempt start times even when a carried-forward row has a different Job ID. A missing start or one earlier than run creation leaves the attribution unknown. For jobs attributed to the attempt, durations require a completed status, a conclusion of `success`, `failure`, `cancelled`, or `timed_out`, and an end later than the start. A workflow with zero eligible job rows has a `NULL` duration total. The workflow summary tracks missing and empty listings separately.
+
+### Source example
+
+I compared all 24 job rows in attempt 3 of Run ID `40925931093` with the live API. The attempt started at `2026-11-09T20:29:07Z`. Of the 24 rows, 22 started earlier. Jobs `129418773769` and `129419489308` contributed 71 and 4 seconds, respectively. Independent SQL matched the job keys and the 75-second total. [TypeScript CI attempt 3](https://github.com/microsoft/TypeScript/actions/runs/40925931093/attempts/3)
+
+The build command above also produces `analytics.rerun_job_outcomes` and `analytics.rerun_workflow_job_time`. Query the first table with `run_id = 40925931093 and run_attempt = 3` to trace the example row by row. [Independent job-time SQL](../../dbt/tests/rerun_job_time_matches_independent_sql.sql)
+
+### Elapsed time to recovery
+
+I checked the attempt-detail endpoint for the first failure and first qualifying success in each of the 9 recovered runs. The API returned an attempt start and an `updated_at` value for all 18 attempts. It provided a verified attempt end for 0 of 18 attempts, leaving 0 of 9 pairs usable. The elapsed recovery metric is unavailable. Job completion and record update timestamps do not establish when the workflow attempt ended. [GitHub attempt endpoint](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run-attempt)
