@@ -28,6 +28,14 @@ table Calendar
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Day Label' =
+			VAR SpanDays = MAX('Calendar'[Date]) - MIN('Calendar'[Date])
+			RETURN FORMAT('Calendar'[Date], IF(SpanDays > 360, "d MMM yyyy", "d MMM"), "en-US")
+		dataType: string
+		lineageTag: d01cda85-9c75-4ba0-802c-7b34b0c4dbfc
+		summarizeBy: none
+		sortByColumn: Date
+
 	partition Calendar = m
 		mode: import
 		source =
