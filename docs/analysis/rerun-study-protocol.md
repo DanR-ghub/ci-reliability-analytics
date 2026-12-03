@@ -18,10 +18,10 @@ I looked at pull request runs from September 15–17, 2026 in 40 well-known repo
 | Go | `containerd/containerd` | `ci.yml` | 962330 | 11 |
 | Python | `apache/airflow` | `ci-amd.yml` | 160036866 | 17 |
 | Python | `python/cpython` | `build.yml` | 6676 | 11 |
-| TypeScript and JavaScript | `angular/angular-cli` | `pr.yml` | 98953002 | 9 |
+| TypeScript and JavaScript | `angular/angular` | `pr.yml` | 98951684 | 4 |
 | Python | `pytorch/pytorch` | `pull.yml` | 16521569 | 778 |
 
-I added the last two, Angular CLI from Google and PyTorch from Meta, after screening 36 repositories from those companies on the same days. I wanted the sample to include projects that many readers know. I added them before reading any rerun outcomes.
+I added the last two, Angular from Google and PyTorch from Meta, after screening 36 repositories from those companies on the same days. I wanted the sample to include projects that many readers know. My first Google choice, Angular CLI, had only 8 failed runs rerun in the whole window. I compared eight other Google workflows over the window and chose Angular, the best-known one with more than 40. Protocol Buffers had the most, with 55. I made these choices before reading any rerun outcomes.
 
 The VS Code count is a minimum, because GitHub returns at most 1,000 runs per search.
 
