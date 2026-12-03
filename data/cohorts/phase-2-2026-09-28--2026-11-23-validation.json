@@ -1,0 +1,379 @@
+{
+  "workflows": [
+    {
+      "capture_counts": {
+        "attempts": 3367,
+        "attempts_started_at_or_after_cutoff": 0,
+        "attempts_with_unknown_start": 0,
+        "empty_job_listings": 961,
+        "job_rows": 59648,
+        "missing_job_listings": 0
+      },
+      "capture_methods": {
+        "attempt_endpoint": 120,
+        "verified_overlap": 1574,
+        "verified_singleton_listing": 1433
+      },
+      "captured_histories": 3127,
+      "completed_index_reconciliation": null,
+      "first_conclusions": {
+        "action_required": 369,
+        "cancelled": 132,
+        "failure": 908,
+        "success": 1718
+      },
+      "job_time": {
+        "carried_forward_rows": 508,
+        "eligible_job_rows": 5734,
+        "eligible_job_rows_after_initial_failure": 46,
+        "excluded_job_rows": 509,
+        "ineligible_conclusion_rows": 0,
+        "job_execution_seconds": 3126334,
+        "job_execution_seconds_after_initial_failure": 23253,
+        "job_rows": 6243,
+        "missing_end_rows": 0,
+        "nonpositive_duration_rows": 0,
+        "nonterminal_status_rows": 1,
+        "qualifying_rerun_attempts": 240,
+        "rerun_attempts_after_initial_failure": 14,
+        "rerun_attempts_missing_listing": 0,
+        "rerun_attempts_with_empty_listing": 0,
+        "rerun_attempts_with_listing": 240,
+        "rows_with_both_timestamps": 6243,
+        "rows_with_end": 6243,
+        "rows_with_start": 6243,
+        "started_in_attempt_rows": 5735,
+        "unknown_start_rows": 0
+      },
+      "kpis": {
+        "eligible_runs": 3127,
+        "excluded_runs": 0,
+        "first_attempt_at_or_after_cutoff_runs": 0,
+        "incomplete_history_runs": 0,
+        "initially_failed_runs": 908,
+        "not_completed_runs": 0,
+        "observed_runs": 3127,
+        "recovered_runs": 13,
+        "recovery_rate_after_initial_failure": 0.014317180616740088,
+        "recovery_rate_among_rerun_initial_failures": 0.9285714285714286,
+        "rerun_initial_failures": 14,
+        "rerun_rate_after_initial_failure": 0.015418502202643172,
+        "unresolved_outcome_runs": 0,
+        "unresolved_runs": 0,
+        "unresolved_timing_runs": 0
+      },
+      "membership_changes": {
+        "added": [],
+        "changed": [
+          41548906292,
+          41548909430,
+          41555113575
+        ],
+        "removed": []
+      },
+      "overlap": {
+        "attempt_and_job_reads": {
+          "finished_at": "2026-12-02T20:49:43Z",
+          "started_at": "2026-12-02T20:35:35Z"
+        },
+        "run_count": 1574,
+        "window": {
+          "attempt_start_cutoff": "2026-11-30T00:00:00Z",
+          "end": "2026-11-23T00:00:00Z",
+          "start": "2026-10-26T00:00:00Z"
+        }
+      },
+      "repository": "microsoft/TypeScript",
+      "retrieval": {
+        "after": {
+          "finished_at": "2026-12-03T08:28:46Z",
+          "started_at": "2026-12-03T08:28:08Z"
+        },
+        "attempt_and_job_reads": {
+          "finished_at": "2026-12-03T08:28:08Z",
+          "started_at": "2026-12-02T23:14:33Z"
+        },
+        "before": {
+          "finished_at": "2026-12-02T23:11:51Z",
+          "started_at": "2026-12-02T23:11:08Z"
+        },
+        "completed": {
+          "finished_at": "2026-12-03T08:27:01Z",
+          "started_at": "2026-12-03T08:25:14Z"
+        }
+      },
+      "sha256": "7488b416f5caf8e47bd2cec8a3501a4c743ea59f409d2e93cfaa65d119d96081",
+      "singleton_probes": 100,
+      "snapshot": "typescript-ci-2026-09-28--2026-11-23.json.gz",
+      "trigger_events": {
+        "merge_group": 386,
+        "pull_request": 2396,
+        "push": 345
+      },
+      "weeks": [
+        455,
+        278,
+        559,
+        257,
+        336,
+        482,
+        365,
+        395
+      ],
+      "window": {
+        "attempt_start_cutoff": "2026-11-30T00:00:00Z",
+        "end": "2026-11-23T00:00:00Z",
+        "start": "2026-09-28T00:00:00Z"
+      },
+      "workflow": {
+        "id": 73,
+        "name": "CI",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      }
+    },
+    {
+      "capture_counts": {
+        "attempts": 472,
+        "attempts_started_at_or_after_cutoff": 0,
+        "attempts_with_unknown_start": 0,
+        "empty_job_listings": 75,
+        "job_rows": 4674,
+        "missing_job_listings": 0
+      },
+      "capture_methods": {
+        "attempt_endpoint": 14,
+        "verified_singleton_listing": 443
+      },
+      "captured_histories": 457,
+      "completed_index_reconciliation": {
+        "completed_index_batch_days": 7,
+        "completed_index_changed_ids": [
+          44602329601
+        ],
+        "direct_read_confirmed_unfiltered_ids": [
+          44602329601
+        ],
+        "previous_completed_count": 456,
+        "run_ids_verified_directly": [
+          44602329601
+        ],
+        "week_batched_completed_count": 456
+      },
+      "first_conclusions": {
+        "action_required": 22,
+        "cancelled": 8,
+        "failure": 70,
+        "success": 357
+      },
+      "job_time": {
+        "carried_forward_rows": 3,
+        "eligible_job_rows": 148,
+        "eligible_job_rows_after_initial_failure": 19,
+        "excluded_job_rows": 33,
+        "ineligible_conclusion_rows": 30,
+        "job_execution_seconds": 97098,
+        "job_execution_seconds_after_initial_failure": 14302,
+        "job_rows": 181,
+        "missing_end_rows": 0,
+        "nonpositive_duration_rows": 0,
+        "nonterminal_status_rows": 0,
+        "qualifying_rerun_attempts": 15,
+        "rerun_attempts_after_initial_failure": 2,
+        "rerun_attempts_missing_listing": 0,
+        "rerun_attempts_with_empty_listing": 0,
+        "rerun_attempts_with_listing": 15,
+        "rows_with_both_timestamps": 181,
+        "rows_with_end": 181,
+        "rows_with_start": 181,
+        "started_in_attempt_rows": 178,
+        "unknown_start_rows": 0
+      },
+      "kpis": {
+        "eligible_runs": 457,
+        "excluded_runs": 0,
+        "first_attempt_at_or_after_cutoff_runs": 0,
+        "incomplete_history_runs": 0,
+        "initially_failed_runs": 70,
+        "not_completed_runs": 0,
+        "observed_runs": 457,
+        "recovered_runs": 2,
+        "recovery_rate_after_initial_failure": 0.02857142857142857,
+        "recovery_rate_among_rerun_initial_failures": 1.0,
+        "rerun_initial_failures": 2,
+        "rerun_rate_after_initial_failure": 0.02857142857142857,
+        "unresolved_outcome_runs": 0,
+        "unresolved_runs": 0,
+        "unresolved_timing_runs": 0
+      },
+      "membership_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "overlap": null,
+      "repository": "google/guava",
+      "retrieval": {
+        "after": {
+          "finished_at": "2026-12-03T08:31:35Z",
+          "started_at": "2026-12-03T08:31:28Z"
+        },
+        "attempt_and_job_reads": {
+          "finished_at": "2026-12-03T08:31:28Z",
+          "started_at": "2026-12-03T08:25:37Z"
+        },
+        "before": {
+          "finished_at": "2026-12-03T08:24:49Z",
+          "started_at": "2026-12-03T08:24:40Z"
+        },
+        "completed": {
+          "finished_at": "2026-12-03T08:30:46Z",
+          "started_at": "2026-12-03T08:30:37Z"
+        }
+      },
+      "sha256": "fd8f78b550c3391471a005567eb1a6482b9fb3f693e3356ca83932daf21ef396",
+      "singleton_probes": 62,
+      "snapshot": "guava-ci-2026-09-28--2026-11-23.json.gz",
+      "trigger_events": {
+        "pull_request": 351,
+        "push": 106
+      },
+      "weeks": [
+        28,
+        61,
+        43,
+        60,
+        92,
+        58,
+        47,
+        68
+      ],
+      "window": {
+        "attempt_start_cutoff": "2026-11-30T00:00:00Z",
+        "end": "2026-11-23T00:00:00Z",
+        "start": "2026-09-28T00:00:00Z"
+      },
+      "workflow": {
+        "id": 6794244,
+        "name": "CI",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      }
+    },
+    {
+      "capture_counts": {
+        "attempts": 885,
+        "attempts_started_at_or_after_cutoff": 0,
+        "attempts_with_unknown_start": 0,
+        "empty_job_listings": 130,
+        "job_rows": 38402,
+        "missing_job_listings": 0
+      },
+      "capture_methods": {
+        "attempt_endpoint": 87,
+        "verified_singleton_listing": 704
+      },
+      "captured_histories": 791,
+      "completed_index_reconciliation": null,
+      "first_conclusions": {
+        "action_required": 71,
+        "cancelled": 79,
+        "failure": 165,
+        "success": 476
+      },
+      "job_time": {
+        "carried_forward_rows": 2630,
+        "eligible_job_rows": 2406,
+        "eligible_job_rows_after_initial_failure": 131,
+        "excluded_job_rows": 2759,
+        "ineligible_conclusion_rows": 117,
+        "job_execution_seconds": 322917,
+        "job_execution_seconds_after_initial_failure": 20144,
+        "job_rows": 5165,
+        "missing_end_rows": 0,
+        "nonpositive_duration_rows": 12,
+        "nonterminal_status_rows": 0,
+        "qualifying_rerun_attempts": 94,
+        "rerun_attempts_after_initial_failure": 48,
+        "rerun_attempts_missing_listing": 0,
+        "rerun_attempts_with_empty_listing": 0,
+        "rerun_attempts_with_listing": 94,
+        "rows_with_both_timestamps": 5165,
+        "rows_with_end": 5165,
+        "rows_with_start": 5165,
+        "started_in_attempt_rows": 2535,
+        "unknown_start_rows": 0
+      },
+      "kpis": {
+        "eligible_runs": 791,
+        "excluded_runs": 0,
+        "first_attempt_at_or_after_cutoff_runs": 0,
+        "incomplete_history_runs": 0,
+        "initially_failed_runs": 165,
+        "not_completed_runs": 0,
+        "observed_runs": 791,
+        "recovered_runs": 33,
+        "recovery_rate_after_initial_failure": 0.2,
+        "recovery_rate_among_rerun_initial_failures": 0.8048780487804879,
+        "rerun_initial_failures": 41,
+        "rerun_rate_after_initial_failure": 0.24848484848484848,
+        "unresolved_outcome_runs": 0,
+        "unresolved_runs": 0,
+        "unresolved_timing_runs": 0
+      },
+      "membership_changes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "overlap": null,
+      "repository": "docker/compose",
+      "retrieval": {
+        "after": {
+          "finished_at": "2026-12-03T08:38:55Z",
+          "started_at": "2026-12-03T08:38:46Z"
+        },
+        "attempt_and_job_reads": {
+          "finished_at": "2026-12-03T08:38:46Z",
+          "started_at": "2026-12-03T08:29:51Z"
+        },
+        "before": {
+          "finished_at": "2026-12-03T08:28:33Z",
+          "started_at": "2026-12-03T08:28:20Z"
+        },
+        "completed": {
+          "finished_at": "2026-12-03T08:28:58Z",
+          "started_at": "2026-12-03T08:28:33Z"
+        }
+      },
+      "sha256": "13abc070b9f42d751290dfbe24bb0e8aa5435303cdbce1cf381c985139dce205",
+      "singleton_probes": 96,
+      "snapshot": "docker-compose-ci-2026-09-28--2026-11-23.json.gz",
+      "trigger_events": {
+        "pull_request": 626,
+        "push": 165
+      },
+      "weeks": [
+        58,
+        131,
+        120,
+        55,
+        119,
+        119,
+        92,
+        97
+      ],
+      "window": {
+        "attempt_start_cutoff": "2026-11-30T00:00:00Z",
+        "end": "2026-11-23T00:00:00Z",
+        "start": "2026-09-28T00:00:00Z"
+      },
+      "workflow": {
+        "id": 12764968,
+        "name": "ci",
+        "path": ".github/workflows/ci.yml",
+        "state": "active"
+      }
+    }
+  ]
+}
