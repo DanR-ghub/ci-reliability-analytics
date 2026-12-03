@@ -46,3 +46,17 @@ Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns st
 A failed run is one whose first attempt concluded with `failure`. Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
 
 I also sum the execution time of jobs that started in rerun attempts of failed runs. I collect job listings for those attempts only. The duration rules follow the [cohort protocol](rerun-cohort-v0.2.md#job-time-and-elapsed-recovery).
+
+## Cost, repeated jobs, and second reruns
+
+I added these measures on December 3, 2026, while the job data was still being collected and before I calculated any recovery rates.
+
+| Question | What I calculate |
+| --- | --- |
+| What do reruns cost? | Minutes of each job in the sum above, rounded up per job, times the GitHub list price for its machine |
+| Which jobs are rerun most often? | Share of partial reruns in which each job started again |
+| Does a second rerun help? | Failed runs whose second rerun succeeded, divided by failed runs whose first rerun also failed and that were rerun again |
+
+- **Cost** is an estimate from the [GitHub price list](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 3, 2026. It is not what the projects paid, because GitHub provides standard machines to public repositories for free. I match each job to a price by the operating system, processor type, and core count in its machine label. Jobs on other machines, including a project's own, are reported in hours only.
+- **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
+- **Second reruns** are compared with first reruns using 95% Wilson intervals. Only VS Code and Next.js have many of them, so the other workflows will have wide intervals.
