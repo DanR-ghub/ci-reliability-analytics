@@ -21,9 +21,6 @@ table 'Pilot Runs'
 		formatString: MMM d, yyyy
 		lineageTag: ca6a25af-67ee-4db0-a7b7-95896fbf1819
 
-	measure 'Snapshot Metadata' = "GitHub Actions · Data through " & FORMAT([Latest Snapshot UTC], "MMM d, yyyy", "en-US") & " UTC · Last refresh: unavailable"
-		lineageTag: 768ac497-400c-488f-9096-20c2ca199f68
-
 	measure 'Active Window' = FORMAT([Window Start UTC], "MMM d", "en-US") & " – " & FORMAT([Window End UTC], "MMM d, yyyy", "en-US") & " UTC"
 		lineageTag: 636fe049-96b4-4738-9803-b1549bc834f5
 
@@ -53,10 +50,6 @@ table 'Pilot Runs'
 	measure 'Fixture Display Label' = FORMAT([Fixture Runs in Window], "0", "en-US") & IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures", " fixture runs shown", " fixture runs hidden")
 		lineageTag: af6d3c3a-9925-456e-adda-b05122289872
 
-	measure 'Show Fixture Row' = IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures" && [Fixture Runs in Window] > 0, 1, BLANK())
-		formatString: 0
-		lineageTag: d3623950-24ec-40a8-8d15-0a792a729415
-
 	measure 'Wilson Low' =
 			VAR FailedCount = [Observed Failed]
 			VAR RateValue = [Observed Rate]
@@ -83,9 +76,6 @@ table 'Pilot Runs'
 			RETURN IF(FailedCount = 0, IF([Observed Runs] = 0, "No observed runs", "No initially failed runs"), FORMAT([Observed Recovered], "0", "en-US") & " of " & FORMAT(FailedCount, "0", "en-US") & IF(FailedCount = 1, " failed run recovered", " failed runs recovered"))
 		lineageTag: 6de6260c-e127-4267-9c28-be5019606ed5
 
-	measure 'Recovery Interval Evidence' = IF([Observed Failed] > 0, "95% CI " & [Wilson Text] & IF([Observed Failed] < 5, " · Low n (<5)", ""), "Low n (<5)")
-		lineageTag: 9c6a6ef6-c92f-4448-a940-58af810ab280
-
 	measure 'Portfolio Rate' = CALCULATE([Observed Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
 		formatString: 0.0%
 		lineageTag: cacbb0a4-8853-42e4-984b-2ea140e171e8
@@ -107,9 +97,6 @@ table 'Pilot Runs'
 
 	measure 'Portfolio Evidence' = CALCULATE([Recovery Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
 		lineageTag: 2c5648be-f11a-4e9b-baf0-f7f36545aa31
-
-	measure 'Portfolio Interval Evidence' = CALCULATE([Recovery Interval Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
-		lineageTag: 34f83fa4-e230-4ce1-b247-281b464a31c1
 
 	measure 'Control Rate' = CALCULATE([Observed Rate], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
 		formatString: 0.0%
@@ -133,9 +120,6 @@ table 'Pilot Runs'
 	measure 'Control Evidence' = CALCULATE([Recovery Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
 		lineageTag: 23a03c0a-c1a8-43c8-9b49-1a742d1df792
 
-	measure 'Control Interval Evidence' = CALCULATE([Recovery Interval Evidence], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
-		lineageTag: bc926d0b-dfe2-41e8-82d0-f16628dad923
-
 	measure 'Recovery Difference' = IF([Portfolio Failed] > 0 && [Control Failed] > 0, [Portfolio Rate] - [Control Rate])
 		formatString: 0.0%
 		lineageTag: bd3176a2-5840-4fdd-b0ea-277f0ca5b24d
@@ -150,12 +134,6 @@ table 'Pilot Runs'
 
 	measure 'Difference Verdict' = SWITCH(TRUE(), ISBLANK([Recovery Difference]), "—", [Newcombe Low] <= 0 && [Newcombe High] >= 0, "Inconclusive", [Recovery Difference] > 0, "Portfolio higher", "Control higher")
 		lineageTag: 8558935e-35c5-4981-be14-479257d9c0ba
-
-	measure 'Difference Evidence' = IF(ISBLANK([Recovery Difference]), "Both groups need initial failures", FORMAT([Recovery Difference] * 100, "+0.0;-0.0;0.0", "en-US") & " pp · 95% CI " & FORMAT([Newcombe Low] * 100, "+0.0;-0.0;0.0", "en-US") & " to " & FORMAT([Newcombe High] * 100, "+0.0;-0.0;0.0", "en-US") & " pp")
-		lineageTag: 3e1bbd64-cc0c-49ab-b5a6-675a500f5a83
-
-	measure 'Difference Sample Flag' = IF(MIN([Portfolio Failed], [Control Failed]) < 5, "Low n (<5)", "")
-		lineageTag: 9ab214bb-ebcd-4527-a4ea-de5a38f17090
 
 	measure 'Trend Rate' =
 			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
@@ -233,23 +211,6 @@ table 'Pilot Runs'
 		formatString: 0.0%
 		lineageTag: 461c03c5-e0ed-47e8-8514-95e50c2321d4
 
-	measure 'No Observation Dates' =
-			VAR __StartDate = [Window Start UTC]
-			VAR __EndDate = [Window End UTC]
-			VAR InWindow = FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= __StartDate && 'Calendar'[Date] <= __EndDate)
-			VAR Missing = FILTER(InWindow, CALCULATE([Observed Runs]) = 0)
-			VAR ShortList = TOPN(7, Missing, 'Calendar'[Date], ASC)
-			RETURN IF(COUNTROWS(Missing) = 0, "No observed runs in snapshot · none in this window", "No observed runs in snapshot · " & CONCATENATEX(ShortList, "○ " & FORMAT('Calendar'[Date], "MMM d", "en-US"), "  ", 'Calendar'[Date], ASC) & IF(COUNTROWS(Missing) > 7, "  · +" & (COUNTROWS(Missing) - 7) & " dates", ""))
-		lineageTag: deb5ba04-173b-452b-9f41-86ec25b33103
-
-	measure 'No Failure Dates' =
-			VAR __StartDate = [Window Start UTC]
-			VAR __EndDate = [Window End UTC]
-			VAR InWindow = FILTER(ALL('Calendar'[Date]), 'Calendar'[Date] >= __StartDate && 'Calendar'[Date] <= __EndDate)
-			VAR NoFailures = FILTER(InWindow, CALCULATE([Observed Runs]) > 0 && CALCULATE([Observed Failed]) = 0)
-			RETURN IF(COUNTROWS(NoFailures) > 0, "No initially failed runs · — · " & CONCATENATEX(TOPN(7, NoFailures, 'Calendar'[Date], ASC), FORMAT('Calendar'[Date], "MMM d", "en-US"), " · ", 'Calendar'[Date], ASC), "No initially failed runs · no dates in this window")
-		lineageTag: 6dcf5af9-ad43-4947-89b2-37a04488bc50
-
 	measure 'Observed Workflows' = IF([Observed Runs] > 0, CALCULATE(COUNTROWS(SUMMARIZE('Pilot Runs', 'Pilot Runs'[Repository], 'Pilot Runs'[Workflow ID])), KEEPFILTERS('Pilot Runs'[Fixture] <> "synthetic.json"), KEEPFILTERS(DATESBETWEEN('Calendar'[Date], [Window Start UTC], [Window End UTC]))))
 		formatString: 0
 		lineageTag: cc638893-bf29-4297-b684-524186993e12
@@ -271,18 +232,11 @@ table 'Pilot Runs'
 		formatString: 0
 		lineageTag: 09f40b49-d16e-46bb-a0c9-3057dc699dc1
 
-	measure 'Repository Recovery' = IF([Observed Runs] > 0, [Observed Rate])
-		formatString: 0.0%
-		lineageTag: 52690d7c-fd07-4307-9e37-2f503385242b
-
 	measure 'Repository Group' = IF(ISINSCOPE('Pilot Runs'[Repository]) && [Observed Runs] > 0, SELECTEDVALUE('Pilot Runs'[Sample]))
 		lineageTag: 7e60c22f-8b7d-4c8c-93a5-549704880c05
 
 	measure 'Repository Rate Label' = IF([Observed Runs] > 0, [Observed Rate Text])
 		lineageTag: 574333fb-487f-4e48-8711-1cd131b9132a
-
-	measure 'Repository Low n' = IF([Observed Runs] > 0 && [Observed Failed] < 5, "Low n")
-		lineageTag: ed57c495-0daa-429c-a417-66a28f13990a
 
 	measure 'Recovery Group Color' = SWITCH([Repository Group], "Portfolio", "#00665B", "Control", "#5947AE", "#596579")
 		lineageTag: 6f803afb-4365-4373-8b28-ddcaf7bc4030
@@ -290,9 +244,6 @@ table 'Pilot Runs'
 	measure 'Show Run Detail' = IF([Observed Runs] > 0, 1)
 		formatString: 0
 		lineageTag: feb7682c-606a-4d8b-bf5a-f4c48298cd34
-
-	measure 'Fixture Outcome' = IF([Show Fixture Row] = 1, SELECTEDVALUE('Pilot Runs'[Outcome]))
-		lineageTag: f8b34df0-90a8-4104-82db-53740828cf6a
 
 	measure 'Run Detail Outcome' = IF([Show Run Detail] = 1, SELECTEDVALUE('Pilot Runs'[Outcome]))
 		lineageTag: 7733ef4e-2883-41bb-987e-b93f01dc5c42
@@ -302,9 +253,6 @@ table 'Pilot Runs'
 
 	measure 'Control Point Tooltip' = VAR FailedCount = [Control Trend Failed] RETURN IF(FailedCount > 0, "Control · " & FORMAT([Control Trend Rate], "0.0%", "en-US") & " · n=" & FORMAT(FailedCount, "0", "en-US") & " · 95% CI " & CALCULATE(FORMAT([Trend Wilson Low], "0.0%", "en-US") & "–" & FORMAT([Trend Wilson High], "0.0%", "en-US"), KEEPFILTERS('Pilot Runs'[Sample] = "Control")))
 		lineageTag: d8b8bc25-1362-47ff-bd65-60556ae87388
-
-	measure 'Repository Recovery Indicator' = IF(NOT ISBLANK([Repository Recovery]), REPT(UNICHAR(9473), ROUND([Repository Recovery] * 16, 0)))
-		lineageTag: 6a3428b5-b8b5-40c8-8534-07cd69791ea2
 
 	measure 'Selected Run URL' = SELECTEDVALUE('Pilot Runs'[Run URL])
 		lineageTag: dcba3cf3-3b71-478a-a697-bd4b9663997f
@@ -317,14 +265,119 @@ table 'Pilot Runs'
 		formatString: MMM d, yyyy
 		lineageTag: 59852b90-5992-4928-8f71-86d7ea7bf1ed
 
-	measure 'Window Anchor Note' = IF(NOT ISFILTERED('Calendar'[Range Date]), "Ends at latest data date (UTC)")
-		lineageTag: 28da11cf-b132-4252-9cad-799e2c72d89b
-
 	measure 'Trend Axis In Window' =
 			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
 			RETURN IF(NOT ISBLANK(AxisDate) && AxisDate >= [Window Start UTC] && AxisDate <= [Window End UTC], 1)
 		formatString: 0
 		lineageTag: addbd4ff-68a8-4f5b-9a69-5ffdad9240e7
+
+	measure 'Pilot Plot Missing Bucket' =
+			VAR AxisDate = SELECTEDVALUE('Calendar'[Date])
+			VAR StartDate = [Window Start UTC]
+			VAR EndDate = [Window End UTC]
+			VAR IsWeekly = SELECTEDVALUE('Trend Settings'[Grain], "Daily") = "Weekly"
+			VAR WeekStart = SELECTEDVALUE('Calendar'[Week Start])
+			VAR WeekEnd = MIN(EndDate, WeekStart + 6)
+			VAR Observations =
+			    IF(IsWeekly,
+			        CALCULATE([Observed Runs], FILTER(ALL('Calendar'[Date]),
+			            'Calendar'[Date] >= MAX(StartDate, WeekStart) && 'Calendar'[Date] <= WeekEnd)),
+			        [Observed Runs])
+			RETURN IF([Trend Axis In Window] = 1 && (NOT IsWeekly || AxisDate = WeekEnd) && Observations = 0, -0.11)
+		lineageTag: 45a59029-2111-5dc4-97f1-e3a41791c77d
+
+	measure 'Pilot Gap Point Tooltip' = IF(NOT ISBLANK([Pilot Plot Missing Bucket]), "No runs observed in this snapshot bucket")
+		lineageTag: 6c377787-3a5b-55fe-8744-7f1ce103dabb
+
+	measure 'Pilot Comparison Delta' =
+			IF(ISBLANK([Recovery Difference]), "Both groups need initial failures",
+			    FORMAT([Recovery Difference] * 100, "+0.0;-0.0;0.0", "en-US") & " pp difference")
+		lineageTag: 19cff99a-574f-5b5d-966a-94dda0be8e1d
+
+	measure 'Pilot Comparison Interval' =
+			IF(NOT ISBLANK([Recovery Difference]),
+			    "95% CI " & FORMAT([Newcombe Low] * 100, "+0.0;-0.0;0.0", "en-US") & " to " &
+			    FORMAT([Newcombe High] * 100, "+0.0;-0.0;0.0", "en-US") & " pp")
+		lineageTag: b98f3615-c2db-535e-87f4-62fb066d8802
+
+	measure 'Pilot Snapshot Through' = "GitHub Actions  ·  Snapshot through " & FORMAT([Latest Snapshot UTC], "d MMM yyyy", "en-US") & " UTC"
+		lineageTag: 6658c604-87f4-57ab-b8e8-f95e814e64d5
+
+	measure 'Pilot Availability Footer' =
+			IF(SELECTEDVALUE('Fixture Display'[Validation]) = "Show validation fixtures",
+			    VAR FixtureRows = CALCULATETABLE('Pilot Runs', KEEPFILTERS('Pilot Runs'[Fixture] = "synthetic.json"),
+			        KEEPFILTERS(DATESBETWEEN(Calendar[Date], [Window Start UTC], [Window End UTC])))
+			    RETURN IF(ISEMPTY(FixtureRows), "No validation fixtures in this selection",
+			        CONCATENATEX(FixtureRows, 'Pilot Runs'[Run ID] & " · " & 'Pilot Runs'[Outcome], " | ", 'Pilot Runs'[Run ID], ASC)),
+			    "Refresh time and excluded-status counts unavailable.")
+		lineageTag: 5743a27f-d16b-5189-85bb-aa8cc718bd11
+
+	measure 'KPI Interval Text' = IF([Observed Failed] > 0, "95% CI " & [Wilson Text], "95% CI unavailable")
+		lineageTag: ce803ebc-0ffe-5b08-8f1d-aadf83fcae1e
+
+	measure 'Portfolio KPI Interval' = CALCULATE([KPI Interval Text], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		lineageTag: e99cb6dc-28c3-55a0-af20-324540b7ebb5
+
+	measure 'Control KPI Interval' = CALCULATE([KPI Interval Text], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		lineageTag: 8e424e49-1618-5327-86d2-3d5ec52b2826
+
+	measure 'Pilot Sample Note' =
+			VAR SmallestGroup = MIN(COALESCE([Portfolio Failed], 0), COALESCE([Control Failed], 0))
+			RETURN IF(SmallestGroup < 5, "Small sample (n < 5)  ·  ") & "Non-random selection  ·  No fixed sampling window"
+		lineageTag: 2d2380ea-23d7-5db7-b4ad-2ff4cdc543dd
+
+	measure 'Portfolio Point Label' =
+			VAR PF = [Portfolio Trend Failed]
+			VAR CF = [Control Trend Failed]
+			VAR P = IF(PF > 0 && NOT ISBLANK([Portfolio Trend Rate]), FORMAT(ROUND([Portfolio Trend Rate] * PF, 0), "0", "en-US") & "/" & FORMAT(PF, "0", "en-US"))
+			VAR C = IF(CF > 0 && NOT ISBLANK([Control Trend Rate]), FORMAT(ROUND([Control Trend Rate] * CF, 0), "0", "en-US") & "/" & FORMAT(CF, "0", "en-US"))
+			RETURN IF(NOT ISBLANK(P), IF(ISBLANK(C), P, IF(P = C, P & " each", "P " & P & "  ·  C " & C)))
+		lineageTag: 3d38d8c6-e58a-48de-b976-5879b5cc7419
+
+	measure 'Control Point Label' =
+			VAR CF = [Control Trend Failed]
+			VAR C = IF(CF > 0 && NOT ISBLANK([Control Trend Rate]), FORMAT(ROUND([Control Trend Rate] * CF, 0), "0", "en-US") & "/" & FORMAT(CF, "0", "en-US"))
+			RETURN IF(ISBLANK([Portfolio Trend Rate]), C, "")
+		lineageTag: f24dcd59-347b-4890-b666-3ca34b2f9792
+
+	measure 'Pilot Run Link' = IF([Show Run Detail] = 1 && NOT ISBLANK([Selected Run URL]), "Open ↗")
+		lineageTag: 3eee3453-be51-4c54-a541-919481b0403b
+
+	measure 'CI Strip Lead' = IF([Observed Failed] > 0, [Wilson Low])
+		lineageTag: 0e3ca06f-8e47-5d0d-b10f-0ef028401449
+
+	measure 'CI Strip Band' = IF([Observed Failed] > 0, [Wilson High] - [Wilson Low])
+		lineageTag: c8abad2e-04a5-5690-b2e8-cae629d6ccb2
+
+	measure 'CI Strip Tail' = IF([Observed Failed] > 0, 1 - [Wilson High])
+		lineageTag: c7146630-230e-518c-ad93-ad57ad8fec2c
+
+	measure 'Portfolio CI Strip Lead' = CALCULATE([CI Strip Lead], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		lineageTag: f2b3afa7-f765-569f-84f2-c678b2d2d022
+
+	measure 'Portfolio CI Strip Band' = CALCULATE([CI Strip Band], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		lineageTag: c69bcdf4-3309-5e2b-8895-c48b70714b59
+
+	measure 'Portfolio CI Strip Tail' = CALCULATE([CI Strip Tail], KEEPFILTERS('Pilot Runs'[Sample] = "Portfolio"))
+		lineageTag: a26b558a-4d8f-5c00-a4a9-4b422e966e60
+
+	measure 'Control CI Strip Lead' = CALCULATE([CI Strip Lead], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		lineageTag: c910080c-cb1d-5fba-ba08-2d106da1dca6
+
+	measure 'Control CI Strip Band' = CALCULATE([CI Strip Band], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		lineageTag: f74ecc46-9233-58be-8efd-165329d90b92
+
+	measure 'Control CI Strip Tail' = CALCULATE([CI Strip Tail], KEEPFILTERS('Pilot Runs'[Sample] = "Control"))
+		lineageTag: 40de6980-0acd-5958-b936-7fd12d7bb849
+
+	measure 'Difference CI Strip Lead' = IF(NOT ISBLANK([Recovery Difference]), [Newcombe Low] + 1)
+		lineageTag: 94de8ad7-403d-5a1e-8bf6-e7f39cb18db2
+
+	measure 'Difference CI Strip Band' = IF(NOT ISBLANK([Recovery Difference]), [Newcombe High] - [Newcombe Low])
+		lineageTag: c42518cf-90e0-59a5-879e-8b3126f6515c
+
+	measure 'Difference CI Strip Tail' = IF(NOT ISBLANK([Recovery Difference]), 1 - [Newcombe High])
+		lineageTag: be7bf0a9-aba0-5100-a394-60576c1a79c7
 
 	column Sample
 		dataType: string

@@ -1,0 +1,207 @@
+table Runs
+	lineageTag: eac54034-8b51-5dbf-98da-ee6834f799d9
+
+	/// All Run IDs in the selected workflow and filters.
+	measure 'Listed Runs' = COALESCE(COUNTROWS(Runs), 0)
+		formatString: #,0
+		lineageTag: 1c9fc070-7275-53ab-a76b-4ba528410bc9
+
+	/// Runs with a resolved outcome and attempt history under the cohort cutoff.
+	measure 'Eligible Runs' = COALESCE(CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Eligibility] = "eligible")), 0)
+		formatString: #,0
+		lineageTag: eb3ec075-5abd-5946-80dd-1e378558dd09
+
+	/// Eligible runs whose first attempt concluded with failure.
+	measure 'Initial Failures' = COALESCE(CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Initially Failed] = TRUE())), 0)
+		formatString: #,0
+		lineageTag: 066bac80-6336-50d1-8483-ecaebd6f1b10
+
+	/// Initially failed runs with a qualifying later attempt.
+	measure 'Rerun Initial Failures' = COALESCE(CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Rerun Initial Failure] = TRUE())), 0)
+		formatString: #,0
+		lineageTag: b4587e72-4427-51a1-87bc-bad4280dfdd4
+
+	/// Initially failed runs with a qualifying attempt that concluded with success.
+	measure 'Rerun Cohort Recovered Runs' = COALESCE(CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Recovered] = TRUE())), 0)
+		formatString: #,0
+		lineageTag: bd2be7a1-9816-5998-b61c-3a486b8915f5
+
+	/// The fraction of initially failed runs with a qualifying rerun.
+	measure 'Rerun Rate' = DIVIDE([Rerun Initial Failures], [Initial Failures])
+		formatString: 0.00%
+		lineageTag: 49a9b768-b8c1-53a8-9a16-7d4d5c146866
+
+	/// The fraction of initially failed runs that recovered.
+	measure 'Recovery After Initial Failure' = DIVIDE([Rerun Cohort Recovered Runs], [Initial Failures])
+		formatString: 0.00%
+		lineageTag: 8b84c919-367c-524c-bd7e-c87e0d4e52e3
+
+	/// The fraction of rerun initial failures that recovered.
+	measure 'Recovery Among Reruns' = DIVIDE([Rerun Cohort Recovered Runs], [Rerun Initial Failures])
+		formatString: 0.00%
+		lineageTag: 573c62d6-5215-558e-bd6c-07d0627c28f7
+
+	measure 'Rerun Denominator Tooltip' = FORMAT([Rerun Initial Failures], "#,0", "en-US") & " of " & FORMAT([Initial Failures], "#,0", "en-US") & " initial failures rerun"
+		lineageTag: 3738ebc2-f7e4-5956-8a97-63425d6c5034
+
+	measure 'Evidence Example On' =
+			SELECTEDVALUE('Evidence View'[View], "Worked example") = "Worked example" &&
+			    CONTAINS(VALUES(Workflows[Workflow]), Workflows[Workflow], "Docker Compose")
+		lineageTag: bb3747d9-39e9-56cf-913a-f5b0fdde30d9
+
+	measure 'Evidence Run Focus' =
+			COALESCE(SELECTEDVALUE(Runs[Run ID]),
+			    IF(NOT ISFILTERED(Runs[Run ID]) && [Evidence Example On], "44259722144"))
+		lineageTag: 5743875e-1d2d-523a-8d68-c7beaefd46df
+
+	measure 'Evidence Run Visible' =
+			VAR __RunId = SELECTEDVALUE(Runs[Run ID])
+			VAR ExplicitRun = COUNTROWS(ALLSELECTED(Runs)) = 1
+			RETURN IF(NOT [Evidence Example On] || ExplicitRun || __RunId IN { "44259984904", "44259722144", "44258476212", "44258023398" }, 1)
+		lineageTag: b15a961c-118f-5efe-9cd9-1b59edfbf2ff
+
+	measure 'Evidence Run Fill' = IF([Evidence Example On] && SELECTEDVALUE(Runs[Run ID]) = "44259722144", "#E6F5F0", "#FFFFFF")
+		lineageTag: 676f2fe3-252c-5e53-a592-1321c1f2f298
+
+	measure 'Evidence First Conclusion Ink' = SWITCH(SELECTEDVALUE(Runs[First Conclusion]), "failure", "#A7353E", "success", "#006B62", "#425C77")
+		lineageTag: 278b5e2f-5642-5a99-830e-b496d13b2c46
+
+	measure 'Evidence Recovery Ink' = IF(SELECTEDVALUE(Runs[Recovered]), "#006B62", "#50657D")
+		lineageTag: d81ad7a6-8149-5518-836b-5cd6fd34d70f
+
+	measure 'Evidence Run URL' = SELECTEDVALUE(Runs[Run URL])
+		lineageTag: 762bf5ab-9af4-55bb-a944-9c7592668f41
+
+	measure 'Evidence Run Link' = IF(NOT ISBLANK([Evidence Run URL]), "Open run ↗")
+		lineageTag: 56b303c2-d395-5745-b4be-42afa3182936
+
+	measure 'Evidence Workflow Scope' =
+			VAR __WorkflowName = SELECTEDVALUE(Workflows[Workflow])
+			VAR __Shown = IF([Evidence Example On] && NOT ISFILTERED(Runs[Run ID]),
+			    COUNTROWS(FILTER(VALUES(Runs[Run ID]), Runs[Run ID] IN { "44259984904", "44259722144", "44258476212", "44258023398" })))
+			RETURN IF(NOT ISBLANK(__Shown), FORMAT(__Shown, "0", "en-US") & " shown  ·  ") &
+			    FORMAT([Eligible Runs], "#,0", "en-US") & " eligible runs" & IF(NOT ISBLANK(__WorkflowName), " in " & __WorkflowName)
+		lineageTag: 367e9c55-fd46-511f-b285-a91002373606
+
+	measure 'Evidence Run Subtitle' =
+			VAR __RunId = [Evidence Run Focus]
+			VAR Started = CALCULATE(MIN(Runs[Created UTC]), KEEPFILTERS(Runs[Run ID] = __RunId))
+			RETURN IF(NOT ISBLANK(__RunId), "Run " & __RunId & IF(NOT ISBLANK(Started), "  ·  " & FORMAT(Started, "d MMM yyyy", "en-US") & " UTC"), "Select a run above")
+		lineageTag: 02c4a444-3b96-57a8-b6e1-b1ffad4d7b06
+
+	measure 'Recovery After Failure CI' =
+			VAR k = [Rerun Cohort Recovered Runs]
+			VAR n = [Initial Failures]
+			RETURN IF(n > 0,
+			    VAR z = 1.959963984540054
+			    VAR p = k / n
+			    VAR centre = (p + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)
+			    VAR half = z * SQRT(MAX(0, p * (1 - p)) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
+			    RETURN FORMAT(MAX(0, centre - half) * 100, "0.0", "en-US") & "–" & FORMAT(MIN(1, centre + half) * 100, "0.0", "en-US") & "%")
+		lineageTag: 5b54cf60-13e3-5bcf-b369-74b4decc30a5
+
+	measure 'Recovery Among Reruns CI' =
+			VAR k = [Rerun Cohort Recovered Runs]
+			VAR n = [Rerun Initial Failures]
+			RETURN IF(n > 0,
+			    VAR z = 1.959963984540054
+			    VAR p = k / n
+			    VAR centre = (p + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)
+			    VAR half = z * SQRT(MAX(0, p * (1 - p)) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
+			    RETURN FORMAT(MAX(0, centre - half) * 100, "0.0", "en-US") & "–" & FORMAT(MIN(1, centre + half) * 100, "0.0", "en-US") & "%")
+		lineageTag: e80011f8-0bdb-5019-b259-1d31324afa0b
+
+	column 'Workflow Key'
+		dataType: string
+		isHidden
+		lineageTag: 9cefa3a0-551c-5dc6-b725-52d35e21d6c6
+		summarizeBy: none
+		sourceColumn: Workflow Key
+
+	column 'Run Key'
+		dataType: string
+		isHidden
+		lineageTag: 3107c6a9-945f-5b97-a27a-c8f665f07aad
+		summarizeBy: none
+		sourceColumn: Run Key
+
+	column 'Run ID'
+		dataType: string
+		lineageTag: 4890dfae-59ab-5ea5-a560-2f6fae8c0039
+		summarizeBy: none
+		sourceColumn: Run ID
+
+	column 'Created UTC'
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 07c345ee-45e8-5d5f-9ac1-06dbb8a375ef
+		summarizeBy: none
+		sourceColumn: Created UTC
+
+	column Trigger
+		dataType: string
+		lineageTag: cf7e6e69-bf13-5a76-b9c9-d0d0aa0c1bb5
+		summarizeBy: none
+		sourceColumn: Trigger
+
+	column 'First Conclusion'
+		dataType: string
+		lineageTag: f4c310d1-5b8e-59ea-9cf2-a71d428f4086
+		summarizeBy: none
+		sourceColumn: First Conclusion
+
+	column Eligibility
+		dataType: string
+		lineageTag: 7f43d95c-6717-50b3-8dfc-f9f049661c19
+		summarizeBy: none
+		sourceColumn: Eligibility
+
+	column 'Initially Failed'
+		dataType: boolean
+		isHidden
+		lineageTag: 3aefa118-5a84-5386-b72e-3f1bd98cade1
+		summarizeBy: none
+		sourceColumn: Initially Failed
+
+	column 'Rerun Initial Failure'
+		dataType: boolean
+		isHidden
+		lineageTag: 7bdcd751-7dff-519b-b1e6-9ba53244cb7f
+		summarizeBy: none
+		sourceColumn: Rerun Initial Failure
+
+	column Recovered
+		dataType: boolean
+		lineageTag: c1cd2724-9bd7-510d-8aab-7c4e5888e235
+		summarizeBy: none
+		sourceColumn: Recovered
+
+	column 'Observed Attempts'
+		dataType: int64
+		lineageTag: d0bb11a9-26cb-5a52-a14f-53a17b0878c3
+		summarizeBy: none
+		sourceColumn: Observed Attempts
+
+	column 'Run URL'
+		dataType: string
+		lineageTag: 9dc2d469-284a-571b-b1fc-c62ca82c90cd
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Run URL
+
+	column 'Evidence First Conclusion' =
+			VAR __RunConclusion = Runs[First Conclusion]
+			RETURN IF(NOT ISBLANK(__RunConclusion), UPPER(LEFT(__RunConclusion, 1)) & SUBSTITUTE(MID(__RunConclusion, 2, 100), "_", " "))
+		dataType: string
+		lineageTag: 5d6855ba-fdad-5f2b-bf7e-4b073eea214d
+		summarizeBy: none
+
+	column 'Evidence Recovery' = IF(Runs[Recovered], "Yes", "—")
+		dataType: string
+		lineageTag: 12f8d950-c2b9-531f-b1ad-681e7bb06f07
+		summarizeBy: none
+
+	partition Runs = m
+		mode: import
+		source = RerunRuns
+

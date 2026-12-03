@@ -14,6 +14,7 @@ on:
       - 'powerbi/validation/**'
       - 'requirements.txt'
       - 'scripts/export_powerbi_pilot.py'
+      - 'scripts/export_powerbi_reruns.py'
       - 'scripts/github_actions_api.py'
       - 'scripts/ingest_github.py'
       - 'scripts/replay_rerun_cohort.py'
@@ -72,4 +73,6 @@ jobs:
       - name: Verify the embedded Power BI snapshot can be reproduced
         run: |
           python scripts/export_powerbi_pilot.py data/local/pilot.duckdb
+          python scripts/run_rerun_kpis.py --output data/local/rerun-report.duckdb data/cohorts/*-2026-09-28--2026-11-23.json.gz
+          python scripts/export_powerbi_reruns.py data/local/rerun-report.duckdb
           git diff --exit-code -- powerbi/PilotRecovery.SemanticModel/definition/expressions.tmdl

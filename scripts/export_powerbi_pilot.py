@@ -1,11 +1,11 @@
 import argparse
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPRESSION = ROOT / "powerbi/PilotRecovery.SemanticModel/definition/expressions.tmdl"
-PILOT_ROWS_LINEAGE_TAG = "49855720-4794-48e6-b06d-10df2800ab81"
 RUNS_QUERY = """
 select fixture, repository, workflow_id, run_id, run_created_at, initially_failed, recovered
 from analytics.run_recovery
@@ -22,6 +22,17 @@ def m_text(value):
     return f'"{escaped}"'
 
 
+def replace_expression(path, name, body):
+    """Replace one expression's M code and keep the rest of the file as Power BI Desktop saved it."""
+    content = path.read_bytes().decode("utf-8")
+    newline = "\r\n" if "\r\n" in content else "\n"
+    pattern = rf"(?ms)^expression {name} =.*?(?=^\tlineageTag: )"
+    updated, count = re.subn(pattern, lambda _: f"expression {name} =\n{body}", content.replace("\r\n", "\n"))
+    if count != 1:
+        raise ValueError(f"Expected one {name} expression in {path.name}, found {count}")
+    path.write_bytes(updated.replace("\n", newline).encode("utf-8"))
+
+
 def export_snapshot(rows, destination):
     entries = []
     for fixture, repository, workflow, run_id, created, failed, recovered in rows:
@@ -34,28 +45,24 @@ def export_snapshot(rows, destination):
         fields = [sample, fixture, repository, str(workflow) if workflow is not None else None, str(run_id)]
         literals = [m_text(value) for value in fields]
         literals.extend((f"#date({day.year}, {day.month}, {day.day})", str(failed), str(recovered)))
-        entries.append("\t\t\t\t{" + ", ".join(literals) + "}")
+        entries.append("\t\t\t\t\t{" + ", ".join(literals) + "}")
     if not entries:
         raise ValueError("The verified run model contains no rows")
 
-    destination.write_text(
-        "expression PilotRows = ```\n"
-        "\tlet\n"
-        "\t\tSource = #table(\n"
-        "\t\t\ttype table [Sample = text, Fixture = text, Repository = nullable text,\n"
-        "\t\t\t\tWorkflowID = nullable text, RunID = text, UTCDate = date,\n"
-        "\t\t\t\tInitiallyFailed = number, Recovered = number],\n"
-        "\t\t\t{\n" + ",\n".join(entries) + "\n"
-        "\t\t\t}\n"
-        "\t\t),\n"
-        "\t\tTyped = Table.TransformColumnTypes(Source, {{\"InitiallyFailed\", Int64.Type}, {\"Recovered\", Int64.Type}})\n"
-        "\tin\n"
-        "\t\tTyped\n"
-        "\t```\n"
-        f"\tlineageTag: {PILOT_ROWS_LINEAGE_TAG}\n\n"
-        "\tannotation PBI_ResultType = Table\n",
-        encoding="utf-8",
-        newline="\n",
+    replace_expression(
+        destination,
+        "PilotRows",
+        "\t\tlet\n"
+        "\t\t\tSource = #table(\n"
+        "\t\t\t\ttype table [Sample = text, Fixture = text, Repository = nullable text,\n"
+        "\t\t\t\t\tWorkflowID = nullable text, RunID = text, UTCDate = date,\n"
+        "\t\t\t\t\tInitiallyFailed = number, Recovered = number],\n"
+        "\t\t\t\t{\n" + ",\n".join(entries) + "\n"
+        "\t\t\t\t}\n"
+        "\t\t\t),\n"
+        "\t\t\tTyped = Table.TransformColumnTypes(Source, {{\"InitiallyFailed\", Int64.Type}, {\"Recovered\", Int64.Type}})\n"
+        "\t\tin\n"
+        "\t\t\tTyped\n",
     )
     return len(entries)
 

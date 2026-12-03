@@ -1,0 +1,43 @@
+EVALUATE
+VAR ValidationCases =
+    DATATABLE (
+        "case_name", STRING, "Filter Workflow", STRING, "Filter Run", STRING,
+        {
+            { "01 TypeScript", "TypeScript", "" },
+            { "02 Guava", "Guava", "" },
+            { "03 Docker Compose", "Docker Compose", "" },
+            { "04 Docker recovery trace", "Docker Compose", "37902896379" },
+            { "05 TypeScript no failure", "TypeScript", "36364176230" },
+            { "06 Empty run selection", "Guava", "0" }
+        }
+    )
+RETURN
+    GENERATE (
+        ValidationCases,
+        VAR SelectedWorkflow = [Filter Workflow]
+        VAR SelectedRun = [Filter Run]
+        RETURN
+            CALCULATETABLE (
+                ROW (
+                    "listed_runs", [Listed Runs],
+                    "eligible_runs", [Eligible Runs],
+                    "initial_failures", [Initial Failures],
+                    "rerun_initial_failures", [Rerun Initial Failures],
+                    "recovered_runs", [Rerun Cohort Recovered Runs],
+                    "rerun_rate", [Rerun Rate],
+                    "recovery_rate", [Recovery After Initial Failure],
+                    "recovery_among_reruns", [Recovery Among Reruns],
+                    "rerun_attempts", [Rerun Attempts],
+                    "missing_listings", [Missing Rerun Listings],
+                    "empty_listings", [Empty Rerun Listings],
+                    "rerun_job_rows", [Rerun Job Rows],
+                    "both_timestamps", [Rerun Jobs With Both Timestamps],
+                    "timed_job_rows", [Timed Job Rows],
+                    "job_seconds", [Job Seconds],
+                    "job_seconds_after_failure", [Job Seconds After Failure]
+                ),
+                TREATAS ( { SelectedWorkflow }, Workflows[Workflow] ),
+                FILTER ( ALL ( Runs[Run ID] ), SelectedRun = "" || Runs[Run ID] = SelectedRun )
+            )
+    )
+ORDER BY [case_name]
