@@ -18,14 +18,22 @@ I looked at pull request runs from September 15–17, 2026 in 40 well-known repo
 | Go | `containerd/containerd` | `ci.yml` | 962330 | 11 |
 | Python | `apache/airflow` | `ci-amd.yml` | 160036866 | 17 |
 | Python | `python/cpython` | `build.yml` | 6676 | 11 |
+| TypeScript and JavaScript | `angular/angular-cli` | `pr.yml` | 98953002 | 9 |
+| Python | `pytorch/pytorch` | `pull.yml` | 16521569 | 778 |
+
+I added the last two, Angular CLI from Google and PyTorch from Meta, after screening 36 repositories from those companies on the same days. I wanted the sample to include projects that many readers know. I added them before reading any rerun outcomes.
 
 The VS Code count is a minimum, because GitHub returns at most 1,000 runs per search.
 
-The sample favors projects that rerun often. The results describe these eight workflows. Two workflows per group give variety and are too few to compare languages.
+The sample favors projects that rerun often. The results describe these ten workflows. Two or three workflows per group give variety and are too few to compare languages.
 
 ## Window and eligibility
 
-Runs were triggered by `pull_request` and created in `[2026-09-28T00:00:00Z, 2026-11-23T00:00:00Z)`. Attempts count if they started before `2026-11-30T00:00:00Z`. I include every run in the window and apply the eligibility rules of the [cohort protocol](rerun-cohort-v0.2.md#eligibility-and-observation-limits).
+Runs were triggered by `pull_request` and created in `[2026-09-28T00:00:00Z, 2026-11-23T00:00:00Z)`. Attempts count if they started before `2026-11-30T00:00:00Z`. I include every run in the window, except for PyTorch, and apply the eligibility rules of the [cohort protocol](rerun-cohort-v0.2.md#eligibility-and-observation-limits).
+
+GitHub no longer lists most PyTorch runs created from October 2 to 21 and from October 31 to November 18. The few that remain were updated later, which makes them a biased selection. For PyTorch I use the nearest complete 56 days, `[2026-07-27T00:00:00Z, 2026-09-21T00:00:00Z)`, with attempts that started before `2026-09-28T00:00:00Z`. I draw a fixed random sample of 10,000 runs from that window and read job listings for a random 1,000 of them.
+
+A bot starts some PyTorch reruns. I report reruns started by people and by bots separately.
 
 ## Measures
 
