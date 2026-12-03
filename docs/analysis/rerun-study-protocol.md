@@ -33,7 +33,7 @@ Runs were triggered by `pull_request` and created in `[2026-09-28T00:00:00Z, 202
 
 GitHub no longer lists most PyTorch runs created from October 2 to 21 and from October 31 to November 18. The few that remain were updated later, which makes them a biased selection. For PyTorch I use the nearest complete 56 days, `[2026-07-27T00:00:00Z, 2026-09-21T00:00:00Z)`, with attempts that started before `2026-09-28T00:00:00Z`. I draw a fixed random sample of 10,000 runs from that window and read job listings for a random 1,000 of them.
 
-A bot starts some PyTorch reruns. I report reruns started by people and by bots separately.
+Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns started by people and by bots separately.
 
 ## Measures
 
