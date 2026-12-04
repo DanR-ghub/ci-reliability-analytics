@@ -1,5 +1,13 @@
 -- Every number the report shows per project. Compare it with rerun-study.dax.
-with starters as (
+-- Costs cover the last 56 days of every project.
+with cost_period as (
+    select r.run_id, r.recovered
+    from analytics.rerun_run_outcomes as r
+    join rerun_input.cohorts as c using (repository, workflow_id)
+    where r.created_at >= c.window_end - interval 56 days
+),
+
+starters as (
     select repository,
         sum(rerun_runs) filter (where started_by = 'person') as people,
         sum(rerun_runs) filter (where started_by = 'bot') as bots,
@@ -21,6 +29,7 @@ numbers as (
 attempts as (
     select repository, count(*) as reruns, bool_and(has_job_listing) as all_jobs_read
     from analytics.reruns_after_failure
+    semi join cost_period using (run_id)
     group by repository
 ),
 
@@ -30,6 +39,7 @@ costs as (
         sum(job_execution_seconds) filter (where usd is not null) / 3600 as priced_hours,
         sum(job_execution_seconds) filter (where usd is null) / 3600 as own_machine_hours
     from analytics.rerun_job_costs
+    semi join cost_period using (run_id)
     group by repository
 )
 
@@ -46,12 +56,13 @@ select
     round(any_value(case when second_reruns >= 25 and people > coalesce(bots, 0) then second_success end), 6) as second_rerun_success,
     any_value(a.reruns) as reruns,
     round(any_value(case when all_jobs_read then cost_usd end), 3) as cost_usd,
-    round(any_value(case when all_jobs_read then cost_usd end) / nullif(count(*) filter (where r.recovered), 0), 3) as cost_per_green_run,
+    round(any_value(case when all_jobs_read then cost_usd end) / nullif(count(*) filter (where p.recovered), 0), 3) as cost_per_green_run,
     round(any_value(case when all_jobs_read then priced_hours end), 3) as priced_hours,
     round(any_value(case when all_jobs_read then own_machine_hours end), 3) as own_machine_hours
 from analytics.rerun_workflow_kpis as k
 join analytics.rerun_run_outcomes as r using (repository, workflow_id)
 left join analytics.rerun_recovery_times as t using (repository, workflow_id, run_id)
+left join cost_period as p on p.run_id = r.run_id
 left join starters using (repository)
 left join numbers using (repository)
 left join attempts as a using (repository)

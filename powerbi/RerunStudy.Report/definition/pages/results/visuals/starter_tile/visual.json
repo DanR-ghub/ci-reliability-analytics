@@ -3,10 +3,10 @@
   "name": "starter_tile",
   "position": {
     "x": 648,
-    "y": 506,
+    "y": 498,
     "z": 3000,
     "width": 597,
-    "height": 186,
+    "height": 194,
     "tabOrder": 3000
   },
   "visual": {

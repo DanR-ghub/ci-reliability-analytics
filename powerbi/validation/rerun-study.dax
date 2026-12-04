@@ -10,10 +10,10 @@ SUMMARIZECOLUMNS (
     "recovery_after_bot", ROUND ( [Recovery After Bot], 6 ),
     "first_rerun_success", ROUND ( [First Rerun Success], 6 ),
     "second_rerun_success", ROUND ( [Second Rerun Success], 6 ),
-    "reruns", [Rerun Attempts],
-    "cost_usd", ROUND ( [Estimated Cost], 3 ),
-    "cost_per_green_run", ROUND ( [Cost per Green Run], 3 ),
-    "priced_hours", ROUND ( [Priced Hours], 3 ),
-    "own_machine_hours", ROUND ( [Own Machine Hours], 3 )
+    "reruns", CALCULATE ( [Rerun Attempts], Runs[In Cost Period] = TRUE () ),
+    "cost_usd", ROUND ( CALCULATE ( [Estimated Cost], Runs[In Cost Period] = TRUE () ), 3 ),
+    "cost_per_green_run", ROUND ( CALCULATE ( [Cost per Green Run], Runs[In Cost Period] = TRUE () ), 3 ),
+    "priced_hours", ROUND ( CALCULATE ( [Priced Hours], Runs[In Cost Period] = TRUE () ), 3 ),
+    "own_machine_hours", ROUND ( CALCULATE ( [Own Machine Hours], Runs[In Cost Period] = TRUE () ), 3 )
 )
 ORDER BY Projects[Repository]

@@ -93,6 +93,14 @@ table Runs
 		summarizeBy: none
 		sourceColumn: Created UTC
 
+	/// The last 56 days of each project's window. Costs cover the same length of time in every project.
+	column 'In Cost Period'
+		dataType: boolean
+		isHidden
+		lineageTag: 5a65ba69-da3d-461a-930d-3d7f62e52b64
+		summarizeBy: none
+		sourceColumn: In Cost Period
+
 	column Rerun
 		dataType: boolean
 		lineageTag: d7045ad9-3360-51df-8fc1-1a7b822f082d
