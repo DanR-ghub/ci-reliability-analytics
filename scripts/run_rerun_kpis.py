@@ -75,8 +75,13 @@ create table rerun_input.failed_jobs (
     seconds bigint,
     primary key (repository, job_id)
 );
+create table rerun_input.unstarted_runs (
+    repository varchar,
+    run_id bigint,
+    primary key (repository, run_id)
+);
 """
-STUDY_FILES = ("recovery_times", "failed_jobs")
+STUDY_FILES = ("recovery_times", "failed_jobs", "unstarted_runs")
 
 ROW_TYPES = {
     "runs": {"run_id": "BIGINT", "created_at": "TIMESTAMPTZ", "status": "VARCHAR", "conclusion": "VARCHAR",

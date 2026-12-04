@@ -1,0 +1,59 @@
+{{ config(enabled=var('rerun_kpis', false), tags=['rerun_kpis']) }}
+
+-- Recalculates the saved waiting time and the extra job time from the source tables.
+with saved as (
+    select t.repository, count(*) as sooner_runs, median(epoch(a.run_started_at - t.failed_at)) as seconds_saved
+    from {{ source('rerun_input', 'recovery_times') }} as t
+    join {{ source('rerun_input', 'attempts') }} as a using (repository, run_id)
+    where t.green_attempt = 2 and a.run_attempt = 2 and not a.by_bot
+    group by t.repository
+),
+
+failed as (
+    select r.repository, r.run_id, r.rerun_initial_failure, coalesce(sum(f.seconds), 0) as seconds
+    from {{ ref('rerun_run_outcomes') }} as r
+    left join {{ source('rerun_input', 'failed_jobs') }} as f using (repository, run_id)
+    where r.initially_failed
+    group by all
+),
+
+partial as (
+    select distinct j.repository, j.run_id
+    from {{ source('rerun_input', 'jobs') }} as j
+    join {{ source('rerun_input', 'attempts') }} as a using (repository, workflow_id, run_id, run_attempt)
+    join {{ ref('rerun_run_outcomes') }} as r using (repository, workflow_id, run_id)
+    where j.run_attempt = 2 and j.started_at >= r.created_at and j.started_at < a.run_started_at
+),
+
+rerun_time as (
+    select r.repository, sum(epoch(j.completed_at - j.started_at)) as seconds
+    from {{ ref('rerun_run_outcomes') }} as r
+    join {{ source('rerun_input', 'attempts') }} as a using (repository, workflow_id, run_id)
+    join {{ source('rerun_input', 'jobs') }} as j using (repository, workflow_id, run_id, run_attempt)
+    where r.rerun_initial_failure and a.run_attempt = 2
+        and j.started_at >= greatest(a.run_started_at, r.created_at) and j.completed_at > j.started_at
+        and j.status = 'completed' and j.conclusion in ('success', 'failure', 'cancelled', 'timed_out')
+        and r.run_id in (select run_id from partial)
+    group by r.repository
+),
+
+extra as (
+    select
+        f.repository,
+        count(*) filter (where not f.rerun_initial_failure)
+            * avg(f.seconds) filter (where s.sampled)
+            * any_value(t.seconds) / sum(f.seconds) filter (where f.rerun_initial_failure and p.run_id is not null) / 3600 as job_hours
+    from failed as f
+    left join {{ ref('rerun_unrepeated_failures') }} as s using (repository, run_id)
+    left join partial as p using (repository, run_id)
+    join rerun_time as t using (repository)
+    group by f.repository
+)
+
+select m.repository, m.sooner_runs, s.sooner_runs, m.extra_job_hours, e.job_hours
+from {{ ref('rerun_automatic_reruns') }} as m
+left join saved as s using (repository)
+left join extra as e using (repository)
+where m.sooner_runs is distinct from s.sooner_runs
+    or abs(m.median_seconds_saved - s.seconds_saved) > 1
+    or coalesce(abs(m.extra_job_hours - e.job_hours) > 0.01, true)
