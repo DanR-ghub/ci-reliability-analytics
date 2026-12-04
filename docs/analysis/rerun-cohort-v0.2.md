@@ -2,6 +2,8 @@
 
 I want to measure how often a failed CI run is rerun, how often it recovers, and how much job execution time is repeated. I fix the scope and rules here before running the cohort analysis.
 
+This protocol covers the first study, with three projects. The later study of ten projects has [its own protocol](rerun-study-protocol.md).
+
 ## Sources and UTC windows
 
 | Source | Workflow ID | Phase |

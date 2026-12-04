@@ -7,7 +7,6 @@ on:
       - 'data/cohorts/**'
       - 'data/pilot/**'
       - 'dbt/**'
-      - 'docs/releases/**'
       - 'powerbi/RerunStudy.pbip'
       - 'powerbi/RerunStudy.Report/**'
       - 'powerbi/RerunStudy.SemanticModel/**'

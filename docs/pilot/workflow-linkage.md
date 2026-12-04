@@ -18,7 +18,7 @@ For each workflow, take the first ten distinct head SHAs with no direct PR refer
 
 All 30 commit lookups returned empty lists. The fallback is inconclusive for the rest of the cohort. Historical commits can differ from a PR's current head SHA, so exact-head matching can also leave valid links unresolved.
 
-The expanded source survey added `dlt-hub/dlt` as a fourth depth check with the same filters and page limits. Its API total and enumerated sample both equal 155. All runs use `.github/workflows/main.yml`. There are 64 direct PR links (41.3%), 40 reruns, and 25 cancelled or skipped runs. This follow-up used direct metadata. The 30 exact SHA lookups apply to the three workflows in the table.
+The [expanded source survey](source-survey.md) added `dlt-hub/dlt` as a fourth depth check with the same filters and page limits. Its API total and enumerated sample both equal 155. All runs use `.github/workflows/main.yml`. There are 64 direct PR links (41.3%), 40 reruns, and 25 cancelled or skipped runs. This follow-up used direct metadata. The 30 exact SHA lookups apply to the three workflows in the table.
 
 ## Decision
 

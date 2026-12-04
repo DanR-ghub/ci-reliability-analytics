@@ -49,4 +49,4 @@ python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python scripts/export_powerbi.py data/local/rerun-study.duckdb
 ```
 
-Then open the project, refresh the data, and save the PBIX again. Every pull request repeats the export and fails if the report's data differs from the snapshots.
+Then open the project, refresh the data, and save the PBIX again. Pull requests that change the data, the models, or the report repeat the export. They fail if the report's data differs from the snapshots.
