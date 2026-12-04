@@ -10,6 +10,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
+| Random failures | The jobs that most often fail and then pass on the same commit, and how often that happens in each project. |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
 
 ## How the numbers are calculated
@@ -25,6 +26,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | Per green run | Estimated cost of all reruns, divided by the failed runs that turned green. It is too low for PyTorch, VS Code, and Airflow, which also use their own machines. I added it after seeing the results. |
 | Own hours | Job time on machines without a GitHub list price. It is not part of the cost. |
 | Share of partial reruns | How often a job started again in reruns that kept other jobs from the previous attempt. |
+| Jobs that fail at random | Jobs that failed and then passed in a rerun of the same commit. The share is among the failures that ran again. |
 
 Most projects cover 56 days. Angular and Netty cover 41 weeks, because they rerun fewer runs. PyTorch is a random sample of 10,000 of its 31,902 runs, so its counts, hours, and cost are about a third of the full numbers.
 
@@ -33,6 +35,7 @@ The report hides groups that are too small to compare:
 - Second reruns: projects with fewer than 25 of them, or where bots start at least half of the reruns.
 - People and bots: projects with fewer than 10 runs in either group.
 - Repeated jobs: projects with fewer than 100 partial reruns, and jobs with a median under one minute.
+- Jobs that fail at random: jobs with a median under one minute.
 
 The [study protocol](analysis/rerun-study-protocol.md) has the full rules, and the [results](analysis/rerun-study-results.md) discuss what the numbers mean.
 

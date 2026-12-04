@@ -1,0 +1,72 @@
+table 'Random Failures'
+	lineageTag: da043f45-ac66-5d4d-8409-e320291fa497
+
+	/// Share of failures that passed on the same commit, among those that ran again.
+	measure 'Random Share' = DIVIDE([Passed Later], [Failures Run Again])
+		formatString: 0%
+		lineageTag: 21ac9442-f406-5db4-9cb9-5007ce295ca1
+
+	/// Shows the top job of each project, or the top ten of a selected project.
+	measure 'Show Random Failure' =
+			VAR Limit = IF(COUNTROWS(ALLSELECTED(Projects[Project])) = 1, 10, 1)
+			VAR Position = MIN('Random Failures'[Rank])
+			RETURN IF(Position > 0 && Position <= Limit, 1)
+		formatString: #,0
+		lineageTag: 54560d82-cf42-5286-b7cc-cd8176ca1c47
+
+	/// Runs in which a job failed and ran again, counted once per job.
+	measure 'Failures Run Again' = SUM('Random Failures'[Failed Runs])
+		formatString: #,0
+		lineageTag: 32305598-39fb-56d0-8cd2-0142ad74ff22
+
+	/// Failures that passed later in a rerun of the same commit.
+	measure 'Passed Later' = SUM('Random Failures'[Passed Runs])
+		formatString: #,0
+		lineageTag: 2822d9e7-e64d-5911-a513-b9599980e53b
+
+	/// Jobs with at least one failure that passed later.
+	measure 'Random Jobs' = CALCULATE(COUNTROWS('Random Failures'), KEEPFILTERS('Random Failures'[Passed Runs] > 0))
+		formatString: #,0
+		lineageTag: bb9dcd45-e225-5993-907e-a71b34f57a4c
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: cf7bf611-94af-59b2-b31a-23327d8bffb4
+		summarizeBy: none
+		sourceColumn: Repository
+
+	column Job
+		dataType: string
+		lineageTag: 9684d60f-5573-5578-b4a0-b767fcb5cabb
+		summarizeBy: none
+		sourceColumn: Job
+
+	column Rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09a89cf7-4d83-590b-b45d-42a0f1b1b64c
+		summarizeBy: none
+		sourceColumn: Rank
+
+	column 'Passed Runs'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 82a9d615-d0ab-5db6-bfce-1ac060aff316
+		summarizeBy: none
+		sourceColumn: Passed Runs
+
+	column 'Failed Runs'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 2018793b-092d-5000-aec0-87196ecde417
+		summarizeBy: none
+		sourceColumn: Failed Runs
+
+	partition 'Random Failures' = m
+		mode: import
+		source = RandomFailureRows
+

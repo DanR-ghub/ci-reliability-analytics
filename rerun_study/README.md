@@ -11,13 +11,15 @@ All projects go through the same scripts, so they are measured the same way.
 | 1. Screen | [screen_projects.py](screen_projects.py) | Counts how many failed runs were rerun in a candidate project. |
 | 2. Collect | [capture_data.py](capture_data.py) | Downloads runs, attempts, and job times from the GitHub API. It resumes after an interruption and waits for the rate limit. |
 | 3. Times | [capture_recovery_times.py](capture_recovery_times.py) | Reads when the failed and the successful attempt ended, for every run that turned green. Run it after building the database. |
-| 4. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
+| 4. Failed jobs | [capture_failed_jobs.py](capture_failed_jobs.py) | Reads which jobs failed in the first attempt of every failed run that was rerun. Run it after building the database. |
+| 5. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
 
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
 python rerun_study/capture_data.py angular
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python rerun_study/capture_recovery_times.py
+python rerun_study/capture_failed_jobs.py
 python rerun_study/check_data.py
 ```
 

@@ -87,6 +87,16 @@ TABLES = {
         qualify position <= 10
         order by repository, position
     """),
+    "RandomFailureRows": ({
+        "Repository": "type text", "Job": "type text", "Failed Runs": "Int64.Type", "Passed Runs": "Int64.Type",
+        "Rank": "Int64.Type",
+    }, """
+        select repository, job_name, failures_run_again, random_failures,
+            row_number() over (partition by repository order by random_failures desc, job_name) as position
+        from analytics.rerun_random_failures
+        where median_seconds >= 60
+        order by repository, position
+    """),
 }
 
 

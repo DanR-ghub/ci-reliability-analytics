@@ -14,3 +14,7 @@ relationship f02dce0a-4ca5-594a-9433-be00a8651c10
 	fromColumn: 'Repeated Jobs'.Repository
 	toColumn: Projects.Repository
 
+relationship 9b62632a-e8d9-56d1-ab01-c2491f403329
+	fromColumn: 'Random Failures'.Repository
+	toColumn: Projects.Repository
+

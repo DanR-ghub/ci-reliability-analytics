@@ -3,6 +3,7 @@
   "pageOrder": [
     "results",
     "cost",
+    "random",
     "evidence"
   ],
   "activePageName": "results"

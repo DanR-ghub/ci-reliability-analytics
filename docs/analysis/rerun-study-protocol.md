@@ -67,6 +67,7 @@ I added these measures on December 3, 2026, while the job data was still being c
 
 - **Cost** is an estimate from the [GitHub price list](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 3, 2026. It is not what the projects paid, because GitHub provides standard machines to public repositories for free. I match each job to a price by the operating system, processor type, and core count in its machine label. Jobs on other machines, including a project's own, are reported in hours only.
 - **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
+  On December 4, 2026, I added [jobs that fail at random](#jobs-that-fail-at-random) to answer that question.
 - **Second reruns** are compared with first reruns using 95% Wilson intervals. Only VS Code and Next.js have many of them, so the other workflows will have wide intervals.
 
 ## Jobs that fail at random

@@ -95,6 +95,31 @@ PyTorch runs almost all of its jobs on its own machines. Its numbers cover a ran
 
 I chose after seeing the list to leave out jobs with a median under one minute. They mostly collect the results of other jobs and start again every time.
 
+## Which jobs fail at random?
+
+A job failed at random if it failed and then passed in a rerun of the same commit. The table shows the job with the most such cases in each project.
+
+| Project | Job | Failed and ran again | Then passed |
+| --- | --- | ---: | ---: |
+| VS Code | `Compile & Hygiene` | 131 | 107 (82%) |
+| Angular | `test` | 129 | 77 (60%) |
+| containerd | `E2E / Kubernetes Node` | 70 | 59 (84%) |
+| Next.js | `test cargo unit / build` | 67 | 59 (88%) |
+| CPython | `Sanitizers / ASan` | 47 | 44 (94%) |
+| Netty | `windows-x86_64-java11-boringssl` | 54 | 40 (74%) |
+| Moby | `test (amd64, graphdriver) / docker-py` | 45 | 39 (87%) |
+| Airflow | `Generate constraints / Generate constraints for 3.11 on linux/amd64` | 34 | 28 (82%) |
+| Trino | `test (testing/trino-tests)` | 27 | 26 (96%) |
+| PyTorch | `linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build` | 13 | 6 (46%) |
+
+In PyTorch, bots start almost all reruns and few of them help, so its counts are small. They also come from a sample.
+
+"At random" does not mean that the tests are unstable. I read the logs of 16 random cases of `Compile & Hygiene` in VS Code, and the code was not the cause in any of them. In 11, the system killed a process with exit code 137, which usually means that the machine ran out of memory. In the other 5, a download or an installation failed.
+
+The report also shows how many failures passed when the job ran again, from 34% in PyTorch to 91% in CPython. I added this comparison after seeing the results.
+
+The [protocol](rerun-study-protocol.md#jobs-that-fail-at-random) lists what the definition misses and what it counts by mistake. I left out jobs with a median under one minute, because they mostly collect the results of other jobs.
+
 ## Rebuild the results
 
 ```console
