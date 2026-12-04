@@ -109,3 +109,22 @@ I also report:
 - what would happen if a team skipped every rerun with a predicted chance below 50%
 
 I report the result even if the model is not better than the simple rule.
+
+## Do automatic reruns pay off?
+
+I wrote this section on December 4, 2026, before calculating the results. I had already seen the waiting times, the recovery rates, and the cost of reruns.
+
+The idea is to rerun the failed jobs once, as soon as a run fails. I compare that with what people did.
+
+**Waiting saved.** If a person started the first rerun and it succeeded, an automatic rerun would have removed the wait before it. I count no saving when the first rerun failed, or when a bot started it. The wait includes nights and weekends, so it is not working time.
+
+**Extra job time.** Failures that people reran cost nothing extra, because that rerun only starts earlier. The extra cost comes from the failures that nobody reran. I estimate it in two steps:
+
+1. I read the failed jobs of a fixed random sample of 150 of those failures in each project.
+2. I multiply their job time by the ratio between the first reruns and the failed jobs in the runs that people reran. This adds the jobs that start after a failed job passes.
+
+The cost uses the same ratio and the GitHub list prices from above. Work on a project's own machines has no price.
+
+**Assumption.** Nobody knows how often the failures that nobody reran would have passed. People probably rerun the failures that look random, so the others should recover less often. I show the result for three cases: none of them pass, they pass half as often as the first reruns that people started, and they pass just as often.
+
+**Result.** For each project I report the runs that would turn green sooner per week, the typical wait removed, the extra job hours and cost per week, and the cost for each run that turns green sooner or only because of the automatic rerun. I give no answer for projects where bots already start at least half of the first reruns.

@@ -1,4 +1,4 @@
-"""Read which jobs failed in the first attempt of every failed run that was rerun."""
+"""Read which jobs failed in the first attempt of every failed run that was rerun, and of a sample of the others."""
 
 import argparse
 import csv
@@ -15,6 +15,10 @@ RUNS = """
     select repository, run_id
     from analytics.rerun_run_outcomes
     where rerun_initial_failure
+    union all
+    select repository, run_id
+    from analytics.rerun_unrepeated_failures
+    where sampled
     order by all
 """
 
