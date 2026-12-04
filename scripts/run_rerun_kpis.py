@@ -72,6 +72,7 @@ create table rerun_input.failed_jobs (
     run_id bigint,
     job_id bigint,
     name varchar,
+    seconds bigint,
     primary key (repository, job_id)
 );
 """

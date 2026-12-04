@@ -13,6 +13,7 @@ All projects go through the same scripts, so they are measured the same way.
 | 3. Times | [capture_recovery_times.py](capture_recovery_times.py) | Reads when the failed and the successful attempt ended, for every run that turned green. Run it after building the database. |
 | 4. Failed jobs | [capture_failed_jobs.py](capture_failed_jobs.py) | Reads which jobs failed in the first attempt of every failed run that was rerun. Run it after building the database. |
 | 5. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
+| 6. Predict | [predict_reruns.py](predict_reruns.py) | Tests whether the failure itself can tell if a rerun will help. |
 
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
@@ -21,9 +22,10 @@ python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python rerun_study/capture_recovery_times.py
 python rerun_study/capture_failed_jobs.py
 python rerun_study/check_data.py
+python rerun_study/predict_reruns.py
 ```
 
-All of these except `run_rerun_kpis.py` and `check_data.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories.
+All of these except `run_rerun_kpis.py`, `check_data.py`, and `predict_reruns.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories.
 
 ## From three projects to ten
 

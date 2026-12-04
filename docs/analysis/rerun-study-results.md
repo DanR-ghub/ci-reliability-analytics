@@ -120,8 +120,37 @@ The report also shows how many failures passed when the job ran again, from 34% 
 
 The [protocol](rerun-study-protocol.md#jobs-that-fail-at-random) lists what the definition misses and what it counts by mistake. I left out jobs with a median under one minute, because they mostly collect the results of other jobs.
 
+## Can the failure tell if a rerun will help?
+
+**Not well enough to decide by it.** I trained a model for each project on which jobs failed, how many failed, and how long they ran. It learned from the first 70% of the runs, and I tested it on the last 30%. The simple rule gives every run the earlier recovery rate of its project.
+
+The table shows the average error of the predicted chances (Brier score). Lower is better, and a positive difference means that the model was better.
+
+| Project | Test runs | Simple rule | Model | Difference (95% interval) | AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Angular | 59 | 0.247 | 0.206 | +0.041 (+0.010 to +0.071) | 0.68 |
+| PyTorch | 216 | 0.039 | 0.028 | +0.011 (+0.003 to +0.022) |  |
+| Netty | 82 | 0.244 | 0.236 | +0.008 (−0.031 to +0.046) | 0.60 |
+| VS Code | 298 | 0.126 | 0.119 | +0.007 (−0.001 to +0.016) | 0.69 |
+| Trino | 43 | 0.042 | 0.035 | +0.007 (+0.002 to +0.011) |  |
+| Next.js | 201 | 0.174 | 0.169 | +0.005 (−0.025 to +0.032) | 0.73 |
+| Airflow | 108 | 0.214 | 0.220 | −0.006 (−0.036 to +0.021) | 0.55 |
+| Moby | 44 | 0.194 | 0.207 | −0.013 (−0.060 to +0.024) | 0.74 |
+| containerd | 59 | 0.203 | 0.231 | −0.028 (−0.080 to +0.024) | 0.48 |
+| CPython | 89 | 0.117 | 0.149 | −0.033 (−0.072 to +0.005) | 0.54 |
+| **All projects** | 1,199 | 0.143 | 0.140 | +0.003 (−0.006 to +0.011) |  |
+
+- **Overall, the model is not better than the simple rule.** The interval for all projects includes zero.
+- **It helps in Angular.** The model gave 14 of the 59 reruns a chance below 50%, and 12 of those did not turn green. In PyTorch and Trino the gain is clear but small, because almost all reruns there end the same way.
+- **It is not safe for skipping reruns.** Outside PyTorch, the model would have skipped 85 reruns, and 39 of them turned green.
+
+AUC is the chance that the model ranks a run that turned green above one that did not. 0.5 is a coin toss. I left it blank for projects with fewer than 10 test runs of either kind.
+
+I tested one model with default settings and did not change it after seeing the results. It covers only failures that someone chose to rerun. The [protocol](rerun-study-protocol.md#predicting-whether-a-rerun-helps) has the full rules.
+
 ## Rebuild the results
 
 ```console
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+python rerun_study/predict_reruns.py
 ```
