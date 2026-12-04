@@ -47,6 +47,12 @@ A failed run is one whose first attempt concluded with `failure`. Each Run ID co
 
 I also sum the execution time of jobs that started in rerun attempts of failed runs. I collect job listings for those attempts only. The duration rules follow the [cohort protocol](rerun-cohort-v0.2.md#job-time-and-elapsed-recovery).
 
+## Time to green
+
+I added this measure on December 4, 2026, after seeing the other results. It is the median time from the end of the failed first attempt to the end of the first successful rerun. I count only runs that turned green.
+
+GitHub does not publish when an attempt ended, so I use the time of its last update. The dbt tests compare it with the end of the last job.
+
 ## Cost, repeated jobs, and second reruns
 
 I added these measures on December 3, 2026, while the job data was still being collected and before I calculated any recovery rates.
