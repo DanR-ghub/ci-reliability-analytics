@@ -3,6 +3,7 @@
 import argparse
 import csv
 import os
+from datetime import datetime
 from pathlib import Path
 
 import duckdb
@@ -16,6 +17,13 @@ RUNS = """
     where rerun_initial_failure
     order by all
 """
+
+
+def seconds(job):
+    if job["started_at"] is None or job["completed_at"] is None:
+        return None
+    started, completed = (datetime.fromisoformat(job[key]) for key in ("started_at", "completed_at"))
+    return max(0, int((completed - started).total_seconds()))
 
 
 def main():
@@ -34,8 +42,8 @@ def main():
     print(f"GitHub no longer lists the jobs of {missing:,} of {len(runs):,} runs")
     with (ROOT / "rerun_study/failed_jobs.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(["repository", "run_id", "job_id", "name"])
-        writer.writerows([*run, job["id"], job["name"]] for run in runs for job in jobs[run] or ()
+        writer.writerow(["repository", "run_id", "job_id", "name", "seconds"])
+        writer.writerows([*run, job["id"], job["name"], seconds(job)] for run in runs for job in jobs[run] or ()
                          if job["conclusion"] == "failure")
 
 
