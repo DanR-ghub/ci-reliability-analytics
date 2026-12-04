@@ -1,0 +1,117 @@
+/// Pull request runs whose first attempt failed. Successful runs are only counted in Projects.
+table Runs
+	lineageTag: 9442a74c-c07a-5b99-b990-6af0f9b29f80
+
+	/// Runs whose first attempt failed.
+	measure 'Failed Runs' = COUNTROWS(Runs)
+		formatString: #,0
+		lineageTag: a9350a77-0be3-5c37-b9d8-653b727b61f4
+
+	/// Failed runs that were rerun.
+	measure 'Rerun Runs' = CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Rerun] = TRUE()))
+		formatString: #,0
+		lineageTag: dbcdc3d9-a187-5429-b27a-3be79e84f473
+
+	/// Failed runs with a later successful attempt.
+	measure 'Recovered Runs' = CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Recovered] = TRUE()))
+		formatString: #,0
+		lineageTag: 1e3a3371-360a-5411-b2e4-fcea305c1f8f
+
+	/// Share of failed runs that were rerun.
+	measure 'Rerun Rate' = DIVIDE([Rerun Runs], [Failed Runs])
+		formatString: 0.0%
+		lineageTag: d9ac3513-96b8-5b69-af33-5bd09acad6c4
+
+	/// Share of rerun failures that turned green.
+	measure 'Recovery Rate' = DIVIDE([Recovered Runs], [Rerun Runs])
+		formatString: 0.0%
+		lineageTag: 160a39e6-0d4c-5a28-842a-eff1e7208fdd
+
+	/// 95% Wilson interval for Recovery Rate.
+	measure 'Recovery Interval' =
+			VAR k = [Recovered Runs]
+			VAR n = [Rerun Runs]
+			RETURN IF(n > 0,
+			    VAR z = 1.959963984540054
+			    VAR p = k / n
+			    VAR centre = (p + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)
+			    VAR half = z * SQRT(p * (1 - p) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
+			    RETURN FORMAT((centre - half) * 100, "0", "en-US") & "–" & FORMAT((centre + half) * 100, "0", "en-US") & "%")
+		lineageTag: e3950957-8f07-5bf6-bc64-85301539082d
+
+	/// Recovery Rate when a person started the first rerun. Needs at least 10 runs in each group.
+	measure 'Recovery After Person' =
+			VAR People = CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Person"))
+			VAR Bots = CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Bot"))
+			RETURN IF(MIN(People, Bots) >= 10, CALCULATE([Recovery Rate], KEEPFILTERS(Runs[Started By] = "Person")))
+		formatString: 0%
+		lineageTag: f59d00d1-8457-5611-b809-e094f2375a02
+
+	/// Recovery Rate when a bot started the first rerun. Needs at least 10 runs in each group.
+	measure 'Recovery After Bot' =
+			VAR People = CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Person"))
+			VAR Bots = CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Bot"))
+			RETURN IF(MIN(People, Bots) >= 10, CALCULATE([Recovery Rate], KEEPFILTERS(Runs[Started By] = "Bot")))
+		formatString: 0%
+		lineageTag: 8d1bee34-a915-514a-91ca-31b816cc636a
+
+	measure 'Run URL' =
+			VAR __Run = SELECTEDVALUE(Runs[Run ID])
+			RETURN IF(NOT ISBLANK(__Run), "https://github.com/" & SELECTEDVALUE(Runs[Repository]) & "/actions/runs/" & __Run)
+		lineageTag: 08e77d0d-0335-5ec1-837b-baa1cff1d2fc
+
+	measure 'Run Link' = IF(NOT ISBLANK([Run URL]), "Open run ↗")
+		lineageTag: 7792bdb7-8df4-5e74-9b86-9061ef9715d7
+
+	measure 'Show Rerun Run' = IF([Rerun Runs] > 0, 1)
+		formatString: #,0
+		lineageTag: bf564c0e-7ebc-53dd-b400-5b2e119222e5
+
+	column 'Run ID'
+		dataType: string
+		lineageTag: 0d7df06c-cdad-54c8-b897-eff0a7f0b4e5
+		summarizeBy: none
+		sourceColumn: Run ID
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: 14534e54-00e9-5956-9993-2f757c053cf0
+		summarizeBy: none
+		sourceColumn: Repository
+
+	column 'Created UTC'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 56b63512-4fe4-595e-b983-041906100219
+		summarizeBy: none
+		sourceColumn: Created UTC
+
+	column Rerun
+		dataType: boolean
+		lineageTag: d7045ad9-3360-51df-8fc1-1a7b822f082d
+		summarizeBy: none
+		sourceColumn: Rerun
+
+	column Recovered
+		dataType: boolean
+		isHidden
+		lineageTag: f7bddac9-d6e4-50f3-93fa-28ae6b78b150
+		summarizeBy: none
+		sourceColumn: Recovered
+
+	column 'Started By'
+		dataType: string
+		lineageTag: 24a4210b-f464-5e2f-9da4-1586534e8da5
+		summarizeBy: none
+		sourceColumn: Started By
+
+	column 'Turned Green' = IF(Runs[Recovered], "Yes", "No")
+		dataType: string
+		lineageTag: 81d6bc4e-0e51-53c8-b74b-bedbc62a9a36
+		summarizeBy: none
+
+	partition Runs = m
+		mode: import
+		source = RunRows
+

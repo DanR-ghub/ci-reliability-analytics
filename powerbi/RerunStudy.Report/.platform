@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RerunStudy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5ce49867-3cb4-4112-b39d-a57a0dd8119f"
+  }
+}

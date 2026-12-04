@@ -1,0 +1,54 @@
+table 'Repeated Jobs'
+	lineageTag: a7314d66-0b78-58e9-8d4f-60be8c794c13
+
+	/// Share of partial reruns in which the job started again.
+	measure 'Repeat Share' = DIVIDE(SUM('Repeated Jobs'[Reruns With Job]), SUM('Repeated Jobs'[Partial Reruns]))
+		formatString: 0%
+		lineageTag: 789d59a9-9f94-5720-b6e8-373fe80b99bc
+
+	/// Shows the top job of each project, or the top ten of a selected project. Hides projects with fewer than 100 partial reruns.
+	measure 'Show Repeated Job' =
+			VAR Limit = IF(COUNTROWS(ALLSELECTED(Projects[Project])) = 1, 10, 1)
+			RETURN IF(MIN('Repeated Jobs'[Rank]) <= Limit && MAX('Repeated Jobs'[Partial Reruns]) >= 100, 1)
+		formatString: #,0
+		lineageTag: 7dcca236-520d-56a3-99df-6d9cdd0d258d
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: 8f4d29ab-1c73-51f3-abb6-6091595a2c85
+		summarizeBy: none
+		sourceColumn: Repository
+
+	column Job
+		dataType: string
+		lineageTag: 95d4ca43-c3eb-535a-93dd-7be06639aa4f
+		summarizeBy: none
+		sourceColumn: Job
+
+	column 'Reruns With Job'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d0b30a39-89fd-5f0a-959a-bac403913f3f
+		summarizeBy: none
+		sourceColumn: Reruns With Job
+
+	column 'Partial Reruns'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4e03e48a-958b-5cf0-a0d2-02c01b073091
+		summarizeBy: none
+		sourceColumn: Partial Reruns
+
+	column Rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f129299-6ee0-54a2-b73e-ed3405936c4e
+		summarizeBy: none
+		sourceColumn: Rank
+
+	partition 'Repeated Jobs' = m
+		mode: import
+		source = RepeatedJobRows
+

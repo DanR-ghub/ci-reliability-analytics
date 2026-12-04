@@ -1,0 +1,75 @@
+table Jobs
+	lineageTag: 7b94adea-dc04-52b9-bfa8-3efb89afdff2
+
+	/// Job minutes at GitHub list prices from December 3, 2026. Leaves out projects with sampled jobs.
+	measure 'Estimated Cost' = CALCULATE(SUM(Jobs[Cost USD]), KEEPFILTERS(Projects[All Jobs Read] = TRUE()))
+		formatString: \$#,0
+		lineageTag: afec9e79-d627-51fc-a4ac-d160cb148a84
+
+	/// Job hours on machines with a GitHub list price.
+	measure 'Priced Hours' = CALCULATE(SUM(Jobs[Seconds]), KEEPFILTERS(Projects[All Jobs Read] = TRUE()), KEEPFILTERS(NOT ISBLANK(Jobs[Cost USD]))) / 3600
+		formatString: #,0
+		lineageTag: 34864688-9b12-5371-8b55-ecd59ad0a190
+
+	/// Job hours on the projects' own machines.
+	measure 'Own Machine Hours' = CALCULATE(SUM(Jobs[Seconds]), KEEPFILTERS(Projects[All Jobs Read] = TRUE()), KEEPFILTERS(ISBLANK(Jobs[Cost USD]))) / 3600
+		formatString: #,0
+		lineageTag: 31e3b7f8-e1cc-592e-bc00-53b38c1f5d17
+
+	measure 'Job Minutes' = SUM(Jobs[Seconds]) / 60
+		formatString: #,0.0
+		lineageTag: 343e5c5a-e9eb-52ac-876b-6e0fed5ba89c
+
+	measure 'Job Cost' = SUM(Jobs[Cost USD])
+		formatString: \$#,0.00
+		lineageTag: 54b01c02-9417-511e-b7a4-cd76dcf896c0
+
+	/// Estimated cost of all reruns, divided by the failed runs that turned green.
+	measure 'Cost per Green Run' = DIVIDE([Estimated Cost], [Recovered Runs])
+		formatString: \$#,0.00
+		lineageTag: 45941477-ae7d-5ae4-9b8b-025e8aa71929
+
+	column 'Rerun Key'
+		dataType: string
+		isHidden
+		lineageTag: e7e97d6c-6b5a-5fa8-b047-a87cbae3fd12
+		summarizeBy: none
+		sourceColumn: Rerun Key
+
+	column Job
+		dataType: string
+		lineageTag: 28f9f5b6-c2cb-5b81-9edf-3979aff40b98
+		summarizeBy: none
+		sourceColumn: Job
+
+	column Machine
+		dataType: string
+		lineageTag: 29b20761-ac29-5542-814c-0e9c75c122de
+		summarizeBy: none
+		sourceColumn: Machine
+
+	column Result
+		dataType: string
+		lineageTag: 147c087d-1d6f-5375-8e81-4643de10bebe
+		summarizeBy: none
+		sourceColumn: Result
+
+	column Seconds
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e13c992e-0587-5c67-a3bc-e5f429207c48
+		summarizeBy: none
+		sourceColumn: Seconds
+
+	column 'Cost USD'
+		dataType: double
+		isHidden
+		lineageTag: 2093864c-118b-5246-a1a2-f373e432e8d8
+		summarizeBy: none
+		sourceColumn: Cost USD
+
+	partition Jobs = m
+		mode: import
+		source = JobRows
+

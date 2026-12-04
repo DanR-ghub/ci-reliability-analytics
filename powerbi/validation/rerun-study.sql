@@ -1,0 +1,59 @@
+-- Every number the report shows per project. Compare it with rerun-study.dax.
+with starters as (
+    select repository,
+        sum(rerun_runs) filter (where started_by = 'person') as people,
+        sum(rerun_runs) filter (where started_by = 'bot') as bots,
+        sum(recovered_runs) filter (where started_by = 'person') as people_recovered,
+        sum(recovered_runs) filter (where started_by = 'bot') as bots_recovered
+    from analytics.rerun_recovery_by_starter
+    group by repository
+),
+
+numbers as (
+    select repository,
+        sum(reruns) filter (where rerun_number = 2) as second_reruns,
+        sum(successful_reruns) filter (where rerun_number = 1) / sum(reruns) filter (where rerun_number = 1) as first_success,
+        sum(successful_reruns) filter (where rerun_number = 2) / sum(reruns) filter (where rerun_number = 2) as second_success
+    from analytics.rerun_success_by_number
+    group by repository
+),
+
+attempts as (
+    select repository, count(*) as reruns, bool_and(has_job_listing) as all_jobs_read
+    from analytics.reruns_after_failure
+    group by repository
+),
+
+costs as (
+    select repository,
+        sum(usd)::double as cost_usd,
+        sum(job_execution_seconds) filter (where usd is not null) / 3600 as priced_hours,
+        sum(job_execution_seconds) filter (where usd is null) / 3600 as own_machine_hours
+    from analytics.rerun_job_costs
+    group by repository
+)
+
+select
+    k.repository,
+    k.observed_runs as workflow_runs,
+    count(*) as failed_runs,
+    count(*) filter (where r.rerun_initial_failure) as rerun_runs,
+    count(*) filter (where r.recovered) as recovered_runs,
+    round(any_value(case when people >= 10 and bots >= 10 then people_recovered / people end), 6) as recovery_after_person,
+    round(any_value(case when people >= 10 and bots >= 10 then bots_recovered / bots end), 6) as recovery_after_bot,
+    round(any_value(case when second_reruns >= 25 and people > coalesce(bots, 0) then first_success end), 6) as first_rerun_success,
+    round(any_value(case when second_reruns >= 25 and people > coalesce(bots, 0) then second_success end), 6) as second_rerun_success,
+    any_value(a.reruns) as reruns,
+    round(any_value(case when all_jobs_read then cost_usd end), 3) as cost_usd,
+    round(any_value(case when all_jobs_read then cost_usd end) / nullif(count(*) filter (where r.recovered), 0), 3) as cost_per_green_run,
+    round(any_value(case when all_jobs_read then priced_hours end), 3) as priced_hours,
+    round(any_value(case when all_jobs_read then own_machine_hours end), 3) as own_machine_hours
+from analytics.rerun_workflow_kpis as k
+join analytics.rerun_run_outcomes as r using (repository, workflow_id)
+left join starters using (repository)
+left join numbers using (repository)
+left join attempts as a using (repository)
+left join costs using (repository)
+where r.initially_failed
+group by k.repository, k.observed_runs
+order by k.repository;

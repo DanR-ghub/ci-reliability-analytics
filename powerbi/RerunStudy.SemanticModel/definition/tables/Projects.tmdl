@@ -1,0 +1,39 @@
+table Projects
+	lineageTag: 39092311-4284-55f9-b792-3af0303f8849
+
+	/// Pull request runs in the study window. PyTorch is a random sample of 10,000.
+	measure 'Workflow Runs' = SUM(Projects[Listed Runs])
+		formatString: #,0
+		lineageTag: ef87049d-df33-545f-9be7-43820d344884
+
+	column Repository
+		dataType: string
+		lineageTag: b244ec45-2fbf-55a7-94e0-b3a9f66f6610
+		summarizeBy: none
+		sourceColumn: Repository
+
+	column Project
+		dataType: string
+		lineageTag: 08f84be2-d022-592d-9d49-b4d812e3a5a5
+		summarizeBy: none
+		sourceColumn: Project
+
+	column 'Listed Runs'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 25420b43-d3d3-5309-8070-e8c812a3d93c
+		summarizeBy: none
+		sourceColumn: Listed Runs
+
+	column 'All Jobs Read'
+		dataType: boolean
+		isHidden
+		lineageTag: cc0bf9d4-d837-5408-a58f-7692740df1db
+		summarizeBy: none
+		sourceColumn: All Jobs Read
+
+	partition Projects = m
+		mode: import
+		source = ProjectRows
+
