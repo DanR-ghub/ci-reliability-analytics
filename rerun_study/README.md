@@ -30,6 +30,10 @@ All of these except `run_rerun_kpis.py` and `check_data.py` read the GitHub API.
 3. **More reruns per project.** I screened 40 well-known repositories over three days and kept the two with the most rerun failures in each of four language groups.
 4. **Projects people know.** I screened 36 repositories from Google and Meta and added one from each. The counts from both rounds are in [screening.csv](screening.csv).
 
+![Rerun failures that turned green, with 95% intervals, in the first study and in the ten projects](../docs/images/larger-sample.svg)
+
+A shorter line means a more certain rate. In the first study, the Guava rate could be anywhere from 34% to 100%.
+
 ## What stayed and what I dropped
 
 | Project | Failed runs rerun in 56 days | Decision |
