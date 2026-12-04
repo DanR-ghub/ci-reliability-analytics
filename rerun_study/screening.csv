@@ -1,0 +1,77 @@
+group,repository,workflow,runs,rerun_runs,failed_runs_rerun,search_limit_reached
+Go,moby/moby,test.yml,101,22,20,no
+Go,containerd/containerd,ci.yml,72,12,11,no
+Go,prometheus/prometheus,ci.yml,83,3,3,no
+Go,traefik/traefik,test-unit.yaml,56,6,2,no
+Go,argoproj/argo-cd,ci-build.yaml,143,2,1,no
+Go,cilium/cilium,lint-bpf-checks.yaml,197,12,1,no
+Go,grafana/grafana,pr-e2e-tests.yml,93,1,1,yes
+Go,cli/cli,go.yml,12,0,0,no
+Go,etcd-io/etcd,codeql-analysis.yml,28,2,0,no
+Go,hashicorp/terraform,changelog-validation.yml,113,5,0,no
+Go,helm/helm,build-test.yml,30,1,0,no
+Google,angular/angular-cli,pr.yml,77,11,9,no
+Google,angular/angular,pr.yml,134,42,4,no
+Google,googleapis/google-cloud-python,unittest.yml,241,6,4,yes
+Google,puppeteer/puppeteer,ci.yml,27,7,3,no
+Google,firebase/firebase-ios-sdk,sdk.firestore.yml,66,6,2,no
+Google,GoogleChrome/lighthouse,unit.yml,15,4,1,no
+Google,firebase/firebase-js-sdk,test-all.yml,67,1,1,no
+Google,firebase/flutterfire,e2e_tests_auth.yaml,3,1,1,no
+Google,openxla/xla,presubmit_benchmark.yml,1,1,1,yes
+Google,protocolbuffers/protobuf,test_runner.yml,182,1,1,no
+Google,angular/components,docs-preview-build.yml,76,1,0,no
+Google,bazelbuild/rules_go,,0,0,0,no
+Google,flutter/flutter,mac-verify-binaries.yml,396,14,0,no
+Google,google-gemini/gemini-cli,ci.yml,108,16,0,no
+Google,google/adk-python,block-merge.yml,78,1,0,no
+Google,google/gvisor,go.yml,270,6,0,no
+Google,googleapis/google-cloud-go,action_scanning.yml,101,2,0,no
+Google,grpc/grpc,pr-check-bzlmod-deps.yaml,25,0,0,no
+Google,jax-ml/jax,bazel_cpu_presubmit.yml,177,4,0,yes
+Google,keras-team/keras,pr-contributor-terms.yml,166,0,0,no
+Google,kubernetes/minikube,lint.yml,26,6,0,no
+Google,tensorflow/tensorflow,ci-build.yml,963,81,0,no
+Java,trinodb/trino,ci.yml,309,28,27,no
+Java,netty/netty,ci-pr.yml,76,15,10,no
+Java,quarkusio/quarkus,ci-actions-incremental.yml,194,69,5,no
+Java,apache/kafka,ci.yml,93,41,3,no
+Java,micronaut-projects/micronaut-core,graalvm-latest.yml,138,2,2,no
+Java,apache/flink,docs-check.yml,15,4,0,no
+Java,apache/spark,,0,0,0,no
+Java,elastic/elasticsearch,docs-build.yml,1243,4,0,no
+Java,junit-team/junit-framework,deploy-docs.yml,3,0,0,no
+Java,spring-projects/spring-boot,build-pull-request.yml,34,3,0,no
+Meta,pytorch/pytorch,pull.yml,2547,1081,778,no
+Meta,prestodb/presto,tests.yml,115,17,16,yes
+Meta,facebookincubator/velox,scheduled.yml,407,29,10,no
+Meta,facebook/react-native,test-all.yml,219,6,2,no
+Meta,facebook/docusaurus,tests.yml,19,2,1,no
+Meta,facebook/lexical,tests-extended.yml,48,6,1,no
+Meta,pytorch/executorch,pull.yml,162,28,1,yes
+Meta,react/react,runtime_build_and_test.yml,64,2,1,no
+Meta,facebook/hermes,rn-build-hermes.yml,12,0,0,no
+Meta,facebook/pyrefly,build_stub_packages.yml,68,0,0,no
+Meta,facebook/rocksdb,clang-tidy.yml,78,7,0,no
+Meta,jestjs/jest,check-changelog.yml,5,0,0,no
+Meta,pytorch/ao,1xL4_tests.yml,18,4,0,no
+Meta,pytorch/vision,build-cmake.yml,3,0,0,no
+Python,apache/airflow,ci-amd.yml,711,48,17,no
+Python,python/cpython,build.yml,323,14,11,no
+Python,duckdb/duckdb,Main.yml,569,58,6,no
+Python,pandas-dev/pandas,unit-tests.yml,128,5,5,no
+Python,astral-sh/ruff,ci.yaml,426,13,3,no
+Python,pola-rs/polars,test-coverage.yml,195,3,2,no
+Python,pytest-dev/pytest,test.yml,88,1,1,no
+Python,tox-dev/tox,check.yaml,8,0,0,no
+TypeScript and JavaScript,vercel/next.js,build_and_test.yml,1003,98,80,no
+TypeScript and JavaScript,microsoft/vscode,pr.yml,434,63,49,yes
+TypeScript and JavaScript,angular/angular,pr.yml,134,42,4,no
+TypeScript and JavaScript,vitejs/vite,ci.yml,46,3,3,no
+TypeScript and JavaScript,facebook/react-native,test-all.yml,219,6,2,no
+TypeScript and JavaScript,sveltejs/svelte,ci.yml,14,2,2,no
+TypeScript and JavaScript,microsoft/playwright,tests_primary.yml,43,11,1,no
+TypeScript and JavaScript,nodejs/node,linters.yml,133,19,1,no
+TypeScript and JavaScript,vuejs/core,ci.yml,120,3,1,no
+TypeScript and JavaScript,prettier/prettier,autofix.yml,81,2,0,no
+TypeScript and JavaScript,storybookjs/storybook,agent-eval.yml,191,6,0,no

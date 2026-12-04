@@ -1,0 +1,60 @@
+# How I chose and checked the data
+
+This folder holds the scripts behind the rerun study and the story of the data: which projects I considered, why some were dropped, and what went wrong along the way. I made every choice below before reading whether the reruns succeeded. The rules are fixed in the [study protocol](../docs/analysis/rerun-study-protocol.md).
+
+## The scripts
+
+All projects go through the same scripts, so they are measured the same way.
+
+| Step | Script | What it does |
+| --- | --- | --- |
+| 1. Screen | [screen_projects.py](screen_projects.py) | Counts how many failed runs were rerun in a candidate project. |
+| 2. Collect | [capture_data.py](capture_data.py) | Downloads runs, attempts, and job times from the GitHub API. It resumes after an interruption and waits for the rate limit. |
+| 3. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
+
+```console
+python rerun_study/screen_projects.py angular/angular:pr.yml
+python rerun_study/capture_data.py angular
+python rerun_study/check_data.py
+```
+
+The first two read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories.
+
+## From three projects to ten
+
+1. **Three projects, 56 days.** The [first study](../docs/analysis/three-workflow-rerun-cohort-56d.md) covered TypeScript, Guava, and Docker Compose. Only 57 failed runs were rerun, 2 of them in Guava. One more or one fewer success would have changed the Guava rate by 50 percentage points.
+2. **A control group.** I planned to compare those projects with eight Python projects. Nothing had been changed in either group, so a control group had nothing to control for. The comparison would also have kept the 57 reruns. I dropped the idea before collecting any data.
+3. **More reruns per project.** I screened 40 well-known repositories over three days and kept the two with the most rerun failures in each of four language groups.
+4. **Projects people know.** I screened 36 repositories from Google and Meta and added one from each. The counts from both rounds are in [screening.csv](screening.csv).
+
+## What stayed and what I dropped
+
+| Project | Failed runs rerun in 56 days | Decision |
+| --- | ---: | --- |
+| VS Code | 994 | Kept |
+| PyTorch | 717 | Kept. Bots start almost all of these reruns, so it is reported as automated. |
+| Next.js | 667 | Kept |
+| Airflow | 359 | Kept. Bot reruns are reported separately. |
+| CPython | 295 | Kept |
+| containerd | 194 | Kept |
+| Moby | 144 | Kept |
+| Trino | 142 | Kept |
+| Angular | 41 | Kept as the Google project. The small sample gives a wide interval. |
+| Netty | 33 | Kept. The small sample gives a wide interval. |
+| Angular CLI | 8 | Dropped. Too few reruns to say anything. |
+| Protocol Buffers, Puppeteer | 55 and 42 | Dropped. Angular has a similar count and more readers know it. |
+| TypeScript, Guava, Docker Compose | 57 in total | Replaced. They remain as the first study. |
+
+PyTorch had 31,902 runs in its window. The count comes from a random sample of 10,000. One VS Code run was later excluded by the eligibility rules, so the [results](../docs/analysis/rerun-study-results.md) count 993.
+
+## Problems I found in the data
+
+| What I noticed | Why it matters | What I did |
+| --- | --- | --- |
+| Angular CLI had 9 rerun failures in the three screening days and 8 in the whole 56-day window. | A few busy days can make a project look much better than it is. | Compared the other Google candidates over the full window. |
+| PyTorch had almost no runs from October 2 to 21 and from October 31 to November 18. The few that remained had been updated later. | Those leftovers are mostly runs that someone came back to. They would distort the rerun rate. | Used the nearest complete 56 days for PyTorch. |
+| Bots start 700 of the 717 PyTorch reruns and 123 of the 359 Airflow reruns. | A bot reruns by rule. A person reruns when a failure looks suspicious. | Recorded who started each rerun and report the two separately. |
+| Many reruns follow `action_required`, where a maintainer had to approve the run first. | Nothing had failed, so there was nothing to recover from. | Counted only runs whose first attempt concluded with `failure`. |
+| A rerun lists jobs that were carried over from the previous attempt. | Adding them up would count the same machine time twice. | Counted only jobs that started during the rerun. |
+| GitHub returned server errors for long job lists. | Skipping them would drop the largest test suites. | Read the lists in smaller pages and retried. |
+| A GitHub search returns at most 1,000 runs. | Busy projects would be cut off without a warning. | Split the window until each part fits. |
