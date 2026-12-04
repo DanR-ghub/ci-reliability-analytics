@@ -183,7 +183,7 @@ class RerunKpisTests(unittest.TestCase):
             order by job_id
         """).fetchall(), [(129418773769, 71), (129419489308, 4)])
 
-    def test_starters_second_reruns_costs_and_repeated_jobs(self):
+    def test_starters_second_reruns_costs_and_jobs(self):
         second, third = "2026-10-27T00:00:00Z", "2026-10-28T00:00:00Z"
 
         def named(job_id, start, end, name, label):
@@ -192,7 +192,7 @@ class RerunKpisTests(unittest.TestCase):
         example = snapshot(1)
         add_run(example, 1, ["failure", "failure", "success"], starts=[START, second, third], job_listings={
             2: [named(1, START, "2026-10-26T00:01:00Z", "lint", "ubuntu-latest"),
-                named(2, second, "2026-10-27T00:01:01Z", "test", "ubuntu-latest")],
+                named(2, second, "2026-10-27T00:01:01Z", "test", "ubuntu-latest") | {"conclusion": "failure"}],
             3: [named(3, third, "2026-10-28T00:10:00Z", "test", "example-ubuntu-16-core-arm"),
                 named(4, third, "2026-10-28T00:10:00Z", "gpu", "own-machine")],
         })
@@ -218,3 +218,5 @@ class RerunKpisTests(unittest.TestCase):
                                  rows("job_id, billed_minutes, usd::double", "rerun_job_costs"))
                 self.assertEqual([("test", 1, 1)],
                                  rows("job_name, repeated_in, partial_reruns", "rerun_repeated_jobs"))
+                self.assertEqual([("test", 1, 1)],
+                                 rows("job_name, failures_run_again, random_failures", "rerun_random_failures"))

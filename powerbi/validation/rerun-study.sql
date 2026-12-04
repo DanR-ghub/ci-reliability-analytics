@@ -41,6 +41,13 @@ costs as (
     from analytics.rerun_job_costs
     semi join cost_period using (run_id)
     group by repository
+),
+
+random_failures as (
+    select repository, sum(failures_run_again) as failures_run_again, sum(random_failures) as random_failures
+    from analytics.rerun_random_failures
+    where median_seconds >= 60
+    group by repository
 )
 
 select
@@ -58,7 +65,9 @@ select
     round(any_value(case when all_jobs_read then cost_usd end), 3) as cost_usd,
     round(any_value(case when all_jobs_read then cost_usd end) / nullif(count(*) filter (where p.recovered), 0), 3) as cost_per_green_run,
     round(any_value(case when all_jobs_read then priced_hours end), 3) as priced_hours,
-    round(any_value(case when all_jobs_read then own_machine_hours end), 3) as own_machine_hours
+    round(any_value(case when all_jobs_read then own_machine_hours end), 3) as own_machine_hours,
+    any_value(f.failures_run_again) as job_failures_run_again,
+    any_value(f.random_failures) as random_failures
 from analytics.rerun_workflow_kpis as k
 join analytics.rerun_run_outcomes as r using (repository, workflow_id)
 left join analytics.rerun_recovery_times as t using (repository, workflow_id, run_id)
@@ -67,6 +76,7 @@ left join starters using (repository)
 left join numbers using (repository)
 left join attempts as a using (repository)
 left join costs using (repository)
+left join random_failures as f using (repository)
 where r.initially_failed
 group by k.repository, k.observed_runs
 order by k.repository;

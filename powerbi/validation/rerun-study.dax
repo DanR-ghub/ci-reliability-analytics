@@ -14,6 +14,8 @@ SUMMARIZECOLUMNS (
     "cost_usd", ROUND ( CALCULATE ( [Estimated Cost], Runs[In Cost Period] = TRUE () ), 3 ),
     "cost_per_green_run", ROUND ( CALCULATE ( [Cost per Green Run], Runs[In Cost Period] = TRUE () ), 3 ),
     "priced_hours", ROUND ( CALCULATE ( [Priced Hours], Runs[In Cost Period] = TRUE () ), 3 ),
-    "own_machine_hours", ROUND ( CALCULATE ( [Own Machine Hours], Runs[In Cost Period] = TRUE () ), 3 )
+    "own_machine_hours", ROUND ( CALCULATE ( [Own Machine Hours], Runs[In Cost Period] = TRUE () ), 3 ),
+    "job_failures_run_again", [Failures Run Again],
+    "random_failures", [Passed Later]
 )
 ORDER BY Projects[Repository]

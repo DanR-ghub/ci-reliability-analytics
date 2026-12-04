@@ -72,6 +72,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.8899992388153,
+            "y": 67.5336326844367
+          },
+          "nodeIndex": "Random Failures",
+          "nodeLineageTag": "da043f45-ac66-5d4d-8409-e320291fa497",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

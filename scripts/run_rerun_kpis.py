@@ -67,8 +67,15 @@ create table rerun_input.recovery_times (
     green_at timestamptz,
     primary key (repository, run_id)
 );
+create table rerun_input.failed_jobs (
+    repository varchar,
+    run_id bigint,
+    job_id bigint,
+    name varchar,
+    primary key (repository, job_id)
+);
 """
-RECOVERY_TIMES = ROOT / "rerun_study/recovery_times.csv"
+STUDY_FILES = ("recovery_times", "failed_jobs")
 
 ROW_TYPES = {
     "runs": {"run_id": "BIGINT", "created_at": "TIMESTAMPTZ", "status": "VARCHAR", "conclusion": "VARCHAR",
@@ -158,7 +165,8 @@ def build_kpis(snapshots, output):
             db.begin()
             for path in snapshots:
                 load_snapshot(db, path)
-            db.execute("insert into rerun_input.recovery_times select * from read_csv(?)", [str(RECOVERY_TIMES)])
+            for name in STUDY_FILES:
+                db.execute(f"insert into rerun_input.{name} select * from read_csv(?)", [str(ROOT / f"rerun_study/{name}.csv")])
             db.commit()
         build_dbt(database, scratch, selection="tag:rerun_kpis", variables={"rerun_kpis": True})
         os.replace(database, output)
