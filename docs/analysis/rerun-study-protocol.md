@@ -82,3 +82,30 @@ The definition can be wrong in both directions:
 
 - **Missed:** random failures that nobody reran, that failed again in every rerun, or that GitHub reports as `cancelled`.
 - **Counted by mistake:** failures with a cause outside the code that was fixed before the rerun, such as an outage, a broken dependency, or a missing label on the pull request.
+
+## Predicting whether a rerun helps
+
+I wrote this section on December 4, 2026, before training any model. I had already seen the recovery rates of the projects and their jobs over the whole period, including the part used for testing here.
+
+The question is whether the data known when a run fails can tell if a rerun will turn it green. I use the failed runs that were rerun, because the others have no outcome.
+
+**Data the model sees.** Only what was known when the run failed:
+
+- which jobs failed
+- how many jobs failed
+- how long the longest failed job ran
+
+Who started the rerun is left out, because nobody knows it yet at that moment.
+
+**Training and testing.** Each project gets its own logistic regression, with the default settings of scikit-learn. It learns from the first 70% of the project's runs and is tested on the last 30%. I leave out training runs whose last rerun ended after the first test run was created, because their outcome was not known yet.
+
+**Simple rule to beat.** Every failed run gets the recovery rate of its project in the training period.
+
+**Comparison.** The main measure is the Brier score, the average squared difference between the predicted chance and the outcome. Lower is better. I resample the test runs 2,000 times within each project to get a 95% interval for the difference. The model is better only if the whole interval is on its side.
+
+I also report:
+
+- how often the model gives a higher chance to a run that turned green than to one that did not (AUC), for projects with at least 10 test runs of each kind
+- what would happen if a team skipped every rerun with a predicted chance below 50%
+
+I report the result even if the model is not better than the simple rule.
