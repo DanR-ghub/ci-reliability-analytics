@@ -45,7 +45,7 @@ Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns st
 | Rerun rate | Failed runs that were rerun | Failed runs |
 | Recovery after failure | Failed runs with a later successful attempt | Failed runs |
 
-A failed run is one whose first attempt concluded with `failure`. Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
+A failed run is one whose first attempt concluded with `failure` and started at least one job. I added the second condition on December 4, 2026, after [finding runs without jobs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
 
 I also sum the execution time of jobs that started in rerun attempts of failed runs. I collect job listings for those attempts only. The duration rules follow the [cohort protocol](rerun-cohort-v0.2.md#job-time-and-elapsed-recovery).
 
@@ -128,3 +128,9 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 **Assumption.** Nobody knows how often the failures that nobody reran would have passed. People probably rerun the failures that look random, so the others should recover less often. I show the result for three cases: none of them pass, they pass half as often as the first reruns that people started, and they pass just as often.
 
 **Result.** For each project I report the runs that would turn green sooner per week, the typical wait removed, the extra job hours and cost per week, and the cost for each run that turns green sooner or only because of the automatic rerun. I give no answer for projects where bots already start at least half of the first reruns.
+
+**Changes after the first calculation.** I saw the first results before making these changes:
+
+- Many sampled failures had no jobs, because the run never started. They are [no longer counted as failed runs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started), and I drew the sample again without them.
+- The ratio now uses only reruns that kept jobs from the previous attempt. People sometimes rerun the whole workflow, and an automatic rerun would not.
+- I compared the extra job time with two simpler estimates: the average partial rerun, and the failed jobs alone. For Airflow they differ almost four times from the ratio, so I give no cost for it.

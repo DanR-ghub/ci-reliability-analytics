@@ -4,20 +4,22 @@
 
 The study covers pull request runs from ten projects. The period is 56 days, or 41 weeks for Angular and Netty, which rerun fewer runs. The [protocol](rerun-study-protocol.md) defines the measures, and [How I chose and checked the data](../../rerun_study/README.md) explains the sample.
 
+> **I corrected an error in my data on December 4, 2026.** A quarter of the runs I had counted as failed never started a single job. The rerun rates were too low, and the recovery rates did not change. [What happened](#a-quarter-of-the-failed-runs-never-started)
+
 ## Do reruns help?
 
 | Project | Failed runs | Rerun | Turned green | Recovery among reruns | 95% interval |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Trino | 648 | 142 (21.9%) | 125 | 88.0% | 81.7–92.4% |
-| CPython | 1,209 | 295 (24.4%) | 257 | 87.1% | 82.8–90.5% |
-| VS Code | 4,516 | 993 (22.0%) | 834 | 84.0% | 81.6–86.1% |
-| containerd | 700 | 194 (27.7%) | 161 | 83.0% | 77.1–87.6% |
-| Moby | 419 | 144 (34.4%) | 116 | 80.6% | 73.3–86.2% |
-| Next.js | 3,104 | 667 (21.5%) | 516 | 77.4% | 74.0–80.4% |
-| Airflow | 3,425 | 359 (10.5%) | 233 | 64.9% | 59.8–69.7% |
-| Netty | 1,820 | 272 (14.9%) | 174 | 64.0% | 58.1–69.4% |
-| Angular | 3,093 | 194 (6.3%) | 112 | 57.7% | 50.7–64.5% |
-| PyTorch | 2,769 | 717 (25.9%) | 57 | 7.9% | 6.2–10.2% |
+| Trino | 644 | 142 (22.0%) | 125 | 88.0% | 81.7–92.4% |
+| CPython | 1,163 | 295 (25.4%) | 257 | 87.1% | 82.8–90.5% |
+| VS Code | 2,856 | 993 (34.8%) | 834 | 84.0% | 81.6–86.1% |
+| containerd | 699 | 194 (27.8%) | 161 | 83.0% | 77.1–87.6% |
+| Moby | 371 | 144 (38.8%) | 116 | 80.6% | 73.3–86.2% |
+| Next.js | 2,421 | 667 (27.6%) | 516 | 77.4% | 74.0–80.4% |
+| Airflow | 2,253 | 359 (15.9%) | 233 | 64.9% | 59.8–69.7% |
+| Netty | 1,710 | 272 (15.9%) | 174 | 64.0% | 58.1–69.4% |
+| Angular | 2,317 | 194 (8.4%) | 112 | 57.7% | 50.7–64.5% |
+| PyTorch | 1,658 | 717 (43.2%) | 57 | 7.9% | 6.2–10.2% |
 
 Bots explain the low PyTorch rate. Of the 700 runs that a bot reran first, 47 turned green (6.7%). Of the 17 runs that a person reran first, 10 did. In Airflow it was the other way around: 88 of 121 runs (72.7%) after a bot, and 145 of 238 (60.9%) after a person.
 
@@ -147,6 +149,54 @@ The table shows the average error of the predicted chances (Brier score). Lower 
 AUC is the chance that the model ranks a run that turned green above one that did not. 0.5 is a coin toss. I left it blank for projects with fewer than 10 test runs of either kind.
 
 I tested one model with default settings and did not change it after seeing the results. It covers only failures that someone chose to rerun. The [protocol](rerun-study-protocol.md#predicting-whether-a-rerun-helps) has the full rules.
+
+## Do automatic reruns pay off?
+
+**Most clearly in Moby and containerd.** There, a failed run typically waits more than an hour before someone reruns it. Rerunning the failed jobs automatically would remove that wait for less than $2 per run, even if none of the failures that nobody reran would pass.
+
+The table compares one automatic rerun after every failure with what people did. The last three columns show the cost for each run that turns green sooner, or only because of the automatic rerun. They depend on how often the failures that nobody reran would pass, compared with the ones people reran.
+
+| Project | Runs green sooner per week | Typical wait removed | Extra job hours per week | Extra cost per week | Never pass | Half as often | As often |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Netty | 3.7 | 2.3 h | 43 | $39 | $11 | $2.88 | $1.66 |
+| Moby | 13 | 1.5 h | 63 | $23 | $1.81 | $1.01 | $0.70 |
+| containerd | 17 | 1.1 h | 57 | $23 | $1.36 | $0.59 | $0.38 |
+| CPython | 30 | 1.0 h | 131 | $167 | $5.48 | $2.22 | $1.39 |
+| Airflow | 17 | 46 min | unclear | unclear | — | — | — |
+| Trino | 15 | 18 min | 51 | $20 | $1.40 | $0.51 | $0.31 |
+| Angular | 2.4 | 18 min | 7 | $2.40 | $1.01 | $0.16 | $0.08 |
+| Next.js | 60 | 11 min | 325 | $581 | $9.62 | $4.16 | $2.65 |
+| VS Code | 91 | 5 min | 142 | $202 | $2.21 | $1.13 | $0.76 |
+
+- **VS Code and Next.js** gain little. People there already rerun within minutes, and the extra reruns would cost more than $200 and $500 a week.
+- **Netty** has the longest wait, but only four runs a week would turn green sooner.
+- **Airflow** has no cost, because the data is not enough. Three ways to estimate the extra job time give between 350 and 1,350 hours a week.
+- **PyTorch** is missing, because bots already start almost all of its reruns.
+
+The wait includes nights and weekends, so it is not working time. The extra job time is an estimate from a random sample of 150 failures per project. The costs are list prices and leave out the projects' own machines. The [protocol](rerun-study-protocol.md#do-automatic-reruns-pay-off) has the full rules.
+
+## A quarter of the failed runs never started
+
+**What I missed.** GitHub reports a run as `failure` even if no job ever started in it. GitHub closed 73% of these runs 30 days after they were created. In the list of runs they look the same as a broken build. I counted them as failed runs, although there was nothing to fix and nothing to rerun.
+
+**How I found it.** For the automatic reruns, I read the jobs of a random sample of the failures that nobody reran. Many of them had no jobs. I had only read the jobs of rerun failures before, and those always have some.
+
+**What I did.** I checked all 21,704 runs that GitHub reports as failed and took out the 5,611 without jobs. They still count as workflow runs. In 5,812 runs I could compare the check with the job lists I already had, and it was right every time.
+
+| Project | Failed runs before | Failed runs now | Rerun rate before | Rerun rate now |
+| --- | ---: | ---: | ---: | ---: |
+| PyTorch | 2,769 | 1,658 | 25.9% | 43.2% |
+| VS Code | 4,516 | 2,856 | 22.0% | 34.8% |
+| Airflow | 3,425 | 2,253 | 10.5% | 15.9% |
+| Angular | 3,093 | 2,317 | 6.3% | 8.4% |
+| Next.js | 3,104 | 2,421 | 21.5% | 27.6% |
+| Moby | 419 | 371 | 34.4% | 38.8% |
+| Netty | 1,820 | 1,710 | 14.9% | 15.9% |
+| CPython | 1,209 | 1,163 | 24.4% | 25.4% |
+| Trino | 648 | 644 | 21.9% | 22.0% |
+| containerd | 700 | 699 | 27.7% | 27.8% |
+
+Recovery among reruns, waiting times, costs, and random failures did not change, because they use only failures that were rerun.
 
 ## Rebuild the results
 

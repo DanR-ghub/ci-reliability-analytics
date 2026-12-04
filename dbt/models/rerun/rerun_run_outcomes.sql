@@ -19,7 +19,8 @@ observations as (
         min(a.run_attempt) as lowest_attempt,
         max(a.run_attempt) as highest_attempt,
         max(a.run_started_at) filter (where a.run_attempt = 1) as first_started_at,
-        max(a.conclusion) filter (where a.run_attempt = 1) as first_conclusion,
+        -- GitHub reports these runs as failures, but no job ever started in them.
+        max(if(u.run_id is null, a.conclusion, 'never_started')) filter (where a.run_attempt = 1) as first_conclusion,
         count(*) filter (
             where a.run_attempt is not null and (
                 a.run_started_at is null
@@ -45,6 +46,7 @@ observations as (
     from {{ source('rerun_input', 'runs') }} as r
     join {{ source('rerun_input', 'cohorts') }} as c using (repository, workflow_id)
     left join attempt_sequence as a using (repository, workflow_id, run_id)
+    left join {{ source('rerun_input', 'unstarted_runs') }} as u using (repository, run_id)
     where r.created_at >= c.window_start and r.created_at < c.window_end
     group by all
 ),

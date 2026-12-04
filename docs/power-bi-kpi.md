@@ -17,7 +17,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 
 | Measure | Definition |
 | --- | --- |
-| Failed runs | Runs whose first attempt ended with `failure`. |
+| Failed runs | Runs whose first attempt ended with `failure`, without the [runs that never started a job](analysis/rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). |
 | Rerun rate | Share of failed runs that were rerun. |
 | Recovery | Share of rerun failures in which a later attempt succeeded. |
 | Time to green | Median time from the end of the failed run to the end of the first successful rerun. It is an estimate, because GitHub does not publish when an attempt ended. |

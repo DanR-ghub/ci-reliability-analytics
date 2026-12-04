@@ -24,7 +24,8 @@ eligible as (
         r.repository,
         r.workflow_id,
         r.run_id,
-        first_attempt.conclusion = 'failure' as failed,
+        first_attempt.conclusion = 'failure'
+            and r.run_id not in (select run_id from {{ source('rerun_input', 'unstarted_runs') }}) as failed,
         exists (
             select 1
             from {{ source('rerun_input', 'attempts') }} as rerun

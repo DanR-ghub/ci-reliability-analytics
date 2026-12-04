@@ -16,6 +16,8 @@ I count each Run ID once per rate. An initial failure means attempt 1 concluded 
 
 Docker Compose reran 41 of 165 initial failures, the highest observed rerun rate in this sample. Guava's 100% recovery among reruns represents two rerun initial failures. In TypeScript, one recovery accounts for 7.14 percentage points of the rate among reruns. The small denominators and different trigger mixes limit comparisons between workflows.
 
+> **Correction, December 4, 2026:** many of these failed runs [never started a job](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started): 592 in TypeScript, 53 in Guava, and 53 in Docker Compose. Without them, the rerun rates are 14/316 (4.4%), 2/17 (11.8%), and 41/112 (36.6%). Recovery among reruns does not change. The tables and the frozen checks keep the original numbers.
+
 ## Job execution time
 
 | Workflow | All rerun attempts | Eligible jobs | Job seconds | Rerun attempts after failure | Eligible jobs after failure | Job seconds after failure |
