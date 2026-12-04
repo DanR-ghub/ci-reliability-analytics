@@ -57,7 +57,7 @@ This is the time from the end of the failed run to the end of the first successf
 
 Typical values are medians. In the four slowest projects, most of the time passes before anyone starts the successful rerun.
 
-GitHub does not publish when an attempt ended, so these times are estimates. I use the time of the attempt's last update. For successful reruns with a job listing, it is usually one second after the last job ended. In 30 of 2,536 it differed by more than a minute. I checked 200 failed first attempts from the first 56 days the same way, and 7 differed by more than a minute.
+GitHub does not publish when an attempt ended, so these times are estimates. I use the time of the attempt's last update. For successful reruns, it is usually one second after the last job ended. In 30 of 2,585 it differed by more than a minute. I checked 200 failed first attempts from the first 56 days the same way, and 7 differed by more than a minute.
 
 ## What do reruns cost?
 
@@ -71,9 +71,12 @@ GitHub does not publish when an attempt ended, so these times are estimates. I u
 | Moby | 233 | $85 | $0.73 | — |
 | Trino | 144 | $56 | $0.45 | — |
 | Netty | 26 | $26 | $1.24 | — |
+| PyTorch (sample) | 6 | $9 | $0.16 | 1,700 |
 | Angular | 5 | $2 | $0.08 | — |
 
-These are list prices for the last 56 days of reruns after a failure in each project, and not what the projects paid. Work on a project's own machines has no price, so VS Code and Airflow cost more than shown. I added the cost per green run after seeing the results. PyTorch is left out because it uses its own machines and I read job times for only 1,000 of its 10,000 sampled runs.
+These are list prices for the last 56 days of reruns after a failure in each project, and not what the projects paid. Work on a project's own machines has no price, so PyTorch, VS Code, and Airflow cost more than shown. I added the cost per green run after seeing the results.
+
+PyTorch runs almost all of its jobs on its own machines. Its numbers cover a random sample of 10,000 of its 31,902 runs, so the full hours and cost are about three times higher.
 
 ## Which jobs start again most often?
 
@@ -81,6 +84,7 @@ These are list prices for the last 56 days of reruns after a failure in each pro
 | --- | --- | ---: |
 | Angular | `test` | 159 of 232 (69%) |
 | containerd | `E2E / Kubernetes Node` | 100 of 246 (41%) |
+| PyTorch | `linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build` | 62 of 154 (40%) |
 | Moby | `test (amd64, graphdriver) / docker-py` | 55 of 164 (34%) |
 | Netty | `windows-x86_64-java11-boringssl` | 66 of 305 (22%) |
 | VS Code | `Linux / Electron-Smoke` | 223 of 1,112 (20%) |
@@ -89,7 +93,7 @@ These are list prices for the last 56 days of reruns after a failure in each pro
 | Airflow | `CI image checks / Static checks` | 57 of 396 (14%) |
 | Next.js | `test cargo unit / build` | 95 of 738 (13%) |
 
-I chose after seeing the list to leave out jobs with a median under one minute. They mostly collect the results of other jobs and start again every time. Projects with fewer than 100 partial reruns are not shown.
+I chose after seeing the list to leave out jobs with a median under one minute. They mostly collect the results of other jobs and start again every time.
 
 ## Rebuild the results
 

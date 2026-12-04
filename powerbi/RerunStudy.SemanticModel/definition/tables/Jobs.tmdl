@@ -1,7 +1,7 @@
 table Jobs
 	lineageTag: 7b94adea-dc04-52b9-bfa8-3efb89afdff2
 
-	/// Job minutes at GitHub list prices from December 3, 2026. Leaves out projects with sampled jobs.
+	/// Job minutes at GitHub list prices from December 3, 2026. Leaves out projects with missing job listings.
 	measure 'Estimated Cost' = CALCULATE(SUM(Jobs[Cost USD]), KEEPFILTERS(Projects[All Jobs Read] = TRUE()))
 		formatString: \$#,0
 		lineageTag: afec9e79-d627-51fc-a4ac-d160cb148a84

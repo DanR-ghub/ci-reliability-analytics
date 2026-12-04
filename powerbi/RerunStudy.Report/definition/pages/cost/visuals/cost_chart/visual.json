@@ -3,10 +3,10 @@
   "name": "cost_chart",
   "position": {
     "x": 46,
-    "y": 248,
+    "y": 246,
     "z": 2300,
     "width": 538,
-    "height": 212,
+    "height": 224,
     "tabOrder": 2300
   },
   "visual": {
@@ -164,6 +164,13 @@
       "categoryAxis": [
         {
           "properties": {
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {

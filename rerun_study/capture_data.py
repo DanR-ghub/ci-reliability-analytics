@@ -31,9 +31,8 @@ WORKFLOWS = {
     "angular": ("angular/angular", 98951684),
     "pytorch": ("pytorch/pytorch", 16521569),
 }
-# PyTorch reruns too many runs to read them all. Fixed random samples stand in for the full list.
+# PyTorch has too many runs to read them all. A fixed random sample stands in for the full list.
 RUN_SAMPLES = {"pytorch": 10_000}
-JOB_SAMPLES = {"pytorch": 1_000}
 WINDOW = {
     "start": "2026-09-28T00:00:00Z",
     "end": "2026-11-23T00:00:00Z",
@@ -181,8 +180,7 @@ def capture_jobs(api, name, work, listing, attempts):
     source = f"https://api.github.com/repos/{repository}/actions"
     window = WINDOWS.get(name, WINDOW)
     cutoff = parse_utc(window["attempt_start_cutoff"])
-    sample = draw_sample(f"{name}-jobs", attempts, JOB_SAMPLES.get(name))
-    keys = [(run_id, number) for run_id, rows in attempts.items() if run_id in sample
+    keys = [(run_id, number) for run_id, rows in attempts.items()
             for number in rerun_attempts_after_failure(rows, cutoff)]
     jobs = resume(work / f"{name}-jobs.jsonl", keys, lambda run_id, number: read_jobs(api, source, run_id, number))
     histories = [{"run": {"id": run_id, "workflow_id": workflow},
