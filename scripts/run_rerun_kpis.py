@@ -42,7 +42,8 @@ create table rerun_input.attempts (
     run_started_at timestamptz,
     status varchar,
     conclusion varchar,
-    has_job_listing boolean not null
+    has_job_listing boolean not null,
+    by_bot boolean
 );
 create table rerun_input.jobs (
     repository varchar,
@@ -50,6 +51,8 @@ create table rerun_input.jobs (
     run_id bigint,
     run_attempt integer,
     job_id bigint,
+    name varchar,
+    labels varchar[],
     status varchar,
     conclusion varchar,
     started_at timestamptz,
@@ -58,10 +61,29 @@ create table rerun_input.jobs (
 );
 """
 
-JOB_TYPES = json.dumps([{
-    "run_id": "BIGINT", "run_attempt": "INTEGER", "job_id": "BIGINT", "status": "VARCHAR",
-    "conclusion": "VARCHAR", "started_at": "TIMESTAMPTZ", "completed_at": "TIMESTAMPTZ",
-}])
+ROW_TYPES = {
+    "runs": {"run_id": "BIGINT", "created_at": "TIMESTAMPTZ", "status": "VARCHAR", "conclusion": "VARCHAR",
+             "latest_attempt": "INTEGER"},
+    "attempts": {"run_id": "BIGINT", "run_attempt": "INTEGER", "run_started_at": "TIMESTAMPTZ", "status": "VARCHAR",
+                 "conclusion": "VARCHAR", "has_job_listing": "BOOLEAN", "by_bot": "BOOLEAN"},
+    "jobs": {"run_id": "BIGINT", "run_attempt": "INTEGER", "job_id": "BIGINT", "name": "VARCHAR",
+             "labels": ["VARCHAR"], "status": "VARCHAR", "conclusion": "VARCHAR", "started_at": "TIMESTAMPTZ",
+             "completed_at": "TIMESTAMPTZ"},
+}
+
+
+def utc(value):
+    return None if value is None else parse_utc(value).isoformat()
+
+
+def insert_rows(db, table, workflow, rows):
+    # One JSON value loads much faster than binding each value separately.
+    if rows:
+        db.execute(f"""
+            insert into rerun_input.{table} by name
+            select ? as repository, ? as workflow_id,
+                unnest(from_json_strict(?, ?), recursive := true)
+        """, [*workflow, json.dumps(rows), json.dumps([ROW_TYPES[table]])])
 
 
 def load_snapshot(db, path):
@@ -77,13 +99,9 @@ def load_snapshot(db, path):
     for run in snapshot["enumerations"]["after"]["runs"]:
         if run["workflow_id"] != workflow[1]:
             raise ValueError(f"Run {run['id']} belongs to a different workflow")
-        run_rows.append((run["id"], parse_utc(run["created_at"]), run["status"],
-                         run["conclusion"], run["run_attempt"]))
-    if run_rows:
-        db.execute("""
-            insert into rerun_input.runs
-            select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
-        """, [*workflow, *zip(*run_rows)])
+        run_rows.append(dict(run_id=run["id"], created_at=utc(run["created_at"]), status=run["status"],
+                             conclusion=run["conclusion"], latest_attempt=run["run_attempt"]))
+    insert_rows(db, "runs", workflow, run_rows)
 
     attempt_rows, job_rows = [], []
     history_ids = set()
@@ -98,33 +116,24 @@ def load_snapshot(db, path):
             if attempt["id"] != run_id:
                 raise ValueError(f"Attempt belongs to a different run than {run_id}")
             number = attempt["run_attempt"]
-            started_at = attempt["run_started_at"]
             jobs = item.get("jobs")
-            attempt_rows.append((run_id, number,
-                                 parse_utc(started_at) if started_at is not None else None,
-                                 attempt["status"], attempt["conclusion"], jobs is not None))
+            attempt_rows.append(dict(
+                run_id=run_id, run_attempt=number, run_started_at=utc(attempt["run_started_at"]),
+                status=attempt["status"], conclusion=attempt["conclusion"],
+                has_job_listing=jobs is not None, by_bot=attempt.get("by_bot"),
+            ))
             if number > 1:
                 for job in jobs or ():
                     if job["run_id"] != run_id:
                         raise ValueError(f"Job {job['id']} belongs to a different run than {run_id}")
-                    job_start, job_end = (job.get(field) for field in ("started_at", "completed_at"))
                     job_rows.append(dict(
-                        run_id=run_id, run_attempt=number, job_id=job["id"], status=job["status"],
+                        run_id=run_id, run_attempt=number, job_id=job["id"], name=job.get("name"),
+                        labels=job.get("labels"), status=job["status"],
                         conclusion=job["conclusion"],
-                        started_at=parse_utc(job_start).isoformat() if job_start is not None else None,
-                        completed_at=parse_utc(job_end).isoformat() if job_end is not None else None,
+                        started_at=utc(job.get("started_at")), completed_at=utc(job.get("completed_at")),
                     ))
-    if attempt_rows:
-        db.execute("""
-            insert into rerun_input.attempts
-            select ?, ?, unnest(?), unnest(?), unnest(?), unnest(?), unnest(?), unnest(?)
-        """, [*workflow, *zip(*attempt_rows)])
-    if job_rows:
-        db.execute("""
-            insert into rerun_input.jobs by name
-            select ? as repository, ? as workflow_id,
-                unnest(from_json_strict(?, ?), recursive := true)
-        """, [*workflow, json.dumps(job_rows), JOB_TYPES])
+    insert_rows(db, "attempts", workflow, attempt_rows)
+    insert_rows(db, "jobs", workflow, job_rows)
 
 
 def build_kpis(snapshots, output):
@@ -147,11 +156,12 @@ def build_kpis(snapshots, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("snapshot", nargs="+", type=Path, help="One normalized .json.gz snapshot per workflow")
+    parser.add_argument("snapshot", nargs="*", type=Path,
+                        help="One normalized .json.gz snapshot per workflow. Default: every project in the rerun study.")
     parser.add_argument("--output", type=Path, default=ROOT / "data/local/rerun-kpis.duckdb")
     args = parser.parse_args()
     output = args.output.resolve()
-    build_kpis(args.snapshot, output)
+    build_kpis(args.snapshot or sorted((ROOT / "data/cohorts").glob("*-pull-requests-*.json.gz")), output)
     print(f"Verified metrics and run outcomes in {output}")
 
 
