@@ -3,10 +3,10 @@
   "name": "second_tile",
   "position": {
     "x": 35,
-    "y": 506,
+    "y": 498,
     "z": 2700,
     "width": 597,
-    "height": 186,
+    "height": 194,
     "tabOrder": 2700
   },
   "visual": {

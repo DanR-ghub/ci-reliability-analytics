@@ -33,6 +33,8 @@ Runs were triggered by `pull_request` and created in `[2026-09-28T00:00:00Z, 202
 
 GitHub no longer lists most PyTorch runs created from October 2 to 21 and from October 31 to November 18. The few that remain were updated later, which makes them a biased selection. For PyTorch I use the nearest complete 56 days, `[2026-07-27T00:00:00Z, 2026-09-21T00:00:00Z)`, with attempts that started before `2026-09-28T00:00:00Z`. I draw a fixed random sample of 10,000 runs from that window and read job listings for a random 1,000 of them.
 
+Angular and Netty had only 41 and 33 failed runs that were rerun. On December 4, 2026, I extended their window to `[2026-02-09T00:00:00Z, 2026-11-23T00:00:00Z)`, which is every full week GitHub still lists. GitHub lists their older runs only partly. I chose the window from the run counts, before reading the new outcomes. Costs still cover the last 56 days of each project, so that they can be compared.
+
 Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns started by people and by bots separately.
 
 ## Measures

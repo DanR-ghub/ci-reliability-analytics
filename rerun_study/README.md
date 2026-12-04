@@ -29,6 +29,7 @@ All of these except `run_rerun_kpis.py` and `check_data.py` read the GitHub API.
 2. **A control group.** I planned to compare those projects with eight Python projects. Nothing had been changed in either group, so a control group had nothing to control for. The comparison would also have kept the 57 reruns. I dropped the idea before collecting any data.
 3. **More reruns per project.** I screened 40 well-known repositories over three days and kept the two with the most rerun failures in each of four language groups.
 4. **Projects people know.** I screened 36 repositories from Google and Meta and added one from each. The counts from both rounds are in [screening.csv](screening.csv).
+5. **More weeks for the smallest samples.** Angular and Netty had too few reruns for a useful rate, so I collected 41 weeks for them instead of 8.
 
 ![Rerun failures that turned green, with 95% intervals, in the first study and in the ten projects](../docs/images/larger-sample.svg)
 
@@ -46,8 +47,8 @@ A shorter line means a more certain rate. In the first study, the Guava rate cou
 | containerd | 194 | Kept |
 | Moby | 144 | Kept |
 | Trino | 142 | Kept |
-| Angular | 41 | Kept as the Google project. The small sample gives a wide interval. |
-| Netty | 33 | Kept. The small sample gives a wide interval. |
+| Angular | 41 | Kept as the Google project. I later extended its period to 41 weeks, which gives 194. |
+| Netty | 33 | Kept. I later extended its period to 41 weeks, which gives 272. |
 | Angular CLI | 8 | Dropped. Too few reruns to say anything. |
 | Protocol Buffers, Puppeteer | 55 and 42 | Dropped. Angular has a similar count and more readers know it. |
 | TypeScript, Guava, Docker Compose | 57 in total | Replaced. They remain as the first study. |

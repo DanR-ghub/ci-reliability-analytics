@@ -3,10 +3,10 @@
   "name": "second_chart",
   "position": {
     "x": 46,
-    "y": 538,
+    "y": 506,
     "z": 2900,
     "width": 575,
-    "height": 150,
+    "height": 184,
     "tabOrder": 2900
   },
   "visual": {
@@ -101,7 +101,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "'TopRight'"
                 }
               }
             },
@@ -181,6 +181,13 @@
       "categoryAxis": [
         {
           "properties": {
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {

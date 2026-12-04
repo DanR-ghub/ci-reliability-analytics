@@ -32,13 +32,16 @@ TABLES = {
         order by k.repository
     """),
     "RunRows": ({
-        "Run ID": "type text", "Repository": "type text", "Created UTC": "type datetime", "Rerun": "type logical",
+        "Run ID": "type text", "Repository": "type text", "Created UTC": "type datetime",
+        "In Cost Period": "type logical", "Rerun": "type logical",
         "Recovered": "type logical", "Started By": "type text", "Seconds to Green": "Int64.Type",
     }, f"""
         select r.run_id::varchar, r.repository, strftime(r.created_at, '%Y-%m-%dT%H:%M:%S'),
+            r.created_at >= c.window_end - interval 56 days,
             r.rerun_initial_failure, r.recovered, {STARTED_BY.format('f.by_bot')},
             t.seconds_to_green
         from analytics.rerun_run_outcomes as r
+        join rerun_input.cohorts as c using (repository, workflow_id)
         left join analytics.reruns_after_failure as f on f.run_id = r.run_id and f.rerun_number = 1
         left join analytics.rerun_recovery_times as t on t.run_id = r.run_id
         where r.initially_failed

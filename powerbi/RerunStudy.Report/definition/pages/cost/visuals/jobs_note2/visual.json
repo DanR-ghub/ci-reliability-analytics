@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns.'"
+                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns. Angular and Netty: 41 weeks.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns.'"
+                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns. Angular and Netty: 41 weeks.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns.'"
+                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns. Angular and Netty: 41 weeks.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns.'"
+                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns. Angular and Netty: 41 weeks.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns.'"
+                  "Value": "'Left out: jobs under a minute and projects with fewer than 100 partial reruns. Angular and Netty: 41 weeks.'"
                 }
               }
             }
