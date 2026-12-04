@@ -1,0 +1,225 @@
+"""Write one page with the recommendations and all numbers of each project, and the table that links them."""
+
+import argparse
+import re
+from pathlib import Path
+
+import duckdb
+
+from export_powerbi import PROJECTS, ROOT
+
+RESULTS = ROOT / "docs/analysis/rerun-study-results.md"
+PAGES = ROOT / "docs/analysis/recommendations"
+SAMPLES = {"pytorch/pytorch": "The numbers cover a random sample of 10,000 of the 31,902 runs."}
+NOTES = {
+    "microsoft/vscode": "Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I read, the system "
+                        "killed a process, which usually means that the machine ran out of memory.",
+}
+UNCLEAR_COST = {"apache/airflow"}
+DETAILS = """
+    select
+        k.repository, c.window_start, c.window_end,
+        s.first_reruns, s.first_successes, s.second_reruns, s.second_successes,
+        b.people, b.people_recovered, b.bots, b.bots_recovered,
+        t.*, a.*
+    from analytics.rerun_workflow_kpis as k
+    join rerun_input.cohorts as c using (repository, workflow_id)
+    join (
+        select repository,
+            sum(reruns) filter (where rerun_number = 1) as first_reruns,
+            sum(successful_reruns) filter (where rerun_number = 1) as first_successes,
+            sum(reruns) filter (where rerun_number = 2) as second_reruns,
+            sum(successful_reruns) filter (where rerun_number = 2) as second_successes
+        from analytics.rerun_success_by_number group by repository
+    ) as s using (repository)
+    join (
+        select repository,
+            sum(rerun_runs) filter (where started_by = 'person') as people,
+            sum(recovered_runs) filter (where started_by = 'person') as people_recovered,
+            sum(rerun_runs) filter (where started_by = 'bot') as bots,
+            sum(recovered_runs) filter (where started_by = 'bot') as bots_recovered
+        from analytics.rerun_recovery_by_starter group by repository
+    ) as b using (repository)
+    join (
+        select repository as timed,
+            quantile_cont(seconds_to_green, 0.25) as quick, quantile_cont(seconds_to_green, 0.75) as slow,
+            median(seconds_before_successful_rerun) as waited,
+            median(seconds_to_green - seconds_before_successful_rerun) as ran
+        from analytics.rerun_recovery_times group by repository
+    ) as t on t.timed = k.repository
+    left join (
+        select repository as estimated, any_value(sooner_runs / weeks) as sooner, any_value(median_seconds_saved) as saved,
+            any_value(extra_job_hours / weeks) as extra_hours, any_value(extra_usd / weeks) as extra_usd,
+            max(extra_usd / (sooner_runs + extra_green_runs)) as never_pass,
+            median(extra_usd / (sooner_runs + extra_green_runs)) as pass_half_as_often,
+            min(extra_usd / (sooner_runs + extra_green_runs)) as pass_as_often
+        from analytics.rerun_automatic_reruns group by repository
+    ) as a on a.estimated = k.repository
+"""
+REPEATED_JOBS = """
+    select job_name, repeated_in, partial_reruns
+    from analytics.rerun_repeated_jobs
+    where repository = ? and median_seconds >= 60
+    order by repeated_in desc, job_name
+    limit 10
+"""
+RANDOM_JOBS = """
+    select job_name, failures_run_again, random_failures
+    from analytics.rerun_random_failures
+    where repository = ? and median_seconds >= 60 and random_failures > 0
+    order by random_failures desc, job_name
+    limit 10
+"""
+
+
+def rows(db, query, parameters=()):
+    cursor = db.execute(query, parameters)
+    names = [column[0] for column in cursor.description]
+    return [dict(zip(names, row)) for row in cursor.fetchall()]
+
+
+def part(count, total):
+    """Give a percentage only if the group is large enough."""
+    return f"{count or 0:,} of {total or 0:,}" + (f" ({count / total:.1%})" if total and total >= 25 else "")
+
+
+def usd(value):
+    return f"${value:,.0f}" if value >= 10 else f"${value:.2f}"
+
+
+def duration(minutes):
+    if minutes < 1:
+        return "under 1 min"
+    return f"{minutes:.0f} min" if minutes < 60 else f"{minutes / 60:.1f} h"
+
+
+def with_interval(count, total):
+    """Add the 95% Wilson interval if the group is large enough."""
+    if not total or total < 25:
+        return part(count, total)
+    rate, scale = count / total, 1 + 3.8416 / total
+    margin = 1.96 * (rate * (1 - rate) / total + 0.9604 / total**2) ** 0.5
+    center = rate + 1.9208 / total
+    return f"{count:,} of {total:,} ({rate:.1%}, {100 * (center - margin) / scale:.1f}–{(center + margin) / scale:.1%})"
+
+
+def table(head, body):
+    lines = [head, ["---"] + ["---:"] * (len(head) - 1), *body]
+    return "\n".join("| " + " | ".join(str(cell) for cell in line) + " |" for line in lines)
+
+
+def code(text):
+    return "`" + text.replace("|", "\\|") + "`"
+
+
+def advice(text):
+    """Show the job name in a recommendation as code."""
+    action, colon, job = text.partition(": ")
+    return f"{action}: {code(job)}" if colon else text
+
+
+def page(project, details, recommendations, repeated_jobs, random_jobs):
+    repository = project["repository"]
+    failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
+    weeks = round((details["window_end"] - details["window_start"]).days / 7)
+    parts = [
+        f"# {PROJECTS[repository]}",
+        f"Pull request runs of [{repository}](https://github.com/{repository}) from the {weeks} weeks before "
+        f"{details['window_end']:%B} {details['window_end'].day}, {details['window_end'].year}.",
+        *([SAMPLES[repository]] if repository in SAMPLES else []),
+        "## What to do",
+        "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)
+        or "The data is not enough for a recommendation.",
+        *([NOTES[repository]] if repository in NOTES else []),
+        "## Do reruns help?",
+        table(["Measure", "Result"], [
+            ["Workflow runs", f"{project['workflow_runs']:,}"],
+            ["Failed runs", f"{failed:,}"],
+            ["Failed runs that were rerun", part(rerun, failed)],
+            ["Turned green after a rerun", with_interval(green, rerun)],
+            ["First rerun succeeded", with_interval(details["first_successes"], details["first_reruns"])],
+            ["Second rerun succeeded", with_interval(details["second_successes"], details["second_reruns"])],
+            ["Green after a person reran it", part(details["people_recovered"], details["people"])],
+            *([["Green after a bot reran it", part(details["bots_recovered"], details["bots"])]] if details["bots"] else []),
+            ["Typical time to green", duration(project["minutes_to_green"])],
+            ["Middle half of runs", f"{duration(details['quick'] / 60)} – {duration(details['slow'] / 60)}"],
+            ["Typical wait before the successful rerun", duration(details["waited"] / 60)],
+            ["Typical length of that rerun", duration(details["ran"] / 60)],
+        ]),
+        "The ranges are 95% intervals.",
+        "## What do reruns cost?",
+        "These are list prices for the last 56 days, and not what the project paid.",
+        table(["Measure", "Result"], [
+            ["Reruns", f"{project['reruns']:,}"],
+            ["Job hours at GitHub prices", f"{project['priced_hours']:,.0f}"],
+            ["Job hours on the project's own machines", f"{project['own_machine_hours'] or 0:,.0f}"],
+            ["Estimated cost", usd(project["cost_usd"])],
+            ["Cost per run that turned green", usd(project["cost_per_green_run"])],
+        ]),
+        "## Which jobs start again most often?",
+        table(["Job", "Partial reruns that included it"],
+              [[code(job["job_name"]), part(job["repeated_in"], job["partial_reruns"])] for job in repeated_jobs]),
+        "## Which jobs fail at random?",
+        "These jobs failed and then passed in a rerun of the same commit.",
+        table(["Job", "Failed and ran again", "Then passed"],
+              [[code(job["job_name"]), job["failures_run_again"],
+                f"{job['random_failures']} ({job['random_failures'] / job['failures_run_again']:.0%})"] for job in random_jobs]),
+        "## Would automatic reruns pay off?",
+    ]
+    if details["sooner"] is None:
+        parts.append("I did not estimate this, because bots already start most of the reruns.")
+    else:
+        costs = [
+            ["Extra job hours per week", f"{details['extra_hours']:,.0f}"],
+            ["Extra cost per week", usd(details["extra_usd"])],
+            ["Cost per run, if the failures nobody reran never pass", usd(details["never_pass"])],
+            ["Cost per run, if they pass half as often as the others", usd(details["pass_half_as_often"])],
+            ["Cost per run, if they pass as often as the others", usd(details["pass_as_often"])],
+        ]
+        parts += [
+            "This compares one automatic rerun after every failure with what people did.",
+            table(["Measure", "Result"], [
+                ["Runs green sooner per week", f"{details['sooner']:.1f}"],
+                ["Typical wait removed", duration(details["saved"] / 60)],
+                *([] if repository in UNCLEAR_COST else costs),
+            ]),
+        ]
+        if repository in UNCLEAR_COST:
+            parts.append("The extra cost is unclear, because three ways to estimate it differ too much.")
+    parts.append("The [study results](../rerun-study-results.md) compare all projects, and the "
+                 "[protocol](../rerun-study-protocol.md) explains how I calculated the numbers.")
+    return "\n\n".join(parts) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("database", type=Path, help="DuckDB database produced by scripts/run_rerun_kpis.py")
+    args = parser.parse_args()
+    with duckdb.connect(str(args.database), read_only=True) as db:
+        db.execute("set timezone = 'UTC'")
+        projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
+        details = {row["repository"]: row for row in rows(db, DETAILS)}
+        recommendations = rows(db, "select * from analytics.rerun_recommendations order by all")
+        jobs = {repository: [rows(db, query, [repository]) for query in (REPEATED_JOBS, RANDOM_JOBS)] for repository in details}
+
+    PAGES.mkdir(exist_ok=True)
+    summary = []
+    for project in sorted(projects, key=lambda row: PROJECTS[row["repository"]].lower()):
+        repository = project["repository"]
+        own = [item for item in recommendations if item["repository"] == repository]
+        name = repository.split("/")[1] + ".md"
+        (PAGES / name).write_text(page(project, details[repository], own, *jobs[repository]), encoding="utf-8", newline="\n")
+        link = f"[{PROJECTS[repository]}](recommendations/{name})"
+        summary += [f"| {link} | {advice(item['recommendation'])} | {item['reason']} |" for item in own]
+
+    results = RESULTS.read_text(encoding="utf-8")
+    header = "| Project | Recommendation | Why |\n| --- | --- | --- |\n"
+    updated, count = re.subn(re.escape(header) + r"(\|.*\n)+", lambda _: header + "\n".join(summary) + "\n", results)
+    if count != 1:
+        raise ValueError(f"Expected one recommendation table in {RESULTS.name}, found {count}")
+    RESULTS.write_text(updated, encoding="utf-8", newline="\n")
+    print(f"Wrote {len(projects)} project pages and {len(summary)} recommendations")
+
+
+if __name__ == "__main__":
+    main()

@@ -12,6 +12,7 @@ How often does a rerun turn a failed CI run green, and what does it cost? I meas
 
 ![Results page of the Power BI report](docs/images/rerun-report.jpg)
 
+- [What each project should do](docs/analysis/rerun-study-results.md#what-should-each-project-do)
 - [Study results](docs/analysis/rerun-study-results.md)
 - [How I chose, collected, and checked the data](rerun_study/README.md)
 - [Download the Power BI report](powerbi/RerunStudy.pbix)

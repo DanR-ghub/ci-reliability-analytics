@@ -85,6 +85,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1654.8899992388153,
+            "y": 105.5336326844367
+          },
+          "nodeIndex": "Recommendations",
+          "nodeLineageTag": "9f7f4980-d3d9-5bbf-94b8-b8bea49ae78d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

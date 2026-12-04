@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "nav_marker",
   "position": {
-    "x": 747,
+    "x": 591,
     "y": 40,
     "z": 600,
     "width": 76,

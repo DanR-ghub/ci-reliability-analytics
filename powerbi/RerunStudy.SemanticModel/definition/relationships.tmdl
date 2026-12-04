@@ -18,3 +18,7 @@ relationship 9b62632a-e8d9-56d1-ab01-c2491f403329
 	fromColumn: 'Random Failures'.Repository
 	toColumn: Projects.Repository
 
+relationship 11c94c9a-dcb3-5360-bbd6-9eca17b463f2
+	fromColumn: Recommendations.Repository
+	toColumn: Projects.Repository
+

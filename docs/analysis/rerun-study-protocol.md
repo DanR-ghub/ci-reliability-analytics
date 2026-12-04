@@ -134,3 +134,16 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 - Many sampled failures had no jobs, because the run never started. They are [no longer counted as failed runs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started), and I drew the sample again without them.
 - The ratio now uses only reruns that kept jobs from the previous attempt. People sometimes rerun the whole workflow, and an automatic rerun would not.
 - I compared the extra job time with two simpler estimates: the average partial rerun, and the failed jobs alone. For Airflow they differ almost four times from the ratio, so I give no cost for it.
+
+## Recommendations
+
+I wrote these rules on December 4, 2026, after seeing all the results. They only sum up what the data already shows. Every project goes through the same rules, and a recommendation needs at least 25 cases.
+
+| Recommendation | When I give it |
+| --- | --- |
+| Fix this job first | The job has the most random failures in the project, and at least 10% of all of them. |
+| Check the failure before a second rerun | The second rerun succeeds less often than the first, and their 95% intervals do not overlap. |
+| Rerun the failed jobs once, automatically | People typically wait at least an hour, and removing the wait costs at most $2 per run, even if none of the failures nobody reran would pass. |
+| Limit the reruns that bots start | Fewer than 10% of the runs turn green after a bot reruns them. |
+
+A project gets no advice where its numbers are too small or too close to call.
