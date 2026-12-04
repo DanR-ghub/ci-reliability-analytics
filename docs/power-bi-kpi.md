@@ -10,7 +10,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
-| Run evidence | Every failed run that was rerun, with its reruns, its jobs, and a link to GitHub. |
+| Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
 
 ## How the numbers are calculated
 
@@ -19,6 +19,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | Failed runs | Runs whose first attempt ended with `failure`. |
 | Rerun rate | Share of failed runs that were rerun. |
 | Recovery | Share of rerun failures in which a later attempt succeeded. |
+| Time to green | Median time from the end of the failed run to the end of the first successful rerun. It is an estimate, because GitHub does not publish when an attempt ended. |
 | 95% interval | Wilson interval for recovery. It is wide for small samples. |
 | Estimated cost | Job time in reruns of failed runs, rounded up to full minutes per job, at [GitHub list prices](https://docs.github.com/en/billing/reference/actions-runner-pricing) from December 3, 2026. The projects may pay less or nothing. |
 | Per green run | Estimated cost of all reruns, divided by the failed runs that turned green. It is too low for VS Code and Airflow, which also use their own machines. I added it after seeing the results. |

@@ -5,6 +5,7 @@ SUMMARIZECOLUMNS (
     "failed_runs", [Failed Runs],
     "rerun_runs", [Rerun Runs],
     "recovered_runs", [Recovered Runs],
+    "minutes_to_green", ROUND ( [Minutes to Green], 3 ),
     "recovery_after_person", ROUND ( [Recovery After Person], 6 ),
     "recovery_after_bot", ROUND ( [Recovery After Bot], 6 ),
     "first_rerun_success", ROUND ( [First Rerun Success], 6 ),

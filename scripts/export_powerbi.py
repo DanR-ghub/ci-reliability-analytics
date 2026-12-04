@@ -33,12 +33,14 @@ TABLES = {
     """),
     "RunRows": ({
         "Run ID": "type text", "Repository": "type text", "Created UTC": "type datetime", "Rerun": "type logical",
-        "Recovered": "type logical", "Started By": "type text",
+        "Recovered": "type logical", "Started By": "type text", "Seconds to Green": "Int64.Type",
     }, f"""
         select r.run_id::varchar, r.repository, strftime(r.created_at, '%Y-%m-%dT%H:%M:%S'),
-            r.rerun_initial_failure, r.recovered, {STARTED_BY.format('f.by_bot')}
+            r.rerun_initial_failure, r.recovered, {STARTED_BY.format('f.by_bot')},
+            t.seconds_to_green
         from analytics.rerun_run_outcomes as r
         left join analytics.reruns_after_failure as f on f.run_id = r.run_id and f.rerun_number = 1
+        left join analytics.rerun_recovery_times as t on t.run_id = r.run_id
         where r.initially_failed
         order by r.repository, r.run_id
     """),
@@ -46,12 +48,16 @@ TABLES = {
         "Rerun Key": "type text", "Run ID": "type text", "Rerun": "Int64.Type", "Started UTC": "type datetime",
         "Started By": "type text", "Result": "type text", "Previous Result": "type text",
     }, f"""
-        select r.run_id || '/' || r.run_attempt, r.run_id::varchar, r.rerun_number,
-            strftime(a.run_started_at, '%Y-%m-%dT%H:%M:%S'), {STARTED_BY.format('r.by_bot')},
-            {RESULT.format('r.conclusion')}, {RESULT.format('r.previous_conclusion')}
-        from analytics.reruns_after_failure as r
-        join rerun_input.attempts as a using (repository, workflow_id, run_id, run_attempt)
-        order by r.repository, r.run_id, r.run_attempt
+        -- Number 0 is the original run that failed.
+        select a.run_id || '/' || a.run_attempt, a.run_id::varchar, coalesce(r.rerun_number, 0),
+            strftime(a.run_started_at, '%Y-%m-%dT%H:%M:%S'),
+            case when r.run_id is null then 'Pull request' else {STARTED_BY.format('r.by_bot')} end,
+            {RESULT.format('a.conclusion')}, {RESULT.format('r.previous_conclusion')}
+        from rerun_input.attempts as a
+        join analytics.rerun_run_outcomes as o using (repository, workflow_id, run_id)
+        left join analytics.reruns_after_failure as r using (repository, workflow_id, run_id, run_attempt)
+        where o.rerun_initial_failure and (r.run_id is not null or a.run_attempt = 1)
+        order by a.repository, a.run_id, a.run_attempt
     """),
     "JobRows": ({
         "Rerun Key": "type text", "Job": "type text", "Machine": "type text",
@@ -121,6 +127,8 @@ def main():
             if name == "ProjectRows":
                 for row in rows:
                     row[1] = PROJECTS[row[0]]
+            if name == "RunRows" and any(recovered and seconds is None for *_, recovered, _, seconds in rows):
+                raise ValueError("Run rerun_study/capture_recovery_times.py first. Some recovered runs have no time to green.")
             replace_expression(EXPRESSIONS, name, table_expression(columns, rows))
             print(f"Embedded {len(rows):,} rows in {name}")
 

@@ -39,6 +39,7 @@ select
     count(*) as failed_runs,
     count(*) filter (where r.rerun_initial_failure) as rerun_runs,
     count(*) filter (where r.recovered) as recovered_runs,
+    round(median(t.seconds_to_green) / 60, 3) as minutes_to_green,
     round(any_value(case when people >= 10 and bots >= 10 then people_recovered / people end), 6) as recovery_after_person,
     round(any_value(case when people >= 10 and bots >= 10 then bots_recovered / bots end), 6) as recovery_after_bot,
     round(any_value(case when second_reruns >= 25 and people > coalesce(bots, 0) then first_success end), 6) as first_rerun_success,
@@ -50,6 +51,7 @@ select
     round(any_value(case when all_jobs_read then own_machine_hours end), 3) as own_machine_hours
 from analytics.rerun_workflow_kpis as k
 join analytics.rerun_run_outcomes as r using (repository, workflow_id)
+left join analytics.rerun_recovery_times as t using (repository, workflow_id, run_id)
 left join starters using (repository)
 left join numbers using (repository)
 left join attempts as a using (repository)

@@ -35,6 +35,21 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Project"
+                }
+              },
+              "queryRef": "Projects.Project",
+              "nativeQueryRef": "Project",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "Runs"
                     }
                   },
@@ -92,6 +107,22 @@
               "nativeQueryRef": "Turned Green",
               "active": true,
               "displayName": "Turned green"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Runs"
+                    }
+                  },
+                  "Property": "Minutes to Green"
+                }
+              },
+              "queryRef": "Runs.Minutes to Green",
+              "nativeQueryRef": "Minutes to Green",
+              "active": true,
+              "displayName": "Time to green"
             },
             {
               "field": {
@@ -386,6 +417,20 @@
             }
           },
           "selector": {
+            "metadata": "Projects.Project"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
             "metadata": "Runs.Created UTC"
           }
         },
@@ -443,6 +488,20 @@
           },
           "selector": {
             "metadata": "Runs.Run Link"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Runs.Minutes to Green"
           }
         }
       ]

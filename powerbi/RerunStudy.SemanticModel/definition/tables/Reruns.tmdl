@@ -1,8 +1,8 @@
 table Reruns
 	lineageTag: db2c3115-afd1-540b-a220-fa400d4b2bb1
 
-	/// Reruns of failed runs. One run can be rerun more than once.
-	measure 'Rerun Attempts' = COUNTROWS(Reruns)
+	/// Reruns of failed runs, without the original run. Selecting one rerun does not change the count.
+	measure 'Rerun Attempts' = CALCULATE(COUNTROWS(Reruns), REMOVEFILTERS(Reruns[Started UTC], Reruns[Started By], Reruns[Result]), Reruns[Rerun] > 0)
 		formatString: #,0
 		lineageTag: fee7b67b-1f6c-5a2e-9546-866269a15ba3
 
@@ -27,6 +27,11 @@ table Reruns
 			        CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 2), KEEPFILTERS(Reruns[Previous Result] = "Failure"))))
 		formatString: 0%
 		lineageTag: 98af74db-849d-5ccf-885a-93f2ca7ce43a
+
+	/// Keeps only the reruns of a selected job.
+	measure 'Show Rerun' = IF(NOT ISFILTERED(Jobs) || NOT ISEMPTY(Jobs), 1)
+		formatString: #,0
+		lineageTag: 4533c3d3-75ec-5a08-bd26-af8f58275ef6
 
 	column 'Rerun Key'
 		dataType: string
