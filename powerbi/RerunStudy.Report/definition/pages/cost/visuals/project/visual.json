@@ -267,6 +267,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Project",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

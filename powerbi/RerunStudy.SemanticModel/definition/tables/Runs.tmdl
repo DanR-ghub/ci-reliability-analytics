@@ -55,6 +55,11 @@ table Runs
 		formatString: 0%
 		lineageTag: 8d1bee34-a915-514a-91ca-31b816cc636a
 
+	/// Median minutes from the end of the failed run to the end of the first successful rerun.
+	measure 'Minutes to Green' = MEDIAN(Runs[Seconds to Green]) / 60
+		formatString: #,0 "min"
+		lineageTag: 468cd651-1dee-56e1-9be9-6670058a2361
+
 	measure 'Run URL' =
 			VAR __Run = SELECTEDVALUE(Runs[Run ID])
 			RETURN IF(NOT ISBLANK(__Run), "https://github.com/" & SELECTEDVALUE(Runs[Repository]) & "/actions/runs/" & __Run)
@@ -63,7 +68,8 @@ table Runs
 	measure 'Run Link' = IF(NOT ISBLANK([Run URL]), "Open run ↗")
 		lineageTag: 7792bdb7-8df4-5e74-9b86-9061ef9715d7
 
-	measure 'Show Rerun Run' = IF([Rerun Runs] > 0, 1)
+	/// Also keeps only the runs of a selected rerun or job.
+	measure 'Show Rerun Run' = IF(NOT ISEMPTY(Reruns), [Show Rerun])
 		formatString: #,0
 		lineageTag: bf564c0e-7ebc-53dd-b400-5b2e119222e5
 
@@ -105,6 +111,14 @@ table Runs
 		lineageTag: 24a4210b-f464-5e2f-9da4-1586534e8da5
 		summarizeBy: none
 		sourceColumn: Started By
+
+	column 'Seconds to Green'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63375832-71ee-5cbb-8091-7cee5f761b75
+		summarizeBy: none
+		sourceColumn: Seconds to Green
 
 	column 'Turned Green' = IF(Runs[Recovered], "Yes", "No")
 		dataType: string

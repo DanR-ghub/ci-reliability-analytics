@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a run to see its reruns. Select a rerun to see its jobs.'"
+                  "Value": "'Select a run to see its reruns. No. 0 is the original run that failed. Select a rerun to see its jobs.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a run to see its reruns. Select a rerun to see its jobs.'"
+                  "Value": "'Select a run to see its reruns. No. 0 is the original run that failed. Select a rerun to see its jobs.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a run to see its reruns. Select a rerun to see its jobs.'"
+                  "Value": "'Select a run to see its reruns. No. 0 is the original run that failed. Select a rerun to see its jobs.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a run to see its reruns. Select a rerun to see its jobs.'"
+                  "Value": "'Select a run to see its reruns. No. 0 is the original run that failed. Select a rerun to see its jobs.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a run to see its reruns. Select a rerun to see its jobs.'"
+                  "Value": "'Select a run to see its reruns. No. 0 is the original run that failed. Select a rerun to see its jobs.'"
                 }
               }
             }

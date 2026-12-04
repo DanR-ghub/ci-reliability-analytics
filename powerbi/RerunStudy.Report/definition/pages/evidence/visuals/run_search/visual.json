@@ -5,8 +5,8 @@
     "x": 282,
     "y": 138,
     "z": 1300,
-    "width": 200,
     "height": 62,
+    "width": 200,
     "tabOrder": 1300
   },
   "visual": {
@@ -140,7 +140,15 @@
       ],
       "general": [
         {
-          "properties": {}
+          "properties": {
+            "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ]
     },

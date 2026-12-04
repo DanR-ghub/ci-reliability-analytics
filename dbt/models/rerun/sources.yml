@@ -7,3 +7,4 @@ sources:
       - name: runs
       - name: attempts
       - name: jobs
+      - name: recovery_times

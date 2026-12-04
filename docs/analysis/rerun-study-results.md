@@ -36,6 +36,27 @@ The second column counts runs whose first rerun also failed and that were rerun 
 
 In Next.js and Airflow, a second rerun works much less often than the first. In VS Code the two rates are close. PyTorch is left out because bots started almost all of its first reruns and people started the second ones, so the two are not comparable. The other projects had fewer than 25 second reruns.
 
+## How long until the run is green?
+
+This is the time from the end of the failed run to the end of the first successful rerun. I count only runs that turned green.
+
+| Project | Runs | Typical time to green | Middle half of runs | Wait before the successful rerun | Length of that rerun |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Angular | 24 | 20 min | 10 min – 1 h | 11 min | 5 min |
+| Next.js | 516 | 24 min | 10 min – 1.2 h | 11 min | 5 min |
+| VS Code | 834 | 24 min | 14 min – 53 min | 7 min | 14 min |
+| Trino | 125 | 46 min | 24 min – 2.6 h | 22 min | 18 min |
+| Airflow | 233 | 48 min | 27 min – 2.2 h | 11 min | 25 min |
+| PyTorch | 57 | 50 min | 28 min – 1.3 h | under 1 min | 46 min |
+| CPython | 257 | 1.7 h | 34 min – 14.6 h | 1.3 h | 21 min |
+| containerd | 161 | 1.9 h | 56 min – 20.2 h | 1.5 h | 29 min |
+| Moby | 116 | 2.1 h | 46 min – 11.5 h | 1.6 h | 12 min |
+| Netty | 21 | 5.8 h | 1.6 h – 17.7 h | 3.9 h | 36 min |
+
+Typical values are medians. In the four slowest projects, most of the time passes before anyone starts the successful rerun. Angular and Netty have few runs, so their times are uncertain.
+
+GitHub does not publish when an attempt ended, so these times are estimates. I use the time of the attempt's last update. For successful reruns with a job listing, it is usually one second after the last job ended. In 20 of 2,295 it differed by more than a minute. I checked 200 failed first attempts the same way, and 7 differed by more than a minute.
+
 ## What do reruns cost?
 
 | Project | Job hours at GitHub prices | Estimated cost | Cost per run that turned green | Hours on the project's own machines |

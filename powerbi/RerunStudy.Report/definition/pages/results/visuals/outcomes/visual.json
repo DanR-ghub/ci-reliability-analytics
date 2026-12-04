@@ -125,6 +125,22 @@
               "nativeQueryRef": "Recovery Interval",
               "active": true,
               "displayName": "95% interval"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Runs"
+                    }
+                  },
+                  "Property": "Minutes to Green"
+                }
+              },
+              "queryRef": "Runs.Minutes to Green",
+              "nativeQueryRef": "Minutes to Green",
+              "active": true,
+              "displayName": "Time to green"
             }
           ]
         }
@@ -456,6 +472,20 @@
           "selector": {
             "metadata": "Runs.Recovery Interval"
           }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Runs.Minutes to Green"
+          }
         }
       ],
       "columnWidth": [
@@ -464,7 +494,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "148D"
                 }
               }
             }
@@ -478,7 +508,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "58D"
                 }
               }
             }
@@ -492,7 +522,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "56D"
                 }
               }
             }
@@ -506,7 +536,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "80D"
                 }
               }
             }
@@ -520,7 +550,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "92D"
                 }
               }
             }
@@ -534,7 +564,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "74D"
                 }
               }
             }
@@ -548,13 +578,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "86D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "Runs.Recovery Interval"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Runs.Minutes to Green"
           }
         }
       ]
