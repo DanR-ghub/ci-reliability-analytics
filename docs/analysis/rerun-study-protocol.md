@@ -1,0 +1,62 @@
+# Rerun study protocol
+
+When a CI run on a pull request fails, how often does a rerun turn it green, and how does that differ between projects? I fix the sample and the measures here before collecting the data.
+
+This study replaces the [three-workflow cohort](three-workflow-rerun-cohort-56d.md) as the main analysis. That cohort held 57 rerun failures in 56 days, 2 of them in Guava. The sample was too small to compare projects.
+
+## Sample
+
+I looked at pull request runs from September 15–17, 2026 in 40 well-known repositories across four language groups. Those days fall outside the study window. For each workflow I counted the failed runs that were rerun and left the rerun outcomes unread. I kept the two repositories with the highest count for a single workflow in each group.
+
+| Group | Repository | Workflow | ID | Failed runs rerun in 3 days |
+| --- | --- | --- | ---: | ---: |
+| TypeScript and JavaScript | `vercel/next.js` | `build_and_test.yml` | 57419851 | 80 |
+| TypeScript and JavaScript | `microsoft/vscode` | `pr.yml` | 4196599 | 49 |
+| Java | `trinodb/trino` | `ci.yml` | 1077735 | 27 |
+| Java | `netty/netty` | `ci-pr.yml` | 4451519 | 10 |
+| Go | `moby/moby` | `test.yml` | 26704268 | 20 |
+| Go | `containerd/containerd` | `ci.yml` | 962330 | 11 |
+| Python | `apache/airflow` | `ci-amd.yml` | 160036866 | 17 |
+| Python | `python/cpython` | `build.yml` | 6676 | 11 |
+| TypeScript and JavaScript | `angular/angular` | `pr.yml` | 98951684 | 4 |
+| Python | `pytorch/pytorch` | `pull.yml` | 16521569 | 778 |
+
+I added the last two, Angular from Google and PyTorch from Meta, after screening 36 repositories from those companies on the same days. I wanted the sample to include projects that many readers know. My first Google choice, Angular CLI, had only 8 failed runs rerun in the whole window. I compared eight other Google workflows over the window and chose Angular, the best-known one with more than 40. Protocol Buffers had the most, with 55. I made these choices before reading any rerun outcomes.
+
+The VS Code count is a minimum, because GitHub returns at most 1,000 runs per search.
+
+The sample favors projects that rerun often. The results describe these ten workflows. Two or three workflows per group give variety and are too few to compare languages.
+
+## Window and eligibility
+
+Runs were triggered by `pull_request` and created in `[2026-09-28T00:00:00Z, 2026-11-23T00:00:00Z)`. Attempts count if they started before `2026-11-30T00:00:00Z`. I include every run in the window, except for PyTorch, and apply the eligibility rules of the [cohort protocol](rerun-cohort-v0.2.md#eligibility-and-observation-limits).
+
+GitHub no longer lists most PyTorch runs created from October 2 to 21 and from October 31 to November 18. The few that remain were updated later, which makes them a biased selection. For PyTorch I use the nearest complete 56 days, `[2026-07-27T00:00:00Z, 2026-09-21T00:00:00Z)`, with attempts that started before `2026-09-28T00:00:00Z`. I draw a fixed random sample of 10,000 runs from that window and read job listings for a random 1,000 of them.
+
+Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns started by people and by bots separately.
+
+## Measures
+
+| Measure | Numerator | Denominator |
+| --- | --- | --- |
+| Recovery among reruns (primary) | Failed runs with a later successful attempt | Failed runs that were rerun |
+| Rerun rate | Failed runs that were rerun | Failed runs |
+| Recovery after failure | Failed runs with a later successful attempt | Failed runs |
+
+A failed run is one whose first attempt concluded with `failure`. Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
+
+I also sum the execution time of jobs that started in rerun attempts of failed runs. I collect job listings for those attempts only. The duration rules follow the [cohort protocol](rerun-cohort-v0.2.md#job-time-and-elapsed-recovery).
+
+## Cost, repeated jobs, and second reruns
+
+I added these measures on December 3, 2026, while the job data was still being collected and before I calculated any recovery rates.
+
+| Question | What I calculate |
+| --- | --- |
+| What do reruns cost? | Minutes of each job in the sum above, rounded up per job, times the GitHub list price for its machine |
+| Which jobs are rerun most often? | Share of partial reruns in which each job started again |
+| Does a second rerun help? | Failed runs whose second rerun succeeded, divided by failed runs whose first rerun also failed and that were rerun again |
+
+- **Cost** is an estimate from the [GitHub price list](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 3, 2026. It is not what the projects paid, because GitHub provides standard machines to public repositories for free. I match each job to a price by the operating system, processor type, and core count in its machine label. Jobs on other machines, including a project's own, are reported in hours only.
+- **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
+- **Second reruns** are compared with first reruns using 95% Wilson intervals. Only VS Code and Next.js have many of them, so the other workflows will have wide intervals.

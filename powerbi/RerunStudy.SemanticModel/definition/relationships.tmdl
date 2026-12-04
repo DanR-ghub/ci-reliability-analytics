@@ -1,0 +1,16 @@
+relationship d85bab95-78dc-5bdd-ae5b-7efc00a0f4d5
+	fromColumn: Runs.Repository
+	toColumn: Projects.Repository
+
+relationship aae094bc-1059-5038-82af-cef03a313415
+	fromColumn: Reruns.'Run ID'
+	toColumn: Runs.'Run ID'
+
+relationship 0694dddb-8b19-581a-ab95-a5331088c978
+	fromColumn: Jobs.'Rerun Key'
+	toColumn: Reruns.'Rerun Key'
+
+relationship f02dce0a-4ca5-594a-9433-be00a8651c10
+	fromColumn: 'Repeated Jobs'.Repository
+	toColumn: Projects.Repository
+

@@ -1,0 +1,18 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Projects[Repository],
+    "workflow_runs", [Workflow Runs],
+    "failed_runs", [Failed Runs],
+    "rerun_runs", [Rerun Runs],
+    "recovered_runs", [Recovered Runs],
+    "recovery_after_person", ROUND ( [Recovery After Person], 6 ),
+    "recovery_after_bot", ROUND ( [Recovery After Bot], 6 ),
+    "first_rerun_success", ROUND ( [First Rerun Success], 6 ),
+    "second_rerun_success", ROUND ( [Second Rerun Success], 6 ),
+    "reruns", [Rerun Attempts],
+    "cost_usd", ROUND ( [Estimated Cost], 3 ),
+    "cost_per_green_run", ROUND ( [Cost per Green Run], 3 ),
+    "priced_hours", ROUND ( [Priced Hours], 3 ),
+    "own_machine_hours", ROUND ( [Own Machine Hours], 3 )
+)
+ORDER BY Projects[Repository]

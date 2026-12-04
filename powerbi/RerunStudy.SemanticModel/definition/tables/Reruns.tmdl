@@ -1,0 +1,81 @@
+table Reruns
+	lineageTag: db2c3115-afd1-540b-a220-fa400d4b2bb1
+
+	/// Reruns of failed runs. One run can be rerun more than once.
+	measure 'Rerun Attempts' = COUNTROWS(Reruns)
+		formatString: #,0
+		lineageTag: fee7b67b-1f6c-5a2e-9546-866269a15ba3
+
+	/// Success of first reruns. Needs at least 25 second reruns and mostly people starting reruns.
+	measure 'First Rerun Success' =
+			VAR People = CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Person"))
+			VAR SecondReruns = CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 2), KEEPFILTERS(Reruns[Previous Result] = "Failure"))
+			RETURN IF(SecondReruns >= 25 && People * 2 > [Rerun Runs],
+			    DIVIDE(
+			        CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 1), KEEPFILTERS(Reruns[Previous Result] = "Failure"), KEEPFILTERS(Reruns[Result] = "Success")),
+			        CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 1), KEEPFILTERS(Reruns[Previous Result] = "Failure"))))
+		formatString: 0%
+		lineageTag: ae5cd58c-1870-5a03-812b-1562dc6e509f
+
+	/// Success of second reruns, when the first rerun also failed.
+	measure 'Second Rerun Success' =
+			VAR People = CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Person"))
+			VAR SecondReruns = CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 2), KEEPFILTERS(Reruns[Previous Result] = "Failure"))
+			RETURN IF(SecondReruns >= 25 && People * 2 > [Rerun Runs],
+			    DIVIDE(
+			        CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 2), KEEPFILTERS(Reruns[Previous Result] = "Failure"), KEEPFILTERS(Reruns[Result] = "Success")),
+			        CALCULATE(COUNTROWS(Reruns), KEEPFILTERS(Reruns[Rerun] = 2), KEEPFILTERS(Reruns[Previous Result] = "Failure"))))
+		formatString: 0%
+		lineageTag: 98af74db-849d-5ccf-885a-93f2ca7ce43a
+
+	column 'Rerun Key'
+		dataType: string
+		isHidden
+		lineageTag: 332a0281-c12a-56db-bd83-a94320342a39
+		summarizeBy: none
+		sourceColumn: Rerun Key
+
+	column 'Run ID'
+		dataType: string
+		isHidden
+		lineageTag: 469281c5-de9b-5a4b-9363-065ee1a3604b
+		summarizeBy: none
+		sourceColumn: Run ID
+
+	column Rerun
+		dataType: int64
+		formatString: 0
+		lineageTag: f3396107-17da-59fb-ba86-18794396216a
+		summarizeBy: none
+		sourceColumn: Rerun
+
+	column 'Started UTC'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 34ffa7f0-9240-5b1a-a2c2-39678ece1bb0
+		summarizeBy: none
+		sourceColumn: Started UTC
+
+	column 'Started By'
+		dataType: string
+		lineageTag: 626853a3-e5ba-52ed-85c8-955d4e779b10
+		summarizeBy: none
+		sourceColumn: Started By
+
+	column Result
+		dataType: string
+		lineageTag: 34497d2f-95a1-5093-92b6-f65bf8ab20bd
+		summarizeBy: none
+		sourceColumn: Result
+
+	column 'Previous Result'
+		dataType: string
+		isHidden
+		lineageTag: 995e944b-6b83-5296-9c63-b1cf85cd6cfe
+		summarizeBy: none
+		sourceColumn: Previous Result
+
+	partition Reruns = m
+		mode: import
+		source = RerunRows
+

@@ -115,10 +115,14 @@ class GitHubActions:
         return items.values()
 
     def completed_runs(self, source_url, workflow_id, start, end):
+        return self.runs(source_url, workflow_id, start, end, status="completed")
+
+    def runs(self, source_url, workflow_id, start, end, **filters):
         # GitHub's range is inclusive. Match the half-open UTC window in the checkpoint.
         created = f"{start:%Y-%m-%dT%H:%M:%SZ}..{end - SECOND:%Y-%m-%dT%H:%M:%SZ}"
-        query = urlencode({"created": created, "status": "completed", "per_page": 100})
-        url = f"{source_url}/workflows/{workflow_id}/runs?{query}"
+        query = urlencode({"created": created, **filters, "per_page": 100})
+        scope = f"/workflows/{workflow_id}" if workflow_id is not None else ""
+        url = f"{source_url}{scope}/runs?{query}"
         try:
             rows = self.collect(url, "workflow_runs", limit=RUN_LIMIT)
         except CappedRunWindow:
@@ -126,8 +130,8 @@ class GitHubActions:
             if seconds <= 1:
                 raise RuntimeError(f"GitHub run cap reached in the one-second window starting {start}") from None
             midpoint = start + timedelta(seconds=seconds // 2)
-            yield from self.completed_runs(source_url, workflow_id, start, midpoint)
-            yield from self.completed_runs(source_url, workflow_id, midpoint, end)
+            yield from self.runs(source_url, workflow_id, start, midpoint, **filters)
+            yield from self.runs(source_url, workflow_id, midpoint, end, **filters)
         else:
             yield from rows
 

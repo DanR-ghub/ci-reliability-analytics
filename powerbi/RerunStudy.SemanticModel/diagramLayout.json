@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1186.8899992388153,
+            "y": 85.0672653688734
+          },
+          "nodeIndex": "Jobs",
+          "nodeLineageTag": "7b94adea-dc04-52b9-bfa8-3efb89afdff2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.21038232322644,
+            "y": 25.987699727681331
+          },
+          "nodeIndex": "Projects",
+          "nodeLineageTag": "39092311-4284-55f9-b792-3af0303f8849",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Repeated Jobs",
+          "nodeLineageTag": "a7314d66-0b78-58e9-8d4f-60be8c794c13",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.68375043077776,
+            "y": 49.144998600176592
+          },
+          "nodeIndex": "Reruns",
+          "nodeLineageTag": "db2c3115-afd1-540b-a220-fa400d4b2bb1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.435729943685,
+            "y": 10.222523376012603
+          },
+          "nodeIndex": "Runs",
+          "nodeLineageTag": "9442a74c-c07a-5b99-b990-6af0f9b29f80",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

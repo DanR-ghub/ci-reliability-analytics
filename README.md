@@ -4,15 +4,16 @@ CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answ
 
 ## Rerun study
 
-I measured reruns and recovery across 4,375 workflow runs in TypeScript, Guava, and Docker Compose over 56 days. The Power BI report compares the workflows and traces each result to its runs, attempts, and jobs.
+How often does a rerun turn a failed CI run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google). The Power BI report compares them and links every result to its runs on GitHub.
 
-- [Study results](docs/analysis/three-workflow-rerun-cohort-56d.md)
-- [Download the Power BI report](powerbi/PilotRecovery.pbix)
+- [Study results](docs/analysis/rerun-study-results.md)
+- [How I chose, collected, and checked the data](rerun_study/README.md)
+- [Download the Power BI report](powerbi/RerunStudy.pbix)
 - [Report pages and methodology](docs/power-bi-kpi.md)
 
 ## Pilot
 
-The pilot uses selected public workflows from Microsoft TypeScript, Google Guava, and Docker Compose. The first metric is the share of initially failed runs that succeed on a later attempt. The selected cases validate the calculation. Comparing recovery rates across repositories will require a defined time window and all qualifying runs.
+The pilot uses selected public workflows from Microsoft TypeScript, Google Guava, and Docker Compose. The first metric is the share of initially failed runs that succeed on a later attempt. The selected cases validate the calculation.
 
 - [Pilot findings](docs/pilot/workflow-linkage.md)
 - [Report usage and reproducibility](docs/releases/v0.1.0.md)
