@@ -6,9 +6,9 @@ CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answ
 
 How often does a rerun turn a failed CI run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google). The Power BI report compares them and links every result to its runs on GitHub.
 
-| 65–88% | 20 min to 6 h | $2,341 |
+| 58–88% | 24 min to 4 h | $2,341 |
 | --- | --- | --- |
-| of rerun failures turned green in the seven projects with more than 100 reruns, mostly started by people | is the typical time from a failed run to a green one, depending on the project | is the list price of 56 days of reruns in nine projects, not counting their own machines |
+| of rerun failures turned green in the nine projects where people start most reruns | is the typical time from a failed run to a green one, depending on the project | is the list price of 56 days of reruns in nine projects, not counting their own machines |
 
 ![Results page of the Power BI report](docs/images/rerun-report.jpg)
 

@@ -39,8 +39,10 @@ WINDOW = {
     "end": "2026-11-23T00:00:00Z",
     "attempt_start_cutoff": "2026-11-30T00:00:00Z",
 }
+# Angular and Netty rerun few runs, so I read every full week GitHub still lists.
+LONG_WINDOW = {**WINDOW, "start": "2026-02-09T00:00:00Z"}
 # GitHub no longer lists most PyTorch runs from October and November.
-WINDOWS = {"pytorch": {
+WINDOWS = {"angular": LONG_WINDOW, "netty": LONG_WINDOW, "pytorch": {
     "start": "2026-07-27T00:00:00Z",
     "end": "2026-09-21T00:00:00Z",
     "attempt_start_cutoff": "2026-09-28T00:00:00Z",
