@@ -50,7 +50,7 @@ python -m pip install -r requirements.txt
 python scripts/replay_rerun_cohort.py data/cohorts/typescript-ci-2026-10-26--2026-11-23.json.gz --output-dir data/local/typescript-cohort-validation
 ```
 
-I use a new or empty output directory. I compare a two-week incremental bootstrap followed by an incremental continuation (with the default seven-day lookback), a database seeded with the second half and backfilled with the first half, and a clean rebuild across all four weeks. I use the same frozen API responses for each mode and reapply the full-window backfill to check that it updates zero runs. The script writes `reconciliation.json` with membership differences, coverage counts, excluded job keys, and ordered row fingerprints for all three DuckDB tables.
+The replay takes about 15 minutes. I use a new or empty output directory. I compare a two-week incremental bootstrap followed by an incremental continuation (with the default seven-day lookback), a database seeded with the second half and backfilled with the first half, and a clean rebuild across all four weeks. I use the same frozen API responses for each mode and reapply the full-window backfill to check that it updates zero runs. The script writes `reconciliation.json` with membership differences, coverage counts, excluded job keys, and ordered row fingerprints for all three DuckDB tables.
 
 I loaded 818 runs in the incremental bootstrap and added 760 in the continuation. I seeded the backfill database with 760 runs and added the 818 earlier runs. Repeating the backfill changed zero runs. I matched the row counts and SHA-256 fingerprints of all three modes for 1,578 runs, 1,701 attempts, and 32,517 jobs.
 

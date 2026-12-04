@@ -2,6 +2,8 @@
 
 I tracked how often a failed CI run was rerun, how often a rerun succeeded, and how much job execution time later attempts recorded. I included runs created in `[2026-09-28T00:00:00Z, 2026-11-23T00:00:00Z)` across one workflow each in TypeScript, Guava, and Docker Compose. Later attempts qualify if they started before `2026-11-30T00:00:00Z`. Conclusions reflect what GitHub reported at retrieval, so an attempt that started before the cutoff can have finished later. [Analysis protocol](rerun-cohort-v0.2.md)
 
+Only 57 failed runs were rerun here, too few to compare the projects. I then studied [ten projects with more reruns](rerun-study-results.md).
+
 ## Reruns and recovery
 
 | Workflow | ID | Rerun after failure | Recovery after failure | Recovery among reruns |
@@ -34,7 +36,7 @@ In TypeScript, 223 rerun attempts on runs that began with `action_required` acco
 
 Beyond carried-forward jobs, I excluded one TypeScript row with a nonterminal status, 30 Guava rows and 117 Docker Compose rows with ineligible conclusions, and 12 Docker Compose rows with nonpositive durations. Every captured rerun job row had both timestamps.
 
-On December 3, 2026 (UTC), I checked attempt 1 and the first qualifying successful attempt for all 48 recoveries. The public attempt endpoint provided a verified completion timestamp for zero of the 96 boundary attempts. Elapsed time between the end of the first failed attempt and the end of the first successful rerun remains unavailable. [Attempt endpoint](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run-attempt) · [Research follow-up](https://github.com/DanR-ghub/ci-reliability-analytics/issues/42)
+On December 3, 2026 (UTC), I checked attempt 1 and the first qualifying successful attempt for all 48 recoveries. The public attempt endpoint provided a verified completion timestamp for zero of the 96 boundary attempts. The exact time between the end of the first failed attempt and the end of the first successful rerun remains unavailable. For the ten projects I [estimate it](rerun-study-results.md#how-long-until-the-run-is-green). [Attempt endpoint](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run-attempt) · [Research follow-up](https://github.com/DanR-ghub/ci-reliability-analytics/issues/42)
 
 ## Coverage and source checks
 

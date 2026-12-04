@@ -22,7 +22,7 @@ Use `--fixtures PATH` to select a different fixture directory and `--output PATH
 | `analytics.run_recovery` | Fixture and run ID | Run creation timestamp, first attempt conclusion, and flags for initial failure and recovery. |
 | `analytics.recovery_rate` | Fixture | Validated counts and rate for each sample. |
 
-The loader retains published timestamps as UTC instants, including anomalous job rows. The recovery metric uses attempt outcomes. A later time metric must exclude invalid durations and identify carried-forward job rows before attributing compute time.
+The loader retains published timestamps as UTC instants, including anomalous job rows. The recovery metric uses attempt outcomes. The job-time models in `dbt/models/rerun` exclude invalid durations and carried-forward job rows.
 
 ## Recovery after initial failure
 
@@ -38,6 +38,4 @@ dbt checks that every run has attempts numbered from 1 through its recorded late
 | pytest control | 1 | 1 | 1 | 100% |
 | Synthetic | 4 | 2 | 1 | 50% |
 
-Each observed sample contains a selected failure-to-success example. The rates verify the calculation on these cases. Workflow-level recovery estimates require a broader cohort that includes all qualifying first-attempt failures.
-
-For the first Power BI model, use the run-level flags to compute the sum of recovered runs divided by the sum of initially failed runs within the current filter context. Compare both counts and the resulting measure with SQL, including a selection with a zero denominator. The fixture summary provides a compact reference for that comparison.
+Each observed sample contains a selected failure-to-success example. The rates verify the calculation on these cases. The [rerun study](analysis/rerun-study-results.md) measures recovery on all qualifying failures in ten projects.

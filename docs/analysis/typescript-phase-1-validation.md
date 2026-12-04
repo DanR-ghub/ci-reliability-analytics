@@ -1,6 +1,6 @@
 # TypeScript Phase 1 validation
 
-The 28-day TypeScript cohort passed the checks for expansion. I propose using the same measurement rules in Phase 2 once this review is approved. [Analysis protocol](rerun-cohort-v0.2.md)
+The 28-day TypeScript cohort passed the checks for expansion, so I used the same measurement rules in Phase 2. [Analysis protocol](rerun-cohort-v0.2.md)
 
 ## Reproducibility
 
@@ -46,4 +46,4 @@ The 56-day preflight covered the shared run-creation window `[2026-09-28T00:00:0
 | Google Guava, `6794244` | 457 |
 | Docker Compose, `12764968` | 791 |
 
-The full collection in [#34](https://github.com/DanR-ghub/ci-reliability-analytics/issues/34) will use dated snapshots, resumable batches, the common cutoff, and separate coverage and rates for each workflow. The preflight counts measure listing coverage. The pytest fixture remains a regression control.
+The preflight counts measure listing coverage. The [56-day cohort report](three-workflow-rerun-cohort-56d.md) has the full collection and the rates for each workflow. The pytest fixture remains a regression control.

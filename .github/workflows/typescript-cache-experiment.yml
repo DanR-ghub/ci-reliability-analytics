@@ -2,18 +2,12 @@ name: TypeScript smoke cache experiment
 
 on:
   workflow_dispatch:
-  pull_request:
-    types: [opened]
-    branches: [main]
-    paths:
-      - '.github/workflows/typescript-cache-experiment.yml'
 
 permissions:
   contents: read
 
 jobs:
   plan:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.head_ref == 'issue-11-measure-typescript-cache' && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:

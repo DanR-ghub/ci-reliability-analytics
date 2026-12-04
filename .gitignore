@@ -2,7 +2,6 @@
 .env
 .env.*
 !.env.example
-.codex/
 profiles.yml
 
 # Python and dbt
@@ -24,6 +23,7 @@ data/local/
 # Power BI local settings, cache, and exports
 .pbi/
 *.pbix
+!powerbi/RerunStudy.pbix
 
 # Editor and OS files
 .vscode/

@@ -13,11 +13,11 @@
 
 The attempt jobs API returned 29 entries per attempt. In attempt 2, 27 entries have start times before that attempt's start. `codegen` and `required` are the two jobs that started during the second attempt. For example, `smoke` appears under both attempts with different job IDs and identical start and end times. Keep the API's attempt job inventory, and use job and attempt timestamps when counting work that started during a rerun. Treat missing timestamps as unknown.
 
-The public `smoke` job ran in the GitHub Actions runner group. Its lifetime was 286 seconds from `2026-11-24T00:41:04Z` to `2026-11-24T00:45:50Z`. The build step took 228 seconds, while the two compiler checks took 17 and 2 seconds. These timings describe one observed execution. The race-enabled build is the first optimisation candidate to investigate once a controlled baseline passes.
+The public `smoke` job ran in the GitHub Actions runner group. Its lifetime was 286 seconds from `2026-11-24T00:41:04Z` to `2026-11-24T00:45:50Z`. The build step took 228 seconds, while the two compiler checks took 17 and 2 seconds. These timings describe one observed execution. The race-enabled build took most of the time, so I tested [restoring its Go build cache](../experiments/typescript-go-build-cache-results.md).
 
 ### Controlled TypeScript smoke baseline
 
-Run the pinned `smoke` sequence in [TypeScript smoke baseline](../../.github/workflows/typescript-smoke-baseline.yml). It uses Ubuntu 24.04, Node.js 24.22.1, npm 11.21.1, Go 1.27.2, and the upstream lockfile. It records the exact revision, host or runner image, tool versions, and individual wall times. Cache restoration is disabled for the reference run. The rest of upstream CI includes a wider test matrix, PR context, a Microsoft runner, and coverage integration. The controlled result will apply to the `smoke` job only.
+Run the pinned `smoke` sequence in [TypeScript smoke baseline](../../.github/workflows/typescript-smoke-baseline.yml). It uses Ubuntu 24.04, Node.js 24.22.1, npm 11.21.1, Go 1.27.2, and the upstream lockfile. It records the exact revision, host or runner image, tool versions, and individual wall times. Cache restoration is disabled for the reference run. The rest of upstream CI includes a wider test matrix, PR context, a Microsoft runner, and coverage integration. The controlled result applies to the `smoke` job only.
 
 For a local Linux run, prepare the same tool versions, Python 3, and a working C compiler for the race-enabled Go build. Obtain a clean checkout of the revision above and run this from the portfolio repository:
 
@@ -53,10 +53,10 @@ Both attempt endpoints reported the same run head SHA. The pinned workflow file 
 
 The pilot replay checks the run, attempt, and job data path and reproduces the recovery result offline. It is a separate case from running the pytest suite on GitHub-hosted runners. It supports data and KPI verification. It carries no estimate of the original workflow's runtime or the reason for the first failure.
 
-The replay uses the fixtures and tests prepared in issue #4. Run the following command from a checkout that contains those files:
+The replay uses the [pilot fixtures](../../data/pilot/README.md). Run the following command from the repository root:
 
 ```console
 python -m unittest discover -s tests -p test_pilot_fixtures.py -v
 ```
 
-The fixture tests run locally with Python 3.12 and require no GitHub credentials. Issue #4 tracks the GitHub Actions replay alongside its inputs. The upstream pytest run is the source for the fixture evidence.
+The fixture tests run locally with Python 3.12 and require no GitHub credentials. The pull request workflow runs the same tests. The upstream pytest run is the source for the fixture evidence.

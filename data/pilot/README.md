@@ -33,11 +33,11 @@ Only technical identifiers, status, conclusions, and timestamps are retained. Th
 
 For each rerun, compare the job start with the attempt start. Classify early starts as carried forward, starts at or after the attempt start as started during that attempt, and missing starts as unknown. Treat this as a timestamp classification. Check the job conclusion and duration before attributing executed work or cost.
 
-The source returned three skipped job rows whose completion timestamp predates their start. Guava has one and Docker Compose has two. Preserve the timestamps in the fixture and count these rows as invalid durations. Exclude invalid durations from latency and compute-time metrics in issue #5.
+The source returned three skipped job rows whose completion timestamp predates their start. Guava has one and Docker Compose has two. Preserve the timestamps in the fixture and count these rows as invalid durations. Exclude invalid durations from latency and compute-time metrics.
 
 ## Expected results
 
-Rerun recovery rate uses initially failed runs as its denominator and counts a run in the numerator when a later attempt succeeds. An initially failed run without a rerun stays in the denominator. Cancelled or initially successful runs stay outside it. This is a fixture-level check, with the production KPI definition tracked in issue #5.
+Rerun recovery rate uses initially failed runs as its denominator and counts a run in the numerator when a later attempt succeeds. An initially failed run without a rerun stays in the denominator. Cancelled or initially successful runs stay outside it. This is a fixture-level check. The [local pipeline guide](../../docs/local-pipeline.md#recovery-after-initial-failure) defines the metric.
 
 | Fixture | Runs | Attempts | Job rows | Initially failed | Recovered | Rerun rows carried forward | Rerun rows started in attempt | Unknown rerun start |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
