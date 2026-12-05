@@ -32,14 +32,10 @@ How often does a rerun turn a failed CI run green, and what does it cost? I meas
 
 ## How it is built
 
-```mermaid
-flowchart LR
-    api[GitHub Actions API] --> collect[Python: collect runs and jobs]
-    collect --> duckdb[(DuckDB)]
-    duckdb --> dbt[dbt models]
-    dbt --> powerbi[Power BI report]
-    dbt --> site[Browser report on GitHub Pages]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/data-flow-dark.svg">
+  <img src="docs/images/data-flow-light.svg" alt="Data flow: the GitHub Actions REST API, Python, DuckDB, and dbt, then the Power BI report and the browser report">
+</picture>
 
 | Part | Tools |
 | --- | --- |
