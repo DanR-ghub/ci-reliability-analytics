@@ -1,4 +1,5 @@
 # Raw data is checked by its SHA-256 digest, so it must keep the same bytes on every system.
-rerun_study/*.csv text eol=lf
+data/raw/study/*.csv text eol=lf
 data/manifest.csv text eol=lf
 *.json.gz binary
+*.jsonl.gz binary

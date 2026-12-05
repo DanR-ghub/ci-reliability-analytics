@@ -35,7 +35,7 @@ def main():
 
     keys = [(repository, run_id, number) for repository, run_id, green in pairs for number in (1, green)]
     ends = resume(ROOT / "data/local/recovery-times.jsonl", keys, read_end)
-    with (ROOT / "rerun_study/recovery_times.csv").open("w", encoding="utf-8", newline="") as file:
+    with (ROOT / "data/raw/study/recovery_times.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["repository", "run_id", "green_attempt", "failed_at", "green_at"])
         writer.writerows([*pair, ends[(*pair[:2], 1)], ends[pair]] for pair in pairs)

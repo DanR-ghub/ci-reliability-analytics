@@ -15,7 +15,6 @@ dbt_packages/
 logs/
 
 # Local data and generated artifacts
-data/raw/
 data/local/
 *.duckdb
 *.duckdb.wal

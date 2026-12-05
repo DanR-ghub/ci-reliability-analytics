@@ -3,8 +3,8 @@ version: 2
 sources:
   - name: rerun_input
     description: >
-      Raw tables of the rerun study. scripts/run_rerun_kpis.py loads them from the snapshots in data/cohorts
-      and the CSV files in rerun_study, after it checks each file against data/manifest.csv.
+      Raw tables of the rerun study. scripts/run_rerun_kpis.py loads them from the JSON Lines and CSV files
+      in data/raw, after it checks each file against data/manifest.csv.
     schema: rerun_input
     tables:
       - name: cohorts

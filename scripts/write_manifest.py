@@ -16,11 +16,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data/manifest.csv"
 FIELDS = ("path", "source", "collected_at", "sha256")
-SNAPSHOT_SOURCE = "GitHub REST API: workflow runs, their attempts, and the jobs of reruns"
+SNAPSHOT_SOURCE = "GitHub REST API: workflow runs, their attempts, and jobs. Snapshot of the first study"
+RAW_SOURCES = {
+    "cohorts": "rerun_study/capture_data.py: window of the collection and when it ran",
+    "runs": "GitHub REST API: /actions/workflows/{id}/runs",
+    "attempts": "GitHub REST API: /actions/runs/{id}/attempts/{n}",
+    "jobs": "GitHub REST API: /actions/runs/{id}/attempts/{n}/jobs",
+}
 STUDY_FILES = {
-    "rerun_study/recovery_times.csv": "GitHub REST API: run attempts, for when each attempt ended",
-    "rerun_study/failed_jobs.csv": "GitHub REST API: jobs of the first attempt of failed runs",
-    "rerun_study/unstarted_runs.csv": "GitHub GraphQL API: check runs of each failed run",
+    "data/raw/study/recovery_times.csv": "GitHub REST API: /actions/runs/{id}/attempts/{n}, when each attempt ended",
+    "data/raw/study/failed_jobs.csv": "GitHub REST API: /actions/runs/{id}/attempts/1/jobs of failed runs",
+    "data/raw/study/unstarted_runs.csv": "GitHub GraphQL API: check runs of each failed run",
 }
 
 
@@ -53,8 +59,19 @@ def snapshot_finished_at(path):
         return json.load(file)["enumerations"]["after"]["finished_at"]
 
 
+def batch_finished_at(folder):
+    with gzip.open(folder / "cohorts.jsonl.gz", "rt", encoding="utf-8") as file:
+        return json.loads(file.readline())["collection_finished_at"]
+
+
 def build(previous, now):
     rows = []
+    for folder in sorted(path.parent for path in (ROOT / "data/raw").glob("*/*/cohorts.jsonl.gz")):
+        collected_at = batch_finished_at(folder)
+        for table, source in RAW_SOURCES.items():
+            path = folder / f"{table}.jsonl.gz"
+            rows.append({"path": path.relative_to(ROOT).as_posix(), "source": source,
+                         "collected_at": collected_at, "sha256": digest(path)})
     for path in sorted((ROOT / "data/cohorts").glob("*.json.gz")):
         rows.append({"path": path.relative_to(ROOT).as_posix(), "source": SNAPSHOT_SOURCE,
                      "collected_at": snapshot_finished_at(path), "sha256": digest(path)})

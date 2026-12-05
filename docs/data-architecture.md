@@ -6,8 +6,8 @@ This page explains how the data gets from GitHub to the reports, why it is split
 GitHub REST and GraphQL APIs
         │  Python collectors in rerun_study/
         ▼
-Raw files in git: data/cohorts/*.json.gz, rerun_study/*.csv, data/manifest.csv
-        │  scripts/run_rerun_kpis.py checks each SHA-256 digest and loads the files
+Raw files in git: data/raw/**/*.jsonl.gz, data/raw/study/*.csv, data/manifest.csv
+        │  scripts/run_rerun_kpis.py checks each SHA-256 digest, DuckDB reads the files
         ▼
 DuckDB  rerun_input  ──►  staging  ──►  intermediate  ──►  analytics
         raw tables        bronze        silver             gold
@@ -50,19 +50,44 @@ The gold names did not change. The Power BI model, the website, the project page
 
 All collectors are in [rerun_study](../rerun_study/README.md). They resume after an interruption, wait out the rate limit, and retry temporary server errors.
 
+Each collection of one workflow gets its own folder, named after the repository and the window of runs it covers:
+
+```text
+data/raw/microsoft-vscode/2026-09-28--2026-11-23/
+    cohorts.jsonl.gz    the window, the cutoff for reruns, and when the collection ran
+    runs.jsonl.gz       one line per run
+    attempts.jsonl.gz   one line per attempt
+    jobs.jsonl.gz       one line per job of a rerun of a failed run
+```
+
 | File | API | What it holds |
 | --- | --- | --- |
-| `data/cohorts/*-pull-requests-*.json.gz` | REST: `/actions/workflows/{id}/runs`, `/actions/runs/{id}/attempts/{n}`, `/actions/runs/{id}/attempts/{n}/jobs` | Pull request runs of a workflow in the window, every attempt of each run, and the jobs of every rerun of a failed run |
-| `data/cohorts/*-ci-*.json.gz` | REST, the same endpoints | Runs of the first study, of TypeScript, Guava, and Docker Compose |
-| `rerun_study/recovery_times.csv` | REST: `/actions/runs/{id}/attempts/{n}` | When the failed attempt and the first green attempt ended |
-| `rerun_study/failed_jobs.csv` | REST: `/actions/runs/{id}/attempts/1/jobs` | Failed jobs of the first attempt of failed runs |
-| `rerun_study/unstarted_runs.csv` | GraphQL: check runs of each run | Failed runs in which no job started |
+| `runs.jsonl.gz` | REST: `/actions/workflows/{id}/runs` | Pull request runs of the workflow created in the window |
+| `attempts.jsonl.gz` | REST: `/actions/runs/{id}/attempts/{n}` | Every attempt of each run |
+| `jobs.jsonl.gz` | REST: `/actions/runs/{id}/attempts/{n}/jobs` | The jobs of every rerun of a failed run |
+| `data/raw/study/recovery_times.csv` | REST: `/actions/runs/{id}/attempts/{n}` | When the failed attempt and the first green attempt ended |
+| `data/raw/study/failed_jobs.csv` | REST: `/actions/runs/{id}/attempts/1/jobs` | Failed jobs of the first attempt of failed runs |
+| `data/raw/study/unstarted_runs.csv` | GraphQL: check runs of each run | Failed runs in which no job started |
+| `data/cohorts/*-ci-*.json.gz` | REST, the same endpoints | Snapshots of the first study, of TypeScript, Guava, and Docker Compose |
+
+A new collection adds a folder and never changes an earlier one. The models are always rebuilt from all folders, so nothing is appended twice and no row is left behind.
 
 GitHub returns at most 1,000 runs for one query. When a window reaches that limit, the collector splits it in two and asks again. It also stops if the number of results changes while it reads the pages.
 
+### Why JSON Lines
+
+The files used to be one JSON document per workflow, with runs, attempts, and jobs nested inside each other. JSON Lines holds one record per line, and each table has its own file:
+
+- DuckDB reads the files directly with `read_json` and the declared type of every column. Before, about 60 lines of Python took the nested document apart.
+- A reader can go through a file line by line, without holding all of it in memory.
+- A damaged line spoils one record, not the whole file.
+- It is the usual format for raw data from an API, in S3, BigQuery, Snowflake, and the files of a Fabric lakehouse.
+
+The snapshots of the first study keep their old format, because their digests are published in the [analysis](analysis/three-workflow-rerun-cohort-56d.md). `scripts/run_rerun_kpis.py` still accepts such a snapshot and splits it into JSON Lines files first.
+
 ### What I keep
 
-The snapshots keep only the fields the study uses:
+The raw files keep only the fields the study uses:
 
 - Runs: ID, event, status, result, creation time, start time, number of the latest attempt, and whether a bot started it.
 - Attempts: ID, status, result, start time, and whether a bot started it.
@@ -76,7 +101,7 @@ The API returns many more fields, such as the commit message, the branch, and th
 
 - `scripts/run_rerun_kpis.py` checks the digest of each file before it loads it. It refuses a file of this repository that changed or is not listed. Files from elsewhere, such as the test files, are not checked.
 - `python scripts/write_manifest.py` updates the manifest after collecting data. Every pull request runs it with `--check`, so a raw file cannot change without the manifest.
-- The snapshots record when their collection ended. The CSV files do not, so for them I used the time of the commit that added the current file. From now on, `write_manifest.py` records the current time when a CSV file changes.
+- `cohorts.jsonl.gz` records when its collection ended. The CSV files do not, so for them I used the time of the commit that added the current file. From now on, `write_manifest.py` records the current time when a CSV file changes.
 - `.gitattributes` keeps the CSV files with LF line endings on every system. Otherwise Git on Windows could change their bytes and their digests.
 
 The pipeline loads the manifest into `rerun_input.raw_files`, and `dbt source freshness` warns when the newest file is more than 35 days old. It only warns until the monthly refresh exists ([#65](https://github.com/DanR-ghub/ci-reliability-analytics/issues/65)).

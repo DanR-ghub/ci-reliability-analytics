@@ -6,6 +6,7 @@ on:
       - '.gitattributes'
       - '.github/workflows/local-pipeline.yml'
       - 'data/cohorts/**'
+      - 'data/raw/**'
       - 'data/manifest.csv'
       - 'data/pilot/**'
       - 'dbt/**'
