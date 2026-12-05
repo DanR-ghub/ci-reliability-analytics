@@ -144,9 +144,9 @@ section { margin-top: 48px; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 32px 0 8px; letter-spacing: -0.01em; }
 h2 { font-size: 1.6rem; margin: 0 0 8px; }
 h3 { font-size: 1.1rem; margin: 0; }
-.lead { font-size: 1.15rem; max-width: 60em; margin: 0 0 8px; }
+.lead { font-size: 1.15rem; margin: 0 0 8px; }
 .subtitle, .note, .muted { color: var(--muted); }
-.note { font-size: 0.9rem; max-width: 70em; }
+.note { font-size: 0.9rem; }
 .crumb { margin: 24px 0 0; }
 .hero { margin-top: 0; }
 
@@ -156,7 +156,6 @@ h3 { font-size: 1.1rem; margin: 0; }
   border-left: 4px solid var(--s0);
   border-radius: 0 8px 8px 0;
   background: var(--soft);
-  max-width: 70em;
 }
 
 /* Filters stay in view while the page scrolls. */
@@ -286,6 +285,10 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 
 /* Recommendations and links */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .card.tall { grid-row: span 2; }
+}
 .card { padding: 16px; display: flex; flex-direction: column; }
 .card ul { padding-left: 20px; margin: 8px 0; }
 .card li + li { margin-top: 8px; }
