@@ -163,3 +163,17 @@ expression RepeatedJobRows =
 
 	annotation PBI_ResultType = Table
 
+expression RecommendationRows =
+		let
+			Encoded = Text.Combine({
+				"rVRta9tADP4rIoyxQhLHjl/afRulY2NjjPZjKUM+y/G1ts/cyUm9Xz/ZzjYCTrLAvpx8dzrpeR7JenycYb1pS7Te3s7ms4/6FbjQDp5NCrm2jt8Dk2O5+sxgsQbcoJY1Z7LgBzeQoy5bSw6wzqBB5yiDJAHWlZyZWqIROKwIlKkqzcvZ01wSN6gK8lDbvDQ7CX5bkHoZfPfxIKXciEFwpIyEtmTbWjwjMDmsVwfHDlyrFFFG2bzP06AVFDvNBQTB+CC6GekIJHIjCHnPwoVs5v39PKLBXXAHHnxpU7I1iSDwzWQ0LUqymtREAJzW5Bic+57hH2kkksDqoyiaA7ZsKmStsCw78f1OpikJuGvGI9ihZvCXPhSmtQ7YjIIt4Z4qs9X1Zgg8eCnjWBCnpmV44y/XMTTCpnce4FVaWeNMzt7WqZH8lFC3or6ghLfwqdtoqo+I5K/9SZX81bnWqUzaef1yolvhHVZZHM5hY7EpMqu3ZK+kfplRL2QXTTcNKowmMa1vLoD0P6oVXV6ta/+wWtKk3HnDekSnna4zs3OL1+v4RxwunnGLvr9IjZU0zpXTCkXhpELh6oxCTceFqT012iOIHrDWrH+SMPfgg+yOVCmZxhCex2CsKry9leBftVwOzvspwgUypEaEdYy2H3qSTKZHslrB6NDK759JWxH9hoP9gz4ADnmrMRmLjCZLvcGe7NR+FclHz0W/c1fTxINp4kF8hrg0v6JSmuGVl8/uomEbBD39KPrXaRter/sHcZwcTtunXw=="
+			}),
+			Values = Json.Document(Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate)),
+			Rows = Table.FromRows(Values, {"Repository", "Recommendation", "Reason"}),
+			Typed = Table.TransformColumnTypes(Rows, {{"Repository", type text}, {"Recommendation", type text}, {"Reason", type text}}, "en-US")
+		in
+			Typed
+	lineageTag: b9d99bd9-73ec-5e3b-aff3-995a86598e7a
+
+	annotation PBI_ResultType = Table
+

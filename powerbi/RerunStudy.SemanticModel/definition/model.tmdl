@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Projects","Runs","Reruns","Jobs","Repeated Jobs","Random Failures","ProjectRows","RunRows","RerunRows","JobRows","RepeatedJobRows","RandomFailureRows"]
+annotation PBI_QueryOrder = ["Projects","Runs","Reruns","Jobs","Repeated Jobs","Random Failures","Recommendations","ProjectRows","RunRows","RerunRows","JobRows","RepeatedJobRows","RandomFailureRows","RecommendationRows"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -16,6 +16,7 @@ ref table Reruns
 ref table Jobs
 ref table 'Random Failures'
 ref table 'Repeated Jobs'
+ref table Recommendations
 
 ref cultureInfo en-US
 

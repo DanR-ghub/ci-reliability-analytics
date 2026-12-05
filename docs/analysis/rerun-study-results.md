@@ -6,6 +6,25 @@ The study covers pull request runs from ten projects. The period is 56 days, or 
 
 > **I corrected an error in my data on December 4, 2026.** A quarter of the runs I had counted as failed never started a single job. The rerun rates were too low, and the recovery rates did not change. [What happened](#a-quarter-of-the-failed-runs-never-started)
 
+## What should each project do?
+
+| Project | Recommendation | Why |
+| --- | --- | --- |
+| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 5 of 30 second reruns succeeded, compared with 225 of 359 first ones. |
+| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 129 failures and passed 77 times on the same commit. |
+| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 70 failures and passed 59 times on the same commit. |
+| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.1 hours to rerun. Removing the wait costs about $1.36 per run. |
+| [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / ASan` | It ran again after 47 failures and passed 44 times on the same commit. |
+| [Moby](recommendations/moby.md) | Fix this job first: `test (amd64, graphdriver) / docker-py` | It ran again after 45 failures and passed 39 times on the same commit. |
+| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.81 per run. |
+| [Netty](recommendations/netty.md) | Fix this job first: `windows-x86_64-java11-boringssl` | It ran again after 54 failures and passed 40 times on the same commit. |
+| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 22 of 55 second reruns succeeded, compared with 483 of 667 first ones. |
+| [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 47 of 700 runs turned green after a bot reran them. |
+| [Trino](recommendations/trino.md) | Fix this job first: `test (testing/trino-tests)` | It ran again after 27 failures and passed 26 times on the same commit. |
+| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Compile & Hygiene` | It ran again after 131 failures and passed 107 times on the same commit. |
+
+Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each recommendation needs at least 25 cases behind it.
+
 ## Do reruns help?
 
 | Project | Failed runs | Rerun | Turned green | Recovery among reruns | 95% interval |
@@ -202,5 +221,6 @@ Recovery among reruns, waiting times, costs, and random failures did not change,
 
 ```console
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+python scripts/write_project_pages.py data/local/rerun-study.duckdb
 python rerun_study/predict_reruns.py
 ```

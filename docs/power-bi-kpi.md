@@ -1,6 +1,6 @@
 # Power BI report
 
-The report answers two questions about ten open-source projects: how often does a rerun turn a failed pull request run green, and what do the reruns cost?
+The report answers three questions about ten open-source projects: how often does a rerun turn a failed pull request run green, what do the reruns cost, and what should each project do?
 
 To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it in Power BI Desktop. It works offline. To edit it, open [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it and refresh the data.
 
@@ -11,6 +11,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
 | Random failures | The jobs that most often fail and then pass on the same commit, and how often that happens in each project. |
+| Recommendations | What each project should do, why, and a link to the [page with its numbers](analysis/recommendations). |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
 
 ## How the numbers are calculated
@@ -50,6 +51,7 @@ Close the report in Power BI Desktop and run these commands from the repository 
 ```console
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python scripts/export_powerbi.py data/local/rerun-study.duckdb
+python scripts/write_project_pages.py data/local/rerun-study.duckdb
 ```
 
-Then open the project, refresh the data, and save the PBIX again. Pull requests that change the data, the models, or the report repeat the export. They fail if the report's data differs from the snapshots.
+Then open the project, refresh the data, and save the PBIX again. Pull requests that change the data, the models, or the report repeat the export. They fail if the report's data or the project pages differ from the snapshots.

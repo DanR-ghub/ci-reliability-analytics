@@ -97,6 +97,9 @@ TABLES = {
         where median_seconds >= 60
         order by repository, position
     """),
+    "RecommendationRows": ({
+        "Repository": "type text", "Recommendation": "type text", "Reason": "type text",
+    }, "select repository, recommendation, reason from analytics.rerun_recommendations order by all"),
 }
 
 
