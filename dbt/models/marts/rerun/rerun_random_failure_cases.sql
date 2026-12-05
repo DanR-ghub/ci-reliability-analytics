@@ -3,13 +3,13 @@
 with reruns as (
     select o.repository, o.workflow_id, o.run_id, o.run_attempt, j.name, o.conclusion, o.job_execution_seconds
     from {{ ref('rerun_job_outcomes') }} as o
-    join {{ source('rerun_input', 'jobs') }} as j using (repository, workflow_id, run_id, run_attempt, job_id)
+    join {{ ref('stg_rerun__jobs') }} as j using (repository, workflow_id, run_id, run_attempt, job_id)
     where o.initially_failed and o.start_attribution = 'started_in_attempt' and o.conclusion <> 'skipped'
 ),
 
 failures as (
     select repository, run_id, name, 1 as run_attempt
-    from {{ source('rerun_input', 'failed_jobs') }}
+    from {{ ref('stg_rerun__failed_jobs') }}
     union all
     select repository, run_id, name, run_attempt
     from reruns

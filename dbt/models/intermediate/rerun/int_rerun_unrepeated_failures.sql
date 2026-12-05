@@ -4,5 +4,5 @@ select
     workflow_id,
     run_id,
     row_number() over (partition by repository order by md5(run_id::varchar)) <= 150 as sampled
-from {{ ref('rerun_run_outcomes') }}
+from {{ ref('int_rerun_runs') }}
 where initially_failed and not rerun_initial_failure

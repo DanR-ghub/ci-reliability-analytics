@@ -4,7 +4,7 @@ with attempt_results as (
         run_id,
         max(case when run_attempt = 1 then conclusion end) as first_conclusion,
         max(case when run_attempt > 1 and conclusion = 'success' then 1 else 0 end) as later_success
-    from {{ source('pilot', 'attempts') }}
+    from {{ ref('stg_pilot__attempts') }}
     group by fixture, run_id
 )
 
@@ -22,6 +22,6 @@ select
         when attempts.first_conclusion = 'failure' and attempts.later_success = 1 then 1
         else 0
     end as recovered
-from {{ source('pilot', 'runs') }} as runs
+from {{ ref('stg_pilot__runs') }} as runs
 left join attempt_results as attempts
     on runs.fixture = attempts.fixture and runs.run_id = attempts.run_id

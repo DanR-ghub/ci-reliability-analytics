@@ -17,7 +17,7 @@ RUNS = """
     where rerun_initial_failure
     union all
     select repository, run_id
-    from analytics.rerun_unrepeated_failures
+    from intermediate.int_rerun_unrepeated_failures
     where sampled
     order by all
 """

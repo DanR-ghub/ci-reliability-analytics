@@ -19,7 +19,7 @@ with attempts as (
         count(*) filter (where j.duration_exclusion = 'nonpositive_duration') as nonpositive_duration_rows,
         count(j.job_execution_seconds) as eligible_job_rows,
         sum(j.job_execution_seconds) as job_execution_seconds
-    from {{ ref('qualifying_rerun_attempts') }} as a
+    from {{ ref('int_rerun_qualifying_attempts') }} as a
     left join {{ ref('rerun_job_outcomes') }} as j using (repository, workflow_id, run_id, run_attempt)
     group by all
 )
@@ -48,6 +48,6 @@ select
     count(*) filter (where a.initially_failed) as rerun_attempts_after_initial_failure,
     coalesce(sum(a.eligible_job_rows) filter (where a.initially_failed), 0) as eligible_job_rows_after_initial_failure,
     sum(a.job_execution_seconds) filter (where a.initially_failed) as job_execution_seconds_after_initial_failure
-from {{ source('rerun_input', 'cohorts') }} as c
+from {{ ref('stg_rerun__cohorts') }} as c
 left join attempts as a using (repository, workflow_id)
 group by c.repository, c.workflow_id

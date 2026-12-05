@@ -22,7 +22,7 @@ Use `--fixtures PATH` to select a different fixture directory and `--output PATH
 | `analytics.run_recovery` | Fixture and run ID | Run creation timestamp, first attempt conclusion, and flags for initial failure and recovery. |
 | `analytics.recovery_rate` | Fixture | Validated counts and rate for each sample. |
 
-The loader retains published timestamps as UTC instants, including anomalous job rows. The recovery metric uses attempt outcomes. The job-time models in `dbt/models/rerun` exclude invalid durations and carried-forward job rows.
+The loader retains published timestamps as UTC instants, including anomalous job rows. The recovery metric uses attempt outcomes. The job-time models in `dbt/models/marts/rerun` exclude invalid durations and carried-forward job rows.
 
 ## Recovery after initial failure
 
