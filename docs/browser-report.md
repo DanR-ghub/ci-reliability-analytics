@@ -10,9 +10,16 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 | Cost of reruns | The estimated cost of reruns at GitHub list prices, and the job hours on the projects' own machines. |
 | Random failures | How often job failures passed on the same commit, and the job with the most random failures in each project. |
 | Recommendations | What each project should do, and a link to the page with its numbers. |
-| Run evidence | One page for each project with every failed run that was rerun, and a link to the run on GitHub. |
+| Run evidence | The failed runs that were rerun, newest first, with a link to each run on GitHub. One page for each project lists all of its runs. |
 
-The Power BI report has more detail, for example the reruns and jobs of each run, and the ten jobs that start again most often.
+## How it works like the Power BI report
+
+- **Filters.** A project and a period, by month. Every number, chart, and table follows them.
+- **Highlight.** A click on a project in a chart or a table highlights it in the whole page, like cross-highlighting in Power BI. The tiles, the recommendations, and the list of runs then show only that project. A second click or Escape clears it.
+- **The same rules for small groups.** The charts hide second reruns under 25, and fewer than 10 runs rerun by people or by bots, also after filtering.
+- **A link to share.** The address keeps the filters and the highlighted project.
+
+Some things are only in the Power BI report: the reruns and jobs of each run, the ten jobs that start again most often, and drill-through between pages. The recommendations come from all the data, so the filters do not change them.
 
 ## Why GitHub Pages
 
@@ -20,21 +27,29 @@ I needed a free way to publish the results that anyone can open from a link.
 
 - **GitHub Pages** is free for public repositories and serves the files from this repository. Each change goes through the same pull request and check as the rest of the code.
 - **Power BI Publish to web** needs a Power BI work or school account, and an administrator has to allow public embed codes. I do not want the report to depend on a tenant setting.
-- **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The results change only when I collect new data, so plain HTML files are enough.
+- **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The browser can filter 16,092 runs by itself, so static files are enough.
 
-The site has no JavaScript and loads no files from other servers.
+The page loads no files from other servers. Without JavaScript it still shows the full report for all projects, only without the filters.
 
 ## How the numbers match the Power BI report
 
-[write_site.py](../scripts/write_site.py) reads the same DuckDB database as the Power BI export. The project numbers come from [rerun-study.sql](../powerbi/validation/rerun-study.sql), the query that [rerun-study.dax](../powerbi/validation/rerun-study.dax) checks against the report. The 95% interval uses the same Wilson formula as the `Recovery Interval` measure. A test compares it with the intervals that the report shows.
+[write_site.py](../scripts/write_site.py) exports one row for each failed run to `site/data.json`, about 100 KB after compression. [app.js](../site/app.js) computes every number from these rows, both in the browser and in Node.js, which writes the first view of `index.html`.
+
+Before it writes the page, `write_site.py` asks `app.js` for the numbers of every project and compares them with [rerun-study.sql](../powerbi/validation/rerun-study.sql), the query that [rerun-study.dax](../powerbi/validation/rerun-study.dax) checks against the report. If any number differs, the script stops. The 95% interval uses the same Wilson formula as the `Recovery Interval` measure, and tests check the filters and the rules for small groups.
 
 ## Rebuild the site
 
-Run these commands from the repository root after the [rebuild of the report data](power-bi-kpi.md#rebuild-the-data):
+You need Python and [Node.js](https://nodejs.org/) 20 or newer. Run these commands from the repository root after the [rebuild of the report data](power-bi-kpi.md#rebuild-the-data):
 
 ```console
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python scripts/write_site.py data/local/rerun-study.duckdb
 ```
 
-The script writes `site/index.html` and one page for each project in `site/runs`. The colors and layout are in `site/style.css`, which I edit by hand. Pull requests that change the data or the script rebuild the site and fail if the pages differ from the files in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
+The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js` and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
+
+To try the page locally, serve the folder, because browsers do not load `data.json` from a file:
+
+```console
+python -m http.server 8000 --directory site
+```
