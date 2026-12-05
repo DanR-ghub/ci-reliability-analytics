@@ -10,6 +10,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
+| Over time | The rerun rate, the recovery, or the cost per green run of each project by month, with notes on the changes in the projects' CI. The slicer next to the project picks the measure. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
 | Random failures | The jobs that most often fail and then pass on the same commit, and how often that happens in each project. |
 | Recommendations | What each project should do, why, and a link to the [page with its numbers](analysis/recommendations). |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
@@ -42,7 +43,7 @@ The [study protocol](analysis/rerun-study-protocol.md) has the full rules, and t
 
 ## Check the numbers
 
-[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match.
+[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page.
 
 ## Rebuild the data
 

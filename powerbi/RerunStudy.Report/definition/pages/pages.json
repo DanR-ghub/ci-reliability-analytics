@@ -3,6 +3,7 @@
   "pageOrder": [
     "results",
     "cost",
+    "trend",
     "random",
     "recommendations",
     "evidence"

@@ -22,3 +22,10 @@ relationship 11c94c9a-dcb3-5360-bbd6-9eca17b463f2
 	fromColumn: Recommendations.Repository
 	toColumn: Projects.Repository
 
+relationship e0b59095-42b9-5936-be86-d8b90a620999
+	fromColumn: Months.Repository
+	toColumn: Projects.Repository
+
+relationship bc88bd1b-7767-5300-bf81-79cb14c2b927
+	fromColumn: 'Trend Notes'.Repository
+	toColumn: Projects.Repository

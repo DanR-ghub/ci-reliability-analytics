@@ -1,0 +1,202 @@
+/// One row per project and month, for the trend. A week runs from Monday to Sunday and belongs to the month of its Monday.
+table Months
+	lineageTag: eb955536-30e2-50e9-a6f6-93fa47d07a67
+
+	/// Failed runs in the month.
+	measure 'Month Failed Runs' = SUM(Months[Failed])
+		formatString: #,0
+		lineageTag: ff47bde5-e3ee-5014-b3ee-a61b1a084a09
+
+	/// Failed runs in the month that were rerun.
+	measure 'Month Rerun Runs' = SUM(Months[Rerun])
+		formatString: #,0
+		lineageTag: 97937143-0243-534e-9c68-f753d8f5a98f
+
+	/// Failed runs in the month that a rerun turned green.
+	measure 'Month Green Runs' = SUM(Months[Green])
+		formatString: #,0
+		lineageTag: 7332c367-cc5d-53c9-bbc8-d44f1d0209cc
+
+	/// Cost of the reruns of the failed runs in the month, at GitHub list prices.
+	measure 'Month Cost' = SUM(Months[Cost])
+		formatString: \$#,0.00
+		lineageTag: 68834525-75c8-5b46-b27f-7cc002863442
+
+	/// Share of the failed runs in the month that were rerun.
+	measure 'Month Rerun Rate' = DIVIDE([Month Rerun Runs], [Month Failed Runs])
+		formatString: 0.0%
+		lineageTag: 18aed7df-4769-5866-bef9-8039c61b3853
+
+	/// Share of the rerun failures in the month that turned green.
+	measure 'Month Recovery' = DIVIDE([Month Green Runs], [Month Rerun Runs])
+		formatString: 0.0%
+		lineageTag: cb12f8a0-77f6-51e9-afe0-901a012d0289
+
+	/// 95% Wilson interval for Month Recovery. Empty under 25 rerun failures, as in the browser report.
+	measure 'Month Recovery Interval' =
+			VAR k = [Month Green Runs]
+			VAR n = [Month Rerun Runs]
+			RETURN IF(n >= 25,
+			    VAR z = 1.959963984540054
+			    VAR p = k / n
+			    VAR centre = (p + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)
+			    VAR half = z * SQRT(p * (1 - p) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
+			    RETURN FORMAT((centre - half) * 100, "0", "en-US") & "–" & FORMAT((centre + half) * 100, "0", "en-US") & "%")
+		lineageTag: ee8782d7-3a9e-5b8b-a1ad-fd3a9f67c4e2
+
+	/// Cost of the reruns per failed run that turned green, in the month.
+	measure 'Month Cost per Green Run' = DIVIDE([Month Cost], [Month Green Runs])
+		formatString: \$#,0.00
+		lineageTag: fab03978-2e88-5211-ae73-71c6b9fb5cb8
+
+	/// The weeks of the month that the data covers, such as "3 of 5 so far".
+	measure 'Month Weeks' =
+			IF(HASONEVALUE(Months[Month]) && HASONEVALUE(Months[Repository]),
+				SELECTEDVALUE(Months[Weeks]) & " of " & SELECTEDVALUE(Months[Weeks in Month])
+					& IF(SELECTEDVALUE(Months[Status]) = "In progress", " so far"))
+		lineageTag: 073376e9-bb0f-5248-8ada-b1700f8ed7c9
+
+	/// The measure picked in 'Trend Measure', or the rerun rate if none is picked.
+	measure 'Trend Value' =
+			SWITCH(SELECTEDVALUE('Trend Measure'[Measure], "Rerun rate"),
+				"Recovery", [Month Recovery],
+				"Cost per green run", [Month Cost per Green Run],
+				[Month Rerun Rate])
+		lineageTag: 445307e5-0e7c-5e18-9f08-40d27f3f9710
+		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
+
+	/// The runs behind Trend Value: failed runs, rerun failures, or runs that turned green.
+	measure 'Trend Runs' =
+			SWITCH(SELECTEDVALUE('Trend Measure'[Measure], "Rerun rate"),
+				"Recovery", [Month Rerun Runs],
+				"Cost per green run", [Month Green Runs],
+				[Month Failed Runs])
+		formatString: #,0
+		lineageTag: 584e37a4-0237-5a97-a778-6877c2dd56ef
+
+	/// Trend Value of a complete month with at least 25 runs behind it.
+	measure 'Trend Complete' = IF([Trend Runs] >= 25 && SELECTEDVALUE(Months[Status]) = "Complete", [Trend Value])
+		lineageTag: aa5b383a-f8b7-553c-9cf5-47d700f45b6a
+		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
+
+	/// Trend Value of a month that the data does not cover completely, with at least 25 runs behind it.
+	measure 'Trend Not Complete' = IF([Trend Runs] >= 25 && SELECTEDVALUE(Months[Status]) <> "Complete", [Trend Value])
+		lineageTag: 7e5de88c-8c24-5457-b03d-f07c04112d7b
+		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
+
+	/// Trend Value of a month with fewer than 25 runs behind it, too few to compare.
+	measure 'Trend Too Few' = IF([Trend Runs] < 25, [Trend Value])
+		lineageTag: a48ccc6d-12a1-52de-8474-d4d0507a8b15
+		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
+
+	/// The title of the trend chart.
+	measure 'Trend Title' =
+			SWITCH(SELECTEDVALUE('Trend Measure'[Measure], "Rerun rate"),
+				"Recovery", "Share of rerun failures that turned green",
+				"Cost per green run", "Cost of the reruns per failed run that turned green",
+				"Share of failed runs that were rerun") & ", by month"
+		lineageTag: ee9ad7bb-31fe-56f0-a41b-25ab9ec5f53c
+
+	/// Gray for a value from fewer than 25 runs, for the font of the table of months.
+	measure 'Rerun Rate Color' = IF([Month Failed Runs] < 25, "#7D8FA3", "#14263B")
+		lineageTag: a74f7d91-c174-51f8-acfc-48277553ebec
+
+	/// Gray for a value from fewer than 25 runs, for the font of the table of months.
+	measure 'Recovery Color' = IF([Month Rerun Runs] < 25, "#7D8FA3", "#14263B")
+		lineageTag: 6e89ddde-4b01-5e48-9992-58f8c57d2a34
+
+	/// Gray for a value from fewer than 25 runs, for the font of the table of months.
+	measure 'Cost per Green Run Color' = IF([Month Green Runs] < 25, "#7D8FA3", "#14263B")
+		lineageTag: 68bca6c6-d70a-5dc8-a3e8-ab67296f80a8
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: 492b8f92-8860-52b6-bcd4-27765edb1991
+		summarizeBy: none
+		sourceColumn: Repository
+
+	/// First day of the month.
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 9021efaf-4137-5198-94d5-6623ba094bf6
+		summarizeBy: none
+		sourceColumn: Month
+
+	/// Weeks of the month that the data covers.
+	column Weeks
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 319ba74e-5967-50e8-ae46-8dde1689e65e
+		summarizeBy: none
+		sourceColumn: Weeks
+
+	/// Mondays in the calendar month, so the weeks of a complete month.
+	column 'Weeks in Month'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1d86e4be-5150-512c-8349-080b9757c5f3
+		summarizeBy: none
+		sourceColumn: Weeks in Month
+
+	/// Complete, In progress if the next weeks will add to it, or Partial if the data of the project starts or ends inside it.
+	column Status
+		dataType: string
+		lineageTag: 5cae0043-20c1-5804-958f-4dcb77c9eefc
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Runs
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a9bab68d-477f-52c6-82d1-097624a82b1a
+		summarizeBy: none
+		sourceColumn: Runs
+
+	column Failed
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1131196e-6823-523c-b68d-814ce410317e
+		summarizeBy: none
+		sourceColumn: Failed
+
+	column Rerun
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 80bd9673-457c-57e3-809f-36ab98c91a5d
+		summarizeBy: none
+		sourceColumn: Rerun
+
+	column Green
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 73261dd3-3e1b-58c4-9658-59554563b09f
+		summarizeBy: none
+		sourceColumn: Green
+
+	column Cost
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: f6b92803-074d-5d8b-9cf9-7a361e35aedd
+		summarizeBy: none
+		sourceColumn: Cost
+
+	partition Months = m
+		mode: import
+		source =
+				let
+					Source = ReadReportTable("report_months"),
+					Columns = Table.SelectColumns(Source, {"repository", "month", "weeks", "weeks_in_month", "status", "runs", "failed_runs", "rerun_runs", "recovered_runs", "usd"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"month", type date}, {"weeks", Int64.Type}, {"weeks_in_month", Int64.Type}, {"status", type text}, {"runs", Int64.Type}, {"failed_runs", Int64.Type}, {"rerun_runs", Int64.Type}, {"recovered_runs", Int64.Type}, {"usd", Currency.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"month", "Month"}, {"weeks", "Weeks"}, {"weeks_in_month", "Weeks in Month"}, {"status", "Status"}, {"runs", "Runs"}, {"failed_runs", "Failed"}, {"rerun_runs", "Rerun"}, {"recovered_runs", "Green"}, {"usd", "Cost"}})
+				in
+					Renamed
+

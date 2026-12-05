@@ -1,0 +1,27 @@
+/// The measures that the trend chart can show. It has no relationship, so its slicer only picks a measure.
+table 'Trend Measure'
+	lineageTag: ea387ee0-4a86-531b-8a9a-2ee675af4e76
+
+	column Measure
+		dataType: string
+		lineageTag: a1080493-9531-5a16-96f8-4f5733a0679c
+		summarizeBy: none
+		sourceColumn: Measure
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6217d46-28b7-5ca6-b62b-67004d925e7a
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Trend Measure' = m
+		mode: import
+		source =
+				#table(
+					type table [Measure = text, Order = Int64.Type],
+					{{"Rerun rate", 1}, {"Recovery", 2}, {"Cost per green run", 3}}
+				)
+
