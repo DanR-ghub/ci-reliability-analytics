@@ -43,8 +43,10 @@ I considered downloading the last month every week and appending only the rows n
 3. [`capture_unstarted_runs.py`](../rerun_study/capture_unstarted_runs.py) finds failed runs in which no job started. They do not count as failures.
 4. The database is built again with that correction.
 5. [`capture_recovery_times.py`](../rerun_study/capture_recovery_times.py) and [`capture_failed_jobs.py`](../rerun_study/capture_failed_jobs.py) read the runs that turned green and the jobs that failed. The random sample of 150 unrepeated failures is drawn in each week, so a new week never changes the sample of an earlier one.
-6. [`write_manifest.py`](../scripts/write_manifest.py) records the new files, and the database is built once more, from complete folders only.
+6. The database is built once more, from complete folders only.
 7. The report tables in `data/gold`, the project pages, and the browser report are written again, and the tests run.
+
+The database loads only files recorded in `data/manifest.csv`, so [`write_manifest.py`](../scripts/write_manifest.py) runs after each step that adds files.
 
 Any error stops the run, and the workflow opens no pull request, so a failed collection changes nothing. The next Monday tries the same weeks again.
 

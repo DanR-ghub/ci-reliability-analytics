@@ -7,8 +7,11 @@ The steps run in this order, because each one needs the result of the one before
 3. rerun_study/capture_unstarted_runs.py finds the failed runs in which no job started.
 4. The database is built again, because those runs do not count as failures.
 5. rerun_study/capture_recovery_times.py and capture_failed_jobs.py read the runs that need them.
-6. scripts/write_manifest.py records the new files, and the database is built from complete folders only.
+6. The database is built from complete folders only.
 7. The report tables, the project pages, and the browser report are written again.
+
+The database loads only files recorded in data/manifest.csv, so scripts/write_manifest.py runs after each step
+that adds files.
 
 Any error stops it. The weekly workflow then opens no pull request, so a failed collection changes nothing.
 """
@@ -96,8 +99,10 @@ def main():
     new_folders = sorted(set(batch_folders()) - before_folders)
     changed = bool(new_folders)
     if changed:
+        run("scripts/write_manifest.py")
         build("--allow-incomplete")
         run("rerun_study/capture_unstarted_runs.py", str(DATABASE))
+        run("scripts/write_manifest.py")
         build("--allow-incomplete")
         run("rerun_study/capture_recovery_times.py", str(DATABASE))
         run("rerun_study/capture_failed_jobs.py", str(DATABASE))

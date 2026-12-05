@@ -19,8 +19,10 @@ All projects go through the same scripts, so they are measured the same way.
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
 python rerun_study/capture_data.py angular
+python scripts/write_manifest.py
 python scripts/run_rerun_kpis.py --allow-incomplete --output data/local/rerun-study.duckdb
 python rerun_study/capture_unstarted_runs.py
+python scripts/write_manifest.py
 python scripts/run_rerun_kpis.py --allow-incomplete --output data/local/rerun-study.duckdb
 python rerun_study/capture_recovery_times.py
 python rerun_study/capture_failed_jobs.py
