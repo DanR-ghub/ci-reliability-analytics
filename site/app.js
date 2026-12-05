@@ -264,13 +264,13 @@ function repeated(projects, focus) {
     ? single.flatMap((p) => p.repeatedJobs.slice(0, 10).map((job) => ({ project: p, job })))
     : projects.filter((p) => p.repeatedJobs.length).map((p) => ({ project: p, job: p.repeatedJobs[0] }))
       .sort((a, b) => b.job.share - a.job.share || a.project.name.localeCompare(b.project.name));
-  const hint = single ? "" : " Select a project to see its top ten jobs.";
+  const hint = single ? "" : " Select a project for its top ten.";
   return table("Jobs that start again most often", ["Project", "Job", '<span class="small">Partial reruns with the job</span>', "Share"],
     rows.map(({ project, job }) => ({
       project: project.repository,
       cells: [escape(project.name), `<code>${escape(job.name)}</code>`, number(job.count), percent(job.share, 0)],
     })), { numeric: [2, 3], focus: single ? "" : focus, compact: true,
-      note: `<p class="note">How often a job started again in reruns that kept other jobs from the previous attempt. Covers all reruns, not only the last 56 days. Projects with fewer than 100 such reruns and jobs under a minute are left out.${hint}</p>` });
+      note: `<p class="note">Share of partial reruns that started the job again. Covers all reruns, but projects with fewer than 100 partial reruns and jobs under a minute are left out.${hint}</p>` });
 }
 
 function random(projects, focus) {
