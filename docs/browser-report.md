@@ -55,3 +55,28 @@ To try the page locally, serve the folder, because browsers do not load `data.js
 ```console
 python -m http.server 8000 --directory site
 ```
+
+## Automatic checks
+
+The [Site checks workflow](../.github/workflows/site-checks.yml) runs on every pull request that changes the site, the docs, or the checks themselves. Before it, I checked the layout, the keyboard, and the links by hand.
+
+| Check | Tool | What fails it |
+| --- | --- | --- |
+| The report works | [Playwright](https://playwright.dev/) in Chromium, on a desktop screen and on a phone | A JavaScript error, an error in the console, or a file of the site that does not load. The tests open every page, use the filters, highlight a project, clear it with Escape, show more runs, open the pages from the menu, and open a shared address. |
+| Accessibility | [axe-core](https://github.com/dequelabs/axe-core) | A problem with WCAG 2.2 level A or AA on any page of the report, in the dark and the light theme, or on any project page. |
+| Links | [lychee](https://lychee.cli.rs/) | A link to a file or a heading that does not exist, in the site or in any Markdown file. Links to this repository on GitHub are checked against the files of the pull request. |
+| Size | [`test_site_size.py`](../tests/test_site_size.py) | More than 400 KB for the first view, or more than 100 KB for a project page, compressed as GitHub Pages sends them. |
+
+Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to the more than 16,000 runs on GitHub, because their IDs come from the data, which the pipeline checks.
+
+When I added the checks, axe found no problems on any page. To be sure that the check works at all, I added an image without a description and text with too little contrast to a page, and axe reported both.
+
+The first view sends 160 KB today. The weekly refresh adds about 9 KB a week, so the limit will be reached in about half a year. Then the report should load the runs in parts, for example by period, instead of all at once.
+
+Playwright, axe-core, and their dependencies are pinned in [`package-lock.json`](../package-lock.json), lychee by its version in the workflow, and every action by its commit. To run the browser checks locally:
+
+```console
+npm ci
+npx playwright install chromium
+npm run test:site
+```

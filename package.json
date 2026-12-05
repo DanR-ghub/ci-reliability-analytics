@@ -1,0 +1,16 @@
+{
+  "name": "ci-reliability-analytics-site-checks",
+  "private": true,
+  "description": "Checks of the browser report in a real browser: JavaScript errors, accessibility, and the main interactions.",
+  "type": "module",
+  "scripts": {
+    "test:site": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}
