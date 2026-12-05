@@ -27,6 +27,7 @@ from pathlib import Path
 from raw_files import ROOT, batch_folders, window_of
 
 DATABASE = ROOT / "data/local/rerun-study.duckdb"
+REPOSITORY = "https://github.com/DanR-ghub/ci-reliability-analytics"
 GOLD = ROOT / "data/gold"
 
 
@@ -70,9 +71,10 @@ def summary(new_folders, before, after):
         "| Project | Data until | Runs | Failed runs | Rerun after a failure | Turned green |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    for repository, new in sorted(after.items(), key=lambda item: item[1]["name"]):
+    for repository, new in sorted(after.items(), key=lambda item: item[1]["name"].lower()):
         old = before.get(repository, {"last_day": "none", "runs": 0, "failed": 0, "rerun": 0, "recovered": 0})
-        changed = lambda key: str(new[key]) if old[key] == new[key] else f"{old[key]} → {new[key]}"
+        show = lambda value: f"{value:,}" if isinstance(value, int) else value
+        changed = lambda key: show(new[key]) if old[key] == new[key] else f"{show(old[key])} → {show(new[key])}"
         lines.append(" | ".join([
             f"| {new['name']}", changed("last_day"), changed("runs"), changed("failed"),
             f"{rate(old['rerun'], old['failed'])} → {rate(new['rerun'], new['failed'])}",
@@ -82,7 +84,7 @@ def summary(new_folders, before, after):
         "",
         "The weekly workflow collected the data, rebuilt every report table, and ran the tests. "
         "Merge it to update the Power BI report, the browser report, and the project pages. "
-        "[How to review it](docs/data-refresh.md#review-the-pull-request).",
+        f"[How to review it]({REPOSITORY}/blob/main/docs/data-refresh.md#review-the-pull-request).",
     ]
     return "\n".join(lines) + "\n"
 
@@ -92,6 +94,8 @@ def main():
     parser.add_argument("--now", help="Collect the weeks finished by this time instead of now, for a test")
     parser.add_argument("--summary", type=Path, help="Write the description of the pull request to this file")
     args = parser.parse_args()
+    # The summary holds arrows, which the Windows console cannot show in its default encoding.
+    sys.stdout.reconfigure(encoding="utf-8")
     before_folders = set(batch_folders())
     before = project_numbers()
 
