@@ -1,0 +1,109 @@
+import json
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+APP = (Path(__file__).resolve().parents[1] / "site/app.js").as_uri()
+NODE = shutil.which("node")
+
+
+def run(code):
+    """Run JavaScript that imports site/app.js and return what it prints as JSON."""
+    script = f"import * as app from {json.dumps(APP)};\n{code}"
+    result = subprocess.run([NODE, "--input-type=module", "-e", script], check=True, capture_output=True, text=True)
+    return json.loads(result.stdout)
+
+
+def failed_run(project, day, rerun=0, recovered=0, started_by="", first=None, second=None, seconds=None,
+               in_cost_period=1, usd=0.0):
+    return dict(project=project, day=day, in_cost_period=in_cost_period, run_id=str(day) if rerun else "", rerun=rerun,
+                recovered=recovered, seconds_to_green=seconds, started_by=started_by, first=first, second=second,
+                reruns=rerun, usd=usd, priced_seconds=60 * rerun, own_seconds=0)
+
+
+def dataset(runs):
+    keys = runs[0].keys()
+    return {
+        "start": "2026-01-01", "days": 60,
+        "projects": [{"repository": f"a/{name}", "name": name, "slug": name, "first": 0, "last": 59, "allJobsRead": True,
+                      "sample": ""} for name in ("one", "two")],
+        "dailyRuns": [[0, 0, 100], [0, 40, 50], [1, 0, 10]],
+        "failed": {key: [run[key] for run in runs] for key in keys},
+        "jobs": ["build", "test"], "cases": {"run": [], "job": [], "passed": []}, "partialReruns": [],
+        "repeatedJobs": {"partial": [], "job": []}, "recommendations": [], "numbers": "",
+    }
+
+
+@unittest.skipUnless(NODE, "Node.js is needed for the browser report")
+class BrowserReportTests(unittest.TestCase):
+    def test_interval_matches_the_power_bi_report(self):
+        # Trino, CPython, and PyTorch as the Results page shows them.
+        self.assertEqual(["82–92%", "83–90%", "6–10%"],
+                         run("console.log(JSON.stringify([app.wilson(125, 142), app.wilson(257, 295), app.wilson(57, 717)]))"))
+
+    def test_filters_count_only_the_runs_in_the_period_and_project(self):
+        runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),
+                failed_run(0, 2, rerun=1, recovered=0, started_by="P"),
+                failed_run(0, 45),
+                failed_run(1, 3, rerun=1, recovered=1, started_by="B", seconds=120)]
+        data = json.dumps(dataset(runs))
+        projects = run(f"""
+            const data = {data};
+            const pick = (state) => app.compute(data, {{ ...app.initialState(data), ...state }})
+                .map((p) => [p.repository, p.workflowRuns, p.failed, p.rerun, p.green, p.minutesToGreen]);
+            console.log(JSON.stringify([pick({{}}), pick({{ to: 31 }}), pick({{ project: "a/two" }})]))""")
+
+        everything, january, two = projects
+        self.assertEqual([["a/one", 150, 3, 2, 1, 10], ["a/two", 10, 1, 1, 1, 2]], everything)
+        self.assertEqual([["a/one", 100, 2, 2, 1, 10], ["a/two", 10, 1, 1, 1, 2]], january)
+        self.assertEqual([["a/two", 10, 1, 1, 1, 2]], two)
+
+    def test_small_groups_are_hidden_as_in_the_power_bi_report(self):
+        # 24 second reruns are too few to compare with the first rerun, and 9 bot reruns too few to compare with people.
+        runs = [failed_run(0, day, rerun=1, recovered=day % 2, started_by="P", first=0, second=day % 2) for day in range(24)]
+        runs += [failed_run(0, 30 + day, rerun=1, recovered=1, started_by="B", first=1, seconds=60) for day in range(9)]
+        data = dataset(runs)
+        shown = run(f"""
+            const data = {json.dumps(data)};
+            const [p] = app.compute(data, app.initialState(data));
+            console.log(JSON.stringify([p.secondSuccess, p.afterBot]))""")
+        self.assertEqual([None, None], shown)
+
+        runs.append(failed_run(0, 50, rerun=1, recovered=0, started_by="B", first=0, second=0))
+        data = dataset(runs)
+        shown = run(f"""
+            const data = {json.dumps(data)};
+            const [p] = app.compute(data, app.initialState(data));
+            console.log(JSON.stringify([p.secondRuns, p.secondSuccess, p.bots, p.afterBot]))""")
+        self.assertEqual([25, 12 / 25, 10, 0.9], shown)
+
+    def test_repeated_jobs_need_100_partial_reruns(self):
+        runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
+        data = dataset(runs)
+        # 100 partial reruns of the first project and 99 of the second.
+        data["partialReruns"] = [0] * 100 + [1] * 99
+        data["repeatedJobs"] = {"partial": list(range(60)) + list(range(10)) + [100, 101],
+                                "job": [0] * 60 + [1] * 10 + [0, 0]}
+        jobs = run(f"""
+            const data = {json.dumps(data)};
+            console.log(JSON.stringify(app.compute(data, app.initialState(data)).map((p) => p.repeatedJobs)))""")
+
+        self.assertEqual([[{"name": "build", "count": 60, "share": 0.6}, {"name": "test", "count": 10, "share": 0.1}], []], jobs)
+
+    def test_a_click_highlights_the_project_and_filters_the_runs(self):
+        runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),
+                failed_run(1, 2, rerun=1, recovered=0, started_by="P")]
+        html = run(f"""
+            const data = {json.dumps(dataset(runs))};
+            console.log(JSON.stringify(app.renderReport(data, {{ ...app.initialState(data), focus: "a/two" }})))""")
+
+        self.assertIn('class="row on" data-project="a/two"', html)
+        self.assertIn('class="row dim" data-project="a/one"', html)
+        self.assertIn("Failed runs that were rerun (1)", html)
+        self.assertIn("https://github.com/a/two/actions/runs/2", html)
+        self.assertNotIn("https://github.com/a/one/actions/runs/1", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
