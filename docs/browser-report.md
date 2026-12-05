@@ -4,7 +4,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 
 ## What it shows
 
-| Section | What it shows |
+| Page | What it shows |
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project, whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns at GitHub list prices, the job hours on the projects' own machines, and the jobs that start again most often. |
@@ -14,10 +14,11 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 
 ## How it works like the Power BI report
 
-- **Filters.** A project and a period, by month. Every number, chart, and table follows them.
-- **Highlight.** A click on a project in a chart or a table highlights it in the whole page, like cross-highlighting in Power BI. The tiles, the recommendations, and the list of runs then show only that project. A second click or Escape clears it.
+- **Pages.** The menu on the left opens one page at a time, like the pages of the Power BI report. On a phone the menu is a row of tabs.
+- **Filters.** A project and a period, by month. Every number, chart, and table follows them, on every page.
+- **Highlight.** A click on a project in a chart or a table highlights it on every page, like cross-highlighting in Power BI. The tiles, the recommendations, and the list of runs then show only that project. A second click or Escape clears it.
 - **The same rules for small groups.** The charts hide second reruns under 25, and fewer than 10 runs rerun by people or by bots, also after filtering. The jobs that start again most often need 100 partial reruns. The table shows the top job of each project, or the top ten of a selected or highlighted project.
-- **A link to share.** The address keeps the filters and the highlighted project.
+- **A link to share.** The address keeps the page, the filters, and the highlighted project.
 
 Some things are only in the Power BI report: the reruns and jobs of each run, and drill-through between pages. The recommendations come from all the data, so the filters do not change them.
 
@@ -29,7 +30,7 @@ I needed a free way to publish the results that anyone can open from a link.
 - **Power BI Publish to web** needs a Power BI work or school account, and an administrator has to allow public embed codes. I do not want the report to depend on a tenant setting.
 - **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The browser can filter 16,092 runs by itself, so static files are enough.
 
-The page loads no files from other servers. Without JavaScript it still shows the full report for all projects, only without the filters.
+The page loads no files from other servers. Without JavaScript it still shows the full report for all projects on one long page, only without the filters.
 
 ## How the numbers match the Power BI report
 

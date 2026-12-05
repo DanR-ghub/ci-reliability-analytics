@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, .scroll:focus-visib
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  padding: 10px max(16px, calc((100% - 1200px) / 2));
+  padding: 10px max(16px, calc((100% - 1408px) / 2));
   background: var(--head);
 }
 .top a { color: var(--head-ink); text-decoration: none; }
@@ -99,11 +99,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, .scroll:focus-visib
   font-size: 0.8rem;
 }
 .brand { margin-right: auto; }
-.top nav { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; }
-/* When the menu does not fit next to the name, the switch stays next to the name and the menu goes below. */
-@media (max-width: 1000px) {
-  .top nav { order: 1; flex-basis: 100%; }
-}
 
 /* Theme switch: the sun is the light theme, the moon the dark one. */
 .theme {
@@ -134,12 +129,91 @@ a:focus-visible, button:focus-visible, select:focus-visible, .scroll:focus-visib
 .theme[aria-pressed="true"] .moon { background: #244059; color: var(--accent); }
 .theme:hover { border-color: var(--accent); }
 .theme:focus-visible { outline-color: var(--accent); }
-.top nav a { padding: 8px 12px; border-radius: 4px; white-space: nowrap; font-weight: 600; box-shadow: inset 0 -3px 0 transparent; }
-.top nav a:hover { background: #244059; }
-.top nav a[aria-current] { background: #244059; box-shadow: inset 0 -3px 0 var(--accent); }
 
-/* Layout */
-main { max-width: 1232px; margin: 0 auto; padding: 0 16px 48px; }
+/* Layout: the pages in a menu on the left, the content on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: 0 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+main { min-width: 0; padding: 0 0 48px; }
+
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: grid;
+  gap: 4px;
+  padding: 32px 0 16px;
+}
+.side a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.side svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+  transition: color 150ms ease;
+}
+.side a:hover { background: var(--track); }
+.side a[aria-current] { background: var(--soft); color: var(--link); box-shadow: inset 3px 0 0 var(--s0); }
+.side a[aria-current] svg { color: var(--link); }
+
+/* One page at a time. app.js sets data-page; without it, and on paper, all pages stay on one long page. */
+@media screen {
+  [data-page] #report > section { display: none; margin-top: 32px; }
+  [data-page="results"] #report > #results,
+  [data-page="cost"] #report > #cost,
+  [data-page="random"] #report > #random,
+  [data-page="recommendations"] #report > #recommendations,
+  [data-page="runs"] #report > #runs { display: block; }
+  [data-page]:not([data-page="results"]) .hero { display: none; }
+  [data-page]:not([data-page="results"]) .filters { margin-top: 32px; }
+}
+.enter { animation: enter 220ms ease-out; }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+[tabindex="-1"]:focus { outline: none; }
+
+/* Previous and next page at the bottom. */
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; }
+.pager[hidden] { display: none; }
+.pager a {
+  display: grid;
+  gap: 2px;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.pager a span { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.pager a[rel="next"] { text-align: right; margin-left: auto; }
+.pager a[rel="prev"] span::before { content: "← "; }
+.pager a[rel="next"] span::after { content: " →"; }
+.pager a:hover { border-color: var(--s0); transform: translateY(-1px); }
 section { margin-top: 48px; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 32px 0 8px; letter-spacing: -0.01em; }
 h2 { font-size: 1.6rem; margin: 0 0 8px; }
@@ -265,7 +339,7 @@ tbody th { font-weight: 400; white-space: nowrap; }
 tbody tr:hover { background: var(--track); }
 tr.on { background: var(--soft); }
 tr.on th { font-weight: 600; }
-.num { text-align: right; white-space: nowrap; }
+.num { white-space: nowrap; }
 td { white-space: nowrap; }
 td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .pick {
@@ -285,7 +359,7 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 
 /* Recommendations and links */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
   .cards { grid-template-columns: repeat(3, 1fr); }
   .card.tall { grid-row: span 2; }
 }
@@ -298,7 +372,22 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 
 footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
+/* On a narrow screen the menu becomes a row of tabs above the content. */
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .side {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    padding: 12px 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .side a { border-radius: 8px 8px 0 0; padding: 10px 12px; }
+  .side a[aria-current] { box-shadow: inset 0 -3px 0 var(--s0); }
+}
+
 @media (max-width: 640px) {
+  .pager a { min-width: 0; flex: 1; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .row { grid-template-columns: 1fr; gap: 2px; }
   .label { text-align: left; }
@@ -308,10 +397,11 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 
 @media print {
-  .top nav, .filters, .skip, .more, .theme { display: none; }
+  .side, .pager, .filters, .skip, .more, .theme { display: none; }
+  .layout { display: block; }
   .panel, .tiles div, .card { box-shadow: none; break-inside: avoid; }
 }

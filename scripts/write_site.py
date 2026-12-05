@@ -25,6 +25,14 @@ ADDRESS = "https://danr-ghub.github.io/ci-reliability-analytics/"
 NUMBERS = REPOSITORY + "/blob/main/docs/analysis/recommendations/"
 SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("random", "Random failures"),
             ("recommendations", "Recommendations"), ("runs", "Run evidence")]
+# A small icon for each page in the side menu.
+PAGE_ICONS = {
+    "results": '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
+    "cost": '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2A3 3 0 0 0 12 8c-1.7 0-2.8.9-2.8 2s1.1 1.6 2.8 2 2.8.9 2.8 2-1.1 2-2.8 2a3 3 0 0 1-2.8-1.2M12 6v2M12 16v2"/>',
+    "random": '<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>',
+    "recommendations": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+    "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+}
 SAMPLES = {"pytorch/pytorch": "PyTorch is a random sample of 10,000 of its 31,902 runs."}
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
         "rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' "
@@ -137,9 +145,13 @@ THEME_BUTTON = ('<button class="theme" type="button" aria-pressed="true" title="
                 '</button>')
 
 
-def page(title, description, body, depth=0, script=False):
+def page(title, description, body, depth=0, script=False, current=""):
     up = "../" * depth
-    links = "".join(f'<a href="{up}index.html#{anchor}">{label}</a>' for anchor, label in SECTIONS)
+    mark = lambda anchor: ' aria-current="page"' if anchor == current else ""
+    # On the report itself the links only change the page, so they keep the address of the page it was opened at.
+    links = "".join(f'<a href="{up + "index.html" if depth else ""}#{anchor}" data-page="{anchor}"{mark(anchor)}>'
+                    f'<svg viewBox="0 0 24 24" aria-hidden="true">{PAGE_ICONS[anchor]}</svg>{label}</a>'
+                    for anchor, label in SECTIONS)
     url = ADDRESS + ("" if not depth else "runs/")
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-version="{version(SITE / 'data.json')}">
@@ -161,12 +173,14 @@ def page(title, description, body, depth=0, script=False):
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
 <a class="brand" href="{up}index.html"><span class="mark" aria-hidden="true">CI</span> CI reliability</a>
-<nav aria-label="Sections">{links}</nav>
 {THEME_BUTTON}
 </header>
+<div class="layout">
+<nav class="side" aria-label="Pages">{links}</nav>
 <main id="main">
 {body}
 </main>
+</div>
 <footer>
 <p>Data from the GitHub Actions API. <a href="{REPOSITORY}">Source code and method on GitHub</a> ·
 <a href="{REPOSITORY}/raw/main/powerbi/RerunStudy.pbix">Power BI report</a></p>
@@ -293,7 +307,7 @@ def runs_page(project, runs, recovered, minutes_to_green):
 <p class="note"><a href="{NUMBERS}{name(repository)}.md">All numbers and recommendations for {escape(title)} ↗</a></p>
 </section>
 """
-    return page(f"{title} runs · CI reliability", f"Failed CI runs of {title} that were rerun.", body, depth=1)
+    return page(f"{title} runs · CI reliability", f"Failed CI runs of {title} that were rerun.", body, depth=1, current="runs")
 
 
 def main():

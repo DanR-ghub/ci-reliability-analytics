@@ -384,10 +384,11 @@ export function render(data, state = initialState(data)) {
 <h1 id="title">Do CI reruns help?</h1>
 <p class="lead">How often does a rerun turn a failed pull request run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google).</p>
 <p class="subtitle">56 days per project, 41 weeks for Angular and Netty · runs from ${when.label(0)} to ${when.label(data.days - 1)}, ${when.date(data.days - 1).getUTCFullYear()} · ${escape(data.projects.map((p) => p.sample).filter(Boolean).join(" "))}</p>
-<aside class="about"><strong>A lighter version of the <a href="${POWER_BI}">Power BI report</a>.</strong> The filters work, and a click on a project in a chart or table highlights it in the whole page, as in Power BI. A static page has limits, so some details are only in Power BI: the reruns and jobs of each run, and drill-through between pages.</aside>
+<aside class="about"><strong>A lighter version of the <a href="${POWER_BI}">Power BI report</a>.</strong> The filters work, and a click on a project in a chart or table highlights it on every page, as in Power BI. A static page has limits, so some details are only in Power BI: the reruns and jobs of each run, and drill-through between pages.</aside>
 </section>
 ${filters(data, state)}
-<div id="report">${renderReport(data, state)}</div>`;
+<div id="report">${renderReport(data, state)}</div>
+<nav class="pager" id="pager" aria-label="Previous and next page" hidden></nav>`;
 }
 
 function readState(data) {
@@ -412,7 +413,56 @@ function writeState(data, state) {
   history.replaceState(null, "", `${location.pathname}${search ? `?${search}` : ""}${location.hash}`);
 }
 
+// One page at a time, like the pages of the Power BI report. The address keeps the page, so Back and links work.
+// Without JavaScript all five stay on one long page.
+function pages() {
+  const root = document.documentElement;
+  const links = [...document.querySelectorAll(".side a[data-page]")];
+  const list = links.map((a) => ({ id: a.dataset.page, label: a.textContent }));
+  const pager = document.getElementById("pager");
+  const title = document.title;
+  const fromHash = () => list.find((page) => `#${page.id}` === location.hash)?.id;
+  const enter = (element) => {
+    element.classList.remove("enter");
+    void element.offsetWidth;
+    element.classList.add("enter");
+  };
+  const show = (id, moved) => {
+    const at = list.findIndex((page) => page.id === id);
+    root.dataset.page = id;
+    for (const link of links) {
+      if (link.dataset.page === id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    // On a phone the menu is a row of tabs that scrolls sideways. Keep the open page in view.
+    const current = links.find((link) => link.dataset.page === id);
+    const bar = current?.parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollLeft += current.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - current.offsetWidth) / 2;
+    }
+    const link = (page, rel, text) =>
+      page ? `<a href="#${page.id}" rel="${rel}"><span>${text}</span>${escape(page.label)}</a>` : "<span></span>";
+    pager.innerHTML = link(list[at - 1], "prev", "Previous") + link(list[at + 1], "next", "Next");
+    pager.hidden = false;
+    document.title = at ? `${list[at].label} · ${title}` : title;
+    window.scrollTo({ top: 0 });
+    if (!moved) return;
+    for (const element of document.querySelectorAll(".hero, #report")) enter(element);
+    const heading = document.querySelector(id === "results" ? "#title" : `#${id} h2`);
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus({ preventScroll: true });
+  };
+  addEventListener("hashchange", () => {
+    const id = fromHash();
+    if (id) show(id, true);
+  });
+  show(fromHash() ?? "results", false);
+  // A browser scrolls to the part of a long page that the address names. Here each page starts at the top.
+  if (fromHash()) addEventListener("load", () => setTimeout(() => window.scrollTo({ top: 0 })), { once: true });
+}
+
 async function start() {
+  pages();
   const data = await (await fetch(`data.json?v=${document.documentElement.dataset.version}`)).json();
   let state = readState(data);
   const report = document.getElementById("report");
@@ -466,18 +516,6 @@ async function start() {
     }
   });
 
-  // Mark the section in view in the navigation.
-  const links = new Map([...document.querySelectorAll(".top nav a")].map((a) => [a.hash.slice(1), a]));
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      for (const link of links.values()) link.removeAttribute("aria-current");
-      links.get(entry.target.id)?.setAttribute("aria-current", "true");
-    }
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  const watch = () => links.forEach((_, id) => document.getElementById(id) && observer.observe(document.getElementById(id)));
-  watch();
-  new MutationObserver(() => { observer.disconnect(); watch(); }).observe(report, { childList: true });
   update();
 }
 
