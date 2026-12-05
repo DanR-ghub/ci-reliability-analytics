@@ -3,8 +3,10 @@ name: Local pilot pipeline
 on:
   pull_request:
     paths:
+      - '.gitattributes'
       - '.github/workflows/local-pipeline.yml'
       - 'data/cohorts/**'
+      - 'data/manifest.csv'
       - 'data/pilot/**'
       - 'dbt/**'
       - 'docs/analysis/**'
@@ -20,6 +22,7 @@ on:
       - 'scripts/replay_rerun_cohort.py'
       - 'scripts/run_pilot.py'
       - 'scripts/run_rerun_kpis.py'
+      - 'scripts/write_manifest.py'
       - 'scripts/write_project_pages.py'
       - 'scripts/render_site.mjs'
       - 'scripts/write_site.py'
@@ -49,6 +52,8 @@ jobs:
           package-manager-cache: false
       - name: Install pilot dependencies
         run: python -m pip install -r requirements.txt
+      - name: Check that every raw file is recorded with its digest
+        run: python scripts/write_manifest.py --check
       - name: Build and verify the recovery KPI
         run: python scripts/run_pilot.py
       - name: Run Python and dbt regression tests

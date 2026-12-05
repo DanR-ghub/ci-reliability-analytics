@@ -3,11 +3,27 @@ version: 0.1.0
 config-version: 2
 profile: ci_reliability
 model-paths: [models]
+macro-paths: [macros]
 test-paths: [tests]
 
+# Bronze (staging) renames and selects the raw tables, silver (intermediate) joins and classifies them,
+# and gold (marts) holds the tables that the reports read. See docs/data-architecture.md.
 models:
   ci_reliability:
-    +materialized: table
-    rerun:
-      +enabled: "{{ var('rerun_kpis', false) }}"
-      +tags: [rerun_kpis]
+    staging:
+      +schema: staging
+      +materialized: view
+      rerun:
+        +enabled: "{{ var('rerun_kpis', false) }}"
+        +tags: [rerun_kpis]
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+      rerun:
+        +enabled: "{{ var('rerun_kpis', false) }}"
+        +tags: [rerun_kpis]
+    marts:
+      +materialized: table
+      rerun:
+        +enabled: "{{ var('rerun_kpis', false) }}"
+        +tags: [rerun_kpis]

@@ -1,8 +1,0 @@
-version: 2
-sources:
-  - name: pilot
-    schema: raw
-    tables:
-      - name: runs
-      - name: attempts
-      - name: jobs

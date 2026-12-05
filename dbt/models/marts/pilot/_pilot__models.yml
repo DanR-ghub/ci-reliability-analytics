@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: run_recovery
+    description: One row per pilot run, with whether its first attempt failed and a later attempt succeeded.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', fixture, run_id)"
+    columns:
+      - name: fixture
+        description: File the run came from.
+      - name: source_kind
+        description: github_actions for collected runs, synthetic for made-up test runs.
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+      - name: run_created_at
+        description: When GitHub created the run, in UTC.
+      - name: latest_attempt
+        description: Number of the last attempt.
+      - name: first_conclusion
+        description: Result of the first attempt.
+      - name: initially_failed
+        description: 1 if the first attempt failed, otherwise 0.
+      - name: recovered
+        description: 1 if the first attempt failed and a later attempt succeeded, otherwise 0.
+
+  - name: recovery_rate
+    description: Recovery rate of the pilot per fixture and workflow.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', fixture, source_kind, repository, workflow_id)"
+    columns:
+      - name: fixture
+        description: File the runs came from.
+      - name: source_kind
+        description: github_actions for collected runs, synthetic for made-up test runs.
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+      - name: runs
+        description: Runs of the workflow.
+      - name: initially_failed_runs
+        description: Runs whose first attempt failed.
+      - name: recovered_runs
+        description: Of those, runs that a later attempt turned green.
+      - name: recovery_rate
+        description: recovered_runs divided by initially_failed_runs. Empty when no run failed.

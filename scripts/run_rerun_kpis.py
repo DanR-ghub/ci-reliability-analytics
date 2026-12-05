@@ -11,6 +11,7 @@ import duckdb
 
 from ingest_github import parse_utc
 from run_pilot import ROOT, build_dbt
+from write_manifest import read_manifest, verify
 
 
 INPUT_SCHEMA = """
@@ -74,6 +75,12 @@ create table rerun_input.failed_jobs (
     name varchar,
     seconds bigint,
     primary key (repository, job_id)
+);
+create table rerun_input.raw_files (
+    path varchar primary key,
+    source varchar not null,
+    collected_at timestamptz not null,
+    sha256 varchar not null
 );
 create table rerun_input.unstarted_runs (
     repository varchar,
@@ -158,6 +165,12 @@ def load_snapshot(db, path):
     insert_rows(db, "jobs", workflow, job_rows)
 
 
+def record_raw_file(db, row):
+    if row is not None:
+        db.execute("insert into rerun_input.raw_files values (?, ?, ?, ?)",
+                   [row["path"], row["source"], parse_utc(row["collected_at"]), row["sha256"]])
+
+
 def build_kpis(snapshots, output):
     if output.suffix.lower() != ".duckdb" or output == ROOT / "data/local/pilot.duckdb":
         raise ValueError("Choose a separate .duckdb output for rerun analysis")
@@ -168,13 +181,23 @@ def build_kpis(snapshots, output):
         with duckdb.connect(str(database)) as db:
             db.execute("set timezone = 'UTC'")
             db.execute(INPUT_SCHEMA)
+            manifest = read_manifest()
             db.begin()
             for path in snapshots:
+                record_raw_file(db, verify(path, manifest))
                 load_snapshot(db, path)
             for name in STUDY_FILES:
-                db.execute(f"insert into rerun_input.{name} select * from read_csv(?)", [str(ROOT / f"rerun_study/{name}.csv")])
+                path = ROOT / f"rerun_study/{name}.csv"
+                record_raw_file(db, verify(path, manifest))
+                db.execute(f"insert into rerun_input.{name} select * from read_csv(?)", [str(path)])
             db.commit()
-        build_dbt(database, scratch, selection="tag:rerun_kpis", variables={"rerun_kpis": True})
+            recorded = db.execute("select count(*) from rerun_input.raw_files").fetchone()[0]
+        variables = {"rerun_kpis": True}
+        build_dbt(database, scratch, selection="tag:rerun_kpis", variables=variables)
+        if recorded:
+            # Only warns until the monthly refresh exists.
+            build_dbt(database, scratch, selection="source:rerun_input.raw_files", variables=variables,
+                      command=("source", "freshness"))
         os.replace(database, output)
 
 

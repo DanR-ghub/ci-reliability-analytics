@@ -1,0 +1,126 @@
+version: 2
+
+# Bronze: one view per raw table. They only select and name columns, so every key is tested here.
+# GitHub may add new status or conclusion values, so unknown values only warn.
+models:
+  - name: stg_rerun__cohorts
+    description: One row per workflow, with the window of runs it covers and the cutoff for reruns.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id)"
+    columns:
+      - name: repository
+        data_tests: [not_null]
+      - name: workflow_id
+        data_tests: [not_null]
+
+  - name: stg_rerun__runs
+    description: One row per workflow run that GitHub listed for the window.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id)"
+          arguments:
+            to: ref('stg_rerun__cohorts')
+            field: "concat_ws('|', repository, workflow_id)"
+    columns:
+      - name: run_id
+        data_tests: [not_null]
+      - name: created_at
+        data_tests: [not_null]
+      - name: status
+        data_tests: &status
+          - accepted_values:
+              arguments:
+                values: [completed, action_required, cancelled, failure, neutral, skipped, stale, success,
+                         timed_out, in_progress, queued, requested, waiting, pending]
+              config: {severity: warn}
+      - name: conclusion
+        data_tests: &conclusion
+          - accepted_values:
+              arguments:
+                values: [action_required, cancelled, failure, neutral, skipped, stale, startup_failure, success,
+                         timed_out]
+              config: {severity: warn}
+
+  - name: stg_rerun__attempts
+    description: >
+      One row per attempt of a run. An attempt listed twice is kept, and int_rerun_runs leaves its run out
+      as incomplete_or_inconsistent_history, so a duplicate only warns.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+          config: {severity: warn}
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+          arguments:
+            to: ref('stg_rerun__runs')
+            field: "concat_ws('|', repository, workflow_id, run_id)"
+    columns:
+      - name: run_attempt
+        data_tests: [not_null]
+      - name: has_job_listing
+        data_tests: [not_null]
+      - name: status
+        data_tests: *status
+      - name: conclusion
+        data_tests: *conclusion
+
+  - name: stg_rerun__jobs
+    description: One row per job of a rerun of a failed run.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt, job_id)"
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+          arguments:
+            to: ref('stg_rerun__attempts')
+            field: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+    columns:
+      - name: job_id
+        data_tests: [not_null]
+      - name: status
+        data_tests: *status
+      - name: conclusion
+        data_tests: *conclusion
+
+  - name: stg_rerun__recovery_times
+    description: When the failed attempt and the first green attempt of a recovered run ended.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, run_id)"
+    columns:
+      - name: green_attempt
+        data_tests: [not_null]
+      - name: failed_at
+        data_tests: [not_null]
+      - name: green_at
+        data_tests: [not_null]
+
+  - name: stg_rerun__failed_jobs
+    description: Failed jobs of the first attempt of failed runs.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, job_id)"
+    columns:
+      - name: run_id
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+
+  - name: stg_rerun__unstarted_runs
+    description: Runs that GitHub reports as failed although no job started in them.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, run_id)"
+
+  - name: stg_rerun__raw_files
+    description: Each raw file that was loaded, where it came from, when it was collected, and its SHA-256 digest.
+    columns:
+      - name: path
+        data_tests: [unique, not_null]
+      - name: collected_at
+        data_tests: [not_null]
+      - name: sha256
+        data_tests: [not_null]

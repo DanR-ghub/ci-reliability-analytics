@@ -29,7 +29,7 @@ machines as (
             when regexp_matches(label, '^macos-(latest|[0-9]+)-xlarge$') then 5
         end as cores
     from {{ ref('rerun_job_outcomes') }} as o
-    join {{ source('rerun_input', 'jobs') }} as j using (repository, workflow_id, run_id, run_attempt, job_id)
+    join {{ ref('stg_rerun__jobs') }} as j using (repository, workflow_id, run_id, run_attempt, job_id)
     where o.initially_failed and o.job_execution_seconds is not null
 )
 

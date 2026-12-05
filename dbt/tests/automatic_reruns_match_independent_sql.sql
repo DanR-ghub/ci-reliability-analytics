@@ -44,7 +44,7 @@ extra as (
             * avg(f.seconds) filter (where s.sampled)
             * any_value(t.seconds) / sum(f.seconds) filter (where f.rerun_initial_failure and p.run_id is not null) / 3600 as job_hours
     from failed as f
-    left join {{ ref('rerun_unrepeated_failures') }} as s using (repository, run_id)
+    left join {{ ref('int_rerun_unrepeated_failures') }} as s using (repository, run_id)
     left join partial as p using (repository, run_id)
     join rerun_time as t using (repository)
     group by f.repository

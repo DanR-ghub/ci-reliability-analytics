@@ -14,7 +14,7 @@ with first_reruns as (
 
 failed_jobs as (
     select repository, run_id, sum(seconds) as seconds
-    from {{ source('rerun_input', 'failed_jobs') }}
+    from {{ ref('stg_rerun__failed_jobs') }}
     group by all
 ),
 
@@ -54,7 +54,7 @@ unrepeated as (
         u.workflow_id,
         count(*) as failures,
         avg(coalesce(j.seconds, 0)) filter (where u.sampled) as failed_seconds
-    from {{ ref('rerun_unrepeated_failures') }} as u
+    from {{ ref('int_rerun_unrepeated_failures') }} as u
     left join failed_jobs as j using (repository, run_id)
     group by all
 )
@@ -72,6 +72,6 @@ select
     u.failures * u.failed_seconds * r.usd_ratio as extra_usd
 from unrepeated as u
 join repeated as r using (repository)
-join {{ source('rerun_input', 'cohorts') }} as c using (repository, workflow_id)
+join {{ ref('stg_rerun__cohorts') }} as c using (repository, workflow_id)
 cross join (values ('never pass', 0.0), ('pass half as often', 0.5), ('pass as often', 1.0)) as a(assumption, share)
 where r.bot_share < 0.5
