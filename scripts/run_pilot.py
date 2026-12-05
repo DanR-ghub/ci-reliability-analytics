@@ -115,7 +115,7 @@ def verify_recovery_rates(connection, expected):
     return rows
 
 
-def build_dbt(database, scratch, *, selection=None, variables=None):
+def build_dbt(database, scratch, *, selection=None, variables=None, command=("build",)):
     profile = {
         "ci_reliability": {
             "target": "local",
@@ -124,7 +124,7 @@ def build_dbt(database, scratch, *, selection=None, variables=None):
     }
     (scratch / "profiles.yml").write_text(json.dumps(profile), encoding="utf-8")
     command = [
-        sys.executable, "-c", "from dbt.cli.main import cli; cli()", "build",
+        sys.executable, "-c", "from dbt.cli.main import cli; cli()", *command,
         "--project-dir", str(ROOT / "dbt"), "--profiles-dir", str(scratch),
         "--target-path", str(scratch / "target"), "--log-path", str(scratch / "logs"),
         "--no-send-anonymous-usage-stats",

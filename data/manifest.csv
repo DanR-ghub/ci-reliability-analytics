@@ -1,0 +1,18 @@
+path,source,collected_at,sha256
+data/cohorts/airflow-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T17:21:21Z,3a0a172b2259480f4d5f314cc3e9c0ff784f0d05aad3bdb71736f4d8ac5bb73a
+data/cohorts/angular-pull-requests-2026-02-09--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-04T12:07:18Z,de90b1bc8b66505ba9c486fbdc2c78362f60ec21eb71ec163eb745a68328a56d
+data/cohorts/containerd-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T16:43:23Z,d872fabb77b31f57dcfbbfcec9a7c2c7a22368f6766c1d7c58b51e1a8bf7b3d7
+data/cohorts/cpython-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T16:54:37Z,2875aac2bdcf770c40bcb01f00668e7e35f0b188b45ccb04dcd846d10d9d1c55
+data/cohorts/docker-compose-ci-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T08:38:55Z,13abc070b9f42d751290dfbe24bb0e8aa5435303cdbce1cf381c985139dce205
+data/cohorts/guava-ci-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T08:31:35Z,fd8f78b550c3391471a005567eb1a6482b9fb3f693e3356ca83932daf21ef396
+data/cohorts/moby-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T16:19:51Z,38b6fdc83f55bf298a0bdda8bcc483f0f1d5bb93614e50d883c60515db161aad
+data/cohorts/netty-pull-requests-2026-02-09--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-04T12:14:55Z,b965393e3e164c35d3ebbaf8abf28543c8671932e520cc4f22c0bab199c847ee
+data/cohorts/next.js-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T17:05:07Z,95b4f1ccf7f553feaeb9b8c1f8d0e7bc29c48007aded4c9331dbbfda314c894a
+data/cohorts/pytorch-pull-requests-2026-07-27--2026-09-21.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T19:43:05Z,7caced7057affcbb40742c1d140142797b48e9b2c558f5aeef239384782a95c1
+data/cohorts/trino-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T16:48:01Z,bf119370575c6a9776cb8449a11356dde93ca778d0570774dcb2becd05253f62
+data/cohorts/typescript-ci-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T08:28:46Z,7488b416f5caf8e47bd2cec8a3501a4c743ea59f409d2e93cfaa65d119d96081
+data/cohorts/typescript-ci-2026-10-26--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-01T19:43:35Z,63646807ad0aef15a92cc960f3835452fceae3c02771dc0612b770f224989a6a
+data/cohorts/vscode-pull-requests-2026-09-28--2026-11-23.json.gz,"GitHub REST API: workflow runs, their attempts, and the jobs of reruns",2026-12-03T18:22:23Z,0b071dbdae3d82e1b7b8076780ae621921ad61a5347a04f869d1e8d442db5c84
+rerun_study/recovery_times.csv,"GitHub REST API: run attempts, for when each attempt ended",2026-12-04T12:46:46Z,79ac10d6be65f496e135035b8ce1d228bd4fff3976f00380fc4d7b727e6ebb61
+rerun_study/failed_jobs.csv,GitHub REST API: jobs of the first attempt of failed runs,2026-12-04T22:01:22Z,8ab17d1f562df6cccae952da98ae17568a5972f3c9cb9ca04d621aaf3d93afa7
+rerun_study/unstarted_runs.csv,GitHub GraphQL API: check runs of each failed run,2026-12-04T22:01:22Z,7ee8082a5e9ecfe2316e156a0efd18dff21bcaa7dbb1f40761c5fd7d5f579057

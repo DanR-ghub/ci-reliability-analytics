@@ -1,8 +1,13 @@
 version: 2
+
 sources:
   - name: pilot
+    description: Raw tables of the pilot, loaded by scripts/run_pilot.py from data/pilot or from an ingestion database.
     schema: raw
     tables:
       - name: runs
+        description: One row per workflow run of a fixture.
       - name: attempts
+        description: One row per attempt of a run.
       - name: jobs
+        description: One row per job of an attempt.

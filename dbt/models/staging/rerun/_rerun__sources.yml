@@ -1,12 +1,31 @@
 version: 2
+
 sources:
   - name: rerun_input
+    description: >
+      Raw tables of the rerun study. scripts/run_rerun_kpis.py loads them from the snapshots in data/cohorts
+      and the CSV files in rerun_study, after it checks each file against data/manifest.csv.
     schema: rerun_input
     tables:
       - name: cohorts
+        description: One row per workflow, with the window of runs it covers and the cutoff for reruns.
       - name: runs
+        description: One row per workflow run that GitHub listed for the window.
       - name: attempts
+        description: One row per attempt of a run. The first attempt is the run itself, later ones are reruns.
       - name: jobs
+        description: One row per job of a rerun of a failed run. Jobs of first attempts are not collected.
       - name: recovery_times
+        description: When the failed attempt and the first green attempt of a recovered run ended.
       - name: failed_jobs
+        description: >
+          Failed jobs of the first attempt of every failed run that was rerun, and of a fixed random sample
+          of 150 failed runs per project that nobody reran.
       - name: unstarted_runs
+        description: Runs that GitHub reports as failed although no job started in them.
+      - name: raw_files
+        description: Each raw file that was loaded, where it came from, when it was collected, and its SHA-256 digest.
+        config:
+          loaded_at_field: collected_at
+          freshness:
+            warn_after: {count: 35, period: day}
