@@ -2,8 +2,34 @@ version: 2
 
 # Silver: runs, attempts and jobs joined to their workflow and classified.
 models:
+  - name: int_rerun_run_windows
+    description: >
+      Each run with the window it was collected in. The windows of a workflow do not overlap, so a run belongs to
+      exactly one window.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+          arguments:
+            to: ref('stg_rerun__runs')
+            field: "concat_ws('|', repository, workflow_id, run_id)"
+
+  - name: int_rerun_periods
+    description: >
+      One row per workflow, with the period that all its windows cover together: from the start of the first
+      window to the end of the last one.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id)"
+    columns:
+      - name: attempt_start_cutoff
+        description: The cutoff of the last window. Each run is checked against the cutoff of its own window.
+      - name: windows
+        description: The number of collections, one per folder in data/raw.
+
   - name: int_rerun_attempts
-    description: Every attempt with the start of the attempt before it and the cutoff of its workflow.
+    description: Every attempt with the start of the attempt before it and the cutoff of the window of its run.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
@@ -13,7 +39,7 @@ models:
         description: True if the attempt started before the cutoff. Later attempts are not counted as reruns.
 
   - name: int_rerun_runs
-    description: Every run created in the window of its workflow, checked for a complete history.
+    description: Every run created in one of the windows of its workflow, checked for a complete history.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, workflow_id, run_id)"
@@ -62,7 +88,7 @@ models:
 
   - name: int_rerun_unrepeated_failures
     description: >
-      Failed runs that nobody reran, with a fixed random sample of 150 per project.
+      Failed runs that nobody reran, with a fixed random sample of 150 in each window of a project.
       rerun_study/capture_failed_jobs.py reads the failed jobs of the sample.
     data_tests:
       - unique:

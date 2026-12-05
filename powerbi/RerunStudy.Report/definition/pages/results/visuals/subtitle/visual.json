@@ -44,8 +44,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Failed pull request runs in ten open-source projects  ·  56 days per project, 41 weeks for Angular and Netty'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Report Subtitle"
                 }
               }
             },
@@ -97,8 +102,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Failed pull request runs in ten open-source projects  ·  56 days per project, 41 weeks for Angular and Netty'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Report Subtitle"
                 }
               }
             },
@@ -150,8 +160,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Failed pull request runs in ten open-source projects  ·  56 days per project, 41 weeks for Angular and Netty'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Report Subtitle"
                 }
               }
             },
@@ -203,8 +218,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Failed pull request runs in ten open-source projects  ·  56 days per project, 41 weeks for Angular and Netty'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Report Subtitle"
                 }
               }
             },
@@ -312,8 +332,13 @@
           "properties": {
             "altText": {
               "expr": {
-                "Literal": {
-                  "Value": "'Failed pull request runs in ten open-source projects  ·  56 days per project, 41 weeks for Angular and Netty'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Report Subtitle"
                 }
               }
             }

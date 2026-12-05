@@ -9,8 +9,8 @@ All projects go through the same scripts, so they are measured the same way.
 | Step | Script | What it does |
 | --- | --- | --- |
 | 1. Screen | [screen_projects.py](screen_projects.py) | Counts how many failed runs were rerun in a candidate project. |
-| 2. Collect | [capture_data.py](capture_data.py) | Downloads runs, attempts, and job times from the GitHub API. It resumes after an interruption and waits for the rate limit. |
-| 3. Runs without jobs | [capture_unstarted_runs.py](capture_unstarted_runs.py) | Finds the failed runs in which no job ever started. Build the database before and after it. |
+| 2. Collect | [capture_data.py](capture_data.py) | Downloads each finished week of runs, attempts, and job times from the GitHub API, from where the newest folder of each project ends. It resumes after an interruption and waits for the rate limit. |
+| 3. Runs without jobs | [capture_unstarted_runs.py](capture_unstarted_runs.py) | Finds the failed runs in which no job ever started. Build the database with `--allow-incomplete` before and after it. |
 | 4. Times | [capture_recovery_times.py](capture_recovery_times.py) | Reads when the failed and the successful attempt ended, for every run that turned green. Run it after building the database. |
 | 5. Failed jobs | [capture_failed_jobs.py](capture_failed_jobs.py) | Reads which jobs failed in the first attempt of every failed run that was rerun, and of a random sample of the others. Run it after building the database. |
 | 6. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
@@ -19,16 +19,18 @@ All projects go through the same scripts, so they are measured the same way.
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
 python rerun_study/capture_data.py angular
-python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+python scripts/run_rerun_kpis.py --allow-incomplete --output data/local/rerun-study.duckdb
 python rerun_study/capture_unstarted_runs.py
-python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+python scripts/run_rerun_kpis.py --allow-incomplete --output data/local/rerun-study.duckdb
 python rerun_study/capture_recovery_times.py
 python rerun_study/capture_failed_jobs.py
+python scripts/write_manifest.py
+python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python rerun_study/check_data.py
 python rerun_study/predict_reruns.py
 ```
 
-All of these except `run_rerun_kpis.py`, `check_data.py`, and `predict_reruns.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories.
+The collectors write files only to the folders that do not have them yet. All of these except `run_rerun_kpis.py`, `write_manifest.py`, `check_data.py`, and `predict_reruns.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories. [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the collection steps in this order every week, see [Weekly data refresh](../docs/data-refresh.md).
 
 ## From three projects to ten
 

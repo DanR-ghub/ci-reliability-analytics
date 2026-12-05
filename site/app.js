@@ -388,7 +388,7 @@ export function render(data, state = initialState(data)) {
 <section class="hero" aria-labelledby="title">
 <h1 id="title">Do CI reruns help?</h1>
 <p class="lead">How often does a rerun turn a failed pull request run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google).</p>
-<p class="subtitle">56 days per project, 41 weeks for Angular and Netty · runs from ${when.label(0)} to ${when.label(data.days - 1)}, ${when.date(data.days - 1).getUTCFullYear()} · ${escape(data.projects.map((p) => p.sample).filter(Boolean).join(" "))}</p>
+<p class="subtitle">Runs from ${when.label(0)} to ${when.label(data.days - 1)}, ${when.date(data.days - 1).getUTCFullYear()}, updated every week · ${escape(data.projects.map((p) => p.sample).filter(Boolean).join(" "))}</p>
 <aside class="about"><strong>A lighter version of the <a href="${POWER_BI}">Power BI report</a>.</strong> The filters work, and a click on a project in a chart or table highlights it on every page, as in Power BI. A static page has limits, so some details are only in Power BI: the reruns and jobs of each run, and drill-through between pages.</aside>
 </section>
 ${filters(data, state)}

@@ -6,7 +6,7 @@ This page explains how the data gets from GitHub to the reports, why it is split
 GitHub REST and GraphQL APIs
         │  Python collectors in rerun_study/
         ▼
-Raw files in git: data/raw/**/*.jsonl.gz, data/raw/study/*.csv, data/manifest.csv
+Raw files in git: data/raw/**/*.jsonl.gz, data/manifest.csv
         │  scripts/run_rerun_kpis.py checks each SHA-256 digest, DuckDB reads the files
         ▼
 DuckDB  rerun_input  ──►  staging  ──►  intermediate  ──►  analytics  ──►  report
@@ -26,7 +26,7 @@ The project pages and the analysis documents read the `analytics` tables directl
 | --- | --- | --- | --- | --- |
 | Raw | none, loaded by Python | `rerun_input` | tables | The data as collected. Python only checks and loads it. |
 | Bronze | `dbt/models/staging` | `staging` | views | One view per raw table. It selects and names the columns, with no logic. |
-| Silver | `dbt/models/intermediate` | `intermediate` | tables | Joins runs, attempts, and jobs to the window of their workflow and classifies them. For example, it decides which runs are eligible and which jobs were kept from an earlier attempt. |
+| Silver | `dbt/models/intermediate` | `intermediate` | tables | Joins runs, attempts, and jobs to the window they were collected in and classifies them. For example, it decides which runs are eligible and which jobs were kept from an earlier attempt. |
 | Gold | `dbt/models/marts/rerun` | `analytics` | tables | The results of the study: rates, costs, recommendations. |
 | Gold | `dbt/models/marts/report` | `report` | tables | The same results, one table per table of the reports, with readable values. They are exported as CSV files. |
 
@@ -57,27 +57,34 @@ The gold names did not change. The Power BI model, the website, the project page
 
 All collectors are in [rerun_study](../rerun_study/README.md). They resume after an interruption, wait out the rate limit, and retry temporary server errors.
 
-Each collection of one workflow gets its own folder, named after the repository and the window of runs it covers:
+Each collection of one workflow gets its own folder, named after the repository and the window of runs it covers. The first collection of each project covers 8 or 41 weeks. Since then, the [weekly refresh](data-refresh.md) adds one folder per project and week:
 
 ```text
 data/raw/microsoft-vscode/2026-09-28--2026-11-23/
-    cohorts.jsonl.gz    the window, the cutoff for reruns, and when the collection ran
-    runs.jsonl.gz       one line per run
-    attempts.jsonl.gz   one line per attempt
-    jobs.jsonl.gz       one line per job of a rerun of a failed run
+    cohorts.jsonl.gz          the window, the cutoff for reruns, and when the collection ran
+    runs.jsonl.gz             one line per run
+    attempts.jsonl.gz         one line per attempt
+    jobs.jsonl.gz             one line per job of a rerun of a failed run
+    unstarted_runs.jsonl.gz   failed runs in which no job started
+    recovery_times.jsonl.gz   when the failed and the first green attempt of a recovered run ended
+    failed_jobs.jsonl.gz      failed jobs of the first attempt of failed runs
+data/raw/microsoft-vscode/2026-11-23--2026-11-30/
+    ...
 ```
+
+`capture_data.py` writes the first four files. The other three are helper files: the scripts in `rerun_study` add them after the database is built from the folder, because they need to know which runs failed or turned green. A run belongs to the window in which it was created, and each run is checked against the cutoff of its own window.
 
 | File | API | What it holds |
 | --- | --- | --- |
 | `runs.jsonl.gz` | REST: `/actions/workflows/{id}/runs` | Pull request runs of the workflow created in the window |
 | `attempts.jsonl.gz` | REST: `/actions/runs/{id}/attempts/{n}` | Every attempt of each run |
 | `jobs.jsonl.gz` | REST: `/actions/runs/{id}/attempts/{n}/jobs` | The jobs of every rerun of a failed run |
-| `data/raw/study/recovery_times.csv` | REST: `/actions/runs/{id}/attempts/{n}` | When the failed attempt and the first green attempt ended |
-| `data/raw/study/failed_jobs.csv` | REST: `/actions/runs/{id}/attempts/1/jobs` | Failed jobs of the first attempt of failed runs |
-| `data/raw/study/unstarted_runs.csv` | GraphQL: check runs of each run | Failed runs in which no job started |
+| `unstarted_runs.jsonl.gz` | GraphQL: check runs of each run | Failed runs in which no job started |
+| `recovery_times.jsonl.gz` | REST: `/actions/runs/{id}/attempts/{n}` | When the failed attempt and the first green attempt ended |
+| `failed_jobs.jsonl.gz` | REST: `/actions/runs/{id}/attempts/1/jobs` | Failed jobs of the first attempt of every failed run that was rerun, and of a random sample of 150 others in each window |
 | `data/cohorts/*-ci-*.json.gz` | REST, the same endpoints | Snapshots of the first study, of TypeScript, Guava, and Docker Compose |
 
-A new collection adds a folder and never changes an earlier one. The models are always rebuilt from all folders, so nothing is appended twice and no row is left behind.
+A new collection adds a folder and never changes an earlier one. The models are always rebuilt from all folders, so nothing is appended twice and no row is left behind. A dbt test checks that the windows of each workflow follow each other without a gap or an overlap.
 
 GitHub returns at most 1,000 runs for one query. When a window reaches that limit, the collector splits it in two and asks again. It also stops if the number of results changes while it reads the pages.
 
@@ -108,10 +115,9 @@ The API returns many more fields, such as the commit message, the branch, and th
 
 - `scripts/run_rerun_kpis.py` checks the digest of each file before it loads it. It refuses a file of this repository that changed or is not listed. Files from elsewhere, such as the test files, are not checked.
 - `python scripts/write_manifest.py` updates the manifest after collecting data. Every pull request runs it with `--check`, so a raw file cannot change without the manifest.
-- `cohorts.jsonl.gz` records when its collection ended. The CSV files do not, so for them I used the time of the commit that added the current file. From now on, `write_manifest.py` records the current time when a CSV file changes.
-- `.gitattributes` keeps the CSV files with LF line endings on every system. Otherwise Git on Windows could change their bytes and their digests.
+- `cohorts.jsonl.gz` records when its collection ended. The helper files do not, so `write_manifest.py` records the time it first sees a new or changed helper file. The helper files of the first folders were split from three CSV files, and keep the time of the commit that added those files.
 
-The pipeline loads the manifest into `rerun_input.raw_files`, and `dbt source freshness` warns when the newest file is more than 35 days old. It only warns until the monthly refresh exists ([#65](https://github.com/DanR-ghub/ci-reliability-analytics/issues/65)).
+The pipeline loads the manifest into `rerun_input.raw_files`, and `dbt source freshness` warns when the newest file is more than 9 days old: the weekly refresh adds files every 7 days.
 
 ### Why the raw files are in git
 
@@ -121,7 +127,7 @@ All raw files together take about 10 MB. In git:
 - a pull request shows when the data changed, and the manifest shows what changed;
 - nothing costs money.
 
-A data lake, such as object storage in S3, Azure, or OneLake in Microsoft Fabric, pays off when the data is too big for git. GitHub refuses files over 100 MB and recommends keeping a repository under 1 GB. If the monthly refresh brings the repository close to that, I will move the raw files to object storage and keep only the manifest in git.
+A data lake, such as object storage in S3, Azure, or OneLake in Microsoft Fabric, pays off when the data is too big for git. GitHub refuses files over 100 MB and recommends keeping a repository under 1 GB. If the weekly refresh brings the repository close to that, I will move the raw files to object storage and keep only the manifest in git.
 
 ## Why DuckDB
 
@@ -182,6 +188,8 @@ When I split the models into layers, I compared every gold table row by row with
 python scripts/write_manifest.py --check
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 ```
+
+[Weekly data refresh](data-refresh.md) runs the whole collection and rebuild in order.
 
 To see the layers, open the database in DuckDB:
 

@@ -1,6 +1,6 @@
 # Netty
 
-Pull request runs of [netty/netty](https://github.com/netty/netty) from the 41 weeks before November 23, 2026.
+Pull request runs of [netty/netty](https://github.com/netty/netty) from February 9 to November 22, 2026.
 
 ## What to do
 

@@ -22,6 +22,7 @@ on:
       - 'scripts/github_actions_api.py'
       - 'scripts/ingest_github.py'
       - 'scripts/raw_files.py'
+      - 'scripts/refresh_data.py'
       - 'scripts/replay_rerun_cohort.py'
       - 'scripts/run_pilot.py'
       - 'scripts/run_rerun_kpis.py'

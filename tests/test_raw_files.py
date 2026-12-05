@@ -6,7 +6,10 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from raw_files import read_batch, write_batch
+import duckdb
+
+from raw_files import folders_without, read_batch, read_lines, window_of, window_rows, write_batch, write_helper
+from run_rerun_kpis import collect_inputs
 from write_manifest import digest
 
 
@@ -48,6 +51,59 @@ class RawFileTests(unittest.TestCase):
         value["enumerations"]["after"]["runs"][0]["workflow_id"] = 2
         with TemporaryDirectory() as root, self.assertRaisesRegex(ValueError, "different workflow"):
             write_batch(value, Path(root))
+
+    def test_helper_files_go_to_the_folders_that_lack_them(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = write_batch(snapshot(), root)
+            later = {"start": "2026-11-09T00:00:00Z", "end": "2026-11-16T00:00:00Z",
+                     "attempt_start_cutoff": "2026-11-23T00:00:00Z"}
+            second = write_batch(snapshot(window=later), root)
+            windows = {window_of(folder): folder for folder in (first, second)}
+            self.assertEqual(folders_without("unstarted_runs", root), windows)
+
+            db = duckdb.connect()
+            db.execute("set timezone = 'UTC'")
+            db.execute("create schema staging")
+            db.execute("create table staging.stg_rerun__cohorts as select * from (values "
+                       "('example/project', '2026-11-02T00:00:00Z'::timestamptz), "
+                       "('example/project', '2026-11-09T00:00:00Z'::timestamptz)) as t(repository, window_start)")
+            query = """select * from (values ('example/project', '2026-11-02T00:00:00Z'::timestamptz, 7),
+                       ('example/project', '2026-11-09T00:00:00Z'::timestamptz, 8)) as t(repository, window_start, run_id)"""
+            only_second = {key: folder for key, folder in windows.items() if folder == second}
+            rows = window_rows(db, query, only_second)
+            self.assertEqual([row["run_id"] for row in rows], [8])
+
+            write_helper(only_second, "unstarted_runs", rows)
+            self.assertEqual(read_lines(second / "unstarted_runs.jsonl.gz"),
+                             [{"repository": "example/project", "run_id": 8}])
+            self.assertEqual(list(folders_without("unstarted_runs", root).values()), [first])
+
+            write_helper({key: first for key, folder in windows.items() if folder == first}, "unstarted_runs", [])
+            self.assertEqual(read_lines(first / "unstarted_runs.jsonl.gz"), [])
+            self.assertEqual(folders_without("unstarted_runs", root), {})
+
+    def test_a_folder_missing_from_the_database_gets_no_helper_file(self):
+        with TemporaryDirectory() as directory:
+            folder = write_batch(snapshot(), Path(directory))
+            db = duckdb.connect()
+            db.execute("create schema staging")
+            db.execute("create table staging.stg_rerun__cohorts (repository varchar, window_start timestamptz)")
+            with self.assertRaisesRegex(ValueError, "The database has no data from"):
+                window_rows(db, "select 1", {window_of(folder): folder})
+
+    def test_a_folder_without_helper_files_loads_only_while_they_are_collected(self):
+        with TemporaryDirectory() as directory:
+            folder = write_batch(snapshot(), Path(directory))
+            db = duckdb.connect()
+            db.execute("create schema rerun_input")
+            db.execute("create table rerun_input.raw_files (path varchar, source varchar, collected_at timestamptz, "
+                       "sha256 varchar)")
+            with self.assertRaisesRegex(ValueError, "has no unstarted_runs, recovery_times, failed_jobs"):
+                collect_inputs(db, [folder], Path(directory), {})
+            files = collect_inputs(db, [folder], Path(directory), {}, allow_incomplete=True)
+            self.assertEqual(files["runs"], [folder / "runs.jsonl.gz"])
+            self.assertEqual(files["failed_jobs"], [])
 
 
 if __name__ == "__main__":

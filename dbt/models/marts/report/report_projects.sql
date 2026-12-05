@@ -10,5 +10,5 @@ select
         where r.repository = k.repository and not r.has_job_listing
     ) as all_jobs_read
 from {{ ref('rerun_workflow_kpis') }} as k
-join {{ ref('stg_rerun__cohorts') }} as c using (repository, workflow_id)
+join {{ ref('int_rerun_periods') }} as c using (repository, workflow_id)
 join {{ ref('projects') }} as p using (repository)

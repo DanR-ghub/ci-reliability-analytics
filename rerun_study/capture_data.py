@@ -1,13 +1,18 @@
-"""Collect pull request runs and their rerun history for the rerun study from the GitHub API."""
+"""Collect every finished week of pull request runs and their rerun history from the GitHub API.
+
+Each project continues where its last folder in data/raw ends. A week is collected once it ended at least 7 days
+ago: a rerun counts only if it starts within 7 days after the end of its window, so by then everything that counts
+has happened and the week never changes. Each week gets its own folder, and earlier folders stay as they are.
+"""
 
 import argparse
+import gzip
 import json
 import os
-import random
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import Lock
 
@@ -15,9 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
-from raw_files import write_batch
+from raw_files import RAW, batch_folders, utc, write_batch
 from run_pilot import ROOT
-
 
 WORKFLOWS = {
     "next.js": ("vercel/next.js", 57419851),
@@ -29,23 +33,13 @@ WORKFLOWS = {
     "airflow": ("apache/airflow", 160036866),
     "cpython": ("python/cpython", 6676),
     "angular": ("angular/angular", 98951684),
-    "pytorch": ("pytorch/pytorch", 16521569),
 }
-# PyTorch has too many runs to read them all. A fixed random sample stands in for the full list.
-RUN_SAMPLES = {"pytorch": 10_000}
-WINDOW = {
-    "start": "2026-09-28T00:00:00Z",
-    "end": "2026-11-23T00:00:00Z",
-    "attempt_start_cutoff": "2026-11-30T00:00:00Z",
-}
-# Angular and Netty rerun few runs, so I read every full week GitHub still lists.
-LONG_WINDOW = {**WINDOW, "start": "2026-02-09T00:00:00Z"}
-# GitHub no longer lists most PyTorch runs from October and November.
-WINDOWS = {"angular": LONG_WINDOW, "netty": LONG_WINDOW, "pytorch": {
-    "start": "2026-07-27T00:00:00Z",
-    "end": "2026-09-21T00:00:00Z",
-    "attempt_start_cutoff": "2026-09-28T00:00:00Z",
-}}
+# PyTorch is not collected every week. Its folder holds a fixed random sample of 10,000 of the 31,902 runs from
+# July 27 to September 21, 2026. For whole weeks after that, GitHub lists none of its runs, so weekly folders would
+# have holes.
+WEEK = timedelta(days=7)
+# Reruns that start more than 7 days after the end of the window do not count.
+SETTLE = timedelta(days=7)
 RUN_FIELDS = ("id", "workflow_id", "event", "status", "conclusion", "created_at", "run_attempt", "run_started_at")
 ATTEMPT_FIELDS = ("id", "run_attempt", "status", "conclusion", "run_started_at")
 JOB_FIELDS = ("id", "run_id", "name", "labels", "status", "conclusion", "started_at", "completed_at")
@@ -143,70 +137,90 @@ def resume(path, keys, read):
     return saved
 
 
-def draw_sample(name, run_ids, size):
-    ordered = sorted(run_ids)
-    if size is None or size >= len(ordered):
-        return set(ordered)
-    return set(random.Random(name).sample(ordered, size))
+def last_end(repository, root=RAW):
+    """Return the end of the newest window collected for a repository."""
+    ends = []
+    for folder in batch_folders(root):
+        with gzip.open(folder / "cohorts.jsonl.gz", "rt", encoding="utf-8") as file:
+            cohort = json.loads(file.readline())
+        if cohort["repository"].lower() == repository.lower():
+            ends.append(parse_utc(cohort["window_end"]))
+    if not ends:
+        raise ValueError(f"No folder of {repository} in {root}. The first window is collected by hand.")
+    return max(ends)
 
 
-def list_runs(api, source, workflow, name, path):
+def finished_weeks(end, now):
+    """Return each week after the end of the last window that ended at least 7 days before now."""
+    weeks = []
+    while end + WEEK + SETTLE <= now:
+        weeks.append({"start": utc(end), "end": utc(end + WEEK), "attempt_start_cutoff": utc(end + WEEK + SETTLE)})
+        end += WEEK
+    return weeks
+
+
+def list_runs(api, source, workflow, window, path):
     if not path.exists():
         started = datetime.now(timezone.utc)
-        window = WINDOWS.get(name, WINDOW)
         runs = api.runs(source, workflow, parse_utc(window["start"]), parse_utc(window["end"]), event="pull_request")
         runs = {run["id"]: describe(run, RUN_FIELDS) for run in runs}
-        sample = draw_sample(name, runs, RUN_SAMPLES.get(name))
+        if not runs:
+            # Every project in the study has runs every week. An empty week means GitHub did not list them.
+            raise RuntimeError(f"GitHub listed no runs of workflow {workflow} from {window['start']} to "
+                               f"{window['end']}. Nothing was saved.")
         finished = datetime.now(timezone.utc)
         path.write_text(json.dumps({"started_at": f"{started:%Y-%m-%dT%H:%M:%SZ}",
                                     "finished_at": f"{finished:%Y-%m-%dT%H:%M:%SZ}",
-                                    "listed_runs": len(runs), "runs": [runs[key] for key in sorted(sample)]}),
+                                    "listed_runs": len(runs), "runs": [runs[key] for key in sorted(runs)]}),
                         encoding="utf-8")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def capture_attempts(api, name, work):
+def capture_week(api, name, window, work, root=RAW):
+    """Collect the runs, attempts, and rerun jobs of one week and save them as one folder."""
     repository, workflow = WORKFLOWS[name]
     source = f"https://api.github.com/repos/{repository}/actions"
-    listing = list_runs(api, source, workflow, name, work / f"{name}-runs.json")
+    prefix = work / f"{name}-{window['start'][:10]}"
+    listing = list_runs(api, source, workflow, window, Path(f"{prefix}-runs.json"))
     runs = {run["id"]: run for run in listing["runs"]}
-    reruns = resume(work / f"{name}-attempts.jsonl", [(key,) for key, run in runs.items() if run["run_attempt"] > 1],
+    reruns = resume(Path(f"{prefix}-attempts.jsonl"), [(key,) for key, run in runs.items() if run["run_attempt"] > 1],
                     lambda run_id: read_attempts(api, source, runs[run_id]))
-    return listing, {key: reruns.get((key,)) or read_attempts(api, source, run) for key, run in runs.items()}
-
-
-def capture_jobs(api, name, work, listing, attempts):
-    repository, workflow = WORKFLOWS[name]
-    source = f"https://api.github.com/repos/{repository}/actions"
-    window = WINDOWS.get(name, WINDOW)
+    attempts = {key: reruns.get((key,)) or read_attempts(api, source, run) for key, run in runs.items()}
     cutoff = parse_utc(window["attempt_start_cutoff"])
     keys = [(run_id, number) for run_id, rows in attempts.items()
             for number in rerun_attempts_after_failure(rows, cutoff)]
-    jobs = resume(work / f"{name}-jobs.jsonl", keys, lambda run_id, number: read_jobs(api, source, run_id, number))
+    jobs = resume(Path(f"{prefix}-jobs.jsonl"), keys, lambda run_id, number: read_jobs(api, source, run_id, number))
     histories = [{"run": {"id": run_id, "workflow_id": workflow},
                   "attempts": [{"attempt": row, "jobs": jobs.get((run_id, row["run_attempt"]))} for row in rows]}
                  for run_id, rows in attempts.items()]
     snapshot = {"schema_version": 1, "repository": repository, "workflow_id": workflow, "window": window,
                 "enumerations": {"after": listing}, "histories": histories}
-    folder = write_batch(snapshot)
+    folder = write_batch(snapshot, root)
     size = sum(path.stat().st_size for path in folder.iterdir())
-    print(f"{name}: saved {folder.relative_to(ROOT).as_posix()} ({size / 1e6:.1f} MB)", flush=True)
+    print(f"{name}: saved {folder.relative_to(root).as_posix()} ({size / 1e6:.1f} MB)", flush=True)
+    return folder
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("workflow", nargs="*", help="Workflows to collect, all by default: " + ", ".join(WORKFLOWS))
+    parser.add_argument("workflow", nargs="*", help="Projects to collect, all by default: " + ", ".join(WORKFLOWS))
+    parser.add_argument("--root", type=Path, default=RAW, help="Folder of the raw files. Default: data/raw")
+    parser.add_argument("--now", type=parse_utc, default=datetime.now(timezone.utc),
+                        help="Collect the weeks finished by this time instead of now, for a test")
     args = parser.parse_args()
     unknown = set(args.workflow) - WORKFLOWS.keys()
     if unknown:
-        parser.error(f"unknown workflow: {', '.join(sorted(unknown))}")
+        parser.error(f"unknown project: {', '.join(sorted(unknown))}")
     api = PatientActions(os.environ.get("GITHUB_TOKEN"))
     work = ROOT / "data/local/rerun-study"
     work.mkdir(parents=True, exist_ok=True)
-    names = args.workflow or list(WORKFLOWS)
-    histories = {name: capture_attempts(api, name, work) for name in names}
-    for name in names:
-        capture_jobs(api, name, work, *histories[name])
+    plan = {name: finished_weeks(last_end(WORKFLOWS[name][0], args.root), args.now)
+            for name in args.workflow or WORKFLOWS}
+    if not any(plan.values()):
+        print("Every finished week is already collected")
+    for name, weeks in plan.items():
+        for window in weeks:
+            capture_week(api, name, window, work, args.root)
 
 
 if __name__ == "__main__":

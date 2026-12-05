@@ -5,8 +5,10 @@ with reruns as (
     select j.repository, j.run_id, j.run_attempt, j.name, j.conclusion
     from {{ source('rerun_input', 'jobs') }} as j
     join {{ source('rerun_input', 'attempts') }} as a using (repository, workflow_id, run_id, run_attempt)
-    join {{ source('rerun_input', 'cohorts') }} as c using (repository, workflow_id)
     join {{ ref('rerun_run_outcomes') }} as r using (repository, workflow_id, run_id)
+    join {{ source('rerun_input', 'cohorts') }} as c
+        on c.repository = r.repository and c.workflow_id = r.workflow_id
+        and r.created_at >= c.window_start and r.created_at < c.window_end
     where r.rerun_initial_failure
         and a.run_attempt > 1 and a.run_started_at < c.attempt_start_cutoff
         and j.started_at >= greatest(a.run_started_at, r.created_at)

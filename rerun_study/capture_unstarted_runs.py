@@ -1,11 +1,15 @@
-"""Find failed runs in which no job ever started. GitHub reports them as failures, but nothing ran in them."""
+"""Find failed runs in which no job ever started. GitHub reports them as failures, but nothing ran in them.
+
+It reads only the folders in data/raw that have no unstarted_runs.jsonl.gz yet, and writes one such file to each.
+Collect it first: the other helper files depend on which runs failed.
+"""
 
 import argparse
 import base64
-import csv
 import json
 import os
 import struct
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,11 +18,14 @@ from urllib.request import Request, urlopen
 
 import duckdb
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from raw_files import ROOT, folders_without, window_rows, write_helper  # noqa: E402
+
 RUNS = """
-    select repository, run_id
-    from rerun_input.attempts
-    where run_attempt = 1 and conclusion = 'failure'
+    select a.repository, w.window_start, a.run_id
+    from rerun_input.attempts as a
+    join intermediate.int_rerun_run_windows as w using (repository, workflow_id, run_id)
+    where a.run_attempt = 1 and a.conclusion = 'failure'
     order by all
 """
 JOBS = """
@@ -55,13 +62,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path, nargs="?", default=ROOT / "data/local/rerun-study.duckdb")
     args = parser.parse_args()
+    folders = folders_without("unstarted_runs")
+    if not folders:
+        print("Every folder already has its unstarted runs")
+        return
     with duckdb.connect(str(args.database), read_only=True) as db:
-        runs = db.execute(RUNS).fetchall()
+        db.execute("set timezone = 'UTC'")
+        runs = window_rows(db, RUNS, folders)
 
     unstarted = []
-    for repository in sorted({repository for repository, _ in runs}):
+    for repository in sorted({run["repository"] for run in runs}):
         repository_id = request(f"https://api.github.com/repos/{repository}")["id"]
-        ids = [run_id for name, run_id in runs if name == repository]
+        ids = [run["run_id"] for run in runs if run["repository"] == repository]
 
         def count_jobs(start):
             variables = {"ids": [node_id(repository_id, run_id) for run_id in ids[start:start + 50]]}
@@ -70,14 +82,10 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             nodes = [node for batch in pool.map(count_jobs, range(0, len(ids), 50)) for node in batch]
         jobs = {node["databaseId"]: node["checkSuite"]["checkRuns"]["totalCount"] for node in nodes}
-        found = [run_id for run_id in ids if jobs[run_id] == 0]
+        found = {run_id for run_id in ids if jobs[run_id] == 0}
         print(f"{repository}: {len(found):,} of {len(ids):,} failed runs never started a job", flush=True)
-        unstarted += [(repository, run_id) for run_id in found]
-
-    with (ROOT / "data/raw/study/unstarted_runs.csv").open("w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(["repository", "run_id"])
-        writer.writerows(unstarted)
+        unstarted += [run for run in runs if run["repository"] == repository and run["run_id"] in found]
+    write_helper(folders, "unstarted_runs", unstarted)
 
 
 if __name__ == "__main__":

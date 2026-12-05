@@ -12,6 +12,8 @@ How often does a rerun turn a failed CI run green, and what does it cost? I meas
 | --- | --- | --- |
 | of rerun failures turned green in the nine projects where people start most reruns | is the typical time from a failed run to a green one, depending on the project | is the list price of 56 days of reruns in the ten projects, not counting their own machines |
 
+These numbers cover the runs up to November 22, 2026. The reports add a new week every Monday.
+
 <table>
 <tr>
 <td width="55%"><img src="docs/images/rerun-report.jpg" alt="Results page of the Power BI report"></td>
@@ -47,7 +49,7 @@ How often does a rerun turn a failed CI run green, and what does it cost? I meas
 
 The data goes through three layers in dbt: bronze views of the raw tables, silver tables that classify runs and jobs, and gold tables for the reports. The tables the reports read are exported to CSV files in [`data/gold`](data/gold), so the Power BI report and the browser report show the same numbers and a pull request shows each changed row. [Data architecture](docs/data-architecture.md) explains the layers, where each raw file comes from, and why I chose DuckDB.
 
-Every pull request rebuilds the models, the data of the Power BI report, and the website from the data in this repository. The check fails if any file changes or if a number on the website differs from the [SQL check](powerbi/validation/rerun-study.sql). A [DAX query](powerbi/validation/rerun-study.dax) checks the Power BI report against the same SQL.
+Every Monday, a workflow collects the weeks that have finished and opens a pull request with the new data ([Weekly data refresh](docs/data-refresh.md)). Every pull request rebuilds the models, the data of the Power BI report, and the website from the data in this repository. The check fails if any file changes or if a number on the website differs from the [SQL check](powerbi/validation/rerun-study.sql). A [DAX query](powerbi/validation/rerun-study.dax) checks the Power BI report against the same SQL.
 
 ## Pilot
 

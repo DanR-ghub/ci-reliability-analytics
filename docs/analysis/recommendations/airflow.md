@@ -1,6 +1,6 @@
 # Airflow
 
-Pull request runs of [apache/airflow](https://github.com/apache/airflow) from the 8 weeks before November 23, 2026.
+Pull request runs of [apache/airflow](https://github.com/apache/airflow) from September 28 to November 22, 2026.
 
 ## What to do
 

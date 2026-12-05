@@ -2,18 +2,20 @@
 
 Each collection of one workflow gets its own folder, data/raw/<owner>-<name>/<start>--<end>/, with one JSON Lines
 file per table. A new collection adds a folder and never changes an earlier one.
+
+capture_data.py writes the first four files of a folder. The scripts in rerun_study add the other three after the
+database is built from the folder, because they need to know which runs failed or turned green.
 """
 
 import gzip
 import json
+from datetime import timezone
 from pathlib import Path
 
 from ingest_github import parse_utc
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
-STUDY = RAW / "study"
-STUDY_FILES = ("recovery_times", "failed_jobs", "unstarted_runs")
 # The columns of each file with their DuckDB types. DuckDB reads the files with exactly these types.
 COLUMNS = {
     "cohorts": {
@@ -38,10 +40,25 @@ COLUMNS = {
     },
 }
 TABLES = tuple(COLUMNS)
+# Files that rerun_study adds to a folder later, with the order in which they must be collected.
+HELPERS = {
+    "unstarted_runs": {"repository": "VARCHAR", "run_id": "BIGINT"},
+    "recovery_times": {
+        "repository": "VARCHAR", "run_id": "BIGINT", "green_attempt": "INTEGER", "failed_at": "TIMESTAMPTZ",
+        "green_at": "TIMESTAMPTZ",
+    },
+    "failed_jobs": {"repository": "VARCHAR", "run_id": "BIGINT", "job_id": "BIGINT", "name": "VARCHAR",
+                    "seconds": "BIGINT"},
+}
+COLUMNS.update(HELPERS)
+FILES = tuple(COLUMNS)
 
 
 def utc(value):
-    return None if value is None else f"{parse_utc(value):%Y-%m-%dT%H:%M:%SZ}"
+    """Write a time from GitHub, or a datetime, in UTC as 2026-11-23T14:05:00Z."""
+    if value is None:
+        return None
+    return f"{parse_utc(value) if isinstance(value, str) else value.astimezone(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"
 
 
 def batch_folder(repository, window, root=RAW):
@@ -50,6 +67,57 @@ def batch_folder(repository, window, root=RAW):
 
 def batch_folders(root=RAW):
     return sorted(path.parent for path in root.glob("*/*/cohorts.jsonl.gz"))
+
+
+def missing_files(folder):
+    return [table for table in FILES if not (folder / f"{table}.jsonl.gz").exists()]
+
+
+def window_of(folder):
+    """Return the repository and the start of the window of a folder."""
+    with gzip.open(folder / "cohorts.jsonl.gz", "rt", encoding="utf-8") as file:
+        cohort = json.loads(file.readline())
+    return cohort["repository"].lower(), parse_utc(cohort["window_start"])
+
+
+def folders_without(table, root=RAW):
+    """Return the folders that still need one of the helper files, by their repository and window start."""
+    return {window_of(folder): folder for folder in batch_folders(root)
+            if not (folder / f"{table}.jsonl.gz").exists()}
+
+
+def window_rows(db, query, folders):
+    """Return the rows of a query that belong to the given windows, each with its window under "window".
+
+    The query must return the columns repository and window_start. Every window must be in the database: otherwise
+    its folder would get an empty file only because the database was built without it.
+    """
+    loaded = set(db.execute("select repository, window_start from staging.stg_rerun__cohorts").fetchall())
+    missing = [str(folder) for window, folder in folders.items() if window not in loaded]
+    if missing:
+        raise ValueError(f"The database has no data from {', '.join(missing)}. Build it with scripts/run_rerun_kpis.py")
+    cursor = db.execute(query)
+    names = [column[0] for column in cursor.description]
+    rows = []
+    for values in cursor.fetchall():
+        row = dict(zip(names, values))
+        window = (row["repository"], row.pop("window_start"))
+        if window in folders:
+            rows.append({**row, "window": window})
+    return rows
+
+
+def write_helper(folders, table, rows):
+    """Write the rows of a helper file to the folder of each window. Every folder gets a file, even an empty one.
+
+    Each row is a dict with the columns of the file, plus the window it belongs to under "window".
+    """
+    grouped = {window: [] for window in folders}
+    for row in rows:
+        grouped[row.pop("window")].append(row)
+    for window, folder in folders.items():
+        write_lines(folder / f"{table}.jsonl.gz",
+                    sorted(grouped[window], key=lambda row: tuple(str(row[key]) for key in HELPERS[table])))
 
 
 def write_lines(path, rows):

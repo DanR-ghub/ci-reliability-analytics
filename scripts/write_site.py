@@ -34,7 +34,7 @@ PAGE_ICONS = {
     "recommendations": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
 }
-SAMPLES = {"pytorch/pytorch": "PyTorch is a random sample of 10,000 of its 31,902 runs."}
+SAMPLES = {"pytorch/pytorch": "PyTorch is a random sample of 10,000 of its 31,902 runs from Jul 27 to Sep 20, and is not updated."}
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
         "rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' "
         "fill='white' text-anchor='middle'%3ECI%3C/text%3E%3C/svg%3E")

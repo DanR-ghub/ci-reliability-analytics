@@ -18,7 +18,7 @@ with totals as (
         coalesce(to_json(histogram(r.first_conclusion) filter (
             where r.eligibility = 'eligible' and not r.initially_failed
         )), '{}'::json) as non_failure_first_conclusions
-    from {{ ref('stg_rerun__cohorts') }} as c
+    from {{ ref('int_rerun_periods') }} as c
     left join {{ ref('rerun_run_outcomes') }} as r using (repository, workflow_id)
     group by all
 )

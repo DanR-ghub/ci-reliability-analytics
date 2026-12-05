@@ -3,6 +3,7 @@
 import argparse
 import csv
 import re
+from datetime import timedelta
 from pathlib import Path
 
 import duckdb
@@ -14,7 +15,7 @@ with (ROOT / "dbt/seeds/projects.csv").open(encoding="utf-8", newline="") as fil
 
 RESULTS = ROOT / "docs/analysis/rerun-study-results.md"
 PAGES = ROOT / "docs/analysis/recommendations"
-SAMPLES = {"pytorch/pytorch": "The numbers cover a random sample of 10,000 of the 31,902 runs."}
+SAMPLES = {"pytorch/pytorch": "The numbers cover a random sample of 10,000 of the 31,902 runs. PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
 NOTES = {
     "microsoft/vscode": "Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I read, the system "
                         "killed a process, which usually means that the machine ran out of memory.",
@@ -22,12 +23,11 @@ NOTES = {
 UNCLEAR_COST = {"apache/airflow"}
 DETAILS = """
     select
-        k.repository, c.window_start, c.window_end,
+        k.repository, k.window_start, k.window_end,
         s.first_reruns, s.first_successes, s.second_reruns, s.second_successes,
         b.people, b.people_recovered, b.bots, b.bots_recovered,
         t.*, a.*
     from analytics.rerun_workflow_kpis as k
-    join rerun_input.cohorts as c using (repository, workflow_id)
     join (
         select repository,
             sum(reruns) filter (where rerun_number = 1) as first_reruns,
@@ -125,11 +125,11 @@ def advice(text):
 def page(project, details, recommendations, repeated_jobs, random_jobs):
     repository = project["repository"]
     failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
-    weeks = round((details["window_end"] - details["window_start"]).days / 7)
+    first, last = details["window_start"], details["window_end"] - timedelta(days=1)
     parts = [
         f"# {PROJECTS[repository]}",
-        f"Pull request runs of [{repository}](https://github.com/{repository}) from the {weeks} weeks before "
-        f"{details['window_end']:%B} {details['window_end'].day}, {details['window_end'].year}.",
+        f"Pull request runs of [{repository}](https://github.com/{repository}) from {first:%B} {first.day} to "
+        f"{last:%B} {last.day}, {last.year}.",
         *([SAMPLES[repository]] if repository in SAMPLES else []),
         "## What to do",
         "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)

@@ -1,6 +1,6 @@
 # Angular (Google)
 
-Pull request runs of [angular/angular](https://github.com/angular/angular) from the 41 weeks before November 23, 2026.
+Pull request runs of [angular/angular](https://github.com/angular/angular) from February 9 to November 22, 2026.
 
 ## What to do
 

@@ -1,5 +1,6 @@
 import gzip
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -51,7 +52,56 @@ def job(job_id, started_at, completed_at, *, run_id=2, status="completed", concl
             "status": status, "conclusion": conclusion}
 
 
+def week(start, end, cutoff):
+    data = snapshot(5)
+    data["window"] = {"start": start, "end": end, "attempt_start_cutoff": cutoff}
+    return data
+
+
+def build_weeks(directory, weeks):
+    inputs = []
+    for number, data in enumerate(weeks):
+        path = Path(directory) / f"week-{number}.json.gz"
+        path.write_bytes(gzip.compress(json.dumps(data).encode()))
+        inputs.append(path)
+    output = Path(directory) / "weeks.duckdb"
+    build_kpis(inputs, output)
+    return output
+
+
 class RerunKpisTests(unittest.TestCase):
+    def test_each_run_counts_reruns_until_the_cutoff_of_its_own_week(self):
+        first = week("2026-10-26T00:00:00Z", "2026-11-02T00:00:00Z", "2026-11-09T00:00:00Z")
+        second = week("2026-11-02T00:00:00Z", "2026-11-09T00:00:00Z", "2026-11-16T00:00:00Z")
+        # Both reruns start on November 10: after the cutoff of the first week, before the cutoff of the second.
+        add_run(first, 1, ["failure", "success"], created_at="2026-10-27T00:00:00Z",
+                starts=["2026-10-27T00:00:00Z", "2026-11-10T00:00:00Z"])
+        add_run(second, 2, ["failure", "success"], created_at="2026-11-03T00:00:00Z",
+                starts=["2026-11-03T00:00:00Z", "2026-11-10T00:00:00Z"])
+        with TemporaryDirectory() as directory:
+            output = build_weeks(directory, [first, second])
+            with duckdb.connect(str(output), read_only=True) as db:
+                db.execute("set timezone = 'UTC'")
+                outcomes = db.execute("""
+                    select run_id, initially_failed, rerun_initial_failure, recovered
+                    from analytics.rerun_run_outcomes order by run_id
+                """).fetchall()
+                self.assertEqual(outcomes, [(1, True, False, False), (2, True, True, True)])
+                period = db.execute("""
+                    select strftime(window_start, '%Y-%m-%d'), strftime(window_end, '%Y-%m-%d'),
+                           initially_failed_runs, rerun_initial_failures, recovered_runs
+                    from analytics.rerun_workflow_kpis
+                """).fetchall()
+                self.assertEqual(period, [("2026-10-26", "2026-11-09", 2, 1, 1)])
+
+    def test_weeks_with_a_gap_between_them_are_refused(self):
+        first = week("2026-10-26T00:00:00Z", "2026-11-02T00:00:00Z", "2026-11-09T00:00:00Z")
+        later = week("2026-11-09T00:00:00Z", "2026-11-16T00:00:00Z", "2026-11-23T00:00:00Z")
+        add_run(first, 1, ["success"], created_at="2026-10-27T00:00:00Z")
+        add_run(later, 2, ["success"], created_at="2026-11-10T00:00:00Z")
+        with TemporaryDirectory() as directory, self.assertRaises(subprocess.CalledProcessError):
+            build_weeks(directory, [first, later])
+
     def test_workflow_counts_rates_and_coverage_against_independent_sql(self):
         examples = snapshot(1)
         add_run(examples, 1, ["failure"])
