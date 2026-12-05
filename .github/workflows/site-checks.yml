@@ -1,0 +1,96 @@
+name: Site checks
+
+# Checks the browser report in a real browser and the links in the site and the docs.
+# External links are checked once a week, so that a page that is down for a moment does not fail a pull request.
+# See docs/browser-report.md.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/site-checks.yml'
+      - '**/*.md'
+      - 'lychee.toml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.mjs'
+      - 'site/**'
+      - 'tests/site/**'
+  schedule:
+    - cron: '41 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up Python for the web server
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install Playwright and axe-core at the versions in package-lock.json
+        run: npm ci --no-fund --no-audit
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Use the report in Chromium and check its accessibility
+        run: npx playwright test
+      - name: Keep the traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results
+          retention-days: 7
+
+  links:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      # Links to this repository on GitHub are checked against the files in the pull request.
+      - name: Check the links between files and to headings
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --config lychee.toml --offline --no-progress
+            --root-dir ${{ github.workspace }}
+            --remap '^https://github\.com/DanR-ghub/ci-reliability-analytics/(?:blob|tree)/main/ file://${{ github.workspace }}/'
+            './**/*.md' 'site/**/*.html'
+          jobSummary: true
+
+  external-links:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check every link, also to other websites
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --config lychee.toml --no-progress
+            --root-dir ${{ github.workspace }}
+            --remap '^https://github\.com/DanR-ghub/ci-reliability-analytics/(?:blob|tree)/main/ file://${{ github.workspace }}/'
+            './**/*.md' 'site/**/*.html'
+          jobSummary: true

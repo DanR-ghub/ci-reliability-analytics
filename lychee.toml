@@ -1,0 +1,15 @@
+# Settings of the link checks in .github/workflows/site-checks.yml. See docs/browser-report.md.
+
+# Generated or installed files, and the raw data.
+exclude_path = ["node_modules", "data", "test-results", "playwright-report"]
+
+# Check that a link to a heading finds the heading.
+include_fragments = "anchor-only"
+
+# Every failed run in the report links to its run on GitHub. There are more than 16,000 of these links, and the
+# run IDs come from data that the pipeline already checks.
+exclude = ['^https://github\.com/[^/]+/[^/]+/actions/runs/\d+']
+
+max_retries = 3
+retry_wait_time = 5
+timeout = 30

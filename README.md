@@ -45,7 +45,7 @@ These numbers cover the runs up to November 22, 2026. The reports add a new week
 | Store and model it | DuckDB, dbt, SQL |
 | Report | Power BI: DAX, PBIP and TMDL files |
 | Website | JavaScript, HTML, CSS, GitHub Pages |
-| Checks | GitHub Actions, Python tests |
+| Checks | GitHub Actions, Python tests, Playwright, axe-core, lychee |
 
 The data goes through three layers in dbt: bronze views of the raw tables, silver tables that classify runs and jobs, and gold tables for the reports. The tables the reports read are exported to CSV files in [`data/gold`](data/gold), so the Power BI report and the browser report show the same numbers and a pull request shows each changed row. [Data architecture](docs/data-architecture.md) explains the layers, where each raw file comes from, and why I chose DuckDB.
 
