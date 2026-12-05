@@ -1,0 +1,500 @@
+version: 2
+
+# Gold: the tables that the Power BI report, the project pages, and the browser report read.
+# Their names and columns are a contract, so every column is described and every key is tested.
+models:
+  - name: rerun_run_outcomes
+    description: One row per run in the window of its workflow, with whether it failed, was rerun, and turned green.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: created_at
+        description: When GitHub created the run, in UTC.
+      - name: observed_attempts
+        description: Number of attempts collected for the run.
+      - name: late_attempts
+        description: Attempts that started at or after the cutoff. They do not count as reruns.
+      - name: first_conclusion
+        description: >
+          Result of the first attempt. never_started marks runs that GitHub reports as failed
+          although no job started in them.
+      - name: eligibility
+        description: eligible, or the reason why the run is left out of the rates.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [eligible, not_completed_at_retrieval, incomplete_or_inconsistent_history,
+                         unresolved_attempt_timing, first_attempt_at_or_after_cutoff, unresolved_attempt_outcome]
+      - name: initially_failed
+        description: True if the run is eligible and its first attempt failed.
+        data_tests: [not_null]
+      - name: rerun_initial_failure
+        description: True if the run failed first and was rerun before the cutoff.
+        data_tests: [not_null]
+      - name: recovered
+        description: True if the run failed first and a rerun before the cutoff succeeded.
+        data_tests: [not_null]
+
+  - name: rerun_workflow_kpis
+    description: One row per workflow with its run counts, its reasons for leaving runs out, and its rerun rates.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: window_start
+        description: First moment of the window. Runs created from this moment count.
+      - name: window_end
+        description: End of the window. Runs created from this moment do not count.
+      - name: attempt_start_cutoff
+        description: Reruns that started from this moment do not count. It gives every run time to be rerun.
+      - name: observed_runs
+        description: Runs created in the window.
+      - name: eligible_runs
+        description: Runs with a complete and consistent history.
+      - name: not_completed_runs
+        description: Runs that were still running when the data was collected.
+      - name: incomplete_history_runs
+        description: Runs with missing or duplicate attempts.
+      - name: first_attempt_at_or_after_cutoff_runs
+        description: Runs whose first attempt started at or after the cutoff.
+      - name: unresolved_timing_runs
+        description: Runs with an attempt that has no start or starts before the run or before the attempt before it.
+      - name: unresolved_outcome_runs
+        description: Runs with an attempt that did not finish or has an unknown result.
+      - name: initially_failed_runs
+        description: Eligible runs whose first attempt failed.
+      - name: rerun_initial_failures
+        description: Failed runs that were rerun before the cutoff.
+      - name: recovered_runs
+        description: Failed runs that a rerun turned green.
+      - name: non_failure_first_conclusions
+        description: Number of eligible runs per result of the first attempt, for all results except failure, as JSON.
+      - name: excluded_runs
+        description: Runs left out, observed_runs minus eligible_runs.
+      - name: unresolved_runs
+        description: Runs left out because their data was incomplete or inconsistent.
+      - name: rerun_rate_after_initial_failure
+        description: Share of failed runs that were rerun.
+      - name: recovery_rate_after_initial_failure
+        description: Share of failed runs that a rerun turned green.
+      - name: recovery_rate_among_rerun_initial_failures
+        description: Share of rerun failed runs that turned green.
+
+  - name: rerun_workflow_job_time
+    description: One row per workflow with the job rows of its reruns, why some job times are left out, and the total job time.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: qualifying_rerun_attempts
+        description: Reruns of eligible runs that started before the cutoff.
+      - name: rerun_attempts_with_listing
+        description: Reruns whose list of jobs was collected.
+      - name: rerun_attempts_missing_listing
+        description: Reruns whose list of jobs was not collected.
+      - name: rerun_attempts_with_empty_listing
+        description: Reruns whose list of jobs was collected but empty.
+      - name: job_rows
+        description: Jobs in the collected lists.
+      - name: rows_with_start
+        description: Jobs with a start time.
+      - name: rows_with_end
+        description: Jobs with an end time.
+      - name: rows_with_both_timestamps
+        description: Jobs with a start and an end time.
+      - name: started_in_attempt_rows
+        description: Jobs that started in the rerun.
+      - name: carried_forward_rows
+        description: Jobs kept from an earlier attempt.
+      - name: unknown_start_rows
+        description: Jobs without a start, or with a start before the run was created.
+      - name: nonterminal_status_rows
+        description: Jobs that had not finished.
+      - name: ineligible_conclusion_rows
+        description: Jobs with a result other than success, failure, cancelled, or timed_out.
+      - name: missing_end_rows
+        description: Finished jobs without an end time.
+      - name: nonpositive_duration_rows
+        description: Jobs that ended at or before their start.
+      - name: eligible_job_rows
+        description: Jobs whose time counts.
+      - name: excluded_job_rows
+        description: Jobs whose time does not count, job_rows minus eligible_job_rows.
+      - name: job_execution_seconds
+        description: Total time of the jobs that count, in seconds.
+      - name: rerun_attempts_after_initial_failure
+        description: Reruns of runs whose first attempt failed.
+      - name: eligible_job_rows_after_initial_failure
+        description: Jobs whose time counts, in reruns of failed runs.
+      - name: job_execution_seconds_after_initial_failure
+        description: Total time of the jobs that count in reruns of failed runs, in seconds.
+
+  - name: rerun_job_outcomes
+    description: One row per job of a qualifying rerun, with its time when it can be measured.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt, job_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+        data_tests: [not_null]
+      - name: initially_failed
+        description: True if the first attempt of the run failed.
+      - name: attempt_started_at
+        description: When the rerun started, in UTC.
+      - name: job_id
+        description: "{{ doc('job_id') }}"
+        data_tests: [not_null]
+      - name: status
+        description: Status of the job as GitHub reports it.
+      - name: conclusion
+        description: Result of the job as GitHub reports it.
+      - name: started_at
+        description: When the job started, in UTC.
+      - name: completed_at
+        description: When the job ended, in UTC.
+      - name: start_attribution
+        description: started_in_attempt, carried_forward if the job was kept from an earlier attempt, or unknown.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [started_in_attempt, carried_forward, unknown]
+      - name: duration_exclusion
+        description: Why the time of the job does not count. Empty when it counts.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [carried_forward, unknown, nonterminal_status, ineligible_conclusion, missing_end,
+                         nonpositive_duration]
+      - name: job_execution_seconds
+        description: "{{ doc('job_execution_seconds') }}"
+
+  - name: reruns_after_failure
+    description: One row per rerun of a failed run, in order.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+        data_tests: [not_null]
+      - name: has_job_listing
+        description: True if the list of jobs of the rerun was collected.
+      - name: by_bot
+        description: True if a bot started the rerun, false if a person did, empty if GitHub does not say.
+      - name: conclusion
+        description: Result of the rerun.
+      - name: rerun_number
+        description: 1 for the first rerun of the run, 2 for the second, and so on.
+      - name: previous_conclusion
+        description: Result of the attempt before this rerun.
+      - name: first_rerun_by_bot
+        description: True if a bot started the first rerun of the run.
+
+  - name: rerun_recovery_by_starter
+    description: Failed runs that were rerun, by who started the first rerun.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, started_by)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: started_by
+        description: bot, person, or unknown.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [bot, person, unknown]
+      - name: rerun_runs
+        description: Failed runs that were rerun.
+      - name: recovered_runs
+        description: Of those, runs that a rerun turned green.
+
+  - name: rerun_success_by_number
+    description: Success of the first rerun, and of the second one when the first rerun also failed.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, rerun_number)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: rerun_number
+        description: 1 for the first rerun, 2 for the second.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2]
+                quote: false
+      - name: reruns
+        description: Reruns after a failed attempt.
+      - name: successful_reruns
+        description: Of those, reruns that succeeded.
+
+  - name: rerun_recovery_times
+    description: Per recovered run, how long it took to turn green and how long people waited before the rerun.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: by_bot
+        description: True if a bot started the successful rerun.
+      - name: seconds_to_green
+        description: Seconds from the end of the failed first attempt to the end of the first successful rerun.
+      - name: seconds_before_successful_rerun
+        description: Seconds from the end of the failed first attempt to the start of the first successful rerun.
+
+  - name: rerun_job_costs
+    description: Time and cost of each job in reruns of failed runs, at GitHub list prices from December 3, 2026.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt, job_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+        data_tests: [not_null]
+      - name: job_id
+        description: "{{ doc('job_id') }}"
+        data_tests: [not_null]
+      - name: job_execution_seconds
+        description: "{{ doc('job_execution_seconds') }}"
+        data_tests: [not_null]
+      - name: label
+        description: Runner labels of the job, separated by spaces.
+      - name: billed_minutes
+        description: Minutes GitHub bills, the job time rounded up to whole minutes.
+      - name: usd_per_minute
+        description: GitHub list price per minute for the runner. Empty for the project's own machines.
+      - name: usd
+        description: Cost of the job in US dollars. Empty for the project's own machines.
+
+  - name: rerun_partial_reruns
+    description: Reruns of failed runs that kept other jobs from the previous attempt.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+        data_tests: [not_null]
+
+  - name: rerun_repeated_job_starts
+    description: One row for each job that started again in a partial rerun.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt, job_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+        data_tests: [not_null]
+      - name: job_id
+        description: "{{ doc('job_id') }}"
+        data_tests: [not_null]
+      - name: job_name
+        description: "{{ doc('job_name') }}"
+      - name: job_execution_seconds
+        description: "{{ doc('job_execution_seconds') }}"
+
+  - name: rerun_repeated_jobs
+    description: How often each job starts again in reruns that kept other jobs from the previous attempt.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, coalesce(job_name, ''))"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: job_name
+        description: "{{ doc('job_name') }}"
+      - name: repeated_in
+        description: Partial reruns in which the job started again.
+      - name: partial_reruns
+        description: All partial reruns of the workflow.
+      - name: share
+        description: repeated_in divided by partial_reruns.
+      - name: median_seconds
+        description: Median time of the job in seconds when it started again.
+
+  - name: rerun_random_failure_cases
+    description: >
+      One row for each job that failed in a run and ran again later in the same run, which means on the same commit.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, coalesce(job_name, ''))"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: job_name
+        description: "{{ doc('job_name') }}"
+      - name: passed
+        description: True if the job passed in a later attempt.
+        data_tests: [not_null]
+      - name: median_seconds
+        description: "{{ doc('median_seconds') }}"
+
+  - name: rerun_random_failures
+    description: Per job, how often it failed, ran again on the same commit, and passed.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, coalesce(job_name, ''))"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: job_name
+        description: "{{ doc('job_name') }}"
+      - name: failures_run_again
+        description: Failures of the job after which it ran again in the same run.
+      - name: random_failures
+        description: Of those, failures after which the job passed.
+      - name: median_seconds
+        description: "{{ doc('median_seconds') }}"
+
+  - name: rerun_automatic_reruns
+    description: >
+      What one automatic rerun after every failure would save and cost, for three assumptions about the failures
+      nobody reran. Only projects in which people start most reruns.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, assumption)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: workflow_id
+        description: "{{ doc('workflow_id') }}"
+        data_tests: [not_null]
+      - name: assumption
+        description: How often the failures nobody reran would pass in a rerun, compared with those people reran.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [never pass, pass half as often, pass as often]
+      - name: weeks
+        description: Length of the window in weeks.
+      - name: sooner_runs
+        description: Runs that a person reran and that turned green in the first rerun. They would have been green sooner.
+      - name: median_seconds_saved
+        description: Median wait in seconds before people started that successful rerun.
+      - name: unrepeated_failures
+        description: Failed runs that nobody reran.
+      - name: extra_green_runs
+        description: Of those, runs an automatic rerun would turn green under the assumption.
+      - name: extra_job_hours
+        description: Job hours that automatic reruns of those failures would add.
+      - name: extra_usd
+        description: Cost of those job hours at GitHub list prices, in US dollars.
+
+  - name: rerun_recommendations
+    description: What each project should do. Every recommendation needs at least 25 cases behind it.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, recommendation)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: recommendation
+        description: What the project should do.
+        data_tests: [not_null]
+      - name: reason
+        description: The numbers behind the recommendation.

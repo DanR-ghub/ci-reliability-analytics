@@ -1,0 +1,77 @@
+version: 2
+
+# Silver: runs, attempts and jobs joined to their workflow and classified.
+models:
+  - name: int_rerun_attempts
+    description: Every attempt with the start of the attempt before it and the cutoff of its workflow.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+          config: {severity: warn}
+    columns:
+      - name: started_before_cutoff
+        description: True if the attempt started before the cutoff. Later attempts are not counted as reruns.
+
+  - name: int_rerun_runs
+    description: Every run created in the window of its workflow, checked for a complete history.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+    columns:
+      - name: eligibility
+        description: eligible, or the reason why the run is left out.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: &eligibility [eligible, not_completed_at_retrieval, incomplete_or_inconsistent_history,
+                                      unresolved_attempt_timing, first_attempt_at_or_after_cutoff,
+                                      unresolved_attempt_outcome]
+
+  - name: int_rerun_qualifying_attempts
+    description: Reruns of eligible runs that started before the cutoff of their workflow.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+          arguments:
+            to: ref('int_rerun_runs')
+            field: "concat_ws('|', repository, workflow_id, run_id)"
+
+  - name: int_rerun_jobs
+    description: Jobs of qualifying reruns, with whether each job started in the rerun or was carried over.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt, job_id)"
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+          arguments:
+            to: ref('int_rerun_qualifying_attempts')
+            field: "concat_ws('|', repository, workflow_id, run_id, run_attempt)"
+    columns:
+      - name: start_attribution
+        description: >
+          started_in_attempt if the job started in this rerun, carried_forward if it was kept from an earlier
+          attempt, unknown if its start is missing or before the run was created.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [started_in_attempt, carried_forward, unknown]
+
+  - name: int_rerun_unrepeated_failures
+    description: >
+      Failed runs that nobody reran, with a fixed random sample of 150 per project.
+      rerun_study/capture_failed_jobs.py reads the failed jobs of the sample.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+      - relationships:
+          column_name: "concat_ws('|', repository, workflow_id, run_id)"
+          arguments:
+            to: ref('int_rerun_runs')
+            field: "concat_ws('|', repository, workflow_id, run_id)"
+    columns:
+      - name: sampled
+        data_tests: [not_null]

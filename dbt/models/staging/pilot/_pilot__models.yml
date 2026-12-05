@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_pilot__runs
+    description: One row per workflow run of a pilot fixture.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', fixture, run_id)"
+  - name: stg_pilot__attempts
+    description: One row per attempt of a pilot run.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', fixture, run_id, run_attempt)"
+  - name: stg_pilot__jobs
+    description: One row per job of a pilot attempt.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', fixture, run_id, run_attempt, job_id)"
