@@ -15,6 +15,7 @@ if (process.argv[3] === "numbers") {
     reruns: p.reruns, cost_usd: p.cost, cost_per_green_run: p.costPerGreenRun,
     priced_hours: p.pricedHours, own_machine_hours: p.ownHours,
     job_failures_run_again: p.failuresRunAgain, random_failures: p.passedLater,
+    repeated_jobs: p.repeatedJobs.slice(0, 10).map((job) => [job.name, job.count, p.partialReruns]),
   }));
   process.stdout.write(`${JSON.stringify(rows)}\n`);
 } else {

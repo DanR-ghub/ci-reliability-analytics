@@ -58,6 +58,7 @@ export function compute(data, state) {
     ...p, index, workflowRuns: 0, failed: 0, rerun: 0, green: 0, times: [], firstRuns: 0, firstGreen: 0,
     secondRuns: 0, secondGreen: 0, people: 0, peopleGreen: 0, bots: 0, botsGreen: 0, reruns: 0, usd: 0,
     pricedSeconds: 0, ownSeconds: 0, greenInCostPeriod: 0, failuresRunAgain: 0, passedLater: 0, jobs: new Map(),
+    partialReruns: 0, repeated: new Map(),
   }));
   const keep = (project, day) =>
     (!state.project || data.projects[project].repository === state.project) && day >= state.from && day <= state.to;
@@ -111,6 +112,15 @@ export function compute(data, state) {
     p.failuresRunAgain++;
     p.passedLater += c.passed[i];
   }
+  // Reruns that kept other jobs, and the jobs that started again in them.
+  for (const run of data.partialReruns) if (kept[run]) projects[f.project[run]].partialReruns++;
+  const r = data.repeatedJobs;
+  for (let i = 0; i < r.partial.length; i++) {
+    const run = data.partialReruns[r.partial[i]];
+    if (!kept[run]) continue;
+    const p = projects[f.project[run]];
+    p.repeated.set(r.job[i], (p.repeated.get(r.job[i]) ?? 0) + 1);
+  }
   return projects.filter((p) => p.failed > 0).map((p) => derive(data, p));
 }
 
@@ -140,6 +150,10 @@ function derive(data, p) {
     ownHours: p.allJobsRead && p.ownSeconds ? p.ownSeconds / 3600 : null,
     randomShare: share(p.passedLater, p.failuresRunAgain),
     topJob: top,
+    // Power BI hides projects with fewer than 100 partial reruns.
+    repeatedJobs: p.partialReruns < 100 ? [] : [...p.repeated]
+      .map(([job, count]) => ({ name: data.jobs[job], count, share: count / p.partialReruns }))
+      .sort((a, b) => b.count - a.count || (a.name < b.name ? -1 : 1)),
   };
 }
 
@@ -230,9 +244,28 @@ function costs(projects, focus) {
 ${tiles([["Reruns", number(sum(chosen, "reruns"))], ["Hours at GitHub prices", WHOLE.format(sum(chosen, "pricedHours"))],
     ["Hours on own machines", WHOLE.format(sum(chosen, "ownHours"))], ["Estimated cost", usd(sum(chosen, "cost"))]])}
 <div class="panel">${table("Cost of reruns by project", ["Project", "Reruns", "Hours at GitHub prices", "Hours on own machines", "Estimated cost", "Per green run"], rows, { numeric: [1, 2, 3, 4, 5], focus })}</div>
-<div class="panel narrow">${bars("Estimated cost of reruns, by project", order.map((p) => ({ project: p.repository, label: p.name, values: [p.cost], texts: [usd(p.cost)] })), ["Estimated cost"], { focus, empty: "No reruns in the last 56 days match the filters." })}</div>
+<div class="grid">
+<div class="panel">${bars("Estimated cost of reruns, by project", order.map((p) => ({ project: p.repository, label: p.name, values: [p.cost], texts: [usd(p.cost)] })), ["Estimated cost"], { focus, empty: "No reruns in the last 56 days match the filters." })}</div>
+<div class="panel">${repeated(projects, focus)}</div>
+</div>
 <p class="note">Per green run divides the estimated cost by the failed runs that turned green. It is too low for PyTorch, VS Code, and Airflow, which also use their own machines.</p>
 </section>`;
+}
+
+// The top job of each project, or the top ten when one project is selected or highlighted, as in Power BI.
+function repeated(projects, focus) {
+  const single = focus ? projects.filter((p) => p.repository === focus) : projects.length === 1 ? projects : null;
+  const rows = single
+    ? single.flatMap((p) => p.repeatedJobs.slice(0, 10).map((job) => ({ project: p, job })))
+    : projects.filter((p) => p.repeatedJobs.length).map((p) => ({ project: p, job: p.repeatedJobs[0] }))
+      .sort((a, b) => b.job.share - a.job.share || a.project.name.localeCompare(b.project.name));
+  const hint = single ? "" : " Select a project to see its top ten jobs.";
+  return table("Jobs that start again most often", ["Project", "Job", "Partial reruns with the job", "Share"],
+    rows.map(({ project, job }) => ({
+      project: project.repository,
+      cells: [escape(project.name), `<code>${escape(job.name)}</code>`, number(job.count), percent(job.share, 0)],
+    })), { numeric: [2, 3], focus: single ? "" : focus,
+      note: `<p class="note">How often a job started again in reruns that kept other jobs from the previous attempt. Covers all reruns, not only the last 56 days. Projects with fewer than 100 such reruns and jobs under a minute are left out.${hint}</p>` });
 }
 
 function random(projects, focus) {
@@ -330,7 +363,7 @@ export function render(data, state = initialState(data)) {
 <h1 id="title">Do CI reruns help?</h1>
 <p class="lead">How often does a rerun turn a failed pull request run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google).</p>
 <p class="subtitle">56 days per project, 41 weeks for Angular and Netty · runs from ${when.label(0)} to ${when.label(data.days - 1)}, ${when.date(data.days - 1).getUTCFullYear()} · ${escape(data.projects.map((p) => p.sample).filter(Boolean).join(" "))}</p>
-<aside class="about"><strong>A lighter version of the <a href="${POWER_BI}">Power BI report</a>.</strong> The filters work, and a click on a project in a chart or table highlights it in the whole page, as in Power BI. A static page has limits, so some details are only in Power BI: the reruns and jobs of each run, the jobs that start again most often, and drill-through between pages.</aside>
+<aside class="about"><strong>A lighter version of the <a href="${POWER_BI}">Power BI report</a>.</strong> The filters work, and a click on a project in a chart or table highlights it in the whole page, as in Power BI. A static page has limits, so some details are only in Power BI: the reruns and jobs of each run, and drill-through between pages.</aside>
 </section>
 ${filters(data, state)}
 <div id="report">${renderReport(data, state)}</div>`;

@@ -30,7 +30,8 @@ def dataset(runs):
                       "sample": ""} for name in ("one", "two")],
         "dailyRuns": [[0, 0, 100], [0, 40, 50], [1, 0, 10]],
         "failed": {key: [run[key] for run in runs] for key in keys},
-        "jobs": ["build"], "cases": {"run": [], "job": [], "passed": []}, "recommendations": [], "numbers": "",
+        "jobs": ["build", "test"], "cases": {"run": [], "job": [], "passed": []}, "partialReruns": [],
+        "repeatedJobs": {"partial": [], "job": []}, "recommendations": [], "numbers": "",
     }
 
 
@@ -76,6 +77,19 @@ class BrowserReportTests(unittest.TestCase):
             const [p] = app.compute(data, app.initialState(data));
             console.log(JSON.stringify([p.secondRuns, p.secondSuccess, p.bots, p.afterBot]))""")
         self.assertEqual([25, 12 / 25, 10, 0.9], shown)
+
+    def test_repeated_jobs_need_100_partial_reruns(self):
+        runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
+        data = dataset(runs)
+        # 100 partial reruns of the first project and 99 of the second.
+        data["partialReruns"] = [0] * 100 + [1] * 99
+        data["repeatedJobs"] = {"partial": list(range(60)) + list(range(10)) + [100, 101],
+                                "job": [0] * 60 + [1] * 10 + [0, 0]}
+        jobs = run(f"""
+            const data = {json.dumps(data)};
+            console.log(JSON.stringify(app.compute(data, app.initialState(data)).map((p) => p.repeatedJobs)))""")
+
+        self.assertEqual([[{"name": "build", "count": 60, "share": 0.6}, {"name": "test", "count": 10, "share": 0.1}], []], jobs)
 
     def test_a_click_highlights_the_project_and_filters_the_runs(self):
         runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),

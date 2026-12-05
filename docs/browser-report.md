@@ -7,7 +7,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 | Section | What it shows |
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project, whether a second rerun helps, and who started the reruns. |
-| Cost of reruns | The estimated cost of reruns at GitHub list prices, and the job hours on the projects' own machines. |
+| Cost of reruns | The estimated cost of reruns at GitHub list prices, the job hours on the projects' own machines, and the jobs that start again most often. |
 | Random failures | How often job failures passed on the same commit, and the job with the most random failures in each project. |
 | Recommendations | What each project should do, and a link to the page with its numbers. |
 | Run evidence | The failed runs that were rerun, newest first, with a link to each run on GitHub. One page for each project lists all of its runs. |
@@ -16,10 +16,10 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 
 - **Filters.** A project and a period, by month. Every number, chart, and table follows them.
 - **Highlight.** A click on a project in a chart or a table highlights it in the whole page, like cross-highlighting in Power BI. The tiles, the recommendations, and the list of runs then show only that project. A second click or Escape clears it.
-- **The same rules for small groups.** The charts hide second reruns under 25, and fewer than 10 runs rerun by people or by bots, also after filtering.
+- **The same rules for small groups.** The charts hide second reruns under 25, and fewer than 10 runs rerun by people or by bots, also after filtering. The jobs that start again most often need 100 partial reruns. The table shows the top job of each project, or the top ten of a selected or highlighted project.
 - **A link to share.** The address keeps the filters and the highlighted project.
 
-Some things are only in the Power BI report: the reruns and jobs of each run, the ten jobs that start again most often, and drill-through between pages. The recommendations come from all the data, so the filters do not change them.
+Some things are only in the Power BI report: the reruns and jobs of each run, and drill-through between pages. The recommendations come from all the data, so the filters do not change them.
 
 ## Why GitHub Pages
 

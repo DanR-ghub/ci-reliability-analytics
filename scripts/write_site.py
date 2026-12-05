@@ -82,6 +82,27 @@ RANDOM_CASES = """
     where median_seconds >= 60
     order by run_id, job_name
 """
+PARTIAL_RERUNS = """
+    select run_id, run_attempt
+    from analytics.rerun_partial_reruns
+    order by run_id, run_attempt
+"""
+# Each job counts once in a partial rerun, as in rerun_repeated_jobs.
+REPEATED_JOB_STARTS = """
+    select distinct s.run_id, s.run_attempt, s.job_name
+    from analytics.rerun_repeated_job_starts as s
+    join analytics.rerun_repeated_jobs as j using (repository, workflow_id, job_name)
+    where j.median_seconds >= 60
+    order by all
+"""
+# The ten jobs of each project that the Power BI report can show.
+TOP_REPEATED_JOBS = """
+    select repository, job_name, repeated_in, partial_reruns
+    from analytics.rerun_repeated_jobs
+    where median_seconds >= 60 and partial_reruns >= 100
+    qualify row_number() over (partition by repository order by repeated_in desc, job_name) <= 10
+    order by repository, repeated_in desc, job_name
+"""
 RUNS = """
     select r.repository, r.run_id, r.created_at, r.recovered, t.seconds_to_green,
         case f.by_bot when true then 'Bot' when false then 'Person' end as started_by,
@@ -174,7 +195,10 @@ def export(db):
     failed = rows(db, FAILED_RUNS)
     position = {run["run_id"]: i for i, run in enumerate(failed)}
     cases = rows(db, RANDOM_CASES)
-    jobs = sorted({case["job_name"] for case in cases})
+    partials = rows(db, PARTIAL_RERUNS)
+    partial_index = {(r["run_id"], r["run_attempt"]): i for i, r in enumerate(partials)}
+    starts = rows(db, REPEATED_JOB_STARTS)
+    jobs = sorted({case["job_name"] for case in cases} | {job_start["job_name"] for job_start in starts})
     job_index = {job: i for i, job in enumerate(jobs)}
     flag = lambda value: None if value is None else int(value)
     for run in failed:
@@ -183,6 +207,8 @@ def export(db):
                    first=flag(run["first_success"]), second=flag(run["second_success"]), usd=round(run["usd"], 6))
     for case in cases:
         case.update(run=position[case["run_id"]], job=job_index[case["job_name"]], passed=int(case["passed"]))
+    for job_start in starts:
+        job_start.update(partial=partial_index[(job_start["run_id"], job_start["run_attempt"])], job=job_index[job_start["job_name"]])
     return {
         "start": start.isoformat(),
         "days": day(max(project["window_end"] for project in projects)) + 1,
@@ -194,6 +220,8 @@ def export(db):
                                    "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),
         "jobs": jobs,
         "cases": columns(cases, ["run", "job", "passed"]),
+        "partialReruns": [position[r["run_id"]] for r in partials],
+        "repeatedJobs": columns(starts, ["partial", "job"]),
         "recommendations": rows(db, "select repository, recommendation, reason from analytics.rerun_recommendations order by all"),
         "numbers": NUMBERS,
     }
@@ -209,7 +237,7 @@ def node(data_path, *mode):
                           encoding="utf-8").stdout
 
 
-def check(data_path, projects):
+def check(data_path, projects, repeated):
     """Stop if the numbers that the page computes differ from rerun-study.sql, which matches the Power BI report.
 
     The SQL rounds shares to six decimals and the rest to three, so the check allows half of the last digit.
@@ -217,6 +245,9 @@ def check(data_path, projects):
     computed = {row["repository"]: row for row in json.loads(node(data_path, "numbers"))}
     for project in projects:
         own = computed.get(project["repository"], {})
+        jobs = [[r["job_name"], r["repeated_in"], r["partial_reruns"]] for r in repeated if r["repository"] == project["repository"]]
+        if own.pop("repeated_jobs", None) != jobs:
+            raise ValueError(f"{project['repository']}: the page shows other repeated jobs than the SQL")
         for key, expected in project.items():
             value = own.get(key)
             if expected is None or value is None or isinstance(expected, str):
@@ -263,11 +294,12 @@ def main():
         data = export(db)
         projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
         runs = rows(db, RUNS)
+        repeated = rows(db, TOP_REPEATED_JOBS)
 
     (SITE / "runs").mkdir(parents=True, exist_ok=True)
     data_path = SITE / "data.json"
     data_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    check(data_path, projects)
+    check(data_path, projects, repeated)
     body = node(data_path)
     (SITE / "index.html").write_text(page(
         "Do CI reruns help? · CI reliability",
