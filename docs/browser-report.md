@@ -46,7 +46,7 @@ python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python scripts/write_site.py data/local/rerun-study.duckdb
 ```
 
-The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js` and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
+The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js`, `site/theme.js`, and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
 
 To try the page locally, serve the folder, because browsers do not load `data.json` from a file:
 

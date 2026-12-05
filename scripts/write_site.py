@@ -128,12 +128,21 @@ def version(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
 
 
+# The theme switch. theme.js shows it, so it stays hidden when JavaScript is off.
+THEME_BUTTON = ('<button class="theme" type="button" aria-pressed="true" title="Dark theme" hidden>'
+                '<span class="sr">Dark theme</span>'
+                '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
+                '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+                '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
+                '</button>')
+
+
 def page(title, description, body, depth=0, script=False):
     up = "../" * depth
     links = "".join(f'<a href="{up}index.html#{anchor}">{label}</a>' for anchor, label in SECTIONS)
     url = ADDRESS + ("" if not depth else "runs/")
     return f"""<!DOCTYPE html>
-<html lang="en" data-version="{version(SITE / 'data.json')}">
+<html lang="en" data-theme="dark" data-version="{version(SITE / 'data.json')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -145,6 +154,7 @@ def page(title, description, body, depth=0, script=False):
 <meta property="og:url" content="{url}">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{up}style.css?v={version(SITE / 'style.css')}">
+<script src="{up}theme.js?v={version(SITE / 'theme.js')}"></script>
 {f'<script type="module" src="app.js?v={version(SITE / "app.js")}"></script>' if script else ''}
 </head>
 <body>
@@ -152,6 +162,7 @@ def page(title, description, body, depth=0, script=False):
 <header class="top">
 <a class="brand" href="{up}index.html"><span class="mark" aria-hidden="true">CI</span> CI reliability</a>
 <nav aria-label="Sections">{links}</nav>
+{THEME_BUTTON}
 </header>
 <main id="main">
 {body}
