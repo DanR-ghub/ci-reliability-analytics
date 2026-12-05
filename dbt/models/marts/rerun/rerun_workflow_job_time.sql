@@ -48,6 +48,6 @@ select
     count(*) filter (where a.initially_failed) as rerun_attempts_after_initial_failure,
     coalesce(sum(a.eligible_job_rows) filter (where a.initially_failed), 0) as eligible_job_rows_after_initial_failure,
     sum(a.job_execution_seconds) filter (where a.initially_failed) as job_execution_seconds_after_initial_failure
-from {{ ref('stg_rerun__cohorts') }} as c
+from {{ ref('int_rerun_periods') }} as c
 left join attempts as a using (repository, workflow_id)
 group by c.repository, c.workflow_id

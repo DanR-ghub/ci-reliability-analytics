@@ -4,7 +4,7 @@ version: 2
 # Their names and columns are a contract, so every column is described and every key is tested.
 models:
   - name: rerun_run_outcomes
-    description: One row per run in the window of its workflow, with whether it failed, was rerun, and turned green.
+    description: One row per run in the windows of its workflow, with whether it failed, was rerun, and turned green.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, workflow_id, run_id)"
@@ -59,13 +59,15 @@ models:
         description: "{{ doc('workflow_id') }}"
         data_tests: [not_null]
       - name: window_start
-        description: First moment of the window. Runs created from this moment count.
+        description: First moment of the first window. Runs created from this moment count.
       - name: window_end
-        description: End of the window. Runs created from this moment do not count.
+        description: End of the last window. Runs created from this moment do not count.
       - name: attempt_start_cutoff
-        description: Reruns that started from this moment do not count. It gives every run time to be rerun.
+        description: >
+          Cutoff of the last window. Reruns that started from the cutoff of their own window do not count.
+          It gives every run time to be rerun.
       - name: observed_runs
-        description: Runs created in the window.
+        description: Runs created in the windows.
       - name: eligible_runs
         description: Runs with a complete and consistent history.
       - name: not_completed_runs
@@ -470,7 +472,7 @@ models:
               arguments:
                 values: [never pass, pass half as often, pass as often]
       - name: weeks
-        description: Length of the window in weeks.
+        description: Weeks from the start of the first window to the end of the last one.
       - name: sooner_runs
         description: Runs that a person reran and that turned green in the first rerun. They would have been green sooner.
       - name: median_seconds_saved

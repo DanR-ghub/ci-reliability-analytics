@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty cover 41 weeks, the other projects 56 days. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Sep 28. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty cover 41 weeks, the other projects 56 days. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Sep 28. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty cover 41 weeks, the other projects 56 days. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Sep 28. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty cover 41 weeks, the other projects 56 days. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Sep 28. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty cover 41 weeks, the other projects 56 days. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Sep 28. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             }

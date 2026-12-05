@@ -48,14 +48,27 @@ repeated as (
     group by f.repository
 ),
 
-unrepeated as (
+-- The failed job time of the sample of each window, scaled up to all unrepeated failures of that window.
+-- Each window is scaled up on its own, because its sample covers a different share of its failures.
+unrepeated_by_window as (
     select
         u.repository,
         u.workflow_id,
+        u.window_start,
         count(*) as failures,
         avg(coalesce(j.seconds, 0)) filter (where u.sampled) as failed_seconds
     from {{ ref('int_rerun_unrepeated_failures') }} as u
     left join failed_jobs as j using (repository, run_id)
+    group by all
+),
+
+unrepeated as (
+    select
+        repository,
+        workflow_id,
+        sum(failures)::bigint as failures,
+        sum(failures * failed_seconds) as failed_seconds
+    from unrepeated_by_window
     group by all
 )
 
@@ -63,15 +76,15 @@ select
     u.repository,
     u.workflow_id,
     a.assumption,
-    date_diff('day', c.window_start, c.window_end) / 7 as weeks,
+    date_diff('day', p.window_start, p.window_end) / 7 as weeks,
     r.sooner_runs,
     r.median_seconds_saved,
     u.failures as unrepeated_failures,
     u.failures * r.success_rate * a.share as extra_green_runs,
-    u.failures * u.failed_seconds * r.seconds_ratio / 3600 as extra_job_hours,
-    u.failures * u.failed_seconds * r.usd_ratio as extra_usd
+    u.failed_seconds * r.seconds_ratio / 3600 as extra_job_hours,
+    u.failed_seconds * r.usd_ratio as extra_usd
 from unrepeated as u
 join repeated as r using (repository)
-join {{ ref('stg_rerun__cohorts') }} as c using (repository, workflow_id)
+join {{ ref('int_rerun_periods') }} as p using (repository, workflow_id)
 cross join (values ('never pass', 0.0), ('pass half as often', 0.5), ('pass as often', 1.0)) as a(assumption, share)
 where r.bot_share < 0.5

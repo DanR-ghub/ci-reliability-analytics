@@ -3,8 +3,8 @@
 with cost_period as (
     select r.run_id, r.recovered
     from analytics.rerun_run_outcomes as r
-    join rerun_input.cohorts as c using (repository, workflow_id)
-    where r.created_at >= c.window_end - interval 56 days
+    join analytics.rerun_workflow_kpis as k using (repository, workflow_id)
+    where r.created_at >= k.window_end - interval 56 days
 ),
 
 starters as (

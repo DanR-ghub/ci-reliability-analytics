@@ -8,6 +8,8 @@ The study covers pull request runs from ten projects. The period is 56 days, or 
 
 ## What should each project do?
 
+This table and the project pages are rebuilt every week with the new data ([Weekly data refresh](../data-refresh.md)). The rest of this page describes the runs up to November 22, 2026.
+
 | Project | Recommendation | Why |
 | --- | --- | --- |
 | [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 5 of 30 second reruns succeeded, compared with 225 of 359 first ones. |

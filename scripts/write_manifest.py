@@ -23,10 +23,10 @@ RAW_SOURCES = {
     "attempts": "GitHub REST API: /actions/runs/{id}/attempts/{n}",
     "jobs": "GitHub REST API: /actions/runs/{id}/attempts/{n}/jobs",
 }
-STUDY_FILES = {
-    "data/raw/study/recovery_times.csv": "GitHub REST API: /actions/runs/{id}/attempts/{n}, when each attempt ended",
-    "data/raw/study/failed_jobs.csv": "GitHub REST API: /actions/runs/{id}/attempts/1/jobs of failed runs",
-    "data/raw/study/unstarted_runs.csv": "GitHub GraphQL API: check runs of each failed run",
+HELPER_SOURCES = {
+    "unstarted_runs": "GitHub GraphQL API: check runs of each failed run",
+    "recovery_times": "GitHub REST API: /actions/runs/{id}/attempts/{n}, when each attempt ended",
+    "failed_jobs": "GitHub REST API: /actions/runs/{id}/attempts/1/jobs of failed runs",
 }
 
 
@@ -72,15 +72,18 @@ def build(previous, now):
             path = folder / f"{table}.jsonl.gz"
             rows.append({"path": path.relative_to(ROOT).as_posix(), "source": source,
                          "collected_at": collected_at, "sha256": digest(path)})
+        for table, source in HELPER_SOURCES.items():
+            path = folder / f"{table}.jsonl.gz"
+            if not path.exists():
+                continue
+            name, sha = path.relative_to(ROOT).as_posix(), digest(path)
+            # These files do not record when they were collected, so a new or changed file gets the time of this run.
+            old = previous.get(name)
+            helper_at = old["collected_at"] if old and old["sha256"] == sha else f"{now:%Y-%m-%dT%H:%M:%SZ}"
+            rows.append({"path": name, "source": source, "collected_at": helper_at, "sha256": sha})
     for path in sorted((ROOT / "data/cohorts").glob("*.json.gz")):
         rows.append({"path": path.relative_to(ROOT).as_posix(), "source": SNAPSHOT_SOURCE,
                      "collected_at": snapshot_finished_at(path), "sha256": digest(path)})
-    for name, source in STUDY_FILES.items():
-        sha = digest(ROOT / name)
-        # These files do not record when they were collected, so a changed file gets the time of this run.
-        old = previous.get(name)
-        collected_at = old["collected_at"] if old and old["sha256"] == sha else f"{now:%Y-%m-%dT%H:%M:%SZ}"
-        rows.append({"path": name, "source": source, "collected_at": collected_at, "sha256": sha})
     return rows
 
 

@@ -1,6 +1,6 @@
 # containerd
 
-Pull request runs of [containerd/containerd](https://github.com/containerd/containerd) from the 8 weeks before November 23, 2026.
+Pull request runs of [containerd/containerd](https://github.com/containerd/containerd) from September 28 to November 22, 2026.
 
 ## What to do
 

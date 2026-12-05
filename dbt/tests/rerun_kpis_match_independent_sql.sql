@@ -75,7 +75,7 @@ independent as (
         count(case when e.failed then 1 end) as failed,
         count(case when e.failed and e.rerun then 1 end) as rerun_failed,
         count(case when e.failed and e.recovered then 1 end) as recovered
-    from {{ source('rerun_input', 'cohorts') }} as c
+    from (select distinct repository, workflow_id from {{ source('rerun_input', 'cohorts') }}) as c
     left join cohort_runs as r using (repository, workflow_id)
     left join eligible as e using (repository, workflow_id, run_id)
     group by c.repository, c.workflow_id

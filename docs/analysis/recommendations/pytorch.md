@@ -1,8 +1,8 @@
 # PyTorch (Meta)
 
-Pull request runs of [pytorch/pytorch](https://github.com/pytorch/pytorch) from the 8 weeks before September 21, 2026.
+Pull request runs of [pytorch/pytorch](https://github.com/pytorch/pytorch) from July 27 to September 20, 2026.
 
-The numbers cover a random sample of 10,000 of the 31,902 runs.
+The numbers cover a random sample of 10,000 of the 31,902 runs. PyTorch is not updated every week, because GitHub lists none of its runs for some weeks.
 
 ## What to do
 

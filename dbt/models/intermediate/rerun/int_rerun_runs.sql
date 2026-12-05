@@ -1,4 +1,4 @@
--- Every run created in the window of its workflow, checked for a complete history.
+-- Every run created in one of the windows of its workflow, checked for a complete history.
 -- Only eligible runs count in the results. The other values of eligibility say why a run was left out.
 with observations as (
     select
@@ -8,7 +8,8 @@ with observations as (
         r.created_at,
         r.status as run_status,
         r.latest_attempt,
-        c.attempt_start_cutoff,
+        w.window_start,
+        w.attempt_start_cutoff,
         count(a.run_attempt) as observed_attempts,
         count(distinct a.run_attempt) as distinct_attempts,
         min(a.run_attempt) as lowest_attempt,
@@ -23,7 +24,7 @@ with observations as (
                 or a.run_started_at < a.previous_attempt_start
             )
         ) as unresolved_starts,
-        count(*) filter (where a.run_started_at >= c.attempt_start_cutoff) as late_attempts,
+        count(*) filter (where a.run_started_at >= w.attempt_start_cutoff) as late_attempts,
         count(*) filter (
             where a.started_before_cutoff
                 and (
@@ -37,10 +38,9 @@ with observations as (
         count(*) filter (where a.run_attempt > 1 and a.started_before_cutoff and a.conclusion = 'success') > 0
             as has_later_success
     from {{ ref('stg_rerun__runs') }} as r
-    join {{ ref('stg_rerun__cohorts') }} as c using (repository, workflow_id)
+    join {{ ref('int_rerun_run_windows') }} as w using (repository, workflow_id, run_id)
     left join {{ ref('int_rerun_attempts') }} as a using (repository, workflow_id, run_id)
     left join {{ ref('stg_rerun__unstarted_runs') }} as u using (repository, run_id)
-    where r.created_at >= c.window_start and r.created_at < c.window_end
     group by all
 ),
 
@@ -67,6 +67,7 @@ select
     workflow_id,
     run_id,
     created_at,
+    window_start,
     observed_attempts,
     late_attempts,
     first_conclusion,

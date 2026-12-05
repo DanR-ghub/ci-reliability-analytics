@@ -5,7 +5,7 @@ import os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from capture_data import WINDOW, PatientActions, available
+from capture_data import PatientActions, available
 from ingest_github import parse_utc
 
 
@@ -26,8 +26,8 @@ def screen(api, repository, workflow, start, end):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", nargs="+", help="owner/repository, or owner/repository:workflow.yml")
-    parser.add_argument("--start", default=WINDOW["start"], type=parse_utc)
-    parser.add_argument("--end", default=WINDOW["end"], type=parse_utc)
+    parser.add_argument("--start", default="2026-09-28T00:00:00Z", type=parse_utc)
+    parser.add_argument("--end", default="2026-11-23T00:00:00Z", type=parse_utc)
     args = parser.parse_args()
     api = PatientActions(os.environ.get("GITHUB_TOKEN"))
     print("repository,workflow,runs,rerun_runs,failed_runs_rerun")

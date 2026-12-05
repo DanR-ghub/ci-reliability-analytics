@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs under a minute are left out. Angular and Netty: 41 weeks.'"
+                  "Value": "'Jobs under a minute are left out. Angular and Netty start in February.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs under a minute are left out. Angular and Netty: 41 weeks.'"
+                  "Value": "'Jobs under a minute are left out. Angular and Netty start in February.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs under a minute are left out. Angular and Netty: 41 weeks.'"
+                  "Value": "'Jobs under a minute are left out. Angular and Netty start in February.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs under a minute are left out. Angular and Netty: 41 weeks.'"
+                  "Value": "'Jobs under a minute are left out. Angular and Netty start in February.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs under a minute are left out. Angular and Netty: 41 weeks.'"
+                  "Value": "'Jobs under a minute are left out. Angular and Netty start in February.'"
                 }
               }
             }

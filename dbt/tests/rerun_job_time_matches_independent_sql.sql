@@ -5,8 +5,10 @@ with expected_jobs as (
         date_diff('second', j.started_at, j.completed_at) as seconds
     from {{ source('rerun_input', 'jobs') }} as j
     join {{ source('rerun_input', 'attempts') }} as a using (repository, workflow_id, run_id, run_attempt)
-    join {{ source('rerun_input', 'cohorts') }} as c using (repository, workflow_id)
     join {{ ref('rerun_run_outcomes') }} as r using (repository, workflow_id, run_id)
+    join {{ source('rerun_input', 'cohorts') }} as c
+        on c.repository = r.repository and c.workflow_id = r.workflow_id
+        and r.created_at >= c.window_start and r.created_at < c.window_end
     where r.eligibility = 'eligible'
         and a.run_attempt > 1 and a.run_started_at < c.attempt_start_cutoff
         and j.started_at >= greatest(a.run_started_at, r.created_at)
@@ -24,7 +26,7 @@ expected_totals as (
     select c.repository, c.workflow_id, count(e.job_id) as jobs, sum(e.seconds) as seconds,
         count(e.job_id) filter (where r.initially_failed) as jobs_after_failure,
         sum(e.seconds) filter (where r.initially_failed) as seconds_after_failure
-    from {{ source('rerun_input', 'cohorts') }} as c
+    from (select distinct repository, workflow_id from {{ source('rerun_input', 'cohorts') }}) as c
     left join expected_jobs as e using (repository, workflow_id)
     left join {{ ref('rerun_run_outcomes') }} as r using (repository, workflow_id, run_id)
     group by c.repository, c.workflow_id

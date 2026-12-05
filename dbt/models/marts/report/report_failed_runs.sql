@@ -42,7 +42,7 @@ select
     coalesce(k.priced_seconds, 0) as priced_seconds,
     coalesce(k.own_seconds, 0) as own_seconds
 from {{ ref('rerun_run_outcomes') }} as r
-join {{ ref('stg_rerun__cohorts') }} as c using (repository, workflow_id)
+join {{ ref('int_rerun_periods') }} as c using (repository, workflow_id)
 left join reruns as e using (repository, workflow_id, run_id)
 left join costs as k using (repository, workflow_id, run_id)
 left join {{ ref('rerun_recovery_times') }} as t using (repository, workflow_id, run_id)

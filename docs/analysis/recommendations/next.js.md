@@ -1,6 +1,6 @@
 # Next.js
 
-Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from the 8 weeks before November 23, 2026.
+Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from September 28 to November 22, 2026.
 
 ## What to do
 

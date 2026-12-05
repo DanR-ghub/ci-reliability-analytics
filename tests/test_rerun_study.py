@@ -8,10 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "rerun_study"))
 
-from capture_data import PatientActions, draw_sample, read_attempts, rerun_attempts_after_failure, resume
+from capture_data import (PatientActions, finished_weeks, last_end, list_runs, read_attempts,
+                          rerun_attempts_after_failure, resume)
 from check_data import review
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
+from raw_files import write_batch
 
 CUTOFF = parse_utc("2026-11-30T00:00:00Z")
 
@@ -47,12 +49,42 @@ class RerunStudyTests(unittest.TestCase):
         self.assertEqual([row["run_attempt"] for row in rows], [2])
         self.assertEqual(rerun_attempts_after_failure(rows, CUTOFF), [])
 
-    def test_draws_the_same_sample_from_any_listing_order(self):
-        runs = range(3000)
-        sample = draw_sample("pytorch", runs, 1000)
-        self.assertEqual(len(sample), 1000)
-        self.assertEqual(sample, draw_sample("pytorch", reversed(runs), 1000))
-        self.assertEqual(draw_sample("moby", runs, None), set(runs))
+    def test_collects_each_week_once_it_ended_seven_days_ago(self):
+        end = parse_utc("2026-11-23T00:00:00Z")
+        self.assertEqual(finished_weeks(end, parse_utc("2026-12-06T23:59:59Z")), [])
+        weeks = finished_weeks(end, parse_utc("2026-12-14T08:00:00Z"))
+        self.assertEqual(weeks, [
+            {"start": "2026-11-23T00:00:00Z", "end": "2026-11-30T00:00:00Z",
+             "attempt_start_cutoff": "2026-12-07T00:00:00Z"},
+            {"start": "2026-11-30T00:00:00Z", "end": "2026-12-07T00:00:00Z",
+             "attempt_start_cutoff": "2026-12-14T00:00:00Z"},
+        ])
+
+    def test_continues_where_the_newest_folder_of_the_project_ends(self):
+        def window(start, end):
+            return {"schema_version": 1, "repository": "Example/Project", "workflow_id": 1,
+                    "window": {"start": start, "end": end, "attempt_start_cutoff": end},
+                    "enumerations": {"after": {"runs": []}}, "histories": []}
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            with self.assertRaisesRegex(ValueError, "No folder of example/project"):
+                last_end("example/project", root)
+            write_batch(window("2026-09-28T00:00:00Z", "2026-11-23T00:00:00Z"), root)
+            write_batch(window("2026-11-23T00:00:00Z", "2026-11-30T00:00:00Z"), root)
+            self.assertEqual(last_end("example/project", root), parse_utc("2026-11-30T00:00:00Z"))
+
+    def test_an_empty_week_stops_the_collection_without_saving_anything(self):
+        class NoRuns:
+            def runs(self, *arguments, **options):
+                return []
+
+        window = {"start": "2026-11-23T00:00:00Z", "end": "2026-11-30T00:00:00Z"}
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "runs.json"
+            with self.assertRaisesRegex(RuntimeError, "GitHub listed no runs .* Nothing was saved"):
+                list_runs(NoRuns(), "source", 1, window, path)
+            self.assertFalse(path.exists())
 
     def test_resumes_without_reading_saved_keys_again(self):
         reads = []

@@ -4,10 +4,10 @@ version: 2
 # GitHub may add new status or conclusion values, so unknown values only warn.
 models:
   - name: stg_rerun__cohorts
-    description: One row per workflow, with the window of runs it covers and the cutoff for reruns.
+    description: One row per collection of a workflow, with the window of runs it covers and the cutoff for reruns.
     data_tests:
       - unique:
-          column_name: "concat_ws('|', repository, workflow_id)"
+          column_name: "concat_ws('|', repository, workflow_id, window_start)"
     columns:
       - name: repository
         data_tests: [not_null]

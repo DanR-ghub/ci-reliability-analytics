@@ -1,0 +1,74 @@
+name: Weekly data refresh
+
+# Every Monday, collect the weeks that have finished, rebuild the reports, and open or update one pull request
+# from the branch data-refresh. Nothing reaches main until I review and merge that pull request.
+# See docs/data-refresh.md.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Check that the token is set
+        env:
+          DATA_REFRESH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$DATA_REFRESH_TOKEN" ]; then
+            echo "::error::Add the repository secret DATA_REFRESH_TOKEN. See docs/data-refresh.md."
+            exit 1
+          fi
+      - name: Check out main
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js for the browser report
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Collect the finished weeks and rebuild the reports
+        id: refresh
+        env:
+          GITHUB_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN }}
+        run: python scripts/refresh_data.py --summary "$RUNNER_TEMP/pull-request.md"
+      - name: Run the tests
+        if: steps.refresh.outputs.changed == 'true'
+        run: python -m unittest discover -s tests
+      - name: Open or update the pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REFRESH_TOKEN }}
+          LAST_DAY: ${{ steps.refresh.outputs.last_day }}
+        run: |
+          title="Add the CI data up to $LAST_DAY"
+          git config user.name "DanR-ghub"
+          git config user.email "danylo.rohoza@gmail.com"
+          git switch --create data-refresh
+          git add data/raw data/manifest.csv data/gold docs/analysis site
+          git commit --quiet --message "$title"
+          gh auth setup-git
+          # The branch holds only the output of this workflow, and each run rebuilds it from main.
+          git push --force origin data-refresh
+          if [ "$(gh pr view data-refresh --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit data-refresh --title "$title" --body-file "$RUNNER_TEMP/pull-request.md"
+          else
+            gh pr create --base main --head data-refresh --title "$title" --body-file "$RUNNER_TEMP/pull-request.md"
+          fi

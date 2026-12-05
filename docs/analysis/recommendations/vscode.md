@@ -1,6 +1,6 @@
 # VS Code (Microsoft)
 
-Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from the 8 weeks before November 23, 2026.
+Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from September 28 to November 22, 2026.
 
 ## What to do
 

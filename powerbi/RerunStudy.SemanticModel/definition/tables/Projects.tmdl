@@ -6,6 +6,16 @@ table Projects
 		formatString: #,0
 		lineageTag: ef87049d-df33-545f-9be7-43820d344884
 
+	/// The subtitle of the report, with the days the data covers. It ignores the filters, so it always describes the whole study.
+	measure 'Report Subtitle' =
+			VAR FirstDay = CALCULATE(MIN(Projects[First Day]), REMOVEFILTERS())
+			VAR LastDay = CALCULATE(MAX(Projects[Last Day]), REMOVEFILTERS())
+			RETURN
+				"Failed pull request runs in ten open-source projects  ·  runs from "
+					& FORMAT(FirstDay, "mmm d", "en-US") & " to " & FORMAT(LastDay, "mmm d, yyyy", "en-US")
+					& ", updated every week"
+		lineageTag: 46488988-fc55-4364-8e34-77f45fac19b8
+
 	column Repository
 		dataType: string
 		lineageTag: b244ec45-2fbf-55a7-94e0-b3a9f66f6610
@@ -33,14 +43,32 @@ table Projects
 		summarizeBy: none
 		sourceColumn: All Jobs Read
 
+	/// First day of the project's data.
+	column 'First Day'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 24bd7824-bcfc-4f05-9a41-ddf9605ca9f3
+		summarizeBy: none
+		sourceColumn: First Day
+
+	/// Last day of the project's data. A new week arrives every Monday, except for PyTorch.
+	column 'Last Day'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: c7a68fbd-bf60-41d3-bd6b-adeef53b952a
+		summarizeBy: none
+		sourceColumn: Last Day
+
 	partition Projects = m
 		mode: import
 		source =
 				let
 					Source = ReadReportTable("report_projects"),
-					Columns = Table.SelectColumns(Source, {"repository", "project", "listed_runs", "all_jobs_read"}),
-					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}})
+					Columns = Table.SelectColumns(Source, {"repository", "project", "first_day", "last_day", "listed_runs", "all_jobs_read"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"first_day", type date}, {"last_day", type date}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"first_day", "First Day"}, {"last_day", "Last Day"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}})
 				in
 					Renamed
 

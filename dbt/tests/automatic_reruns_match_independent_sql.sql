@@ -10,9 +10,12 @@ with saved as (
 ),
 
 failed as (
-    select r.repository, r.run_id, r.rerun_initial_failure, coalesce(sum(f.seconds), 0) as seconds
+    select r.repository, c.window_start, r.run_id, r.rerun_initial_failure, coalesce(sum(f.seconds), 0) as seconds
     from {{ ref('rerun_run_outcomes') }} as r
-    left join {{ source('rerun_input', 'failed_jobs') }} as f using (repository, run_id)
+    join {{ source('rerun_input', 'cohorts') }} as c
+        on c.repository = r.repository and c.workflow_id = r.workflow_id
+        and r.created_at >= c.window_start and r.created_at < c.window_end
+    left join {{ source('rerun_input', 'failed_jobs') }} as f on f.repository = r.repository and f.run_id = r.run_id
     where r.initially_failed
     group by all
 ),
@@ -37,15 +40,27 @@ rerun_time as (
     group by r.repository
 ),
 
+-- The failed job time of the unrepeated failures, estimated from the sample of each window.
+unrepeated as (
+    select repository, sum(failures * seconds) as seconds
+    from (
+        select f.repository, f.window_start, count(*) as failures, avg(f.seconds) filter (where s.sampled) as seconds
+        from failed as f
+        left join {{ ref('int_rerun_unrepeated_failures') }} as s using (repository, run_id)
+        where not f.rerun_initial_failure
+        group by all
+    )
+    group by repository
+),
+
 extra as (
     select
         f.repository,
-        count(*) filter (where not f.rerun_initial_failure)
-            * avg(f.seconds) filter (where s.sampled)
-            * any_value(t.seconds) / sum(f.seconds) filter (where f.rerun_initial_failure and p.run_id is not null) / 3600 as job_hours
+        any_value(u.seconds) * any_value(t.seconds)
+            / sum(f.seconds) filter (where f.rerun_initial_failure and p.run_id is not null) / 3600 as job_hours
     from failed as f
-    left join {{ ref('int_rerun_unrepeated_failures') }} as s using (repository, run_id)
     left join partial as p using (repository, run_id)
+    join unrepeated as u using (repository)
     join rerun_time as t using (repository)
     group by f.repository
 )

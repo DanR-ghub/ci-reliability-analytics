@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from ingest_github import parse_utc
-from raw_files import STUDY, STUDY_FILES, TABLES, batch_folders, load_table, read_snapshot, write_batch
+from raw_files import FILES, HELPERS, batch_folders, load_table, missing_files, read_snapshot, write_batch
 from run_pilot import ROOT, build_dbt
 from write_manifest import read_manifest, verify
 
@@ -21,7 +21,7 @@ create table rerun_input.cohorts (
     window_start timestamptz not null,
     window_end timestamptz not null,
     attempt_start_cutoff timestamptz not null,
-    primary key (repository, workflow_id),
+    primary key (repository, workflow_id, window_start),
     check (window_start < window_end)
 );
 create table rerun_input.runs (
@@ -95,24 +95,30 @@ def record_raw_file(db, row):
                    [row["path"], row["source"], parse_utc(row["collected_at"]), row["sha256"]])
 
 
-def collect_inputs(db, inputs, scratch, manifest):
+def collect_inputs(db, inputs, scratch, manifest, allow_incomplete=False):
     """Check each input against the manifest and return the files of each table.
 
-    An input is a folder of raw files or an older .json.gz snapshot, which is split into raw files first.
+    An input is a folder of raw files or an older .json.gz snapshot, which is split into raw files first. A snapshot
+    has no helper files. A folder must have all of them, except while rerun_study collects them.
     """
-    files = {table: [] for table in TABLES}
+    files = {table: [] for table in FILES}
     for number, path in enumerate(inputs):
         if path.is_file():
             record_raw_file(db, verify(path, manifest))
             path = write_batch(read_snapshot(path), scratch / f"input-{number}")
-        for table in TABLES:
+        else:
+            missing = missing_files(path)
+            if missing and not (allow_incomplete and set(missing) <= HELPERS.keys()):
+                raise ValueError(f"{path} has no {', '.join(missing)}. Run the collection in rerun_study first.")
+        for table in FILES:
             file = path / f"{table}.jsonl.gz"
-            record_raw_file(db, verify(file, manifest))
-            files[table].append(file)
+            if file.exists():
+                record_raw_file(db, verify(file, manifest))
+                files[table].append(file)
     return files
 
 
-def build_kpis(inputs, output, study=STUDY):
+def build_kpis(inputs, output, allow_incomplete=False):
     if output.suffix.lower() != ".duckdb" or output == ROOT / "data/local/pilot.duckdb":
         raise ValueError("Choose a separate .duckdb output for rerun analysis")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -124,21 +130,18 @@ def build_kpis(inputs, output, study=STUDY):
             db.execute(INPUT_SCHEMA)
             manifest = read_manifest()
             db.begin()
-            files = collect_inputs(db, inputs, scratch, manifest)
-            for table in TABLES:
+            files = collect_inputs(db, inputs, scratch, manifest, allow_incomplete)
+            for table in FILES:
+                if not files[table]:
+                    continue
                 # Only the jobs of reruns are used. Older snapshots also hold the jobs of first attempts.
                 where = "run_attempt > 1" if table == "jobs" else "true"
                 load_table(db, table, files[table], f"rerun_input.{table}", where)
-            for name in STUDY_FILES:
-                path = study / f"{name}.csv"
-                record_raw_file(db, verify(path, manifest))
-                db.execute(f"insert into rerun_input.{name} select * from read_csv(?)", [str(path)])
             db.commit()
             recorded = db.execute("select count(*) from rerun_input.raw_files").fetchone()[0]
         variables = {"rerun_kpis": True}
         build_dbt(database, scratch, selection="tag:rerun_kpis", variables=variables)
         if recorded:
-            # Only warns until the regular refresh exists.
             build_dbt(database, scratch, selection="source:rerun_input.raw_files", variables=variables,
                       command=("source", "freshness"))
         os.replace(database, output)
@@ -149,9 +152,11 @@ def main():
     parser.add_argument("input", nargs="*", type=Path,
                         help="Folders of raw files or older .json.gz snapshots. Default: every folder in data/raw.")
     parser.add_argument("--output", type=Path, default=ROOT / "data/local/rerun-kpis.duckdb")
+    parser.add_argument("--allow-incomplete", action="store_true",
+                        help="Build from folders that still need helper files, while rerun_study collects them")
     args = parser.parse_args()
     output = args.output.resolve()
-    build_kpis([path.resolve() for path in args.input] or batch_folders(), output)
+    build_kpis([path.resolve() for path in args.input] or batch_folders(), output, args.allow_incomplete)
     print(f"Verified metrics and run outcomes in {output}")
 
 
