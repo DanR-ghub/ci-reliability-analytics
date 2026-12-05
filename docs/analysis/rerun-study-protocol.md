@@ -45,7 +45,7 @@ Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns st
 | Rerun rate | Failed runs that were rerun | Failed runs |
 | Recovery after failure | Failed runs with a later successful attempt | Failed runs |
 
-A failed run is one whose first attempt concluded with `failure` and started at least one job. I added the second condition on December 4, 2026, after [finding runs without jobs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
+A failed run is one whose first attempt concluded with `failure` and started at least one job. I added the second condition on December 4, 2026, after [finding runs without jobs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). On December 5, 2026, I added a third: not every failed job of the first attempt is in the seed [`ci_gates.csv`](../../dbt/seeds/ci_gates.csv) of jobs that stop CI on purpose ([PyTorch runs that asked for no CI](rerun-study-results.md#pytorch-runs-that-asked-for-no-ci)). Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
 
 I also sum the execution time of jobs that started in rerun attempts of failed runs. I collect job listings for those attempts only. The duration rules follow the [cohort protocol](rerun-cohort-v0.2.md#job-time-and-elapsed-recovery).
 

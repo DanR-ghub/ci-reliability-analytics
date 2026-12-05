@@ -1,0 +1,3 @@
+repository,job,since,reason,link
+pytorch/pytorch,get-label-type / runner-determinator,2026-09-15 13:34:08,"Fails on purpose when the title of a pull request starts with [no-ci], so that no other job runs.",https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a
+pytorch/pytorch,before-test / get-label-type / runner-determinator,2026-09-15 13:34:08,"Fails on purpose when the title of a pull request starts with [no-ci], so that no other job runs.",https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a

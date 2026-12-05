@@ -3580,12 +3580,15 @@ pytorch/pytorch,30984346708,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,f
 pytorch/pytorch,31107381113,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,false
 pytorch/pytorch,31107381113,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,false
 pytorch/pytorch,31107381113,linux-jammy-py3.10-gcc11 / build,true
+pytorch/pytorch,31117796120,get-label-type / runner-determinator,true
 pytorch/pytorch,31118146516,dynamo-cpython-build / build,true
 pytorch/pytorch,31118146516,linux-jammy-aarch64-py3.10 / build,true
 pytorch/pytorch,31118146516,linux-jammy-py3.10-gcc11 / build,true
 pytorch/pytorch,31118146516,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,true
 pytorch/pytorch,31118146516,linux-jammy-py3.14-clang21 / build,true
 pytorch/pytorch,31118146516,linux-jammy-py3.14t-clang21 / build,true
+pytorch/pytorch,31118147392,get-label-type / runner-determinator,true
+pytorch/pytorch,31118824900,get-label-type / runner-determinator,true
 pytorch/pytorch,31119676923,before-test / llm-retrieval,true
 pytorch/pytorch,31197127296,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,false
 pytorch/pytorch,31197127296,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,false
@@ -3737,6 +3740,7 @@ pytorch/pytorch,33647961967,linux-jammy-py3.10-gcc11 / build,false
 pytorch/pytorch,33647961967,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,false
 pytorch/pytorch,33647961967,linux-jammy-py3.10-gcc11-no-ops / build,false
 pytorch/pytorch,33669190103,linux-noble-xpu-n-py3.10 / build,false
+pytorch/pytorch,33767901819,get-label-type / runner-determinator,true
 pytorch/pytorch,33781977792,"linux-jammy-py3.10-clang21 / test (default, 4, 10, mt-l-x86iavx512-16-128)",true
 pytorch/pytorch,33799161279,linux-jammy-py3.10-clang21 / build,true
 pytorch/pytorch,33818349790,linux-noble-xpu-n-py3.10 / build,false
@@ -3754,9 +3758,12 @@ pytorch/pytorch,34411387938,"linux-jammy-py3.14-clang21 / test (default, 3, 10, 
 pytorch/pytorch,34429907411,"linux-jammy-py3.10-clang21-asan / test (default, 5, 18, mt-l-x86iavx512-16-128)",true
 pytorch/pytorch,34431596417,linux-jammy-rocm-py3.10 / build,true
 pytorch/pytorch,34621617778,"linux-jammy-py3.10-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",true
+pytorch/pytorch,34748597996,job-filter / compute,true
 pytorch/pytorch,34866202540,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,false
 pytorch/pytorch,34866202540,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,false
 pytorch/pytorch,34866202540,linux-jammy-rocm-py3.10 / build,false
+pytorch/pytorch,34952491080,get-label-type / runner-determinator,false
+pytorch/pytorch,34952491080,job-filter / compute,true
 pytorch/pytorch,35007486708,"linux-jammy-aarch64-py3.10 / test (default, 4, 7, mt-l-arm64g4-16-62)",true
 pytorch/pytorch,35007682943,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 1, 7, mt-l-x86iavx512-8-64)",true
 pytorch/pytorch,35026602313,linux-noble-xpu-n-py3.10 / build,false

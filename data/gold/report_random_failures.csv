@@ -456,79 +456,81 @@ python/cpython,iOS (free-threading),6,5,20
 python/cpython,macOS (free-threading) / build and test (macos-26),17,15,7
 python/cpython,macOS / build and test (macos-26),6,6,15
 python/cpython,macOS / build and test (macos-26-intel),43,41,2
-pytorch/pytorch,before-test / llm-retrieval,2,2,15
-pytorch/pytorch,dynamo-cpython-build / build,14,3,7
-pytorch/pytorch,gpu-coverage / gpu-coverage,3,0,62
-pytorch/pytorch,linux-jammy-aarch64-py3.10 / build,6,4,4
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 1, 7, mt-l-arm64g4-16-62)",1,0,63
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 2, 7, mt-l-arm64g4-16-62)",1,0,64
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 3, 7, mt-l-arm64g4-16-62)",1,0,65
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 4, 7, mt-l-arm64g4-16-62)",1,1,23
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (openreg, 1, 1, mt-l-arm64g4-16-62)",1,1,24
-pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang18 / build,1,0,66
-pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,48,2,16
-pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang18 / build,1,0,67
-pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,51,3,8
-pytorch/pytorch,linux-jammy-cuda13.4-cudnn9-py3.10-clang20 / build,1,0,68
-pytorch/pytorch,linux-jammy-py3.10-clang21 / build,10,4,5
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 1, 5, mt-l-x86iavx512-8-64)",2,1,25
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 4, 5, mt-l-x86iavx512-8-64)",1,1,26
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,69
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 10, 10, lf-l-x86iavx512-16-128)",1,1,27
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 4, 10, mt-l-x86iavx512-16-128)",2,2,17
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 7, 10, mt-l-x86iavx512-16-128)",1,1,28
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (dynamo_wrapped, 1, 6, mt-l-x86iavx512-8-64)",2,1,29
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,30
-pytorch/pytorch,linux-jammy-py3.10-clang21-asan / build,9,3,9
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 1, 18, mt-l-x86iavx512-16-128)",2,1,31
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 10, 18, lf-l-x86iavx512-16-128)",1,1,32
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 12, 18, mt-l-x86iavx512-16-128)",1,1,33
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 14, 18, mt-l-x86iavx512-16-128)",1,1,34
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 15, 18, mt-l-x86iavx512-16-128)",1,1,35
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, lf-l-x86iavx512-16-128)",1,1,36
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, mt-l-x86iavx512-16-128)",1,1,37
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 2, 18, mt-l-x86iavx512-16-128)",3,2,18
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 3, 18, mt-l-x86iavx512-16-128)",1,1,38
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 5, 18, mt-l-x86iavx512-16-128)",3,3,10
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 6, 18, mt-l-x86iavx512-16-128)",2,2,19
-pytorch/pytorch,linux-jammy-py3.10-gcc11 / build,10,3,11
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,70
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 2, 10, mt-l-x86iavx512-16-128)",1,1,39
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 6, 10, mt-l-x86iavx512-16-128)",1,1,40
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 1, 8, mt-l-x86iamx-8-64)",1,1,41
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 4, 8, mt-l-x86iamx-8-64)",1,1,42
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iamx-8-64)",2,2,20
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, lf-l-x86iamx-8-64)",1,1,43
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)",1,1,44
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (numpy_2_x, 1, 1, mt-l-x86iavx512-8-64)",1,1,45
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",1,1,46
+pytorch/pytorch,before-test / llm-retrieval,2,2,16
+pytorch/pytorch,dynamo-cpython-build / build,14,3,8
+pytorch/pytorch,get-label-type / runner-determinator,5,4,4
+pytorch/pytorch,gpu-coverage / gpu-coverage,3,0,64
+pytorch/pytorch,job-filter / compute,2,2,17
+pytorch/pytorch,linux-jammy-aarch64-py3.10 / build,6,4,5
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 1, 7, mt-l-arm64g4-16-62)",1,0,65
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 2, 7, mt-l-arm64g4-16-62)",1,0,66
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 3, 7, mt-l-arm64g4-16-62)",1,0,67
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 4, 7, mt-l-arm64g4-16-62)",1,1,25
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (openreg, 1, 1, mt-l-arm64g4-16-62)",1,1,26
+pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang18 / build,1,0,68
+pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,48,2,18
+pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang18 / build,1,0,69
+pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,51,3,9
+pytorch/pytorch,linux-jammy-cuda13.4-cudnn9-py3.10-clang20 / build,1,0,70
+pytorch/pytorch,linux-jammy-py3.10-clang21 / build,10,4,6
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 1, 5, mt-l-x86iavx512-8-64)",2,1,27
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 4, 5, mt-l-x86iavx512-8-64)",1,1,28
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,71
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 10, 10, lf-l-x86iavx512-16-128)",1,1,29
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 4, 10, mt-l-x86iavx512-16-128)",2,2,19
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 7, 10, mt-l-x86iavx512-16-128)",1,1,30
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (dynamo_wrapped, 1, 6, mt-l-x86iavx512-8-64)",2,1,31
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,32
+pytorch/pytorch,linux-jammy-py3.10-clang21-asan / build,9,3,10
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 1, 18, mt-l-x86iavx512-16-128)",2,1,33
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 10, 18, lf-l-x86iavx512-16-128)",1,1,34
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 12, 18, mt-l-x86iavx512-16-128)",1,1,35
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 14, 18, mt-l-x86iavx512-16-128)",1,1,36
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 15, 18, mt-l-x86iavx512-16-128)",1,1,37
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, lf-l-x86iavx512-16-128)",1,1,38
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, mt-l-x86iavx512-16-128)",1,1,39
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 2, 18, mt-l-x86iavx512-16-128)",3,2,20
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 3, 18, mt-l-x86iavx512-16-128)",1,1,40
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 5, 18, mt-l-x86iavx512-16-128)",3,3,11
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 6, 18, mt-l-x86iavx512-16-128)",2,2,21
+pytorch/pytorch,linux-jammy-py3.10-gcc11 / build,10,3,12
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,72
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 2, 10, mt-l-x86iavx512-16-128)",1,1,41
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 6, 10, mt-l-x86iavx512-16-128)",1,1,42
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 1, 8, mt-l-x86iamx-8-64)",1,1,43
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 4, 8, mt-l-x86iamx-8-64)",1,1,44
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iamx-8-64)",2,2,22
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, lf-l-x86iamx-8-64)",1,1,45
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)",1,1,46
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (numpy_2_x, 1, 1, mt-l-x86iavx512-8-64)",1,1,47
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",1,1,48
 pytorch/pytorch,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,13,6,1
-pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build,13,3,12
-pytorch/pytorch,linux-jammy-py3.14-clang21 / build,11,4,6
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,71
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 10, 10, mt-l-x86iavx512-16-128)",1,1,47
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 3, 10, mt-l-x86iavx512-16-128)",2,1,48
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 9, 10, mt-l-x86iavx512-16-128)",1,1,49
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 1, 7, mt-l-x86iavx512-8-64)",5,3,13
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 4, 7, mt-l-x86iavx512-8-64)",1,1,50
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 5, 7, mt-l-x86iavx512-8-64)",1,0,72
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 6, 7, mt-l-x86iavx512-8-64)",1,1,51
+pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build,13,3,13
+pytorch/pytorch,linux-jammy-py3.14-clang21 / build,11,4,7
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,73
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 10, 10, mt-l-x86iavx512-16-128)",1,1,49
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 3, 10, mt-l-x86iavx512-16-128)",2,1,50
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 9, 10, mt-l-x86iavx512-16-128)",1,1,51
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 1, 7, mt-l-x86iavx512-8-64)",5,3,14
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 4, 7, mt-l-x86iavx512-8-64)",1,1,52
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 5, 7, mt-l-x86iavx512-8-64)",1,0,74
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 6, 7, mt-l-x86iavx512-8-64)",1,1,53
 pytorch/pytorch,linux-jammy-py3.14t-clang21 / build,12,5,3
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 1, 11, mt-l-x86iavx512-16-128)",1,0,73
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 11, 11, mt-l-x86iavx512-16-128)",1,1,52
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 3, 11, mt-l-x86iavx512-16-128)",1,1,53
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 5, 11, mt-l-x86iavx512-16-128)",1,1,54
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 7, 11, mt-l-x86iavx512-16-128)",1,1,55
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 8, 11, mt-l-x86iavx512-16-128)",1,1,56
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 9, 11, mt-l-x86iavx512-16-128)",1,1,57
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 1, 8, mt-l-x86iavx512-16-128)",2,1,58
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 6, 8, mt-l-x86iavx512-16-128)",2,2,21
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 7, 8, mt-l-x86iavx512-16-128)",1,1,59
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 8, 8, mt-l-x86iavx512-16-128)",1,1,60
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,61
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",2,2,22
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 1, 11, mt-l-x86iavx512-16-128)",1,0,75
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 11, 11, mt-l-x86iavx512-16-128)",1,1,54
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 3, 11, mt-l-x86iavx512-16-128)",1,1,55
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 5, 11, mt-l-x86iavx512-16-128)",1,1,56
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 7, 11, mt-l-x86iavx512-16-128)",1,1,57
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 8, 11, mt-l-x86iavx512-16-128)",1,1,58
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 9, 11, mt-l-x86iavx512-16-128)",1,1,59
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 1, 8, mt-l-x86iavx512-16-128)",2,1,60
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 6, 8, mt-l-x86iavx512-16-128)",2,2,23
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 7, 8, mt-l-x86iavx512-16-128)",1,1,61
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 8, 8, mt-l-x86iavx512-16-128)",1,1,62
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,63
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",2,2,24
 pytorch/pytorch,linux-jammy-rocm-py3.10 / build,16,6,2
-pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,21,3,14
+pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,21,3,15
 trinodb/trino,artifact-checks,2,2,25
 trinodb/trino,build-pt,3,3,15
 trinodb/trino,build-test-matrix,1,1,38

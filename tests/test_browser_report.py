@@ -39,8 +39,8 @@ def dataset(runs):
 class BrowserReportTests(unittest.TestCase):
     def test_interval_matches_the_power_bi_report(self):
         # Trino, CPython, and PyTorch as the Results page shows them.
-        self.assertEqual(["82–92%", "83–90%", "6–10%"],
-                         run("console.log(JSON.stringify([app.wilson(125, 142), app.wilson(257, 295), app.wilson(57, 717)]))"))
+        self.assertEqual(["82–92%", "83–90%", "23–38%"],
+                         run("console.log(JSON.stringify([app.wilson(125, 142), app.wilson(257, 295), app.wilson(44, 146)]))"))
 
     def test_filters_count_only_the_runs_in_the_period_and_project(self):
         runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),

@@ -51,7 +51,7 @@ A shorter line means a more certain rate. In the first study, the Guava rate cou
 | Project | Failed runs rerun in 56 days | Decision |
 | --- | ---: | --- |
 | VS Code | 994 | Kept |
-| PyTorch | 717 | Kept. Bots start almost all of these reruns, so it is reported as automated. |
+| PyTorch | 717 | Kept. Bots start almost all of these reruns, so it is reported as automated. 571 of these runs were [stopped on purpose](../docs/analysis/rerun-study-results.md#pytorch-runs-that-asked-for-no-ci) and no longer count, which leaves 146. |
 | Next.js | 667 | Kept |
 | Airflow | 359 | Kept. Bot reruns are reported separately. |
 | CPython | 295 | Kept |
@@ -72,7 +72,7 @@ PyTorch had 31,902 runs in its window. The count comes from a random sample of 1
 | --- | --- | --- |
 | Angular CLI had 9 rerun failures in the three screening days and 8 in the whole 56-day window. | A few busy days can make a project look much better than it is. | Compared the other Google candidates over the full window. |
 | PyTorch had almost no runs from October 2 to 21 and from October 31 to November 18. The few that remained had been updated later. | Those leftovers are mostly runs that someone came back to. They would distort the rerun rate. | Used the nearest complete 56 days for PyTorch. |
-| Bots start 700 of the 717 PyTorch reruns and 123 of the 359 Airflow reruns. | A bot reruns by rule. A person reruns when a failure looks suspicious. | Recorded who started each rerun and report the two separately. |
+| Bots start 700 of the 717 PyTorch reruns (129 of the 146 that still count) and 123 of the 359 Airflow reruns. | A bot reruns by rule. A person reruns when a failure looks suspicious. | Recorded who started each rerun and report the two separately. |
 | Many reruns follow `action_required`, where a maintainer had to approve the run first. | Nothing had failed, so there was nothing to recover from. | Counted only runs whose first attempt concluded with `failure`. |
 | A rerun lists jobs that were carried over from the previous attempt. | Adding them up would count the same machine time twice. | Counted only jobs that started during the rerun. |
 | GitHub returned server errors for long job lists. | Skipping them would drop the largest test suites. | Read the lists in smaller pages and retried. |

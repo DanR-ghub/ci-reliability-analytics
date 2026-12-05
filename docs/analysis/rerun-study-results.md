@@ -6,6 +6,8 @@ The study covers pull request runs from ten projects. The period is 56 days, or 
 
 > **I corrected an error in my data on December 4, 2026.** A quarter of the runs I had counted as failed never started a single job. The rerun rates were too low, and the recovery rates did not change. [What happened](#a-quarter-of-the-failed-runs-never-started)
 
+> **I corrected another error on December 5, 2026.** 571 PyTorch runs that I had counted as failed were stopped on purpose by a job that checks whether a pull request asked for no CI. The PyTorch recovery rose from 7.9% to 30.1%, and its recommendation to limit the reruns that bots start no longer holds. [What happened](#pytorch-runs-that-asked-for-no-ci)
+
 ## What should each project do?
 
 This table and the project pages are rebuilt every week with the new data ([Weekly data refresh](../data-refresh.md)). The rest of this page describes the runs up to November 22, 2026.
@@ -21,7 +23,6 @@ This table and the project pages are rebuilt every week with the new data ([Week
 | [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.81 per run. |
 | [Netty](recommendations/netty.md) | Fix this job first: `windows-x86_64-java11-boringssl` | It ran again after 54 failures and passed 40 times on the same commit. |
 | [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 22 of 55 second reruns succeeded, compared with 483 of 667 first ones. |
-| [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 47 of 700 runs turned green after a bot reran them. |
 | [Trino](recommendations/trino.md) | Fix this job first: `test (testing/trino-tests)` | It ran again after 27 failures and passed 26 times on the same commit. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Compile & Hygiene` | It ran again after 131 failures and passed 107 times on the same commit. |
 
@@ -40,9 +41,9 @@ Each project has its own page with all of its numbers. The same [rules](rerun-st
 | Airflow | 2,253 | 359 (15.9%) | 233 | 64.9% | 59.8–69.7% |
 | Netty | 1,710 | 272 (15.9%) | 174 | 64.0% | 58.1–69.4% |
 | Angular | 2,317 | 194 (8.4%) | 112 | 57.7% | 50.7–64.5% |
-| PyTorch | 1,658 | 717 (43.2%) | 57 | 7.9% | 6.2–10.2% |
+| PyTorch | 1,087 | 146 (13.4%) | 44 | 30.1% | 23.3–38.0% |
 
-Bots explain the low PyTorch rate. Of the 700 runs that a bot reran first, 47 turned green (6.7%). Of the 17 runs that a person reran first, 10 did. In Airflow it was the other way around: 88 of 121 runs (72.7%) after a bot, and 145 of 238 (60.9%) after a person.
+Bots explain most of the low PyTorch rate. Of the 129 runs that a bot reran first, 34 turned green (26.4%). Of the 17 runs that a person reran first, 10 did. In Airflow it was the other way around: 88 of 121 runs (72.7%) after a bot, and 145 of 238 (60.9%) after a person.
 
 With only 56 days, Angular had 41 reruns and Netty 33. Their rates were 58.5% and 63.6%, almost the same as now, but the intervals were about twice as wide.
 
@@ -59,7 +60,7 @@ The second column counts runs whose first rerun also failed and that were rerun 
 | Netty | 154 of 272 (57%, 50.7–62.4%) | 18 of 32 (56%, 39.3–71.8%) |
 | Angular | 97 of 194 (50%, 43.0–57.0%) | 14 of 31 (45%, 29.2–62.2%) |
 
-In Next.js and Airflow, a second rerun works much less often than the first. In VS Code, Netty, and Angular the two rates are close. PyTorch is left out because bots started almost all of its first reruns and people started the second ones, so the two are not comparable. The other projects had fewer than 25 second reruns.
+In Next.js and Airflow, a second rerun works much less often than the first. In VS Code, Netty, and Angular the two rates are close. The other projects had fewer than 25 second reruns.
 
 ## How long until the run is green?
 
@@ -70,9 +71,9 @@ This is the time from the end of the failed run to the end of the first successf
 | Next.js | 516 | 24 min | 10 min – 1.2 h | 11 min | 5 min |
 | VS Code | 834 | 24 min | 14 min – 53 min | 7 min | 14 min |
 | Angular | 112 | 31 min | 11 min – 2.2 h | 22 min | 6 min |
+| PyTorch | 44 | 41 min | 25 min – 59 min | under 1 min | 33 min |
 | Trino | 125 | 46 min | 24 min – 2.6 h | 22 min | 18 min |
 | Airflow | 233 | 48 min | 27 min – 2.2 h | 11 min | 25 min |
-| PyTorch | 57 | 50 min | 28 min – 1.3 h | under 1 min | 46 min |
 | CPython | 257 | 1.7 h | 34 min – 14.6 h | 1.3 h | 21 min |
 | containerd | 161 | 1.9 h | 56 min – 20.2 h | 1.5 h | 29 min |
 | Moby | 116 | 2.1 h | 46 min – 11.5 h | 1.6 h | 12 min |
@@ -94,8 +95,8 @@ GitHub does not publish when an attempt ended, so these times are estimates. I u
 | Moby | 233 | $85 | $0.73 | — |
 | Trino | 144 | $56 | $0.45 | — |
 | Netty | 26 | $26 | $1.24 | — |
-| PyTorch (sample) | 6 | $9 | $0.16 | 1,700 |
 | Angular | 5 | $2 | $0.08 | — |
+| PyTorch (sample) | 4 | $2 | $0.03 | 854 |
 
 These are list prices for the last 56 days of reruns after a failure in each project, and not what the projects paid. Work on a project's own machines has no price, so PyTorch, VS Code, and Airflow cost more than shown. I added the cost per green run after seeing the results.
 
@@ -106,8 +107,8 @@ PyTorch runs almost all of its jobs on its own machines. Its numbers cover a ran
 | Project | Job | Partial reruns that included it |
 | --- | --- | ---: |
 | Angular | `test` | 159 of 232 (69%) |
+| PyTorch | `linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build` | 62 of 147 (42%) |
 | containerd | `E2E / Kubernetes Node` | 100 of 246 (41%) |
-| PyTorch | `linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build` | 62 of 154 (40%) |
 | Moby | `test (amd64, graphdriver) / docker-py` | 55 of 164 (34%) |
 | Netty | `windows-x86_64-java11-boringssl` | 66 of 305 (22%) |
 | VS Code | `Linux / Electron-Smoke` | 223 of 1,112 (20%) |
@@ -135,11 +136,11 @@ A job failed at random if it failed and then passed in a rerun of the same commi
 | Trino | `test (testing/trino-tests)` | 27 | 26 (96%) |
 | PyTorch | `linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build` | 13 | 6 (46%) |
 
-In PyTorch, bots start almost all reruns and few of them help, so its counts are small. They also come from a sample.
+In PyTorch, few failed runs were rerun, so its counts are small. They also come from a sample.
 
 "At random" does not mean that the tests are unstable. I read the logs of 16 random cases of `Compile & Hygiene` in VS Code, and the code was not the cause in any of them. In 11, the system killed a process with exit code 137, which usually means that the machine ran out of memory. In the other 5, a download or an installation failed.
 
-The report also shows how many failures passed when the job ran again, from 34% in PyTorch to 91% in CPython. I added this comparison after seeing the results.
+The report also shows how many failures passed when the job ran again, from 35% in PyTorch to 91% in CPython. I added this comparison after seeing the results.
 
 The [protocol](rerun-study-protocol.md#jobs-that-fail-at-random) lists what the definition misses and what it counts by mistake. I left out jobs with a median under one minute, because they mostly collect the results of other jobs.
 
@@ -218,6 +219,26 @@ The wait includes nights and weekends, so it is not working time. The extra job 
 | containerd | 700 | 699 | 27.7% | 27.8% |
 
 Recovery among reruns, waiting times, costs, and random failures did not change, because they use only failures that were rerun.
+
+## PyTorch runs that asked for no CI
+
+**What I missed.** Since September 15, 2026, a pull request in PyTorch can ask for no CI by starting its title with `[no-ci]` ([commit](https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a)). The job `runner-determinator` then fails on purpose, so that no other job starts, and GitHub reports the run as `failure`. pytorch-bot reran most of these runs, and they failed again in the same job. I counted them as failed runs that bots reran in vain.
+
+**How I found it.** The PyTorch trend over time jumped in September, and I looked for the cause in the workflow history ([Results over time](trends-over-time.md)). In almost all September reruns, only this job had failed.
+
+**What I did.** The seed [`ci_gates.csv`](../../dbt/seeds/ci_gates.csv) lists the jobs that stop CI on purpose, with the time the project started to use them that way and a link to the change. A failed run counts as failed only if at least one other job failed in its first attempt, so 571 runs no longer count. They still count as workflow runs. The job also failed in 4 runs before the change, and those still count.
+
+| PyTorch | Before | Now |
+| --- | ---: | ---: |
+| Failed runs | 1,658 | 1,087 |
+| Failed runs that were rerun | 717 (43.2%) | 146 (13.4%) |
+| Turned green | 57 | 44 |
+| Recovery among reruns | 7.9% (6.2–10.2%) | 30.1% (23.3–38.0%) |
+| Green after a bot reran it | 47 of 700 | 34 of 129 |
+
+The PyTorch recommendation to limit the reruns that bots start came from these runs, and it is gone. The other projects have no such job: their short jobs that fail with nothing else only collect the results of other jobs, which fail at the same time.
+
+The rule has two limits. I know the failed jobs only of the failed runs that were rerun and of a random sample of 150 others per project, and none of the 150 PyTorch runs failed in this job alone. The job also fails if it cannot read the title of the pull request three times in a row, and the logs that would tell the two cases apart are gone.
 
 ## Rebuild the results
 

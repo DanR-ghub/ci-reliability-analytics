@@ -7,6 +7,18 @@ with cohort_runs as (
     where r.created_at >= c.window_start and r.created_at < c.window_end
 ),
 
+-- Failed runs in which only jobs of the seed ci_gates failed, which stop CI on purpose.
+gate_runs as (
+    select f.run_id
+    from {{ source('rerun_input', 'failed_jobs') }} as f
+    join {{ source('rerun_input', 'runs') }} as r using (repository, run_id)
+    group by f.run_id
+    having count(*) = count(*) filter (where exists (
+        select 1 from {{ ref('ci_gates') }} as g
+        where g.repository = f.repository and g.job = f.name and g.since <= r.created_at
+    ))
+),
+
 attempt_lists as (
     select
         r.repository,
@@ -25,7 +37,8 @@ eligible as (
         r.workflow_id,
         r.run_id,
         first_attempt.conclusion = 'failure'
-            and r.run_id not in (select run_id from {{ source('rerun_input', 'unstarted_runs') }}) as failed,
+            and r.run_id not in (select run_id from {{ source('rerun_input', 'unstarted_runs') }})
+            and r.run_id not in (select run_id from gate_runs) as failed,
         exists (
             select 1
             from {{ source('rerun_input', 'attempts') }} as rerun

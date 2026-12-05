@@ -27,7 +27,8 @@ models:
       - name: first_conclusion
         description: >
           Result of the first attempt. never_started marks runs that GitHub reports as failed
-          although no job started in them.
+          although no job started in them, and stopped_by_gate failed runs in which only a job of the seed ci_gates
+          failed.
       - name: eligibility
         description: eligible, or the reason why the run is left out of the rates.
         data_tests:
