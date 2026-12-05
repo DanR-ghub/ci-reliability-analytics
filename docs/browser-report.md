@@ -67,7 +67,7 @@ The [Site checks workflow](../.github/workflows/site-checks.yml) runs on every p
 | Links | [lychee](https://lychee.cli.rs/) | A link to a file or a heading that does not exist, in the site or in any Markdown file. Links to this repository on GitHub are checked against the files of the pull request. |
 | Size | [`test_site_size.py`](../tests/test_site_size.py) | More than 400 KB for the first view, or more than 100 KB for a project page, compressed as GitHub Pages sends them. |
 
-Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to the more than 16,000 runs on GitHub, because their IDs come from the data, which the pipeline checks.
+Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to runs on GitHub, about 4,000 on the project pages, one for each failed run that was rerun, because their IDs come from the data, which the pipeline checks.
 
 When I added the checks, axe found no problems on any page. To be sure that the check works at all, I added an image without a description and text with too little contrast to a page, and axe reported both.
 
