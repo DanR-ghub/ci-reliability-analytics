@@ -189,13 +189,18 @@ function bars(title, items, series, { colors = ["s0", "s1"], top = null, focus =
   const largest = top ?? Math.max(1e-9, ...items.flatMap((item) => item.values.filter((v) => v !== null)));
   const legend = series.length === 1 ? "" :
     `<ul class="legend">${series.map((label, i) => `<li><span class="key ${colors[i]}" aria-hidden="true"></span>${label}</li>`).join("")}</ul>`;
+  // "VS Code (Microsoft)" takes two short lines, so the bars keep more room.
+  const name = (label) => {
+    const [, short, owner] = /^(.*) \((.*)\)$/.exec(label) ?? [null, label, ""];
+    return escape(short) + (owner ? `<span class="owner"> (${escape(owner)})</span>` : "");
+  };
   const rows = items.map(({ project, label, values, texts }) => {
     const marks = values.map((value, i) => value === null ? "" :
       `<span class="bar"><span class="fill ${colors[i]}" style="width:${((100 * value) / largest).toFixed(1)}%" aria-hidden="true"></span>` +
       `<span class="value"><span class="sr">${series[i]}: </span>${texts[i]}</span></span>`).join("");
     const state = !focus ? "" : project === focus ? " on" : " dim";
     return `<li><button type="button" class="row${state}" data-project="${escape(project)}" data-key="${key}:${escape(project)}" ` +
-      `aria-pressed="${project === focus}"><span class="label">${escape(label)}</span><span class="marks">${marks}</span></button></li>`;
+      `aria-pressed="${project === focus}"><span class="label">${name(label)}</span><span class="marks">${marks}</span></button></li>`;
   });
   const body = items.length ? `<ul class="bars">${rows.join("")}</ul>` : `<p class="empty">${empty || "No project has enough data with these filters."}</p>`;
   return `<figure class="chart"><figcaption><h3>${title}</h3>${legend}</figcaption>${body}</figure>`;

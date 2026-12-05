@@ -294,13 +294,18 @@ section > .panel, section > .grid { margin-top: 16px; }
 
 /* Charts. Every row is a button that highlights its project. */
 .chart { margin: 0; }
+/* Charts next to each other, or next to a table, fill the height of the row and spread their bars evenly,
+   so every panel in the row ends at the same line. */
+.grid > .panel { display: flex; flex-direction: column; }
+.grid > .panel > .chart { flex: 1; display: flex; flex-direction: column; }
+.chart .bars { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
 .chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .bars { margin: 0; padding: 0; list-style: none; }
 .row {
   display: grid;
-  grid-template-columns: minmax(96px, 9.5em) 1fr;
+  grid-template-columns: minmax(64px, 6.5em) 1fr;
   gap: 12px;
   align-items: center;
   width: 100%;
@@ -318,7 +323,8 @@ section > .panel, section > .grid { margin-top: 16px; }
 .row.dim, tr.dim { opacity: 0.4; }
 .row.on { background: var(--soft); }
 .row.on .label { font-weight: 600; }
-.label { text-align: right; font-size: 0.9rem; }
+.label { text-align: right; font-size: 0.9rem; line-height: 1.25; }
+.owner { display: block; font-size: 0.78rem; color: var(--muted); }
 .marks { display: grid; gap: 2px; }
 .bar { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .fill { display: block; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; }
@@ -339,7 +345,7 @@ tbody th { font-weight: 400; white-space: nowrap; }
 tbody tr:hover { background: var(--track); }
 tr.on { background: var(--soft); }
 tr.on th { font-weight: 600; }
-.num { white-space: nowrap; }
+td.num { white-space: nowrap; }
 td { white-space: nowrap; }
 td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .pick {
@@ -391,6 +397,7 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .row { grid-template-columns: 1fr; gap: 2px; }
   .label { text-align: left; }
+  .owner { display: inline; }
   .tiles dd { font-size: 1.5rem; }
   .filters { position: static; }
   .filters label, select { width: 100%; }
