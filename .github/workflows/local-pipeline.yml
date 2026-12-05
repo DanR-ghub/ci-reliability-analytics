@@ -6,6 +6,8 @@ on:
       - '.gitattributes'
       - '.github/workflows/local-pipeline.yml'
       - 'data/cohorts/**'
+      - 'data/gold/**'
+      - 'data/raw/**'
       - 'data/manifest.csv'
       - 'data/pilot/**'
       - 'dbt/**'
@@ -16,9 +18,10 @@ on:
       - 'powerbi/validation/**'
       - 'requirements.txt'
       - 'rerun_study/**'
-      - 'scripts/export_powerbi.py'
+      - 'scripts/export_report_data.py'
       - 'scripts/github_actions_api.py'
       - 'scripts/ingest_github.py'
+      - 'scripts/raw_files.py'
       - 'scripts/replay_rerun_cohort.py'
       - 'scripts/run_pilot.py'
       - 'scripts/run_rerun_kpis.py'
@@ -58,11 +61,11 @@ jobs:
         run: python scripts/run_pilot.py
       - name: Run Python and dbt regression tests
         run: python -m unittest discover -s tests -v
-      - name: Verify the Power BI data, the project pages, and the browser report can be reproduced
+      - name: Verify the report tables, the project pages, and the browser report can be reproduced
         run: |
           python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
-          python scripts/export_powerbi.py data/local/rerun-study.duckdb
+          python scripts/export_report_data.py data/local/rerun-study.duckdb
           python scripts/write_project_pages.py data/local/rerun-study.duckdb
           python scripts/write_site.py data/local/rerun-study.duckdb
-          git diff --exit-code -- powerbi/RerunStudy.SemanticModel/definition/expressions.tmdl docs/analysis site
-          test -z "$(git status --porcelain -- site docs/analysis)"
+          git diff --exit-code -- data/gold docs/analysis site
+          test -z "$(git status --porcelain -- data/gold site docs/analysis)"

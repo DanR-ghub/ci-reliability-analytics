@@ -30,5 +30,12 @@ table Recommendations
 
 	partition Recommendations = m
 		mode: import
-		source = RecommendationRows
+		source =
+				let
+					Source = ReadReportTable("report_recommendations"),
+					Columns = Table.SelectColumns(Source, {"repository", "recommendation", "reason"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"recommendation", type text}, {"reason", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"recommendation", "Recommendation"}, {"reason", "Reason"}})
+				in
+					Renamed
 

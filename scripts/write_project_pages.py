@@ -1,12 +1,16 @@
 """Write one page with the recommendations and all numbers of each project, and the table that links them."""
 
 import argparse
+import csv
 import re
 from pathlib import Path
 
 import duckdb
 
-from export_powerbi import PROJECTS, ROOT
+ROOT = Path(__file__).resolve().parents[1]
+# The names of the projects in the reports, from the dbt seed that the report tables use too.
+with (ROOT / "dbt/seeds/projects.csv").open(encoding="utf-8", newline="") as file:
+    PROJECTS = {row["repository"]: row["project"] for row in csv.DictReader(file)}
 
 RESULTS = ROOT / "docs/analysis/rerun-study-results.md"
 PAGES = ROOT / "docs/analysis/recommendations"

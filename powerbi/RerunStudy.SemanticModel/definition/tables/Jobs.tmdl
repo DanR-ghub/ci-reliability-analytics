@@ -71,5 +71,12 @@ table Jobs
 
 	partition Jobs = m
 		mode: import
-		source = JobRows
+		source =
+				let
+					Source = ReadReportTable("report_jobs"),
+					Columns = Table.SelectColumns(Source, {"rerun_key", "job", "machine", "result", "seconds", "usd"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"rerun_key", type text}, {"job", type text}, {"machine", type text}, {"result", type text}, {"seconds", Int64.Type}, {"usd", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"rerun_key", "Rerun Key"}, {"job", "Job"}, {"machine", "Machine"}, {"result", "Result"}, {"seconds", "Seconds"}, {"usd", "Cost USD"}})
+				in
+					Renamed
 

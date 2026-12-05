@@ -74,7 +74,7 @@ def main():
         print(f"{repository}: {len(found):,} of {len(ids):,} failed runs never started a job", flush=True)
         unstarted += [(repository, run_id) for run_id in found]
 
-    with (ROOT / "rerun_study/unstarted_runs.csv").open("w", encoding="utf-8", newline="") as file:
+    with (ROOT / "data/raw/study/unstarted_runs.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["repository", "run_id"])
         writer.writerows(unstarted)

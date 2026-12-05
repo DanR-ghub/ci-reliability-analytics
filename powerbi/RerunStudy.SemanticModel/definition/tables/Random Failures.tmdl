@@ -68,5 +68,12 @@ table 'Random Failures'
 
 	partition 'Random Failures' = m
 		mode: import
-		source = RandomFailureRows
+		source =
+				let
+					Source = ReadReportTable("report_random_failures"),
+					Columns = Table.SelectColumns(Source, {"repository", "job", "failed_runs", "passed_runs", "rank"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"job", type text}, {"failed_runs", Int64.Type}, {"passed_runs", Int64.Type}, {"rank", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"job", "Job"}, {"failed_runs", "Failed Runs"}, {"passed_runs", "Passed Runs"}, {"rank", "Rank"}})
+				in
+					Renamed
 

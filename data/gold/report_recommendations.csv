@@ -1,0 +1,13 @@
+repository,recommendation,reason
+angular/angular,Fix this job first: test,It ran again after 129 failures and passed 77 times on the same commit.
+apache/airflow,Check the failure before a second rerun,"5 of 30 second reruns succeeded, compared with 225 of 359 first ones."
+containerd/containerd,Fix this job first: E2E / Kubernetes Node,It ran again after 70 failures and passed 59 times on the same commit.
+containerd/containerd,"Rerun the failed jobs once, automatically",People typically wait 1.1 hours to rerun. Removing the wait costs about $1.36 per run.
+microsoft/vscode,Fix this job first: Compile & Hygiene,It ran again after 131 failures and passed 107 times on the same commit.
+moby/moby,"Fix this job first: test (amd64, graphdriver) / docker-py",It ran again after 45 failures and passed 39 times on the same commit.
+moby/moby,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.81 per run.
+netty/netty,Fix this job first: windows-x86_64-java11-boringssl,It ran again after 54 failures and passed 40 times on the same commit.
+python/cpython,Fix this job first: Sanitizers / ASan,It ran again after 47 failures and passed 44 times on the same commit.
+pytorch/pytorch,Limit the reruns that bots start,47 of 700 runs turned green after a bot reran them.
+trinodb/trino,Fix this job first: test (testing/trino-tests),It ran again after 27 failures and passed 26 times on the same commit.
+vercel/next.js,Check the failure before a second rerun,"22 of 55 second reruns succeeded, compared with 483 of 667 first ones."

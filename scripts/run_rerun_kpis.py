@@ -1,8 +1,6 @@
-"""Build dbt rerun metrics from normalized Actions cohort snapshots."""
+"""Build the dbt models of the rerun study from the raw files in data/raw."""
 
 import argparse
-import gzip
-import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +8,7 @@ from tempfile import TemporaryDirectory
 import duckdb
 
 from ingest_github import parse_utc
+from raw_files import STUDY, STUDY_FILES, TABLES, batch_folders, load_table, read_snapshot, write_batch
 from run_pilot import ROOT, build_dbt
 from write_manifest import read_manifest, verify
 
@@ -88,81 +87,6 @@ create table rerun_input.unstarted_runs (
     primary key (repository, run_id)
 );
 """
-STUDY_FILES = ("recovery_times", "failed_jobs", "unstarted_runs")
-
-ROW_TYPES = {
-    "runs": {"run_id": "BIGINT", "created_at": "TIMESTAMPTZ", "status": "VARCHAR", "conclusion": "VARCHAR",
-             "latest_attempt": "INTEGER"},
-    "attempts": {"run_id": "BIGINT", "run_attempt": "INTEGER", "run_started_at": "TIMESTAMPTZ", "status": "VARCHAR",
-                 "conclusion": "VARCHAR", "has_job_listing": "BOOLEAN", "by_bot": "BOOLEAN"},
-    "jobs": {"run_id": "BIGINT", "run_attempt": "INTEGER", "job_id": "BIGINT", "name": "VARCHAR",
-             "labels": ["VARCHAR"], "status": "VARCHAR", "conclusion": "VARCHAR", "started_at": "TIMESTAMPTZ",
-             "completed_at": "TIMESTAMPTZ"},
-}
-
-
-def utc(value):
-    return None if value is None else parse_utc(value).isoformat()
-
-
-def insert_rows(db, table, workflow, rows):
-    # One JSON value loads much faster than binding each value separately.
-    if rows:
-        db.execute(f"""
-            insert into rerun_input.{table} by name
-            select ? as repository, ? as workflow_id,
-                unnest(from_json_strict(?, ?), recursive := true)
-        """, [*workflow, json.dumps(rows), json.dumps([ROW_TYPES[table]])])
-
-
-def load_snapshot(db, path):
-    with gzip.open(path, "rt", encoding="utf-8") as file:
-        snapshot = json.load(file)
-    if snapshot["schema_version"] != 1:
-        raise ValueError(f"Unsupported cohort snapshot version in {path.name}")
-    workflow = (snapshot["repository"].lower(), snapshot["workflow_id"])
-    window = snapshot["window"]
-    bounds = tuple(parse_utc(window[field]) for field in ("start", "end", "attempt_start_cutoff"))
-    db.execute("insert into rerun_input.cohorts values (?, ?, ?, ?, ?)", (*workflow, *bounds))
-    run_rows = []
-    for run in snapshot["enumerations"]["after"]["runs"]:
-        if run["workflow_id"] != workflow[1]:
-            raise ValueError(f"Run {run['id']} belongs to a different workflow")
-        run_rows.append(dict(run_id=run["id"], created_at=utc(run["created_at"]), status=run["status"],
-                             conclusion=run["conclusion"], latest_attempt=run["run_attempt"]))
-    insert_rows(db, "runs", workflow, run_rows)
-
-    attempt_rows, job_rows = [], []
-    history_ids = set()
-    for history in snapshot["histories"]:
-        run = history["run"]
-        run_id = run["id"]
-        if run["workflow_id"] != workflow[1] or run_id in history_ids:
-            raise ValueError(f"Unexpected or repeated history for run {run_id}")
-        history_ids.add(run_id)
-        for item in history["attempts"]:
-            attempt = item["attempt"]
-            if attempt["id"] != run_id:
-                raise ValueError(f"Attempt belongs to a different run than {run_id}")
-            number = attempt["run_attempt"]
-            jobs = item.get("jobs")
-            attempt_rows.append(dict(
-                run_id=run_id, run_attempt=number, run_started_at=utc(attempt["run_started_at"]),
-                status=attempt["status"], conclusion=attempt["conclusion"],
-                has_job_listing=jobs is not None, by_bot=attempt.get("by_bot"),
-            ))
-            if number > 1:
-                for job in jobs or ():
-                    if job["run_id"] != run_id:
-                        raise ValueError(f"Job {job['id']} belongs to a different run than {run_id}")
-                    job_rows.append(dict(
-                        run_id=run_id, run_attempt=number, job_id=job["id"], name=job.get("name"),
-                        labels=job.get("labels"), status=job["status"],
-                        conclusion=job["conclusion"],
-                        started_at=utc(job.get("started_at")), completed_at=utc(job.get("completed_at")),
-                    ))
-    insert_rows(db, "attempts", workflow, attempt_rows)
-    insert_rows(db, "jobs", workflow, job_rows)
 
 
 def record_raw_file(db, row):
@@ -171,7 +95,24 @@ def record_raw_file(db, row):
                    [row["path"], row["source"], parse_utc(row["collected_at"]), row["sha256"]])
 
 
-def build_kpis(snapshots, output):
+def collect_inputs(db, inputs, scratch, manifest):
+    """Check each input against the manifest and return the files of each table.
+
+    An input is a folder of raw files or an older .json.gz snapshot, which is split into raw files first.
+    """
+    files = {table: [] for table in TABLES}
+    for number, path in enumerate(inputs):
+        if path.is_file():
+            record_raw_file(db, verify(path, manifest))
+            path = write_batch(read_snapshot(path), scratch / f"input-{number}")
+        for table in TABLES:
+            file = path / f"{table}.jsonl.gz"
+            record_raw_file(db, verify(file, manifest))
+            files[table].append(file)
+    return files
+
+
+def build_kpis(inputs, output, study=STUDY):
     if output.suffix.lower() != ".duckdb" or output == ROOT / "data/local/pilot.duckdb":
         raise ValueError("Choose a separate .duckdb output for rerun analysis")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -183,11 +124,13 @@ def build_kpis(snapshots, output):
             db.execute(INPUT_SCHEMA)
             manifest = read_manifest()
             db.begin()
-            for path in snapshots:
-                record_raw_file(db, verify(path, manifest))
-                load_snapshot(db, path)
+            files = collect_inputs(db, inputs, scratch, manifest)
+            for table in TABLES:
+                # Only the jobs of reruns are used. Older snapshots also hold the jobs of first attempts.
+                where = "run_attempt > 1" if table == "jobs" else "true"
+                load_table(db, table, files[table], f"rerun_input.{table}", where)
             for name in STUDY_FILES:
-                path = ROOT / f"rerun_study/{name}.csv"
+                path = study / f"{name}.csv"
                 record_raw_file(db, verify(path, manifest))
                 db.execute(f"insert into rerun_input.{name} select * from read_csv(?)", [str(path)])
             db.commit()
@@ -195,7 +138,7 @@ def build_kpis(snapshots, output):
         variables = {"rerun_kpis": True}
         build_dbt(database, scratch, selection="tag:rerun_kpis", variables=variables)
         if recorded:
-            # Only warns until the monthly refresh exists.
+            # Only warns until the regular refresh exists.
             build_dbt(database, scratch, selection="source:rerun_input.raw_files", variables=variables,
                       command=("source", "freshness"))
         os.replace(database, output)
@@ -203,12 +146,12 @@ def build_kpis(snapshots, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("snapshot", nargs="*", type=Path,
-                        help="One normalized .json.gz snapshot per workflow. Default: every project in the rerun study.")
+    parser.add_argument("input", nargs="*", type=Path,
+                        help="Folders of raw files or older .json.gz snapshots. Default: every folder in data/raw.")
     parser.add_argument("--output", type=Path, default=ROOT / "data/local/rerun-kpis.duckdb")
     args = parser.parse_args()
     output = args.output.resolve()
-    build_kpis(args.snapshot or sorted((ROOT / "data/cohorts").glob("*-pull-requests-*.json.gz")), output)
+    build_kpis([path.resolve() for path in args.input] or batch_folders(), output)
     print(f"Verified metrics and run outcomes in {output}")
 
 

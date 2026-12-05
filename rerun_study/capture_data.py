@@ -1,7 +1,6 @@
 """Collect pull request runs and their rerun history for the rerun study from the GitHub API."""
 
 import argparse
-import gzip
 import json
 import os
 import random
@@ -16,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
+from raw_files import write_batch
 from run_pilot import ROOT
 
 
@@ -188,10 +188,9 @@ def capture_jobs(api, name, work, listing, attempts):
                  for run_id, rows in attempts.items()]
     snapshot = {"schema_version": 1, "repository": repository, "workflow_id": workflow, "window": window,
                 "enumerations": {"after": listing}, "histories": histories}
-    destination = ROOT / f"data/cohorts/{name}-pull-requests-{window['start'][:10]}--{window['end'][:10]}.json.gz"
-    content = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    destination.write_bytes(gzip.compress(content, compresslevel=9, mtime=0))
-    print(f"{name}: saved {destination.name} ({destination.stat().st_size / 1e6:.1f} MB)", flush=True)
+    folder = write_batch(snapshot)
+    size = sum(path.stat().st_size for path in folder.iterdir())
+    print(f"{name}: saved {folder.relative_to(ROOT).as_posix()} ({size / 1e6:.1f} MB)", flush=True)
 
 
 def main():

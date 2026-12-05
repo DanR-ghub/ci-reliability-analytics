@@ -44,7 +44,7 @@ def main():
     jobs = resume(ROOT / "data/local/first-attempt-jobs.jsonl", runs, read)
     missing = sum(jobs[run] is None for run in runs)
     print(f"GitHub no longer lists the jobs of {missing:,} of {len(runs):,} runs")
-    with (ROOT / "rerun_study/failed_jobs.csv").open("w", encoding="utf-8", newline="") as file:
+    with (ROOT / "data/raw/study/failed_jobs.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["repository", "run_id", "job_id", "name", "seconds"])
         writer.writerows([*run, job["id"], job["name"], seconds(job)] for run in runs for job in jobs[run] or ()

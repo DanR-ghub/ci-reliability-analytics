@@ -68,15 +68,15 @@ class RerunStudyTests(unittest.TestCase):
         self.assertEqual(sorted(reads), [1, 2, 3])
 
     def test_review_flags_small_samples_bots_and_missing_days(self):
-        failed = {"id": 1, "run_attempt": 1, "conclusion": "failure", "run_started_at": "2026-11-02T10:00:00Z"}
+        failed = {"run_id": 1, "run_attempt": 1, "conclusion": "failure", "run_started_at": "2026-11-02T10:00:00Z"}
         rerun = {**failed, "run_attempt": 2, "by_bot": True}
-        snapshot = {
-            "window": {"start": "2026-11-02T00:00:00Z", "end": "2026-11-04T00:00:00Z",
-                       "attempt_start_cutoff": "2026-11-11T00:00:00Z"},
-            "enumerations": {"after": {"runs": [{"created_at": "2026-11-02T10:00:00Z"}]}},
-            "histories": [{"attempts": [{"attempt": failed}, {"attempt": rerun}]}],
+        batch = {
+            "cohorts": [{"window_start": "2026-11-02T00:00:00Z", "window_end": "2026-11-04T00:00:00Z",
+                         "attempt_start_cutoff": "2026-11-11T00:00:00Z"}],
+            "runs": [{"created_at": "2026-11-02T10:00:00Z"}],
+            "attempts": [rerun, failed],
         }
-        self.assertEqual(review(snapshot), {"runs": 1, "failed": 1, "rerun": 1, "by_bot": 1, "notes": [
+        self.assertEqual(review(batch), {"runs": 1, "failed": 1, "rerun": 1, "by_bot": 1, "notes": [
             "small sample", "mostly bots", "1 weekdays without runs"]})
 
     def test_waits_for_the_rate_limit_and_server_errors(self):
