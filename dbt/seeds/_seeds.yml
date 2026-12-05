@@ -1,0 +1,14 @@
+version: 2
+
+seeds:
+  - name: projects
+    description: The name of each project in the reports.
+    config:
+      column_types: {repository: varchar, project: varchar}
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [unique, not_null]
+      - name: project
+        description: Name of the project in the reports.
+        data_tests: [unique, not_null]

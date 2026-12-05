@@ -1,0 +1,226 @@
+version: 2
+
+# Report tables: gold tables shaped for the reports. scripts/export_report_data.py writes each of them to
+# data/gold/<table>.csv, where the Power BI report and the browser report read them.
+models:
+  - name: report_projects
+    description: One row per project, with its name in the reports and the days its runs cover.
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [unique, not_null]
+      - name: project
+        description: Name of the project in the reports.
+        data_tests: [unique, not_null]
+      - name: first_day
+        description: First day of the window, in UTC.
+      - name: last_day
+        description: Last day of the window, in UTC.
+      - name: listed_runs
+        description: Runs created in the window.
+      - name: all_jobs_read
+        description: True if the jobs of every rerun of a failed run were collected.
+
+  - name: report_failed_runs
+    description: One row per failed run. Costs count only in the last 56 days of each project.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, run_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: created_at
+        description: When GitHub created the run, in UTC.
+      - name: in_cost_period
+        description: True if the run was created in the last 56 days of the window, the period of the costs.
+      - name: rerun
+        description: True if the run was rerun before the cutoff.
+      - name: recovered
+        description: True if a rerun turned the run green.
+      - name: started_by
+        description: Bot or Person, for who started the first rerun. Empty if the run was not rerun or GitHub does not say.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Bot, Person]
+      - name: seconds_to_green
+        description: Seconds from the end of the failed attempt to the end of the first successful rerun.
+      - name: first_rerun_succeeded
+        description: True if the first rerun succeeded. Empty if there was no first rerun.
+      - name: second_rerun_succeeded
+        description: True if the second rerun succeeded after the first one failed. Empty if there was none.
+      - name: reruns
+        description: Number of reruns before the cutoff.
+      - name: usd
+        description: Cost of the jobs of its reruns at GitHub list prices, in US dollars.
+      - name: priced_seconds
+        description: Job time of its reruns on machines with a GitHub price, in seconds.
+      - name: own_seconds
+        description: Job time of its reruns on the project's own machines, in seconds.
+
+  - name: report_reruns
+    description: The failed first attempt and every rerun of each failed run that was rerun. Rerun 0 is the first attempt.
+    columns:
+      - name: rerun_key
+        description: Run ID and attempt number, joined by a slash. It links the jobs to their rerun.
+        data_tests: [unique, not_null]
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('report_failed_runs')
+                field: run_id
+      - name: rerun
+        description: 0 for the first attempt, 1 for the first rerun, and so on.
+      - name: started_at
+        description: When the attempt started, in UTC.
+      - name: started_by
+        description: Pull request for the first attempt, otherwise Bot or Person.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Pull request, Bot, Person]
+      - name: result
+        description: Result of the attempt, such as Failure or Success.
+      - name: previous_result
+        description: Result of the attempt before this rerun. Empty for the first attempt.
+
+  - name: report_jobs
+    description: Every job that started in a rerun of a failed run, with its machine and cost.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', rerun_key, job_id)"
+    columns:
+      - name: rerun_key
+        description: Run ID and attempt number of the rerun, joined by a slash.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('report_reruns')
+                field: rerun_key
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: job_id
+        description: "{{ doc('job_id') }}"
+      - name: job
+        description: "{{ doc('job_name') }}"
+      - name: machine
+        description: Runner labels for machines with a GitHub price, Own machine for the project's own machines.
+      - name: result
+        description: Result of the job, such as Failure or Success.
+      - name: seconds
+        description: "{{ doc('job_execution_seconds') }}"
+      - name: usd
+        description: Cost of the job at GitHub list prices, in US dollars. Empty for the project's own machines.
+
+  - name: report_repeated_jobs
+    description: The ten jobs of each project that most often start again in partial reruns. Jobs under a minute are left out.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, rank)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: job
+        description: "{{ doc('job_name') }}"
+      - name: reruns_with_job
+        description: Partial reruns in which the job started again.
+      - name: partial_reruns
+        description: All partial reruns of the project.
+      - name: rank
+        description: 1 for the job that starts again most often.
+
+  - name: report_random_failures
+    description: Jobs that failed and then passed on the same commit, ranked within each project. Jobs under a minute are left out.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, rank)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: job
+        description: "{{ doc('job_name') }}"
+      - name: failed_runs
+        description: Failures of the job after which it ran again in the same run.
+      - name: passed_runs
+        description: Of those, failures after which the job passed.
+      - name: rank
+        description: 1 for the job that passed most often after a failure.
+
+  - name: report_recommendations
+    description: What each project should do, and the numbers behind it.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, recommendation)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: recommendation
+        description: What the project should do.
+      - name: reason
+        description: The numbers behind the recommendation.
+
+  - name: report_daily_runs
+    description: All runs of each project by day. The browser report counts workflow runs from it.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, day)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: day
+        description: Day the runs were created, in UTC.
+      - name: runs
+        description: Runs created on that day.
+
+  - name: report_random_failure_cases
+    description: Each failed job that ran again in the same run, and whether it passed. Jobs under a minute are left out.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, run_id, coalesce(job, ''))"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+      - name: job
+        description: "{{ doc('job_name') }}"
+      - name: passed
+        description: True if the job passed in a later attempt of the same run.
+
+  - name: report_partial_reruns
+    description: Reruns of failed runs that kept other jobs from the previous attempt.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, run_id, run_attempt)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+
+  - name: report_repeated_job_starts
+    description: Each job that started again in a partial rerun, once per rerun. Jobs under a minute are left out.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, run_id, run_attempt, coalesce(job, ''))"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+      - name: run_attempt
+        description: "{{ doc('run_attempt') }}"
+      - name: job
+        description: "{{ doc('job_name') }}"

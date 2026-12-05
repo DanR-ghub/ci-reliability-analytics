@@ -50,5 +50,12 @@ table 'Repeated Jobs'
 
 	partition 'Repeated Jobs' = m
 		mode: import
-		source = RepeatedJobRows
+		source =
+				let
+					Source = ReadReportTable("report_repeated_jobs"),
+					Columns = Table.SelectColumns(Source, {"repository", "job", "reruns_with_job", "partial_reruns", "rank"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"job", type text}, {"reruns_with_job", Int64.Type}, {"partial_reruns", Int64.Type}, {"rank", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"job", "Job"}, {"reruns_with_job", "Reruns With Job"}, {"partial_reruns", "Partial Reruns"}, {"rank", "Rank"}})
+				in
+					Renamed
 

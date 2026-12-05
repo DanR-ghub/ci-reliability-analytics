@@ -34,7 +34,7 @@ The page loads no files from other servers. Without JavaScript it still shows th
 
 ## How the numbers match the Power BI report
 
-[write_site.py](../scripts/write_site.py) exports one row for each failed run to `site/data.json`, about 100 KB after compression. [app.js](../site/app.js) computes every number from these rows, both in the browser and in Node.js, which writes the first view of `index.html`.
+[write_site.py](../scripts/write_site.py) reads the [report tables](data-architecture.md#report-tables) in `data/gold`, the same CSV files as the Power BI report, and writes one row for each failed run to `site/data.json`, about 100 KB after compression. [app.js](../site/app.js) computes every number from these rows, both in the browser and in Node.js, which writes the first view of `index.html`.
 
 Before it writes the page, `write_site.py` asks `app.js` for the numbers of every project and compares them with [rerun-study.sql](../powerbi/validation/rerun-study.sql), the query that [rerun-study.dax](../powerbi/validation/rerun-study.dax) checks against the report. If any number differs, the script stops. The 95% interval uses the same Wilson formula as the `Recovery Interval` measure, and tests check the filters and the rules for small groups.
 
@@ -44,10 +44,11 @@ You need Python and [Node.js](https://nodejs.org/) 20 or newer. Run these comman
 
 ```console
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+python scripts/export_report_data.py data/local/rerun-study.duckdb
 python scripts/write_site.py data/local/rerun-study.duckdb
 ```
 
-The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js`, `site/header.js`, and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
+`write_site.py` reads the data from `data/gold` and needs the database only for the check against `rerun-study.sql`. Use `--data` to read the CSV files from another folder. The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js`, `site/header.js`, and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
 
 To try the page locally, serve the folder, because browsers do not load `data.json` from a file:
 

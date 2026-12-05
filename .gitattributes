@@ -3,3 +3,4 @@ data/raw/study/*.csv text eol=lf
 data/manifest.csv text eol=lf
 *.json.gz binary
 *.jsonl.gz binary
+data/gold/*.csv text eol=lf

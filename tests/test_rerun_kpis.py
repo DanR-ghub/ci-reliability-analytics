@@ -96,8 +96,9 @@ class RerunKpisTests(unittest.TestCase):
         add_run(examples, 17, ["failure"], starts=["2026-10-25T23:59:59Z"])
 
         no_failures, no_reruns, empty = [snapshot(workflow) for workflow in (2, 3, 4)]
-        add_run(no_failures, 1, ["success"])
-        add_run(no_reruns, 1, ["failure"])
+        # GitHub never gives two runs the same ID, and the report tables use the ID as the key of a run.
+        add_run(no_failures, 101, ["success"])
+        add_run(no_reruns, 102, ["failure"])
 
         actual = ROOT / "data/cohorts/typescript-ci-2026-10-26--2026-11-23.json.gz"
         with TemporaryDirectory() as directory:

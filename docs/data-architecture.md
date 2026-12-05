@@ -9,11 +9,16 @@ GitHub REST and GraphQL APIs
 Raw files in git: data/raw/**/*.jsonl.gz, data/raw/study/*.csv, data/manifest.csv
         │  scripts/run_rerun_kpis.py checks each SHA-256 digest, DuckDB reads the files
         ▼
-DuckDB  rerun_input  ──►  staging  ──►  intermediate  ──►  analytics
-        raw tables        bronze        silver             gold
+DuckDB  rerun_input  ──►  staging  ──►  intermediate  ──►  analytics  ──►  report
+        raw tables        bronze        silver             gold            gold, shaped for the reports
+                                                                              │  scripts/export_report_data.py
+                                                                              ▼
+                                                    data/gold/*.csv in git
                                                               │
-        Power BI report, project pages, browser report  ◄─────┘
+                                    Power BI report, browser report  ◄────────┘
 ```
+
+The project pages and the analysis documents read the `analytics` tables directly.
 
 ## Layers
 
@@ -22,7 +27,8 @@ DuckDB  rerun_input  ──►  staging  ──►  intermediate  ──►  ana
 | Raw | none, loaded by Python | `rerun_input` | tables | The data as collected. Python only checks and loads it. |
 | Bronze | `dbt/models/staging` | `staging` | views | One view per raw table. It selects and names the columns, with no logic. |
 | Silver | `dbt/models/intermediate` | `intermediate` | tables | Joins runs, attempts, and jobs to the window of their workflow and classifies them. For example, it decides which runs are eligible and which jobs were kept from an earlier attempt. |
-| Gold | `dbt/models/marts` | `analytics` | tables | The tables that the reports read. |
+| Gold | `dbt/models/marts/rerun` | `analytics` | tables | The results of the study: rates, costs, recommendations. |
+| Gold | `dbt/models/marts/report` | `report` | tables | The same results, one table per table of the reports, with readable values. They are exported as CSV files. |
 
 Each layer reads only from layers below it or from its own layer:
 
@@ -41,6 +47,7 @@ Bronze views take no space and always show the raw table as it is. Silver models
 | Bronze | `stg_<source>__<table>` | `stg_rerun__attempts` |
 | Silver | `int_rerun_<what>` | `int_rerun_qualifying_attempts` |
 | Gold | the names the reports already use | `rerun_workflow_kpis` |
+| Report tables | `report_<what>`, the name of the CSV file | `report_failed_runs` |
 
 The gold names did not change. The Power BI model, the website, the project pages, and the analysis documents read them, and new names would break them for no gain. I did not add `fct_` and `dim_` prefixes either: the gold tables are tables for reports, not a star schema. The Power BI model defines its own relationships.
 
@@ -128,11 +135,33 @@ DuckDB is a database in a single file that runs inside the Python process. It st
 | pandas | No SQL models, no dbt tests, and no lineage between tables. |
 | Spark | Built for data spread over many machines. Here all of it fits in memory. |
 
-DuckDB loads the data and builds and tests every model in less than a minute, in CI too, and it costs nothing. It has two drawbacks. Only one process can write to the file at a time, which does not matter here, because each build creates a new file. And Power BI cannot read DuckDB without an ODBC driver, so the report reads data exported from the gold tables ([#64](https://github.com/DanR-ghub/ci-reliability-analytics/issues/64)).
+DuckDB loads the data and builds and tests every model in less than a minute, in CI too, and it costs nothing. It has two drawbacks. Only one process can write to the file at a time, which does not matter here, because each build creates a new file. And Power BI cannot read DuckDB without an ODBC driver, so the report reads CSV files exported from the gold tables.
 
-## CSV or Parquet for Power BI
+## Report tables
 
-Issue [#64](https://github.com/DanR-ghub/ci-reliability-analytics/issues/64) decides the format of the exported gold tables. CSV can be read in any editor, and a pull request shows each changed row. But a CSV file has no column types, so Power Query has to set them in an explicit step. Parquet keeps the types and is smaller, but it is a binary file, and a pull request cannot show what changed in it.
+The `report` schema holds one table for each table of the reports. They take their numbers from the other gold tables and only shape them: they choose the columns, write results such as `Failure` instead of `failure`, and add the names of the projects from the seed [`projects.csv`](../dbt/seeds/projects.csv).
+
+`python scripts/export_report_data.py data/local/rerun-study.duckdb` writes each report table to `data/gold/<table>.csv`:
+
+- one header row, UTF-8, and LF line endings;
+- times in UTC in ISO 8601, such as `2026-11-23T14:05:00Z`, and dates as `2026-11-23`;
+- `true` and `false` for yes and no, a dot for decimals, and an empty field for a missing value;
+- rows sorted, so the same data always gives the same file.
+
+The Power BI report and the browser report read these files, so they show the same numbers. [Power BI report](power-bi-kpi.md#where-the-data-comes-from) explains the Power Query steps and how to point the report at another folder.
+
+Before, a script compressed the rows of each table, encoded them as Base64 text, and wrote them into the Power BI model. Nobody could read that text, and a changed number showed up in a pull request as a changed block of characters. Now a pull request shows each changed row, and CI rebuilds the files and fails if they differ.
+
+### CSV or Parquet
+
+| | CSV | Parquet |
+| --- | --- | --- |
+| Read it | In any editor or on GitHub | Only with a tool, such as DuckDB or pandas |
+| A pull request shows | Each changed row | That a binary file changed |
+| Column types | None. Power Query sets them in a step. | Kept in the file |
+| Size | 6.7 MB for all tables | Smaller |
+
+I chose CSV, because the files are in git and small, and seeing what changed in a pull request matters more than the size. Typing the columns in Power Query is one step per table, and the CSV format above leaves no doubt about how to read a value. If the files grow too big for git, Parquet in object storage is the next step, together with the raw files.
 
 ## Tests
 

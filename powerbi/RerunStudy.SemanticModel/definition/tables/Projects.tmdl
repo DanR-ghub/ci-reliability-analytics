@@ -35,5 +35,12 @@ table Projects
 
 	partition Projects = m
 		mode: import
-		source = ProjectRows
+		source =
+				let
+					Source = ReadReportTable("report_projects"),
+					Columns = Table.SelectColumns(Source, {"repository", "project", "listed_runs", "all_jobs_read"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}})
+				in
+					Renamed
 

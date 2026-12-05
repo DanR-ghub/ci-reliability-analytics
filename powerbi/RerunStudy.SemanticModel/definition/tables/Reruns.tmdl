@@ -82,5 +82,14 @@ table Reruns
 
 	partition Reruns = m
 		mode: import
-		source = RerunRows
+		source =
+				let
+					Source = ReadReportTable("report_reruns"),
+					Columns = Table.SelectColumns(Source, {"rerun_key", "run_id", "rerun", "started_at", "started_by", "result", "previous_result"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"rerun_key", type text}, {"run_id", type text}, {"rerun", Int64.Type}, {"started_at", type datetimezone}, {"started_by", type text}, {"result", type text}, {"previous_result", type text}}, "en-US"),
+					// The files give times in UTC. The model keeps them as UTC without a time zone.
+					UTC = Table.TransformColumns(Typed, {{"started_at", DateTimeZone.RemoveZone, type datetime}}),
+					Renamed = Table.RenameColumns(UTC, {{"rerun_key", "Rerun Key"}, {"run_id", "Run ID"}, {"rerun", "Rerun"}, {"started_at", "Started UTC"}, {"started_by", "Started By"}, {"result", "Result"}, {"previous_result", "Previous Result"}})
+				in
+					Renamed
 

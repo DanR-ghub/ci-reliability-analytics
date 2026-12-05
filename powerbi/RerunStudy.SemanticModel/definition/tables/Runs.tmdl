@@ -135,5 +135,14 @@ table Runs
 
 	partition Runs = m
 		mode: import
-		source = RunRows
+		source =
+				let
+					Source = ReadReportTable("report_failed_runs"),
+					Columns = Table.SelectColumns(Source, {"run_id", "repository", "created_at", "in_cost_period", "rerun", "recovered", "started_by", "seconds_to_green"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"run_id", type text}, {"repository", type text}, {"created_at", type datetimezone}, {"in_cost_period", type logical}, {"rerun", type logical}, {"recovered", type logical}, {"started_by", type text}, {"seconds_to_green", Int64.Type}}, "en-US"),
+					// The files give times in UTC. The model keeps them as UTC without a time zone.
+					UTC = Table.TransformColumns(Typed, {{"created_at", DateTimeZone.RemoveZone, type datetime}}),
+					Renamed = Table.RenameColumns(UTC, {{"run_id", "Run ID"}, {"repository", "Repository"}, {"created_at", "Created UTC"}, {"in_cost_period", "In Cost Period"}, {"rerun", "Rerun"}, {"recovered", "Recovered"}, {"started_by", "Started By"}, {"seconds_to_green", "Seconds to Green"}})
+				in
+					Renamed
 

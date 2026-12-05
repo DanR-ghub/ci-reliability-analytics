@@ -119,7 +119,9 @@ def build_dbt(database, scratch, *, selection=None, variables=None, command=("bu
     profile = {
         "ci_reliability": {
             "target": "local",
-            "outputs": {"local": {"type": "duckdb", "path": database.name, "schema": "analytics"}},
+            # Dates and periods are computed in UTC on every computer.
+            "outputs": {"local": {"type": "duckdb", "path": database.name, "schema": "analytics",
+                                  "settings": {"timezone": "UTC"}}},
         },
     }
     (scratch / "profiles.yml").write_text(json.dumps(profile), encoding="utf-8")

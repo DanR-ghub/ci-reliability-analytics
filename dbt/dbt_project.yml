@@ -4,10 +4,12 @@ config-version: 2
 profile: ci_reliability
 model-paths: [models]
 macro-paths: [macros]
+seed-paths: [seeds]
 test-paths: [tests]
 
 # Bronze (staging) renames and selects the raw tables, silver (intermediate) joins and classifies them,
-# and gold (marts) holds the tables that the reports read. See docs/data-architecture.md.
+# and gold (marts) holds the results. The report tables in gold are shaped for the reports, which read them as CSV
+# files from data/gold. See docs/data-architecture.md.
 models:
   ci_reliability:
     staging:
@@ -27,3 +29,13 @@ models:
       rerun:
         +enabled: "{{ var('rerun_kpis', false) }}"
         +tags: [rerun_kpis]
+      report:
+        +schema: report
+        +enabled: "{{ var('rerun_kpis', false) }}"
+        +tags: [rerun_kpis]
+
+seeds:
+  ci_reliability:
+    +schema: staging
+    +enabled: "{{ var('rerun_kpis', false) }}"
+    +tags: [rerun_kpis]

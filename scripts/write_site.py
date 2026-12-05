@@ -1,6 +1,7 @@
 """Write the browser version of the report.
 
-The script exports one row for each failed run to site/data.json. site/app.js turns these rows into the report,
+The script reads the report tables from data/gold, the same CSV files as the Power BI report, and writes
+one row for each failed run to site/data.json. site/app.js turns these rows into the report,
 both in the browser, where the filters work, and here, through Node.js, for the first view of index.html.
 It also writes one page of runs for each project.
 """
@@ -16,8 +17,8 @@ from pathlib import Path
 
 import duckdb
 
-from export_powerbi import PROJECTS, ROOT
-from write_project_pages import duration, rows
+from export_report_data import GOLD
+from write_project_pages import ROOT, duration, rows
 
 SITE = ROOT / "site"
 REPOSITORY = "https://github.com/DanR-ghub/ci-reliability-analytics"
@@ -38,89 +39,50 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
         "rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' "
         "fill='white' text-anchor='middle'%3ECI%3C/text%3E%3C/svg%3E")
 
+# The site reads the report tables from data/gold, the same CSV files as the Power BI report.
 PROJECT_ROWS = """
-    select k.repository, c.window_start::date as window_start, (c.window_end - interval 1 day)::date as window_end,
-        not exists (from analytics.reruns_after_failure r where r.repository = k.repository and not r.has_job_listing)
-            as all_jobs_read
-    from analytics.rerun_workflow_kpis as k
-    join rerun_input.cohorts as c using (repository, workflow_id)
-    order by k.repository
+    select repository, project, first_day as window_start, last_day as window_end, all_jobs_read
+    from report_projects
+    order by repository
 """
 # All runs by day, for the number of workflow runs.
-DAILY_RUNS = """
-    select repository, r.created_at::date as day, count(*) as runs
-    from analytics.rerun_run_outcomes as r
-    group by all
-    order by all
-"""
+DAILY_RUNS = "select repository, day, runs from report_daily_runs order by all"
 # One row for each failed run. Costs, hours, and reruns count only in the last 56 days of each project.
 FAILED_RUNS = """
-    with reruns as (
-        select run_id, count(*) as reruns, any_value(first_rerun_by_bot) as by_bot,
-            any_value(conclusion = 'success') filter (where rerun_number = 1 and previous_conclusion = 'failure') as first_success,
-            any_value(conclusion = 'success') filter (where rerun_number = 2 and previous_conclusion = 'failure') as second_success
-        from analytics.reruns_after_failure
-        group by run_id
-    ),
-    costs as (
-        select run_id, sum(usd)::double as usd,
-            coalesce(sum(job_execution_seconds) filter (where usd is not null), 0) as priced_seconds,
-            coalesce(sum(job_execution_seconds) filter (where usd is null), 0) as own_seconds
-        from analytics.rerun_job_costs
-        group by run_id
-    )
-    select r.repository, r.run_id, r.created_at::date as day,
-        r.created_at >= c.window_end - interval 56 days as in_cost_period,
-        r.rerun_initial_failure as rerun, r.recovered, t.seconds_to_green,
-        case e.by_bot when true then 'B' when false then 'P' else '' end as started_by,
-        e.first_success, e.second_success, coalesce(e.reruns, 0) as reruns,
-        coalesce(k.usd, 0) as usd, coalesce(k.priced_seconds, 0) as priced_seconds, coalesce(k.own_seconds, 0) as own_seconds
-    from analytics.rerun_run_outcomes as r
-    join rerun_input.cohorts as c using (repository, workflow_id)
-    left join reruns as e using (run_id)
-    left join costs as k using (run_id)
-    left join analytics.rerun_recovery_times as t using (run_id)
-    where r.initially_failed
-    order by r.repository, r.created_at, r.run_id
+    select repository, run_id, created_at::date as day, in_cost_period, rerun, recovered, seconds_to_green,
+        case started_by when 'Bot' then 'B' when 'Person' then 'P' else '' end as started_by,
+        first_rerun_succeeded as first_success, second_rerun_succeeded as second_success, reruns,
+        usd::double as usd, priced_seconds, own_seconds
+    from report_failed_runs
+    order by repository, created_at, run_id
 """
-# Jobs under a minute mostly collect the results of other jobs, so the report leaves them out.
-RANDOM_CASES = """
-    select run_id, job_name, passed
-    from analytics.rerun_random_failure_cases
-    where median_seconds >= 60
-    order by run_id, job_name
-"""
-PARTIAL_RERUNS = """
-    select run_id, run_attempt
-    from analytics.rerun_partial_reruns
-    order by run_id, run_attempt
-"""
-# Each job counts once in a partial rerun, as in rerun_repeated_jobs.
+RANDOM_CASES = "select run_id, job as job_name, passed from report_random_failure_cases order by run_id, job_name"
+PARTIAL_RERUNS = "select run_id, run_attempt from report_partial_reruns order by run_id, run_attempt"
 REPEATED_JOB_STARTS = """
-    select distinct s.run_id, s.run_attempt, s.job_name
-    from analytics.rerun_repeated_job_starts as s
-    join analytics.rerun_repeated_jobs as j using (repository, workflow_id, job_name)
-    where j.median_seconds >= 60
-    order by all
+    select run_id, run_attempt, job as job_name
+    from report_repeated_job_starts
+    order by run_id, run_attempt, job_name
 """
 # The ten jobs of each project that the Power BI report can show.
 TOP_REPEATED_JOBS = """
-    select repository, job_name, repeated_in, partial_reruns
-    from analytics.rerun_repeated_jobs
-    where median_seconds >= 60 and partial_reruns >= 100
-    qualify row_number() over (partition by repository order by repeated_in desc, job_name) <= 10
+    select repository, job as job_name, reruns_with_job as repeated_in, partial_reruns
+    from report_repeated_jobs
+    where partial_reruns >= 100
     order by repository, repeated_in desc, job_name
 """
 RUNS = """
-    select r.repository, r.run_id, r.created_at, r.recovered, t.seconds_to_green,
-        case f.by_bot when true then 'Bot' when false then 'Person' end as started_by,
-        (select count(*) from analytics.reruns_after_failure as a where a.run_id = r.run_id) as reruns
-    from analytics.rerun_run_outcomes as r
-    left join analytics.reruns_after_failure as f on f.run_id = r.run_id and f.rerun_number = 1
-    left join analytics.rerun_recovery_times as t on t.run_id = r.run_id
-    where r.rerun_initial_failure
-    order by r.repository, r.created_at desc, r.run_id
+    select repository, run_id, created_at, recovered, seconds_to_green, started_by, reruns
+    from report_failed_runs
+    where rerun
+    order by repository, created_at desc, run_id
 """
+RECOMMENDATIONS = "select repository, recommendation, reason from report_recommendations order by all"
+
+
+def read_report_tables(db, folder):
+    """Make each CSV file of the report tables readable as a view with the same name."""
+    for path in sorted(folder.glob("report_*.csv")):
+        db.execute(f"create view {path.stem} as select * from read_csv('{path.as_posix()}', header = true)")
 
 
 def number(value):
@@ -244,7 +206,7 @@ def export(db):
     return {
         "start": start.isoformat(),
         "days": day(max(project["window_end"] for project in projects)) + 1,
-        "projects": [{"repository": p["repository"], "name": PROJECTS[p["repository"]], "slug": name(p["repository"]),
+        "projects": [{"repository": p["repository"], "name": p["project"], "slug": name(p["repository"]),
                       "first": day(p["window_start"]), "last": day(p["window_end"]), "allJobsRead": p["all_jobs_read"],
                       "sample": SAMPLES.get(p["repository"], "")} for p in projects],
         "dailyRuns": [[index[r["repository"]], day(r["day"]), r["runs"]] for r in rows(db, DAILY_RUNS)],
@@ -254,7 +216,7 @@ def export(db):
         "cases": columns(cases, ["run", "job", "passed"]),
         "partialReruns": [position[r["run_id"]] for r in partials],
         "repeatedJobs": columns(starts, ["partial", "job"]),
-        "recommendations": rows(db, "select repository, recommendation, reason from analytics.rerun_recommendations order by all"),
+        "recommendations": rows(db, RECOMMENDATIONS),
         "numbers": NUMBERS,
     }
 
@@ -291,9 +253,8 @@ def check(data_path, projects, repeated):
                 raise ValueError(f"{project['repository']} {key}: the page shows {value}, the SQL gives {expected}")
 
 
-def runs_page(project, runs, recovered, minutes_to_green):
+def runs_page(project, title, runs, recovered, minutes_to_green):
     repository = project["repository"]
-    title = PROJECTS[repository]
     lines = [[f'<a href="https://github.com/{repository}/actions/runs/{run["run_id"]}">{run["run_id"]}'
               f'<span class="sr">, open on GitHub</span> ↗</a>',
               f"{run['created_at']:%Y-%m-%d %H:%M}", run["started_by"] or "–", number(run["reruns"]),
@@ -319,14 +280,21 @@ def runs_page(project, runs, recovered, minutes_to_green):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("database", type=Path, help="DuckDB database produced by scripts/run_rerun_kpis.py")
+    parser.add_argument("database", type=Path,
+                        help="DuckDB database produced by scripts/run_rerun_kpis.py, for the check against rerun-study.sql")
+    parser.add_argument("--data", type=Path, default=GOLD, help="Folder of the report tables as CSV files")
     args = parser.parse_args()
-    with duckdb.connect(str(args.database), read_only=True) as db:
+    with duckdb.connect() as db:
         db.execute("set timezone = 'UTC'")
+        read_report_tables(db, args.data)
         data = export(db)
-        projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
         runs = rows(db, RUNS)
         repeated = rows(db, TOP_REPEATED_JOBS)
+        names = dict(db.execute("select repository, project from report_projects").fetchall())
+    # The check compares the page with SQL on the database, which does not go through the CSV files.
+    with duckdb.connect(str(args.database), read_only=True) as db:
+        db.execute("set timezone = 'UTC'")
+        projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
 
     (SITE / "runs").mkdir(parents=True, exist_ok=True)
     data_path = SITE / "data.json"
@@ -342,7 +310,8 @@ def main():
         if len(own) != project["rerun_runs"]:
             raise ValueError(f"{project['repository']} lists {len(own)} runs, but the results count {project['rerun_runs']}")
         path = SITE / "runs" / f"{name(project['repository'])}.html"
-        path.write_text(runs_page(project, own, project["recovered_runs"], project["minutes_to_green"]),
+        path.write_text(runs_page(project, names[project["repository"]], own, project["recovered_runs"],
+                                  project["minutes_to_green"]),
                         encoding="utf-8", newline="\n")
     print(f"Wrote the browser report with {len(data['failed']['day']):,} failed runs in {len(projects)} projects")
 

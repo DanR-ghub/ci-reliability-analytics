@@ -2,7 +2,7 @@
 
 The report answers three questions about ten open-source projects: how often does a rerun turn a failed pull request run green, what do the reruns cost, and what should each project do?
 
-To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it in Power BI Desktop. It works offline. The [browser report](browser-report.md) shows the main results without Power BI. To edit it, open [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it and refresh the data.
+To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it in Power BI Desktop. It keeps a copy of the data, so it works offline. The [browser report](browser-report.md) shows the main results without Power BI. To edit it, open [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it.
 
 ## Pages
 
@@ -46,12 +46,41 @@ The [study protocol](analysis/rerun-study-protocol.md) has the full rules, and t
 
 ## Rebuild the data
 
-Close the report in Power BI Desktop and run these commands from the repository root. The [local pipeline guide](local-pipeline.md) explains how to install the dependencies.
+Run these commands from the repository root. The [local pipeline guide](local-pipeline.md) explains how to install the dependencies.
 
 ```console
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
-python scripts/export_powerbi.py data/local/rerun-study.duckdb
+python scripts/export_report_data.py data/local/rerun-study.duckdb
 python scripts/write_project_pages.py data/local/rerun-study.duckdb
+python scripts/write_site.py data/local/rerun-study.duckdb
 ```
 
-Then open the project, refresh the data, and save the PBIX again. Pull requests that change the data, the models, or the report repeat the export. They fail if the report's data or the project pages differ from the snapshots.
+Then refresh the report in Power BI Desktop and save the PBIX again. Pull requests that change the data, the models, or the report repeat these commands. They fail if the report tables, the project pages, or the browser report differ from the files in the pull request.
+
+## Where the data comes from
+
+The report reads the CSV files in [`data/gold`](../data/gold), the same files as the browser report. [Data architecture](data-architecture.md#report-tables) explains how they are made.
+
+Each table of the report has one Power Query query with the same steps:
+
+| Step | What it does |
+| --- | --- |
+| `Source` | Reads the file with `ReadReportTable`, a function that every query shares. It reads the file from the folder in `DataFolder` and turns empty fields into missing values. |
+| `Columns` | Keeps the columns the report uses. |
+| `Typed` | Sets the type of each column. It reads numbers and dates in the `en-US` format, so a computer with other regional settings, such as a comma for decimals, reads them the same way. |
+| `UTC` | Only in Runs and Reruns. The files give times in UTC, such as `2026-11-23T14:05:00Z`. The step keeps the time and drops the zone, because Power BI would otherwise convert it to the time zone of the computer. |
+| `Renamed` | Gives the columns the names the report shows. |
+
+A refresh replaces each table with the rows in its file. More rows, such as those of a new collection, need no new query.
+
+### Point the report at another folder
+
+`DataFolder` is a parameter. By default, it is the address of `data/gold` on the `main` branch on GitHub:
+
+```text
+https://raw.githubusercontent.com/DanR-ghub/ci-reliability-analytics/main/data/gold/
+```
+
+To read your own copy, for example after rebuilding the data, open **Transform data**, select **Edit parameters**, and enter the folder, such as `C:\data\ci-reliability-analytics\data\gold\`. The value must end with `/` or `\`. A value that starts with `http` is read from the web, and any other value as a folder on this computer. Power BI asks once how to sign in to a new source: choose **Anonymous** for GitHub.
+
+I keep the GitHub address in the saved files, because a local folder would put the path of my computer into a public file.

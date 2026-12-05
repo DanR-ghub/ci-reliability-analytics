@@ -1,0 +1,11 @@
+repository,project
+angular/angular,Angular (Google)
+apache/airflow,Airflow
+containerd/containerd,containerd
+microsoft/vscode,VS Code (Microsoft)
+moby/moby,Moby
+netty/netty,Netty
+python/cpython,CPython
+pytorch/pytorch,PyTorch (Meta)
+trinodb/trino,Trino
+vercel/next.js,Next.js
