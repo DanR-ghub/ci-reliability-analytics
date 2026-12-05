@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { accessibilityProblems, expect, test } from "./fixtures.mjs";
 
-const PAGES = ["results", "cost", "random", "recommendations", "runs"];
+const PAGES = ["results", "cost", "trend", "random", "recommendations", "runs"];
 const PROJECTS = JSON.parse(readFileSync(new URL("../../site/data.json", import.meta.url), "utf-8")).projects;
 
 // The report is ready when data.json has loaded and the filters are shown.
@@ -71,7 +71,31 @@ test("the pages open from the menu and from the links at the bottom", async ({ p
   await expect(page).toHaveURL(/#cost$/);
   await expect(page.locator("#cost h2").first()).toBeFocused();
   await page.locator("#pager a[rel='next']").click();
-  await expect(page).toHaveURL(/#random$/);
+  await expect(page).toHaveURL(/#trend$/);
+});
+
+test("the trend shows one chart per project, the measure that was picked, and the notes", async ({ page }) => {
+  await open(page, "index.html#trend");
+  const trend = page.locator("#trend");
+  await expect(trend.locator("svg.trend")).toHaveCount(PROJECTS.length);
+  await expect(trend.locator("#trend-chart-title")).toHaveText("Share of failed runs that were rerun, by month");
+  // Every month of every project is a row of the table, and every note links to its source.
+  const months = await trend.locator("table tbody tr").count();
+  expect(months).toBeGreaterThan(PROJECTS.length * 2);
+  await expect(trend.locator(".trend-notes a[href^='https://github.com/']")).toHaveCount(await trend.locator(".trend-notes li").count());
+
+  await trend.locator("[data-metric='cost']").click();
+  await expect(page).toHaveURL(/measure=cost/);
+  await expect(trend.locator("[data-metric='cost']")).toHaveAttribute("aria-pressed", "true");
+  await expect(trend.locator("#trend-chart-title")).toHaveText("Cost of the reruns per failed run that turned green, by month");
+
+  await page.locator("#filter-project").selectOption("netty/netty");
+  await expect(trend.locator("svg.trend")).toHaveCount(1);
+  await expect(trend.locator("table tbody th[scope=row]").first()).toHaveText("Netty");
+  // Clearing the filters keeps the measure.
+  await page.locator("#filter-clear").click();
+  await expect(trend.locator("svg.trend")).toHaveCount(PROJECTS.length);
+  await expect(page).toHaveURL(/measure=cost/);
 });
 
 test("a shared address opens the same page, filter, and highlight", async ({ page }) => {

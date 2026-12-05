@@ -1,8 +1,9 @@
 // Run the browser report in Node.js.
 // node scripts/render_site.mjs site/data.json          prints the first view of index.html
 // node scripts/render_site.mjs site/data.json numbers  prints the numbers of each project as JSON, to check them
+// node scripts/render_site.mjs site/data.json months   prints the numbers of each project and month as JSON
 import { readFileSync } from "node:fs";
-import { compute, initialState, render } from "../site/app.js";
+import { compute, initialState, months, render } from "../site/app.js";
 
 const data = JSON.parse(readFileSync(process.argv[2], "utf-8"));
 const state = initialState(data);
@@ -16,6 +17,13 @@ if (process.argv[3] === "numbers") {
     priced_hours: p.pricedHours, own_machine_hours: p.ownHours,
     job_failures_run_again: p.failuresRunAgain, random_failures: p.passedLater,
     repeated_jobs: p.repeatedJobs.slice(0, 10).map((job) => [job.name, job.count, p.partialReruns]),
+  }));
+  process.stdout.write(`${JSON.stringify(rows)}\n`);
+} else if (process.argv[3] === "months") {
+  const rows = months(data).map((m) => ({
+    repository: data.projects[m.project].repository, month: m.key, weeks: m.weeks, weeks_in_month: m.weeksInMonth,
+    status: m.status, workflow_runs: m.runs, failed_runs: m.failed, rerun_runs: m.rerun, recovered_runs: m.green,
+    rerun_rate: m.rerunRate, recovery: m.recovery, cost_usd: m.usd, cost_per_green_run: m.costPerGreenRun,
   }));
   process.stdout.write(`${JSON.stringify(rows)}\n`);
 } else {

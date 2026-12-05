@@ -8,6 +8,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project, whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns at GitHub list prices, the job hours on the projects' own machines, and the jobs that start again most often. |
+| Over time | One small chart per project of the rerun rate, the recovery, or the cost per green run by month, a table of every month, and notes on the changes in the projects' CI. [Results over time](analysis/trends-over-time.md) explains it. |
 | Random failures | How often job failures passed on the same commit, and the job with the most random failures in each project. |
 | Recommendations | What each project should do, and a link to the page with its numbers. |
 | Run evidence | The failed runs that were rerun, newest first, with a link to each run on GitHub. One page for each project lists all of its runs. |
@@ -36,7 +37,7 @@ The page loads no files from other servers. Without JavaScript it still shows th
 
 [write_site.py](../scripts/write_site.py) reads the [report tables](data-architecture.md#report-tables) in `data/gold`, the same CSV files as the Power BI report, and writes one row for each failed run to `site/data.json`, about 100 KB after compression. [app.js](../site/app.js) computes every number from these rows, both in the browser and in Node.js, which writes the first view of `index.html`.
 
-Before it writes the page, `write_site.py` asks `app.js` for the numbers of every project and compares them with [rerun-study.sql](../powerbi/validation/rerun-study.sql), the query that [rerun-study.dax](../powerbi/validation/rerun-study.dax) checks against the report. If any number differs, the script stops. The 95% interval uses the same Wilson formula as the `Recovery Interval` measure, and tests check the filters and the rules for small groups.
+Before it writes the page, `write_site.py` asks `app.js` for the numbers of every project and compares them with [rerun-study.sql](../powerbi/validation/rerun-study.sql), the query that [rerun-study.dax](../powerbi/validation/rerun-study.dax) checks against the report. It does the same for every project and month of the Over time page with [rerun-trend.sql](../powerbi/validation/rerun-trend.sql). If any number differs, the script stops. The 95% interval uses the same Wilson formula as the `Recovery Interval` measure, and tests check the filters and the rules for small groups.
 
 ## Rebuild the site
 
