@@ -1,0 +1,17 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Projects[Repository],
+    Months[Month],
+    Months[Status],
+    "weeks", SUM ( Months[Weeks] ),
+    "weeks_in_month", SUM ( Months[Weeks in Month] ),
+    "workflow_runs", SUM ( Months[Runs] ),
+    "failed_runs", [Month Failed Runs],
+    "rerun_runs", [Month Rerun Runs],
+    "recovered_runs", [Month Green Runs],
+    "rerun_rate", ROUND ( [Month Rerun Rate], 6 ),
+    "recovery", ROUND ( [Month Recovery], 6 ),
+    "cost_usd", ROUND ( [Month Cost], 3 ),
+    "cost_per_green_run", ROUND ( [Month Cost per Green Run], 3 )
+)
+ORDER BY Projects[Repository], Months[Month]

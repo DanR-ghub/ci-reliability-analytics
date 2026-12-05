@@ -24,12 +24,13 @@ SITE = ROOT / "site"
 REPOSITORY = "https://github.com/DanR-ghub/ci-reliability-analytics"
 ADDRESS = "https://danr-ghub.github.io/ci-reliability-analytics/"
 NUMBERS = REPOSITORY + "/blob/main/docs/analysis/recommendations/"
-SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("random", "Random failures"),
+SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("trend", "Over time"), ("random", "Random failures"),
             ("recommendations", "Recommendations"), ("runs", "Run evidence")]
 # A small icon for each page in the side menu.
 PAGE_ICONS = {
     "results": '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
     "cost": '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2A3 3 0 0 0 12 8c-1.7 0-2.8.9-2.8 2s1.1 1.6 2.8 2 2.8.9 2.8 2-1.1 2-2.8 2a3 3 0 0 1-2.8-1.2M12 6v2M12 16v2"/>',
+    "trend": '<path d="M4 4v16h16M7 15l4-4 3 3 5-6"/>',
     "random": '<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>',
     "recommendations": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
@@ -77,6 +78,8 @@ RUNS = """
     order by repository, created_at desc, run_id
 """
 RECOMMENDATIONS = "select repository, recommendation, reason from report_recommendations order by all"
+# Why the trend of a project changed.
+TREND_NOTES = "select repository, day, month, note, link from report_trend_notes order by repository, day"
 
 
 def read_report_tables(db, folder):
@@ -217,6 +220,8 @@ def export(db):
         "partialReruns": [position[r["run_id"]] for r in partials],
         "repeatedJobs": columns(starts, ["partial", "job"]),
         "recommendations": rows(db, RECOMMENDATIONS),
+        "notes": [{"project": index[n["repository"]], "day": day(n["day"]), "month": f"{n['month']:%Y-%m}", "note": n["note"],
+                   "link": n["link"]} for n in rows(db, TREND_NOTES)],
         "numbers": NUMBERS,
     }
 
@@ -251,6 +256,23 @@ def check(data_path, projects, repeated):
                 same = abs(float(expected) - value) <= 0.5 * 10**-digits + 1e-9
             if not same:
                 raise ValueError(f"{project['repository']} {key}: the page shows {value}, the SQL gives {expected}")
+
+
+def check_months(data_path, expected):
+    """Stop if the trend that the page computes differs from rerun-trend.sql, which matches the Power BI report."""
+    computed = json.loads(node(data_path, "months"))
+    if [(row["repository"], row["month"]) for row in computed] != [(row["repository"], row["month"]) for row in expected]:
+        raise ValueError("The page shows other months than rerun-trend.sql")
+    for own, row in zip(computed, expected):
+        for key, value in row.items():
+            mine = own[key]
+            if value is None or mine is None or isinstance(value, str):
+                same = value == mine
+            else:
+                digits = 6 if key in ("rerun_rate", "recovery") else 3
+                same = abs(float(value) - mine) <= 0.5 * 10**-digits + 1e-9
+            if not same:
+                raise ValueError(f"{row['repository']} {row['month']} {key}: the page shows {mine}, the SQL gives {value}")
 
 
 def runs_page(project, title, runs, recovered, minutes_to_green):
@@ -295,11 +317,13 @@ def main():
     with duckdb.connect(str(args.database), read_only=True) as db:
         db.execute("set timezone = 'UTC'")
         projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
+        trend = rows(db, (ROOT / "powerbi/validation/rerun-trend.sql").read_text(encoding="utf-8"))
 
     (SITE / "runs").mkdir(parents=True, exist_ok=True)
     data_path = SITE / "data.json"
     data_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     check(data_path, projects, repeated)
+    check_months(data_path, trend)
     body = node(data_path)
     (SITE / "index.html").write_text(page(
         "Do CI reruns help? · CI reliability",

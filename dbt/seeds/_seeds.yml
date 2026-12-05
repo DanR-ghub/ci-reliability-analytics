@@ -12,3 +12,28 @@ seeds:
       - name: project
         description: Name of the project in the reports.
         data_tests: [unique, not_null]
+
+  - name: trend_notes
+    description: >
+      Why the trend of a project changed, where the 95% intervals of two months in a row do not overlap. I check each
+      change against the history of the project's workflow file and the jobs that failed. See docs/analysis/trends-over-time.md.
+    config:
+      column_types: {repository: varchar, day: date, note: varchar, link: varchar}
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('projects')
+                field: repository
+      - name: day
+        description: Day of the change, in UTC.
+        data_tests: [not_null]
+      - name: note
+        description: What changed and how it shows in the numbers.
+        data_tests: [not_null]
+      - name: link
+        description: The pull request, commit, or file history that shows the change.
+        data_tests: [not_null]

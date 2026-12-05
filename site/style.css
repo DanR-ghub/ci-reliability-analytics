@@ -15,6 +15,8 @@
   --s1: #3ec4aa;
   --s2: #6a4fd0;
   --track: #ebf1f6;
+  /* Months with too few runs. It has a contrast of 3:1 on the panels of both themes. */
+  --few: #7d8fa3;
   --shadow: 0 1px 2px rgba(20, 38, 59, 0.06), 0 4px 12px rgba(20, 38, 59, 0.04);
   color-scheme: light;
 }
@@ -201,6 +203,7 @@ main { min-width: 0; padding: 0 0 48px; }
   [data-page] #report > section { display: none; margin-top: 32px; }
   [data-page="results"] #report > #results,
   [data-page="cost"] #report > #cost,
+  [data-page="trend"] #report > #trend,
   [data-page="random"] #report > #random,
   [data-page="recommendations"] #report > #recommendations,
   [data-page="runs"] #report > #runs { display: block; }
@@ -354,6 +357,43 @@ section > .panel, section > .grid { margin-top: 16px; }
 .s2 { background: var(--s2); }
 .empty { color: var(--muted); font-style: italic; }
 .empty.big { margin-top: 32px; font-size: 1.1rem; }
+
+/* The trend: one small chart per project, all on the same scale. */
+.switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.switch button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.switch button:hover { border-color: var(--s0); }
+.switch button[aria-pressed="true"] { background: var(--soft); border-color: var(--s0); color: var(--link); font-weight: 600; }
+.trend-legend { margin-bottom: 12px; }
+.trend-legend li { display: flex; align-items: center; gap: 6px; }
+.trend-legend svg { width: 28px; height: 14px; }
+.trend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.trend-panel { margin: 0; padding: 10px 12px 6px; box-shadow: none; transition: opacity 0.15s; }
+.trend-panel.dim { opacity: 0.4; }
+.trend-panel.on { border-color: var(--s0); background: var(--soft); }
+.trend-panel figcaption { font-size: 0.92rem; font-weight: 600; }
+.trend { display: block; width: 100%; height: auto; overflow: visible; }
+.t-grid { stroke: var(--line); stroke-width: 1; }
+.t-tick { fill: var(--muted); font-size: 10px; }
+.t-line { stroke: var(--s0); stroke-width: 2; }
+.t-line.few { stroke: var(--few); }
+.t-line.part { stroke-dasharray: 4 3; }
+.t-dot { fill: var(--s0); stroke: var(--s0); stroke-width: 2; }
+.t-dot.few { fill: var(--few); stroke: var(--few); }
+.t-dot.part { fill: var(--panel); }
+.t-interval { stroke: var(--s0); stroke-width: 1.5; opacity: 0.6; }
+.t-note { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.t-note-number { fill: var(--muted); font-size: 10px; font-weight: 600; }
+.trend-notes { margin: 8px 0 0; padding-left: 24px; }
+.trend-notes li + li { margin-top: 8px; }
+.few { color: var(--muted); font-style: italic; }
 
 /* Tables */
 .scroll { overflow-x: auto; }

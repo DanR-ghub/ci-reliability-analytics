@@ -224,3 +224,69 @@ models:
         description: "{{ doc('run_attempt') }}"
       - name: job
         description: "{{ doc('job_name') }}"
+
+  - name: report_months
+    description: >
+      One row per project and month, for the trend over time. A week runs from Monday to Sunday in UTC and belongs to
+      the month of its Monday, so no week is split between two months.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, month)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('report_projects')
+                field: repository
+      - name: month
+        description: First day of the month.
+        data_tests: [not_null]
+      - name: weeks
+        description: Weeks of the month that the data covers.
+      - name: weeks_in_month
+        description: Mondays in the calendar month, so the weeks that a complete month has.
+      - name: status
+        description: >
+          Complete if the data covers every week of the month. In progress if the newest data of the report ends
+          inside the month, so the next weeks will add to it. Partial if the month will never be complete, because
+          the data of the project starts or ends inside it.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Complete, In progress, Partial]
+      - name: runs
+        description: Runs created in the weeks of the month.
+      - name: failed_runs
+        description: Runs whose first attempt failed.
+      - name: rerun_runs
+        description: Failed runs that were rerun before the cutoff.
+      - name: recovered_runs
+        description: Failed runs that a rerun turned green.
+      - name: usd
+        description: Cost of the jobs of the reruns of these failed runs at GitHub list prices, in US dollars.
+
+  - name: report_trend_notes
+    description: Why the trend of a project changed, from the seed trend_notes, with the month in which it shows.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, day)"
+      - relationships:
+          column_name: "concat_ws('|', repository, month)"
+          arguments:
+            to: ref('report_months')
+            field: "concat_ws('|', repository, month)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+      - name: day
+        description: Day of the change, in UTC.
+      - name: month
+        description: Month of the week of the change, the same month as in report_months.
+      - name: note
+        description: What changed and how it shows in the numbers.
+      - name: link
+        description: The pull request, commit, or file history that shows the change.

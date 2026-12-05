@@ -1,0 +1,54 @@
+/// Why the trend of a project changed, from the seed trend_notes.
+table 'Trend Notes'
+	lineageTag: ae537992-5e2d-5c11-a78c-3c00ee27fc4c
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: 89a4545d-b1f3-54d1-9858-f30386edec45
+		summarizeBy: none
+		sourceColumn: Repository
+
+	/// Day of the change, in UTC.
+	column Day
+		dataType: dateTime
+		formatString: mmm d, yyyy
+		lineageTag: f99b2e14-49a1-560b-b883-fc92f96490a1
+		summarizeBy: none
+		sourceColumn: Day
+
+	/// Month of the week of the change, the same month as in Months.
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 92622226-2427-53ad-ac9c-2dfc604637ec
+		summarizeBy: none
+		sourceColumn: Month
+
+	/// What changed and how it shows in the numbers.
+	column Note
+		dataType: string
+		lineageTag: ac6b710a-bffd-52d5-a350-7c09af868f89
+		summarizeBy: none
+		sourceColumn: Note
+
+	/// The pull request, commit, or file history that shows the change.
+	column Link
+		dataType: string
+		lineageTag: cdb5e9b5-8d42-5150-b0c3-5276dab9d942
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link
+
+	partition 'Trend Notes' = m
+		mode: import
+		source =
+				let
+					Source = ReadReportTable("report_trend_notes"),
+					Columns = Table.SelectColumns(Source, {"repository", "day", "month", "note", "link"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"day", type date}, {"month", type date}, {"note", type text}, {"link", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"day", "Day"}, {"month", "Month"}, {"note", "Note"}, {"link", "Link"}})
+				in
+					Renamed
+
