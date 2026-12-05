@@ -166,7 +166,7 @@ function slug(text) {
 }
 
 // A table in a region that scrolls sideways on small screens. Clicking a project highlights it everywhere.
-function table(caption, head, body, { numeric, focus = "", note = "" } = {}) {
+function table(caption, head, body, { numeric, focus = "", note = "", compact = false } = {}) {
   const key = slug(caption);
   const align = (i) => (numeric.includes(i) ? ' class="num"' : "");
   const cells = head.map((h, i) => `<th scope="col"${align(i)}>${h}</th>`).join("");
@@ -179,7 +179,7 @@ function table(caption, head, body, { numeric, focus = "", note = "" } = {}) {
   });
   const empty = body.length ? "" : `<p class="empty">No runs match the filters.</p>`;
   return `<h3 class="table-title" id="${key}">${caption}</h3>${note}` +
-    `<div class="scroll" role="region" aria-labelledby="${key}" tabindex="0"><table aria-labelledby="${key}">` +
+    `<div class="scroll" role="region" aria-labelledby="${key}" tabindex="0"><table aria-labelledby="${key}"${compact ? ' class="compact"' : ""}>` +
     `<thead><tr>${cells}</tr></thead><tbody>${lines.join("")}</tbody></table></div>${empty}`;
 }
 
@@ -249,7 +249,7 @@ function costs(projects, focus) {
 ${tiles([["Reruns", number(sum(chosen, "reruns"))], ["Hours at GitHub prices", WHOLE.format(sum(chosen, "pricedHours"))],
     ["Hours on own machines", WHOLE.format(sum(chosen, "ownHours"))], ["Estimated cost", usd(sum(chosen, "cost"))]])}
 <div class="panel">${table("Cost of reruns by project", ["Project", "Reruns", "Hours at GitHub prices", "Hours on own machines", "Estimated cost", "Per green run"], rows, { numeric: [1, 2, 3, 4, 5], focus })}</div>
-<div class="grid">
+<div class="grid wide-right">
 <div class="panel">${bars("Estimated cost of reruns, by project", order.map((p) => ({ project: p.repository, label: p.name, values: [p.cost], texts: [usd(p.cost)] })), ["Estimated cost"], { focus, empty: "No reruns in the last 56 days match the filters." })}</div>
 <div class="panel">${repeated(projects, focus)}</div>
 </div>
@@ -265,11 +265,11 @@ function repeated(projects, focus) {
     : projects.filter((p) => p.repeatedJobs.length).map((p) => ({ project: p, job: p.repeatedJobs[0] }))
       .sort((a, b) => b.job.share - a.job.share || a.project.name.localeCompare(b.project.name));
   const hint = single ? "" : " Select a project to see its top ten jobs.";
-  return table("Jobs that start again most often", ["Project", "Job", "Partial reruns with the job", "Share"],
+  return table("Jobs that start again most often", ["Project", "Job", '<span class="small">Partial reruns with the job</span>', "Share"],
     rows.map(({ project, job }) => ({
       project: project.repository,
       cells: [escape(project.name), `<code>${escape(job.name)}</code>`, number(job.count), percent(job.share, 0)],
-    })), { numeric: [2, 3], focus: single ? "" : focus,
+    })), { numeric: [2, 3], focus: single ? "" : focus, compact: true,
       note: `<p class="note">How often a job started again in reruns that kept other jobs from the previous attempt. Covers all reruns, not only the last 56 days. Projects with fewer than 100 such reruns and jobs under a minute are left out.${hint}</p>` });
 }
 
