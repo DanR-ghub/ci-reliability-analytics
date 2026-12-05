@@ -145,7 +145,7 @@ DuckDB loads the data and builds and tests every model in less than a minute, in
 
 ## Report tables
 
-The `report` schema holds one table for each table of the reports. They take their numbers from the other gold tables and only shape them: they choose the columns, write results such as `Failure` instead of `failure`, and add the names of the projects from the seed [`projects.csv`](../dbt/seeds/projects.csv).
+The `report` schema holds one table for each table of the reports. They take their numbers from the other gold tables and only shape them: they choose the columns, write results such as `Failure` instead of `failure`, and add the names of the projects from the seed [`projects.csv`](../dbt/seeds/projects.csv). The notes on the trend over time come from the seed [`trend_notes.csv`](../dbt/seeds/trend_notes.csv), which I write by hand after checking each change ([Results over time](analysis/trends-over-time.md)).
 
 `python scripts/export_report_data.py data/local/rerun-study.duckdb` writes each report table to `data/gold/<table>.csv`:
 

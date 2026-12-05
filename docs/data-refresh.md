@@ -83,7 +83,7 @@ The description of the pull request lists the new weeks and, for each project, t
 
 1. The checks must pass. They rebuild everything from the raw files in the pull request and fail if any file differs.
 2. The new folders in `data/raw` must be the weeks the description lists, one per project, and `data/manifest.csv` must add one row per new file.
-3. The changes in the rates should be small. One week adds about an eighth to the runs of a project that started on September 28. A large jump means I should read the runs of that week before I merge.
+3. The changes in the rates should be small. One week adds about an eighth to the runs of a project that started on September 28. A large jump means I should read the runs of that week before I merge. If the project's CI changed, I add a note to [`trend_notes.csv`](../dbt/seeds/trend_notes.csv), as [Results over time](analysis/trends-over-time.md#notes-on-larger-changes) describes.
 
 After the merge, the [Browser report workflow](../.github/workflows/pages.yml) publishes the site, and the Power BI report shows the new data at its next refresh, because it reads the CSV files from `main`. The copy of [`RerunStudy.pbix`](../powerbi/RerunStudy.pbix) in the repository is refreshed by hand with each release.
 
@@ -107,7 +107,7 @@ python scripts/refresh_data.py --now 2026-12-14T00:00:00Z
 ## What it does not update
 
 - **PyTorch.** GitHub lists none of its pull request runs for whole weeks, for example 0 runs from October 5 to 11, 2026. The collection stops at an empty week, so PyTorch stays the sample of July 27 to September 20, 2026.
-- **The texts I wrote by hand.** The text of the [study results](analysis/rerun-study-results.md), the numbers at the top of the README, and the [study protocol](analysis/rerun-study-protocol.md) describe the data up to November 22, 2026. The recommendation table in the study results, the project pages, the browser report, and the Power BI report are rebuilt every week.
+- **The texts I wrote by hand.** The text of the [study results](analysis/rerun-study-results.md), the numbers at the top of the README, and the [study protocol](analysis/rerun-study-protocol.md) describe the data up to November 22, 2026. So do the notes on the trend over time, until I add new ones. The recommendation table in the study results, the project pages, the browser report, and the Power BI report are rebuilt every week.
 
 ## Size
 

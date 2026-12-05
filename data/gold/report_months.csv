@@ -1,0 +1,45 @@
+repository,month,weeks,weeks_in_month,status,runs,failed_runs,rerun_runs,recovered_runs,usd
+angular/angular,2026-02-01,3,4,Partial,899,299,48,26,5.718
+angular/angular,2026-03-01,5,5,Complete,1239,356,12,6,0.618
+angular/angular,2026-04-01,4,4,Complete,1061,215,21,11,1.200
+angular/angular,2026-05-01,4,4,Complete,1196,209,23,15,1.020
+angular/angular,2026-06-01,5,5,Complete,964,148,15,10,0.654
+angular/angular,2026-07-01,4,4,Complete,839,155,10,7,0.630
+angular/angular,2026-08-01,5,5,Complete,1266,183,15,11,0.738
+angular/angular,2026-09-01,4,4,Complete,1348,242,11,2,0.252
+angular/angular,2026-10-01,4,4,Complete,1438,309,21,14,1.020
+angular/angular,2026-11-01,3,5,In progress,1093,201,18,10,0.822
+apache/airflow,2026-09-01,1,4,Partial,1783,409,34,26,7.188
+apache/airflow,2026-10-01,4,4,Complete,7183,1412,203,123,85.356
+apache/airflow,2026-11-01,3,5,In progress,3974,432,122,84,31.196
+containerd/containerd,2026-09-01,1,4,Partial,131,74,23,23,5.243
+containerd/containerd,2026-10-01,4,4,Complete,505,309,90,78,47.622
+containerd/containerd,2026-11-01,3,5,In progress,440,316,81,60,41.998
+microsoft/vscode,2026-09-01,1,4,Partial,1982,376,145,122,31.302
+microsoft/vscode,2026-10-01,4,4,Complete,8253,1742,658,550,623.488
+microsoft/vscode,2026-11-01,3,5,In progress,6493,738,190,162,62.594
+moby/moby,2026-09-01,1,4,Partial,119,62,26,22,17.426
+moby/moby,2026-10-01,4,4,Complete,456,197,72,59,31.852
+moby/moby,2026-11-01,3,5,In progress,305,112,46,35,35.814
+netty/netty,2026-02-01,3,4,Partial,252,152,46,21,41.496
+netty/netty,2026-03-01,5,5,Complete,327,204,52,40,57.278
+netty/netty,2026-04-01,4,4,Complete,210,113,21,16,24.926
+netty/netty,2026-05-01,4,4,Complete,236,111,16,10,22.044
+netty/netty,2026-06-01,5,5,Complete,329,160,27,23,53.610
+netty/netty,2026-07-01,4,4,Complete,244,127,11,7,13.150
+netty/netty,2026-08-01,5,5,Complete,426,236,34,15,80.880
+netty/netty,2026-09-01,4,4,Complete,544,259,39,23,58.116
+netty/netty,2026-10-01,4,4,Complete,778,240,13,10,16.212
+netty/netty,2026-11-01,3,5,In progress,427,108,13,9,4.994
+python/cpython,2026-09-01,1,4,Partial,596,115,30,28,22.353
+python/cpython,2026-10-01,4,4,Complete,3828,716,180,156,120.357
+python/cpython,2026-11-01,3,5,In progress,2184,332,85,73,50.721
+pytorch/pytorch,2026-07-01,1,4,Partial,1003,181,23,2,0.000
+pytorch/pytorch,2026-08-01,5,5,Complete,5686,648,92,25,1.482
+pytorch/pytorch,2026-09-01,2,4,Partial,3311,829,602,30,7.560
+trinodb/trino,2026-09-01,1,4,Partial,404,93,21,16,11.580
+trinodb/trino,2026-10-01,4,4,Complete,1501,335,68,57,28.828
+trinodb/trino,2026-11-01,3,5,In progress,1211,216,53,52,15.618
+vercel/next.js,2026-09-01,1,4,Partial,1796,395,86,65,88.968
+vercel/next.js,2026-10-01,4,4,Complete,3913,1092,314,248,478.208
+vercel/next.js,2026-11-01,3,5,In progress,3339,934,267,203,475.154
