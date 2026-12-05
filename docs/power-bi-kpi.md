@@ -2,7 +2,7 @@
 
 The report answers three questions about ten open-source projects: how often does a rerun turn a failed pull request run green, what do the reruns cost, and what should each project do?
 
-To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it in Power BI Desktop. It works offline. To edit it, open [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it and refresh the data.
+To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it in Power BI Desktop. It works offline. The [browser report](browser-report.md) shows the main results without Power BI. To edit it, open [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it and refresh the data.
 
 ## Pages
 

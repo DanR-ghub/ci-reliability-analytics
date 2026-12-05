@@ -21,6 +21,8 @@ on:
       - 'scripts/run_pilot.py'
       - 'scripts/run_rerun_kpis.py'
       - 'scripts/write_project_pages.py'
+      - 'scripts/write_site.py'
+      - 'site/**'
       - 'tests/**'
 
 permissions:
@@ -45,9 +47,11 @@ jobs:
         run: python scripts/run_pilot.py
       - name: Run Python and dbt regression tests
         run: python -m unittest discover -s tests -v
-      - name: Verify the Power BI data and the project pages can be reproduced
+      - name: Verify the Power BI data, the project pages, and the browser report can be reproduced
         run: |
           python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
           python scripts/export_powerbi.py data/local/rerun-study.duckdb
           python scripts/write_project_pages.py data/local/rerun-study.duckdb
-          git diff --exit-code -- powerbi/RerunStudy.SemanticModel/definition/expressions.tmdl docs/analysis
+          python scripts/write_site.py data/local/rerun-study.duckdb
+          git diff --exit-code -- powerbi/RerunStudy.SemanticModel/definition/expressions.tmdl docs/analysis site
+          test -z "$(git status --porcelain -- site docs/analysis)"
