@@ -12,7 +12,16 @@ How often does a rerun turn a failed CI run green, and what does it cost? I meas
 | --- | --- | --- |
 | of rerun failures turned green in the nine projects where people start most reruns | is the typical time from a failed run to a green one, depending on the project | is the list price of 56 days of reruns in the ten projects, not counting their own machines |
 
-![Results page of the Power BI report](docs/images/rerun-report.jpg)
+<table>
+<tr>
+<td width="55%"><img src="docs/images/rerun-report.jpg" alt="Results page of the Power BI report"></td>
+<td width="45%"><img src="docs/images/browser-report.jpg" alt="Results page of the browser report with VS Code highlighted"></td>
+</tr>
+<tr>
+<td>The Power BI report</td>
+<td>The <a href="https://danr-ghub.github.io/ci-reliability-analytics/">browser report</a>, with VS Code highlighted</td>
+</tr>
+</table>
 
 - [What each project should do](docs/analysis/rerun-study-results.md#what-should-each-project-do)
 - [Study results](docs/analysis/rerun-study-results.md)
@@ -20,6 +29,27 @@ How often does a rerun turn a failed CI run green, and what does it cost? I meas
 - [Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/) and [how it is built](docs/browser-report.md)
 - [Download the Power BI report](powerbi/RerunStudy.pbix)
 - [Report pages and methodology](docs/power-bi-kpi.md)
+
+## How it is built
+
+```mermaid
+flowchart LR
+    api[GitHub Actions API] --> collect[Python: collect runs and jobs]
+    collect --> duckdb[(DuckDB)]
+    duckdb --> dbt[dbt models]
+    dbt --> powerbi[Power BI report]
+    dbt --> site[Browser report on GitHub Pages]
+```
+
+| Part | Tools |
+| --- | --- |
+| Collect the data | Python, GitHub REST API |
+| Store and model it | DuckDB, dbt, SQL |
+| Report | Power BI: DAX, PBIP and TMDL files |
+| Website | JavaScript, HTML, CSS, GitHub Pages |
+| Checks | GitHub Actions, Python tests |
+
+Every pull request rebuilds the models, the data of the Power BI report, and the website from the data in this repository. The check fails if any file changes or if a number on the website differs from the [SQL check](powerbi/validation/rerun-study.sql). A [DAX query](powerbi/validation/rerun-study.dax) checks the Power BI report against the same SQL.
 
 ## Pilot
 

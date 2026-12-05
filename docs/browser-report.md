@@ -14,7 +14,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 
 ## How it works like the Power BI report
 
-- **Pages.** The menu on the left opens one page at a time, like the pages of the Power BI report. On a phone the menu is a row of tabs.
+- **Pages.** The menu on the left opens one page at a time, like the pages of the Power BI report. On a phone the header stays at the top, and the pages open from the menu button on its right.
 - **Filters.** A project and a period, by month. Every number, chart, and table follows them, on every page.
 - **Highlight.** A click on a project in a chart or a table highlights it on every page, like cross-highlighting in Power BI. The tiles, the recommendations, and the list of runs then show only that project. A second click or Escape clears it.
 - **The same rules for small groups.** The charts hide second reruns under 25, and fewer than 10 runs rerun by people or by bots, also after filtering. The jobs that start again most often need 100 partial reruns. The table shows the top job of each project, or the top ten of a selected or highlighted project.
@@ -47,7 +47,7 @@ python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python scripts/write_site.py data/local/rerun-study.duckdb
 ```
 
-The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js`, `site/theme.js`, and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
+The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js`, `site/header.js`, and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
 
 To try the page locally, serve the folder, because browsers do not load `data.json` from a file:
 

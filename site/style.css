@@ -19,7 +19,7 @@
   color-scheme: light;
 }
 
-/* The page starts dark. The switch in the header and theme.js change data-theme. Printing stays light. */
+/* The page starts dark. The switch in the header and header.js change data-theme. Printing stays light. */
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -129,6 +129,25 @@ a:focus-visible, button:focus-visible, select:focus-visible, .scroll:focus-visib
 .theme[aria-pressed="true"] .moon { background: #244059; color: var(--accent); }
 .theme:hover { border-color: var(--accent); }
 .theme:focus-visible { outline-color: var(--accent); }
+
+/* The menu button shows only on a phone. */
+.menu {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #2f4d69;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--head-ink);
+  cursor: pointer;
+}
+.menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu .close-icon, .menu[aria-expanded="true"] .bars-icon { display: none; }
+.menu[aria-expanded="true"] .close-icon { display: block; }
+.menu:hover { border-color: var(--accent); }
+.menu:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* Layout: the pages in a menu on the left, the content on the right. */
 .layout {
@@ -387,7 +406,22 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
 /* On a narrow screen the menu becomes a row of tabs above the content. */
+/* On a phone the header stays at the top: the name on the left, the theme in the middle, the menu on the right.
+   Without JavaScript the pages are a row of tabs above the content. */
 @media (max-width: 900px) {
+  html { scroll-padding-top: 72px; }
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    padding: 8px 16px;
+  }
+  .brand { margin-right: 0; font-size: 1.1rem; white-space: nowrap; }
+  .theme { justify-self: center; }
+  .js .menu:not([hidden]) { display: grid; justify-self: end; }
+  .filters { top: 56px; }
   .layout { display: block; }
   .side {
     position: static;
@@ -398,6 +432,28 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
   }
   .side a { border-radius: 8px 8px 0 0; padding: 10px 12px; }
   .side a[aria-current] { box-shadow: inset 0 -3px 0 var(--s0); }
+  .js .side { display: none; }
+  .js.menu-open .side {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    display: grid;
+    gap: 4px;
+    padding: 8px 16px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    animation: drop 180ms ease-out;
+  }
+  .js.menu-open .side a { border-radius: 8px; padding: 12px; }
+  .js.menu-open .side a[aria-current] { box-shadow: inset 3px 0 0 var(--s0); }
+  /* Job names need room, so their column stays wide and the table scrolls sideways instead. */
+  td code { display: inline-block; min-width: 13rem; }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-8px); }
 }
 
 @media (max-width: 640px) {

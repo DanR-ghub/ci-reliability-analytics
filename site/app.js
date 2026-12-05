@@ -439,12 +439,6 @@ function pages() {
       if (link.dataset.page === id) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
-    // On a phone the menu is a row of tabs that scrolls sideways. Keep the open page in view.
-    const current = links.find((link) => link.dataset.page === id);
-    const bar = current?.parentElement;
-    if (bar && bar.scrollWidth > bar.clientWidth) {
-      bar.scrollLeft += current.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - current.offsetWidth) / 2;
-    }
     const link = (page, rel, text) =>
       page ? `<a href="#${page.id}" rel="${rel}"><span>${text}</span>${escape(page.label)}</a>` : "<span></span>";
     pager.innerHTML = link(list[at - 1], "prev", "Previous") + link(list[at + 1], "next", "Next");
