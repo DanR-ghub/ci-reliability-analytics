@@ -95,6 +95,13 @@ class StudyLinkTests(unittest.TestCase):
         # The study itself has its contents in the menu instead.
         self.assertNotIn("study-link", write_site.page("Study", "", "", nav="<a href='#summary'>Summary</a>", study=True))
 
+    def test_only_the_study_marks_the_section_being_read(self):
+        import write_site
+
+        self.assertIn('src="study.js?v=', write_site.page("Study", "", "", nav="<a href='#summary'>Summary</a>"))
+        self.assertNotIn("study.js", write_site.page("Report", "", "", script=True))
+        self.assertNotIn("study.js", write_site.page("Runs", "", "", depth=1))
+
 
 @unittest.skipUnless(DATABASE.exists(),"The database from scripts/run_rerun_kpis.py is needed for the whole write-up")
 class WriteUpTests(unittest.TestCase):

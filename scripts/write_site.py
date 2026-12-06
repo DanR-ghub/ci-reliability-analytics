@@ -137,6 +137,9 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
         links += (f'<a class="study-link" href="{up}study.html"><svg viewBox="0 0 24 24" aria-hidden="true">'
                   f'{PAGE_ICONS["study"]}</svg>The full study</a>')
     url = ADDRESS + (path or ("" if not depth else "runs/"))
+    # The report runs app.js, and the write-up runs study.js, which marks the section being read in its contents.
+    scripts = (f'<script type="module" src="app.js?v={version(SITE / "app.js")}"></script>' if script else
+               f'<script src="{up}study.js?v={version(SITE / "study.js")}" defer></script>' if nav else "")
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-version="{version(SITE / 'data.json')}">
 <head>
@@ -151,7 +154,7 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{up}style.css?v={version(SITE / 'style.css')}">
 <script src="{up}header.js?v={version(SITE / 'header.js')}"></script>
-{f'<script type="module" src="app.js?v={version(SITE / "app.js")}"></script>' if script else ''}
+{scripts}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
