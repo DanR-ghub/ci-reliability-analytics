@@ -189,8 +189,8 @@
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/pull/61"
   },
   "unstarted_reported": {
-    "value": 21703,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/pull/61"
+    "value": 21704,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#a-quarter-of-the-failed-runs-never-started"
   },
   "unstarted_removed": {
     "value": 5611,
@@ -357,5 +357,21 @@
       }
     ],
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/releases"
+  },
+  "screened_kept": {
+    "value": 2,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/rerun_study/README.md#from-three-projects-to-ten"
+  },
+  "screened_groups": {
+    "value": 4,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/rerun_study/README.md#from-three-projects-to-ten"
+  },
+  "auto_airflow_low_hours": {
+    "value": 350,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#do-automatic-reruns-pay-off"
+  },
+  "auto_airflow_high_hours": {
+    "value": 1350,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#do-automatic-reruns-pay-off"
   }
 }

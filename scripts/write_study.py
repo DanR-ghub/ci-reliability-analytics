@@ -614,12 +614,30 @@ def check_fields(language, env, values, fixed):
         raise ValueError(f"study.{language}.html does not use {', '.join(unused)}")
 
 
-def stray_digits(language):
-    """Digits in the text outside the fields. Each one may be a number typed by hand, so they are listed to read."""
+# "one" is left out: it is mostly a word like "a", as in "one job", and not a count.
+NUMBER_WORDS = {
+    "en": r"two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|halves|third|thirds|quarter|quarters|"
+          r"twice|double|triple|dozen|hundred|hundreds|thousand|thousands",
+}
+
+
+def _prose(language):
+    """The text of the template without its fields, tags, and code."""
     source = (STUDY / f"study.{language}.html").read_text(encoding="utf-8")
     text = re.sub(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", " ", source, flags=re.S)
-    text = re.sub(r"<code>.*?</code>|<[^>]+>|&#?\w+;", " ", text, flags=re.S)
-    return sorted(set(re.findall(r"[^\s]*\d[^\s]*", text)))
+    return re.sub(r"<code>.*?</code>|<pre>.*?</pre>|<[^>]+>|&#?\w+;", " ", text, flags=re.S)
+
+
+def stray_digits(language):
+    """Digits in the text outside the fields. Each one may be a number typed by hand, so they are listed to read."""
+    return sorted(set(re.findall(r"[^\s]*\d[^\s]*", _prose(language))))
+
+
+def stray_number_words(language):
+    """Numbers written as words outside the fields, each with the word after it, so that a test can list them."""
+    text = " ".join(_prose(language).split())
+    pattern = rf"\b(?:{NUMBER_WORDS[language]})\b(?:\s+[A-Za-z-]+)?"
+    return sorted(set(match.lower().strip(".,;:()") for match in re.findall(pattern, text, flags=re.I)))
 
 
 def render(language, data, fixed):

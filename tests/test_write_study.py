@@ -78,6 +78,15 @@ class FieldTests(unittest.TestCase):
         # Only the issue number and the confidence level of the intervals are written out.
         self.assertEqual(["#78", "95%"], write_study.stray_digits("en"))
 
+    def test_numbers_written_as_words_were_read(self):
+        # Each of these was read: the design of the study (ten projects, six months, the three projects of the
+        # first study), the two errors, and definitions such as "more than half of the time". A number that the
+        # data can change, such as "three days" or "a third of its runs", belongs in a field instead.
+        self.assertEqual(["half", "half of", "six months", "ten open-source", "ten projects", "ten well-known",
+                          "three projects", "three things", "twice", "twice i", "two apart", "two concrete",
+                          "two errors", "two mistakes", "two parts", "two rates"],
+                         write_study.stray_number_words("en"))
+
     def test_every_fixed_number_names_its_source(self):
         fixed = write_study.read_fixed()
         self.assertIn("unstarted_removed", fixed)
@@ -126,7 +135,7 @@ class WriteUpTests(unittest.TestCase):
     def test_contents_list_every_section(self):
         ids = [anchor for anchor, _ in write_study.contents(self.pages["en"])]
         self.assertEqual(["summary", "question", "road", "data", "method", "results", "errors", "recommendations",
-                          "limits", "learned", "next", "appendix"], ids)
+                          "limits", "next", "appendix"], ids)
 
 
 if __name__ == "__main__":

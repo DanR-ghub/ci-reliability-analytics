@@ -454,7 +454,7 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 
 /* The write-up: a page of text with numbered figures and tables, like a paper. */
 .study .side { gap: 0; }
-.toc a { padding: 6px 12px; font-size: 0.9rem; font-weight: 400; }
+.toc a { padding: 6px 12px; font-size: 0.9rem; font-weight: 400; white-space: normal; line-height: 1.35; }
 /* The way back to the report is a button, like the link to the study on the report. */
 .toc .back { margin-bottom: 8px; border: 1px solid var(--s0); color: var(--link); font-weight: 600; }
 .toc .back:hover { background: var(--soft); }
