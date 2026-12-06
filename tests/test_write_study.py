@@ -84,7 +84,19 @@ class FieldTests(unittest.TestCase):
         self.assertIsInstance(fixed["gate_day"], date)
 
 
-@unittest.skipUnless(DATABASE.exists(), "The database from scripts/run_rerun_kpis.py is needed for the whole write-up")
+class StudyLinkTests(unittest.TestCase):
+    def test_the_report_links_to_the_study_only_when_it_is_written(self):
+        import write_site
+
+        link = '<a class="study-link" href="{}study.html">'
+        self.assertIn(link.format(""), write_site.page("Report", "", "", study=True))
+        self.assertIn(link.format("../"), write_site.page("Runs", "", "", depth=1, study=True))
+        self.assertNotIn("study-link", write_site.page("Report", "", ""))
+        # The study itself has its contents in the menu instead.
+        self.assertNotIn("study-link", write_site.page("Study", "", "", nav="<a href='#summary'>Summary</a>", study=True))
+
+
+@unittest.skipUnless(DATABASE.exists(),"The database from scripts/run_rerun_kpis.py is needed for the whole write-up")
 class WriteUpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

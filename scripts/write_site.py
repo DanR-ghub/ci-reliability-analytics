@@ -38,6 +38,7 @@ PAGE_ICONS = {
     "random": '<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>',
     "recommendations": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    "study": '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14M8 7h8M8 11h6"/>',
 }
 SAMPLES = {"pytorch/pytorch": "PyTorch is a random sample of 10,000 of its 31,902 runs from Jul 27 to Sep 20, and is not updated."}
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
@@ -120,14 +121,21 @@ MENU_BUTTON = ('<button class="menu" type="button" aria-expanded="false" aria-co
                '</button>')
 
 
-def page(title, description, body, depth=0, script=False, current="", nav=None, path=""):
-    """A page of the site. nav replaces the menu of report pages, and path is the address of the page in the site."""
+def page(title, description, body, depth=0, script=False, current="", nav=None, path="", study=False):
+    """A page of the site. nav replaces the menu of report pages, and path is the address of the page in the site.
+
+    study adds a link to the write-up below the menu. It is set only when the write-up is written, so the published
+    site never links to a page that is not there.
+    """
     up = "../" * depth
     mark = lambda anchor: ' aria-current="page"' if anchor == current else ""
     # On the report itself the links only change the page, so they keep the address of the page it was opened at.
     links = nav or "".join(f'<a href="{up + "index.html" if depth else ""}#{anchor}" data-page="{anchor}"{mark(anchor)}>'
                            f'<svg viewBox="0 0 24 24" aria-hidden="true">{PAGE_ICONS[anchor]}</svg>{label}</a>'
                            for anchor, label in SECTIONS)
+    if study and not nav:
+        links += (f'<a class="study-link" href="{up}study.html"><svg viewBox="0 0 24 24" aria-hidden="true">'
+                  f'{PAGE_ICONS["study"]}</svg>The full study</a>')
     url = ADDRESS + (path or ("" if not depth else "runs/"))
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-version="{version(SITE / 'data.json')}">
@@ -280,7 +288,7 @@ def check_months(data_path, expected):
                 raise ValueError(f"{row['repository']} {row['month']} {key}: the page shows {mine}, the SQL gives {value}")
 
 
-def runs_page(project, title, runs, recovered, minutes_to_green):
+def runs_page(project, title, runs, recovered, minutes_to_green, study=False):
     repository = project["repository"]
     lines = [[f'<a href="https://github.com/{repository}/actions/runs/{run["run_id"]}">{run["run_id"]}'
               f'<span class="sr">, open on GitHub</span> ↗</a>',
@@ -302,7 +310,8 @@ def runs_page(project, title, runs, recovered, minutes_to_green):
 <p class="note"><a href="{NUMBERS}{name(repository)}.md">All numbers and recommendations for {escape(title)} ↗</a></p>
 </section>
 """
-    return page(f"{title} runs · CI reliability", f"Failed CI runs of {title} that were rerun.", body, depth=1, current="runs")
+    return page(f"{title} runs · CI reliability", f"Failed CI runs of {title} that were rerun.", body, depth=1, current="runs",
+                study=study)
 
 
 def study_page(body):
@@ -354,14 +363,14 @@ def main():
     (out / "index.html").write_text(page(
         "Do CI reruns help? · CI reliability",
         "How often a rerun turns a failed CI run green in ten open-source projects, and what it costs.",
-        body, script=True), encoding="utf-8", newline="\n")
+        body, script=True, study=write_up), encoding="utf-8", newline="\n")
     for project in projects:
         own = [run for run in runs if run["repository"] == project["repository"]]
         if len(own) != project["rerun_runs"]:
             raise ValueError(f"{project['repository']} lists {len(own)} runs, but the results count {project['rerun_runs']}")
         path = out / "runs" / f"{name(project['repository'])}.html"
         path.write_text(runs_page(project, names[project["repository"]], own, project["recovered_runs"],
-                                  project["minutes_to_green"]),
+                                  project["minutes_to_green"], study=write_up),
                         encoding="utf-8", newline="\n")
     if write_up:
         (out / "study.html").write_text(study_page(study["en"]), encoding="utf-8", newline="\n")

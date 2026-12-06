@@ -202,6 +202,10 @@ main { min-width: 0; padding: 0 0 48px; }
 .side a:hover { background: var(--track); }
 .side a[aria-current] { background: var(--soft); color: var(--link); box-shadow: inset 3px 0 0 var(--s0); }
 .side a[aria-current] svg { color: var(--link); }
+/* The link to the write-up is a button of its own, below the pages of the report. */
+.side .study-link { margin-top: 16px; border: 1px solid var(--s0); color: var(--link); }
+.side .study-link svg { color: var(--link); }
+.side .study-link:hover { background: var(--soft); }
 
 /* One page at a time. app.js sets data-page; without it, and on paper, all pages stay on one long page. */
 @media screen {
@@ -558,6 +562,7 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
     border-bottom: 1px solid var(--line);
   }
   .side a { border-radius: 8px 8px 0 0; padding: 10px 12px; }
+  .side .study-link { margin: 4px 0 4px 8px; border-radius: 8px; }
   .side a[aria-current] { box-shadow: inset 0 -3px 0 var(--s0); }
   .js .side { display: none; }
   .js.menu-open .side {
@@ -576,6 +581,7 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
   }
   .js.menu-open .side a { border-radius: 8px; padding: 12px; }
   .js.menu-open .side a[aria-current] { box-shadow: inset 3px 0 0 var(--s0); }
+  .js.menu-open .side .study-link { margin: 8px 0 0; }
   /* Job names need room, so their column stays wide and the table scrolls sideways instead. */
   td code { display: inline-block; min-width: 13rem; }
 }
