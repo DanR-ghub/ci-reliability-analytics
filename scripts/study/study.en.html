@@ -10,18 +10,17 @@
 <section aria-labelledby="summary">
 <h2 id="summary">Summary</h2>
 <ul class="findings">
-<li><strong>A rerun usually helps, but how often depends on the project.</strong> Of the {{ total_rerun|num }} failed runs that someone reran, {{ total_green|num }} turned green ({{ (total_green / total_rerun)|pct }}). In the {{ people_projects|words }} projects where people start most reruns, {{ people_low|pct(0) }} to {{ people_high|pct(0) }} of the rerun failures turned green. {{ lowest.name }} is lowest, at {{ lowest.recovery|pct(0) }}, because bots rerun its failures by rule. {{ ref("recovery") }} shows every project.</li>
-<li><strong>Most failures are never rerun.</strong> The projects reran {{ (total_rerun / total_failed)|pct(0) }} of their failed runs. So the recovery above describes the failures that people chose to rerun, not every failure.</li>
-<li><strong>Most of the time to green is waiting.</strong> In the slowest projects, a failed run waits more than an hour before someone starts the rerun that succeeds, and the rerun itself takes minutes. This counts only the runs that turned green.</li>
-<li><strong>The reruns cost {{ total_cost|usd(0) }} at GitHub list prices</strong> for the last {{ F.cost_days }} days of all ten projects, at most {{ costliest.cost|usd(0) }} in one project, {{ costliest.name }}.</li>
-<li><strong>The failure itself does not tell whether a rerun will help.</strong> A model that knew which jobs failed and how long they ran predicted the result no better than the average of the project.</li>
+<li><strong>People and bots reran {{ total_rerun|num }} of the {{ total_failed|num }} failed runs ({{ (total_rerun / total_failed)|pct(0) }}), and {{ total_green|num }} of those turned green ({{ (total_green / total_rerun)|pct }}).</strong> The recovery describes only the failures that someone chose to rerun. In the {{ people_projects|words }} projects where people start most reruns, {{ people_low|pct(0) }} to {{ people_high|pct(0) }} of the rerun failures turned green. In {{ lowest.name }}, {{ of(lowest.green, lowest.rerun) }} did ({{ lowest.recovery|pct(0) }}), and bots started {{ lowest.bot_share|pct(0) }} of its reruns. {{ ref("recovery") }} shows every project.</li>
+<li><strong>In the slowest projects, the runs that turned green spent most of the time waiting.</strong> A failed run waited more than an hour before someone started the rerun that succeeded, and the rerun itself took minutes.</li>
+<li><strong>The reruns cost an estimated {{ total_cost|usd(0) }} at GitHub list prices</strong> for the last {{ F.cost_days }} days of all ten projects, at most {{ costliest.cost|usd(0) }} in one project, {{ costliest.name }}. The estimate leaves out the projects' own machines.</li>
+<li><strong>In this test, a model did not clearly improve on each project's past recovery.</strong> It knew which jobs failed and how long they ran.</li>
 <li><strong>Each project gets one or two concrete steps.</strong> {{ (fix_projects|length)|words|capitalize }} projects should fix one job that fails at random, {{ auto_projects|join(" and ") }} should rerun the failed jobs once automatically, and {{ second_projects|join(" and ") }} should check the failure before a second rerun (<a href="#recommendations">Recommendations</a>).</li>
 </ul>
-{% call figure("recovery") %}Share of the rerun failures that turned green, with the 95% interval. A shorter line means a more certain rate.{% endcall %}
 <aside class="box error summary-errors">
 <p class="box-kind">Two errors in my own data</p>
 <p>I found two mistakes in my data after I had published results, and I corrected both. <strong>{{ total_unstarted|num }} runs that GitHub reports as failed never started a job</strong>, so I had counted runs with nothing to rerun, and every rerun rate was too low. <strong>{{ total_gate|num }} PyTorch runs were stopped on purpose</strong> by a job that skips CI when a pull request asks for it, which made PyTorch look like a project where reruns almost never help. <a href="#errors">What happened and what changed</a></p>
 </aside>
+{% call figure("recovery") %}Share of the rerun failures that turned green, with the 95% interval. A shorter line means a more certain rate.{% endcall %}
 {% call pending() %}
 <p>After the runs from {{ F.backfill_start|day }} are in (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/issues/78">#78</a>): one sentence on whether the results hold over six months.</p>
 {% endcall %}
@@ -118,11 +117,12 @@
 <section aria-labelledby="method">
 <h2 id="method">Method</h2>
 <p>The study is observational. Nothing was changed in the projects, so the numbers describe what their developers and bots did, not what would happen if everyone reran every failure.</p>
-<p>I wrote the windows, the eligibility rules, and the measures in the <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">study protocol</a> before reading any rerun results. The measures are the rerun rate and the recovery defined <a href="#terms">above</a>. A share needs at least {{ F.min_runs }} runs behind it and comes with a 95% Wilson interval.</p>
+<p>I wrote the windows, the eligibility rules, and the measures in the <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">study protocol</a> before reading any rerun results. The measures are the rerun rate and the recovery defined <a href="#terms">above</a>. A share needs at least {{ F.min_runs }} runs behind it and comes with a 95% Wilson interval. I wrote the first eligibility rules in advance and changed the definition of a failed run after finding each of the <a href="#errors">two errors</a> in my data.</p>
 <p>dbt computes the numbers, and a separate SQL query computes them again. The Power BI report, the browser report, and this page must show the same numbers as that query, and the build stops if they do not. This page is built again every week from the same data.</p>
 <h3 id="after-results">Chosen after seeing the results</h3>
 <p>Some choices came after I had seen the data. They do not change the main measure, but a reader should know them:</p>
 <ul>
+<li>The time to green, which I added after seeing the other results.</li>
 <li>The cost per run that turned green.</li>
 <li>Leaving out jobs with a median under one minute from the lists of jobs. They mostly collect the results of other jobs and start again every time.</li>
 <li>Comparing how often a job passed when it ran again across projects.</li>
@@ -135,13 +135,13 @@
 <p class="answer">Of the {{ total_failed|num }} failed runs, {{ total_rerun|num }} were rerun ({{ (total_rerun / total_failed)|pct(0) }}), and {{ total_green|num }} of those turned green ({{ (total_green / total_rerun)|pct }}).</p>
 
 <h3 id="how-often-rerun">How often are failed runs rerun?</h3>
-<p class="answer"><strong>From {{ (projects|map(attribute="rate")|min)|pct(0) }} to {{ (projects|map(attribute="rate")|max)|pct(0) }} of the failed runs, depending on the project.</strong> Most failures are fixed with a new commit or left alone. {{ ref("rerun_rate") }} shows each project.</p>
+<p class="answer"><strong>From {{ (projects|map(attribute="rate")|min)|pct(0) }} to {{ (projects|map(attribute="rate")|max)|pct(0) }} of the failed runs, depending on the project.</strong> {{ ref("rerun_rate") }} shows each project.</p>
 {% call figure("rerun_rate") %}Share of the failed runs that someone reran.{% endcall %}
 
 <h3 id="do-reruns-help">Do reruns help?</h3>
 <p class="answer"><strong>Usually, and the projects differ widely.</strong> {{ highest.name }} turned {{ of(highest.green, highest.rerun) }} rerun failures green ({{ highest.recovery|pct(0) }}), and {{ lowest.name }} {{ of(lowest.green, lowest.rerun) }} ({{ lowest.recovery|pct(0) }}). Their 95% intervals, {{ interval(highest.low, highest.high) }} and {{ interval(lowest.low, lowest.high) }}, do not overlap. {{ ref("recovery") }} shows every project.</p>
 <p>Who starts the rerun matters. In PyTorch, bots started {{ P.pytorch.bot_share|pct(0) }} of the reruns, and {{ of(P.pytorch.bot_green, P.pytorch.bot_rerun) }} of their reruns turned green, against {{ of(P.pytorch.person_green, P.pytorch.person_rerun) }} after a person. In Airflow it was the other way around: {{ P.airflow.bot_recovery|pct(0) }} after a bot and {{ P.airflow.person_recovery|pct(0) }} after a person.</p>
-<p class="limits">People choose which failures to rerun, usually the ones that look like bad luck, so a failure picked at random would turn green less often.</p>
+<p class="limits">The study measures recovery among the failures that people or bots chose to rerun.</p>
 
 <h3 id="second-rerun">Does a second rerun help?</h3>
 <p class="answer"><strong>In {{ second_projects|join(" and ") }}, much less often than the first.</strong> Elsewhere the two rates are close. {{ ref("second") }} shows the projects with at least {{ F.min_runs }} second reruns.</p>
