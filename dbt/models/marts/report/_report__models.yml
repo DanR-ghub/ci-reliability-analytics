@@ -290,3 +290,39 @@ models:
         description: What changed and how it shows in the numbers.
       - name: link
         description: The pull request, commit, or file history that shows the change.
+
+  - name: report_corrections
+    description: >
+      One row per project, month, and first result of the runs that GitHub reports as failed. The study counts only
+      the result failure. It leaves out the runs in which no job started and the runs that a job stopped on purpose,
+      and this table shows what that changes.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, month, first_result)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('report_projects')
+                field: repository
+      - name: month
+        description: First day of the month of the week of the run, the same month as in report_months.
+        data_tests: [not_null]
+      - name: first_result
+        description: >
+          failure for a run that counts as failed, never_started if no job started in it, and stopped_by_gate if only
+          a job of the seed ci_gates failed in its first attempt.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [failure, never_started, stopped_by_gate]
+      - name: runs
+        description: Runs with this first result.
+      - name: rerun_runs
+        description: Runs that were rerun before the cutoff.
+      - name: recovered_runs
+        description: Runs that a rerun before the cutoff turned green.
