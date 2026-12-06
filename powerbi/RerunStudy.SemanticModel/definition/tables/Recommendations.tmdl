@@ -1,14 +1,6 @@
 table Recommendations
 	lineageTag: 9f7f4980-d3d9-5bbf-94b8-b8bea49ae78d
 
-	measure 'Numbers URL' =
-			VAR __Repository = SELECTEDVALUE(Recommendations[Repository])
-			RETURN IF(NOT ISBLANK(__Repository), "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/recommendations/" & MID(__Repository, SEARCH("/", __Repository) + 1, 100) & ".md")
-		lineageTag: 1ce10485-3a59-53ef-b4d8-9e338e12ec28
-
-	measure 'Numbers Link' = IF(NOT ISBLANK([Numbers URL]), "See numbers ↗")
-		lineageTag: cbada323-edd5-5f19-b153-f4ec94c8df8d
-
 	column Repository
 		dataType: string
 		isHidden
