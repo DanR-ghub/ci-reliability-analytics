@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A share or an average from fewer than 25 runs is gray: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 runs that turned green. Costs at GitHub list prices, in every month.'"
+                  "Value": "'Under 25 runs, a share or an average is gray in the table and a gap in the chart: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 green runs. Costs at GitHub list prices, in every month.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A share or an average from fewer than 25 runs is gray: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 runs that turned green. Costs at GitHub list prices, in every month.'"
+                  "Value": "'Under 25 runs, a share or an average is gray in the table and a gap in the chart: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 green runs. Costs at GitHub list prices, in every month.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A share or an average from fewer than 25 runs is gray: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 runs that turned green. Costs at GitHub list prices, in every month.'"
+                  "Value": "'Under 25 runs, a share or an average is gray in the table and a gap in the chart: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 green runs. Costs at GitHub list prices, in every month.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A share or an average from fewer than 25 runs is gray: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 runs that turned green. Costs at GitHub list prices, in every month.'"
+                  "Value": "'Under 25 runs, a share or an average is gray in the table and a gap in the chart: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 green runs. Costs at GitHub list prices, in every month.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'A share or an average from fewer than 25 runs is gray: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 runs that turned green. Costs at GitHub list prices, in every month.'"
+                  "Value": "'Under 25 runs, a share or an average is gray in the table and a gap in the chart: the rerun rate needs 25 failed runs, recovery 25 rerun failures, the cost per green run 25 green runs. Costs at GitHub list prices, in every month.'"
                 }
               }
             }

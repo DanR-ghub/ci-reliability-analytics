@@ -8,19 +8,25 @@ A week has too few runs. Angular and Netty rerun a median of 4 to 5 failed runs 
 
 A week runs from Monday to Sunday in UTC and belongs to the month of its Monday, so no week is split between two months. The model [`report_months`](../../dbt/models/marts/report/report_months.sql) counts the weeks that the data covers in each month and gives each month a status:
 
-| Status | Meaning | In the charts |
+| Status | Meaning | In the browser report |
 | --- | --- | --- |
 | Complete | The data covers every week of the month. | A filled circle |
-| In progress | The newest data ends inside the month, so the next weeks add to it. | An open circle and a dashed line in the browser report, a diamond in Power BI |
+| In progress | The newest data ends inside the month, so the next weeks add to it. | An open circle and a dashed line |
 | Partial | The data of the project starts or ends inside the month, so it will never be complete. September has one week for most projects, because their data starts on September 28. | The same as In progress |
 
-Power BI cannot draw an open circle, so its charts mark a month that is not complete with a diamond.
+The table of months in both reports shows how many weeks each month covers, such as `3 of 5 so far`.
 
 ## Months with too few runs
 
-A share or an average needs at least 25 runs behind it, the same rule as for the 95% intervals in the rest of the report: 25 failed runs for the rerun rate, 25 rerun failures for the recovery, and 25 runs that turned green for the cost per green run. A month with fewer is gray and has no interval. It stays in the chart, because hiding it would hide 8 of the 10 months of recovery for Angular.
+A share or an average needs at least 25 runs behind it, the same rule as for the 95% intervals in the rest of the report: 25 failed runs for the rerun rate, 25 rerun failures for the recovery, and 25 runs that turned green for the cost per green run. A month with fewer is gray and has no interval. In the browser report it stays in the chart, because hiding it would hide 8 of the 10 months of recovery for Angular.
 
 In the browser report, the scale of the cost fits the months with enough runs, so that one month with 15 green runs cannot squeeze the others. A gray month above the scale shows as a triangle at the top.
+
+## One chart in Power BI
+
+The browser report draws one small chart per project. Power BI draws all projects on one chart, so they can be compared on one scale. Each project has a color close to the one in its logo: blue for VS Code, red for Angular, orange for PyTorch, yellow for CPython, green for Airflow, black for Next.js, dark blue for Moby, and pink for Trino. Netty and containerd have no strong color of their own, so they are purple and gray. Ten lines are more than colors can tell apart reliably, especially for readers with color vision deficiency, so the legend, the tooltip, the project slicer, and the table below give the same information.
+
+One line per project cannot mark single months, so the Power BI chart leaves a gap in the line for a month with fewer than 25 runs and does not mark the months that are not complete. The table below the chart lists every month, with the small ones in gray. The scale starts at zero and ends one step above the highest month: at most 100% for a share, and rounded to 50 cents for the cost.
 
 ## Notes on larger changes
 

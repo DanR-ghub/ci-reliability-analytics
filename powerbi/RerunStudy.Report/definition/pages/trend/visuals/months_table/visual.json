@@ -5,7 +5,7 @@
     "x": 46,
     "y": 508,
     "z": 2600,
-    "width": 678,
+    "width": 646,
     "height": 172,
     "tabOrder": 2600
   },
@@ -39,11 +39,11 @@
                       "Entity": "Months"
                     }
                   },
-                  "Property": "Month"
+                  "Property": "Month Label"
                 }
               },
-              "queryRef": "Months.Month",
-              "nativeQueryRef": "Month",
+              "queryRef": "Months.Month Label",
+              "nativeQueryRef": "Month Label",
               "active": true,
               "displayName": "Month"
             },
@@ -161,36 +161,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Projects"
-                  }
-                },
-                "Property": "Project"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Months"
-                  }
-                },
-                "Property": "Month"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -200,7 +170,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -438,7 +408,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "3L"
                 }
               }
             }
@@ -520,7 +490,7 @@
             }
           },
           "selector": {
-            "metadata": "Months.Month"
+            "metadata": "Months.Month Label"
           }
         },
         {
@@ -628,7 +598,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "108D"
                 }
               }
             }
@@ -642,13 +612,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "64D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Months.Month"
+            "metadata": "Months.Month Label"
           }
         },
         {
@@ -656,7 +626,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "84D"
                 }
               }
             }
@@ -670,7 +640,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "60D"
+                  "Value": "56D"
                 }
               }
             }
@@ -684,7 +654,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "56D"
+                  "Value": "52D"
                 }
               }
             }
@@ -698,7 +668,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "60D"
+                  "Value": "70D"
                 }
               }
             }
@@ -712,7 +682,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "62D"
                 }
               }
             }
@@ -726,7 +696,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "60D"
+                  "Value": "56D"
                 }
               }
             }
@@ -740,7 +710,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "62D"
+                  "Value": "76D"
                 }
               }
             }
@@ -853,57 +823,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "random_failure_visibility",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Random Failures"
-              }
-            },
-            "Property": "Show Random Failure"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "m",
-              "Entity": "Random Failures",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 0,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "m"
-                        }
-                      },
-                      "Property": "Show Random Failure"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "1L"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }
