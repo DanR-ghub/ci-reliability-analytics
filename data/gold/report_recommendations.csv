@@ -8,6 +8,5 @@ moby/moby,"Fix this job first: test (amd64, graphdriver) / docker-py",It ran aga
 moby/moby,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.81 per run.
 netty/netty,Fix this job first: windows-x86_64-java11-boringssl,It ran again after 54 failures and passed 40 times on the same commit.
 python/cpython,Fix this job first: Sanitizers / ASan,It ran again after 47 failures and passed 44 times on the same commit.
-pytorch/pytorch,Limit the reruns that bots start,47 of 700 runs turned green after a bot reran them.
 trinodb/trino,Fix this job first: test (testing/trino-tests),It ran again after 27 failures and passed 26 times on the same commit.
 vercel/next.js,Check the failure before a second rerun,"22 of 55 second reruns succeeded, compared with 483 of 667 first ones."

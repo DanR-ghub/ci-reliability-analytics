@@ -36,7 +36,7 @@ python/cpython,2026-10-01,4,4,Complete,3828,716,180,156,120.357
 python/cpython,2026-11-01,3,5,In progress,2184,332,85,73,50.721
 pytorch/pytorch,2026-07-01,1,4,Partial,1003,181,23,2,0.000
 pytorch/pytorch,2026-08-01,5,5,Complete,5686,648,92,25,1.482
-pytorch/pytorch,2026-09-01,2,4,Partial,3311,829,602,30,7.560
+pytorch/pytorch,2026-09-01,2,4,Partial,3311,258,31,17,0.018
 trinodb/trino,2026-09-01,1,4,Partial,404,93,21,16,11.580
 trinodb/trino,2026-10-01,4,4,Complete,1501,335,68,57,28.828
 trinodb/trino,2026-11-01,3,5,In progress,1211,216,53,52,15.618

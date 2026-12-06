@@ -67,16 +67,16 @@ python/cpython,Sanitizers / UBSan,13,311,9
 python/cpython,"Windows (free-threading) / Build and test (x64, switch-case)",17,311,7
 python/cpython,macOS (free-threading) / build and test (macos-26),19,311,6
 python/cpython,macOS / build and test (macos-26-intel),47,311,2
-pytorch/pytorch,dynamo-cpython-build / build,21,154,7
-pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,59,154,2
-pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,62,154,1
-pytorch/pytorch,linux-jammy-py3.10-clang21 / build,19,154,9
-pytorch/pytorch,linux-jammy-py3.10-gcc11 / build,19,154,10
-pytorch/pytorch,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,22,154,5
-pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build,22,154,6
-pytorch/pytorch,linux-jammy-py3.14-clang21 / build,20,154,8
-pytorch/pytorch,linux-jammy-rocm-py3.10 / build,26,154,4
-pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,30,154,3
+pytorch/pytorch,dynamo-cpython-build / build,21,147,7
+pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,59,147,2
+pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,62,147,1
+pytorch/pytorch,linux-jammy-py3.10-clang21 / build,19,147,9
+pytorch/pytorch,linux-jammy-py3.10-gcc11 / build,19,147,10
+pytorch/pytorch,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,22,147,5
+pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build,22,147,6
+pytorch/pytorch,linux-jammy-py3.14-clang21 / build,20,147,8
+pytorch/pytorch,linux-jammy-rocm-py3.10 / build,26,147,4
+pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,30,147,3
 trinodb/trino,pt (SuiteCompatibility),13,153,4
 trinodb/trino,pt (SuiteHiveSpark),6,153,9
 trinodb/trino,pt (SuiteHiveTransactional),12,153,5

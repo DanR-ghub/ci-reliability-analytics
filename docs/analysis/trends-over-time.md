@@ -28,7 +28,7 @@ I looked for the months in which a result changes more than chance explains: two
 
 | Project | Change | What I checked |
 | --- | --- | --- |
-| PyTorch | From September 15, a job fails on purpose when the title of a pull request starts with `[no-ci]` ([commit](https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a)). | In 554 of the 602 runs rerun in September, a rerun failed in this job, `runner-determinator`, again. Before September 15 it failed in 3 runs. |
+| PyTorch | Recovery rose from 27% in August to 55% in September. In August, 38 of the 92 rerun failures had failed in the CUDA 13 builds with clang20, and 3 of them turned green. In September, 2 of 31 had. | Most of these failures came in the week of August 24, when the project added a GPU architecture to the builds ([#194685](https://github.com/pytorch/pytorch/pull/194685)). The data does not show that the change caused them, and September has few reruns. |
 | Airflow | From October 25, runs of maintainers use Airflow's own AWS machines through RunsOn ([#74889](https://github.com/apache/airflow/pull/74889)). RunsOn reruns a job by itself when AWS takes back a Spot machine. | Rerun hours on machines without a GitHub price rose from 9 to 273 in the week of October 26. Bots started 58 of the 102 reruns that week, against 4 a week before. |
 | VS Code | From October 16, pull request checks skip the jobs and tests that a change cannot affect ([#342091](https://github.com/microsoft/vscode/pull/342091)). | The share of failed runs that were rerun fell from 46% in the three weeks before October 19 to 25% in the five weeks after. |
 | VS Code | On November 6, pull request checks stopped running the macOS jobs ([#346383](https://github.com/microsoft/vscode/pull/346383)), after the Windows and Linux jobs had moved to 8-core machines. | Rerun hours on `macos-26-xlarge`, the most expensive machine, fell from 14 to 18 a week in mid-October to none from November 2. |
@@ -37,14 +37,7 @@ I looked for the months in which a result changes more than chance explains: two
 
 ## What the notes mean for the results
 
-The PyTorch change is not a change in its CI reliability. It is a mistake in my data. A failed run of the `[no-ci]` gate is a pull request that asked for no CI, not a failed test, yet the study counts it as a failed run, and pytorch-bot reruns it. 557 of the 717 PyTorch runs that were rerun failed in this gate, and 12 of them turned green:
-
-| PyTorch | Failed runs rerun | Turned green | Recovery |
-| --- | ---: | ---: | ---: |
-| As the study counts them | 717 | 57 | 8% |
-| Without the `[no-ci]` gate | 160 | 45 | 28% |
-
-The study excludes [runs that never started a job](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started) for the same reason. These runs should be excluded too ([#76](https://github.com/DanR-ghub/ci-reliability-analytics/issues/76)), and the PyTorch results should be read with this in mind until they are.
+The first PyTorch note was not a change in its CI. It was a mistake in my data: from September 15, a job stops CI on purpose when a pull request asks for no CI, and I had counted these runs as failed. The study now leaves them out, and [PyTorch runs that asked for no CI](rerun-study-results.md#pytorch-runs-that-asked-for-no-ci) shows the results before and after.
 
 The Airflow change affects the cost: from October 25, many of its jobs run on machines without a GitHub price, so its cost per green run is too low from then on.
 

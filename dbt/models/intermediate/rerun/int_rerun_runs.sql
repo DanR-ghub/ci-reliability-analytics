@@ -1,6 +1,17 @@
 -- Every run created in one of the windows of its workflow, checked for a complete history.
 -- Only eligible runs count in the results. The other values of eligibility say why a run was left out.
-with observations as (
+with gate_failures as (
+    -- Failed runs whose first attempt failed only in jobs that stop CI on purpose, listed in the seed ci_gates.
+    select f.repository, f.run_id
+    from {{ ref('stg_rerun__failed_jobs') }} as f
+    join {{ ref('stg_rerun__runs') }} as r using (repository, run_id)
+    left join {{ ref('ci_gates') }} as g
+        on g.repository = f.repository and g.job = f.name and r.created_at >= g.since
+    group by f.repository, f.run_id
+    having bool_and(g.job is not null)
+),
+
+observations as (
     select
         r.repository,
         r.workflow_id,
@@ -15,8 +26,13 @@ with observations as (
         min(a.run_attempt) as lowest_attempt,
         max(a.run_attempt) as highest_attempt,
         max(a.run_started_at) filter (where a.run_attempt = 1) as first_started_at,
-        -- GitHub reports these runs as failures, but no job ever started in them.
-        max(if(u.run_id is null, a.conclusion, 'never_started')) filter (where a.run_attempt = 1) as first_conclusion,
+        -- GitHub reports these runs as failures, but no job ever started in them, or only a job that stops CI on purpose
+        -- failed.
+        max(case
+            when u.run_id is not null then 'never_started'
+            when gf.run_id is not null then 'stopped_by_gate'
+            else a.conclusion
+        end) filter (where a.run_attempt = 1) as first_conclusion,
         count(*) filter (
             where a.run_attempt is not null and (
                 a.run_started_at is null
@@ -41,6 +57,7 @@ with observations as (
     join {{ ref('int_rerun_run_windows') }} as w using (repository, workflow_id, run_id)
     left join {{ ref('int_rerun_attempts') }} as a using (repository, workflow_id, run_id)
     left join {{ ref('stg_rerun__unstarted_runs') }} as u using (repository, run_id)
+    left join gate_failures as gf using (repository, run_id)
     group by all
 ),
 

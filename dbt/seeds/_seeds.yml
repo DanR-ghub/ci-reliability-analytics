@@ -13,6 +13,37 @@ seeds:
         description: Name of the project in the reports.
         data_tests: [unique, not_null]
 
+  - name: ci_gates
+    description: >
+      Jobs that fail on purpose to stop the rest of CI, for example when a pull request asks for no CI. A failed run
+      in which only these jobs failed does not count as a failed run. See docs/analysis/rerun-study-results.md.
+    config:
+      column_types: {repository: varchar, job: varchar, since: timestamptz, reason: varchar, link: varchar}
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, job)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('projects')
+                field: repository
+      - name: job
+        description: Full name of the job, as GitHub shows it.
+        data_tests: [not_null]
+      - name: since
+        description: When the project started to use the job in this way, in UTC. Earlier failures of the job count.
+        data_tests: [not_null]
+      - name: reason
+        description: When the job fails on purpose.
+        data_tests: [not_null]
+      - name: link
+        description: The commit or pull request that made the job fail on purpose.
+        data_tests: [not_null]
+
   - name: trend_notes
     description: >
       Why the trend of a project changed, where the 95% intervals of two months in a row do not overlap. I check each
