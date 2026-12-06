@@ -455,7 +455,9 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 /* The write-up: a page of text with numbered figures and tables, like a paper. */
 .study .side { gap: 0; }
 .toc a { padding: 6px 12px; font-size: 0.9rem; font-weight: 400; }
-.toc .back { font-weight: 600; margin-bottom: 8px; }
+/* The way back to the report is a button, like the link to the study on the report. */
+.toc .back { margin-bottom: 8px; border: 1px solid var(--s0); color: var(--link); font-weight: 600; }
+.toc .back:hover { background: var(--soft); }
 .paper .nowrap { white-space: nowrap; }
 .paper { max-width: 46rem; padding: 0 0 24px; font: 1.06rem/1.65 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
 .paper h1, .paper h2, .paper h3, .paper h4, .paper figure, .paper .box-kind, .paper .author, .paper .byline, .paper .kicker,
@@ -578,6 +580,11 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
     border-bottom: 1px solid var(--line);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
     animation: drop 180ms ease-out;
+    /* A long menu, such as the contents of the study, scrolls instead of running off a low screen. */
+    max-height: calc(100vh - 56px);
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .js.menu-open .side a { border-radius: 8px; padding: 12px; }
   .js.menu-open .side a[aria-current] { box-shadow: inset 3px 0 0 var(--s0); }
