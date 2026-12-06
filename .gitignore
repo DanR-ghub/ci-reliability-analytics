@@ -33,3 +33,6 @@ Thumbs.db
 node_modules/
 test-results/
 playwright-report/
+
+# Printed by scripts/print_study.mjs when the site is published.
+site/**/study.pdf

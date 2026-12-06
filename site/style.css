@@ -452,6 +452,7 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .study .side { gap: 0; }
 .toc a { padding: 6px 12px; font-size: 0.9rem; font-weight: 400; }
 .toc .back { font-weight: 600; margin-bottom: 8px; }
+.paper .nowrap { white-space: nowrap; }
 .paper { max-width: 46rem; padding: 0 0 24px; font: 1.06rem/1.65 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
 .paper h1, .paper h2, .paper h3, .paper h4, .paper figure, .paper .box-kind, .paper .byline, .paper .kicker,
 .paper .timeline time, .paper .tag, .paper dt, .paper table { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
@@ -600,4 +601,20 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
   .side, .pager, .filters, .skip, .more, .theme { display: none; }
   .layout { display: block; }
   .panel, .tiles div, .card { box-shadow: none; break-inside: avoid; }
+}
+
+/* The write-up printed to A4, also by scripts/print_study.mjs for study.pdf. The values of each chart are printed
+   next to its rows, so the tables behind the charts are left out. */
+@page { size: A4; margin: 16mm 15mm 18mm; }
+@media print {
+  body:has(.study) > .top, body:has(.study) > footer, .figure-data, .pdf-link { display: none; }
+  body:has(.study), .study main { background: #fff; }
+  .study main { padding: 0; }
+  .paper { max-width: none; font-size: 10.5pt; line-height: 1.5; }
+  .paper h2 { margin-top: 1.6em; }
+  .paper h2, .paper h3, .paper h4, .paper figcaption { break-after: avoid; }
+  .paper p, .paper li { orphans: 3; widows: 3; }
+  .paper figure, .paper .box, .paper .timeline li, .paper tr { break-inside: avoid; }
+  .paper figure, .paper .box { box-shadow: none; }
+  .paper a { color: inherit; }
 }
