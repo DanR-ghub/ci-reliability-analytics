@@ -49,17 +49,29 @@
 
 <section aria-labelledby="road">
 <h2 id="road">How the study got here</h2>
-<p>The study did not start with ten projects. It started with a pilot and a small first study, and each step changed the next one. The time line lists the steps, and the marks link to the moments where I changed my plan, found something in the data, or found an error of mine.</p>
+{% macro milestone(n, now=false) -%}
+<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Milestone {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>finishing with this write-up</span>{% endif %}</li>
+{%- endmacro %}
+<p>The study did not start with ten projects. It started with a question and a pilot, and each step changed the next one. The steps below run from the idea to the milestones of the project, each a release on GitHub. The marks link to the moments where I changed my plan, found something in the data, or found an error of mine.</p>
 <ol class="timeline">
-<li><time datetime="{{ F.survey_day }}">{{ F.survey_day|short_day }}</time><div><strong>Pilot.</strong> I compared {{ F.survey_repositories }} public repositories as sources of CI data and built the pipeline: GitHub API, DuckDB, dbt, and Power BI, with every number checked against SQL. The first release followed on {{ F.pilot_release_day|day }}.</div></li>
-<li><time datetime="{{ F.cache_protocol_day }}">{{ F.cache_protocol_day|short_day }}</time><div><strong>One controlled experiment.</strong> I fixed the rules first, then measured that a restored Go build cache cut a TypeScript build sequence by {{ F.cache_reduction|pct(1) }} in {{ F.cache_pairs }} pairs, with a 95% interval of {{ interval(F.cache_low, F.cache_high) }}, far above the {{ F.cache_threshold|pct(0) }} I had set in advance. It was a different question, but it set the habit of writing the rules before the result.</div></li>
-<li><time datetime="{{ F.typescript_day }}">{{ F.typescript_day|short_day }}</time><div><strong>The first rerun numbers.</strong> {{ F.typescript_days }} days of TypeScript CI. <a class="tag error" href="#early-sign">An early sign I missed</a></div></li>
-<li><time datetime="{{ F.first_study_day }}">{{ F.first_study_day|short_day }}</time><div><strong>A first study of three projects.</strong> Too few reruns to compare anything. <a class="tag decision" href="#too-few">Decision</a> <a class="tag discovery" href="#no-end-times">Discovery</a></div></li>
-<li><time datetime="{{ F.ten_projects_day }}">{{ F.ten_projects_day|short_day }}</time><div><strong>Ten projects.</strong> Chosen by how many failures they rerun, before reading a single result. <a class="tag decision" href="#no-control">Decision</a> <a class="tag decision" href="#longer-windows">Decision</a></div></li>
-<li><time datetime="{{ F.unstarted_day }}">{{ F.unstarted_day|short_day }}</time><div><strong>Why reruns help.</strong> Jobs that fail at random, a model that tries to predict the rerun, and automatic reruns. <a class="tag discovery" href="#memory">Discovery</a> <a class="tag error" href="#unstarted">Error</a></div></li>
-<li><time datetime="{{ F.browser_day }}">{{ F.browser_day|short_day }}</time><div><strong>Recommendations and a report in the browser.</strong> Then the data platform: layers of tables, CSV files for Power BI, and a refresh every week from {{ F.refresh_day|day }}.</div></li>
-<li><time datetime="{{ F.trend_day }}">{{ F.trend_day|short_day }}</time><div><strong>Results over time.</strong> A jump in the PyTorch trend led to the second error. <a class="tag error" href="#gate">Error</a></div></li>
-<li><time datetime="{{ F.gate_day }}">{{ F.gate_day|short_day }}</time><div><strong>Six months of data.</strong> Collecting every project from {{ F.backfill_start|short_day }}, with the comparisons fixed before I read the new weeks.</div></li>
+<li class="idea"><div><strong>The idea.</strong> A failed CI run is often rerun before anyone reads the error. I wanted to know whether that helps, and whether public data can show it.</div></li>
+<li><div><strong>Pilot.</strong> I compared {{ F.survey_repositories }} public repositories as sources of CI data and built the pipeline: GitHub API, DuckDB, dbt, and Power BI, with every number checked against SQL.</div></li>
+<li><div><strong>One controlled experiment.</strong> I fixed the rules first, then measured that a restored Go build cache cut a TypeScript build sequence by {{ F.cache_reduction|pct(1) }} in {{ F.cache_pairs }} pairs, with a 95% interval of {{ interval(F.cache_low, F.cache_high) }}, far above the {{ F.cache_threshold|pct(0) }} I had set in advance. It was a different question, but it set the habit of writing the rules before the result.</div></li>
+{{ milestone(1) }}
+<li><div><strong>The first rerun numbers.</strong> {{ F.typescript_days }} days of TypeScript CI. <a class="tag error" href="#early-sign">An early sign I missed</a></div></li>
+<li><div><strong>A first study of three projects.</strong> Too few reruns to compare anything. <a class="tag decision" href="#too-few">Decision</a> <a class="tag discovery" href="#no-end-times">Discovery</a></div></li>
+<li><div><strong>Ten projects.</strong> Chosen by how many failures they rerun, before reading a single result. <a class="tag decision" href="#no-control">Decision</a></div></li>
+{{ milestone(2) }}
+<li><div><strong>Larger samples.</strong> Longer windows for Angular and Netty, and the costs of PyTorch. <a class="tag decision" href="#longer-windows">Decision</a></div></li>
+<li><div><strong>Why reruns help.</strong> Jobs that fail at random, a model that tries to predict the rerun, and automatic reruns. <a class="tag discovery" href="#memory">Discovery</a> <a class="tag error" href="#unstarted">Error</a></div></li>
+<li><div><strong>Recommendations and a report in the browser.</strong> What each project should do, and the report on GitHub Pages.</div></li>
+{{ milestone(3) }}
+<li><div><strong>A data platform.</strong> Layers of tables, CSV files for Power BI, and a refresh that adds every finished week.</div></li>
+<li><div><strong>Results over time.</strong> A jump in the PyTorch trend led to the second error. <a class="tag error" href="#gate">Error</a></div></li>
+<li><div><strong>Six months of data.</strong> Collecting every project from {{ F.backfill_start|day }}, with the comparisons fixed before I read the new weeks.</div></li>
+<li><div><strong>This write-up.</strong> The whole study on one page, built from the same data as the report.</div></li>
+{{ milestone(4, now=true) }}
+<li class="later" aria-label="More to come"><div>…</div></li>
 </ol>
 
 <h3 id="pilot">A pilot and a first study</h3>

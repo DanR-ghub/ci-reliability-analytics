@@ -520,9 +520,24 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .figure-data .scroll { margin-top: 8px; }
 
 .timeline { margin: 20px 0 24px 6px !important; padding: 0; border-left: 2px solid var(--line); list-style: none; }
-.timeline li { position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: 12px; margin: 0 !important; padding: 0 0 16px 18px; font-size: 0.98rem; }
+.timeline li { position: relative; margin: 0 !important; padding: 0 0 16px 18px; font-size: 0.98rem; }
 .timeline li::before { content: ""; position: absolute; left: -7px; top: 0.45em; width: 12px; height: 12px; border-radius: 50%; background: var(--s0); box-shadow: 0 0 0 3px var(--page); }
-.timeline time { color: var(--muted); font-size: 0.85rem; font-weight: 600; padding-top: 2px; }
+.timeline .idea::before { background: var(--page); border: 2px solid var(--s0); width: 8px; height: 8px; }
+/* A milestone is a dashed line across the steps, with the release it ended in. */
+.timeline .milestone { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 0 0 18px 18px;
+  font: 600 0.82rem/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; }
+.timeline .milestone::before { left: -8px; top: 0.25em; width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg);
+  background: var(--page); border: 2px solid var(--muted); box-shadow: none; }
+.timeline .milestone::after { content: ""; flex: 1 1 3rem; order: 1; border-top: 1px dashed var(--muted); }
+.timeline .milestone a { color: var(--muted); text-decoration: none; }
+.timeline .milestone a:hover { color: var(--link); text-decoration: underline; }
+.timeline .milestone span { color: var(--link); font-weight: 400; }
+.timeline .milestone.now::before { border-color: var(--s0); background: var(--soft); }
+.timeline .milestone.now a { color: var(--link); }
+/* The steps go on after the last milestone. */
+.timeline .later { padding-bottom: 0; color: var(--muted); font-size: 1.4rem; line-height: 1; letter-spacing: 0.15em; }
+.timeline .later::before { display: none; }
+.timeline:has(.later) { border-image: linear-gradient(var(--line) calc(100% - 1.6rem), transparent) 1; }
 .tag { display: inline-block; margin-left: 4px; padding: 0 7px; border: 1px solid currentColor; border-radius: 10px; font-size: 0.72rem; font-weight: 600; line-height: 1.6; text-decoration: none; white-space: nowrap; }
 .tag.decision { color: var(--decision); }
 .tag.discovery { color: var(--link); }
@@ -533,7 +548,6 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
   .hchart li { grid-template-columns: 1fr; gap: 2px; }
   .hchart .label { text-align: left; }
   .hchart .axis .label { display: none; }
-  .timeline li { grid-template-columns: 1fr; gap: 0; }
 }
 
 footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }

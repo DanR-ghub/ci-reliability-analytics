@@ -124,7 +124,7 @@ class Formats:
         return f"{MONTH_NAMES['en'][value.month - 1]} {value.day}, {value.year}"
 
     def short_day(self, value):
-        """Nov 22, or 22 lis, for the time line."""
+        """Nov 22, or 22 lis, for the periods in the tables."""
         if self.language == "pl":
             return f"{value.day} {SHORT_MONTHS['pl'][value.month - 1]}"
         return f"{SHORT_MONTHS['en'][value.month - 1]} {value.day}"
