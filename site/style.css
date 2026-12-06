@@ -454,7 +454,7 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .toc .back { font-weight: 600; margin-bottom: 8px; }
 .paper .nowrap { white-space: nowrap; }
 .paper { max-width: 46rem; padding: 0 0 24px; font: 1.06rem/1.65 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
-.paper h1, .paper h2, .paper h3, .paper h4, .paper figure, .paper .box-kind, .paper .byline, .paper .kicker,
+.paper h1, .paper h2, .paper h3, .paper h4, .paper figure, .paper .box-kind, .paper .author, .paper .byline, .paper .kicker,
 .paper .timeline time, .paper .tag, .paper dt, .paper table { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 .paper section { margin-top: 56px; }
 .paper h2 { padding-top: 16px; border-top: 1px solid var(--line); margin-bottom: 16px; }
@@ -463,6 +463,7 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .paper li + li { margin-top: 6px; }
 .kicker { margin: 32px 0 0; color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .paper .lead { font-size: 1.2rem; }
+.paper .author { margin: 6px 0 18px; font-weight: 600; }
 .byline { color: var(--muted); font-size: 0.9rem; }
 .findings li + li { margin-top: 10px; }
 .answer { font-size: 1.08rem; }
