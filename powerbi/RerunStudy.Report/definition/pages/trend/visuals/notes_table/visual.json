@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "notes_table",
   "position": {
-    "x": 762,
+    "x": 730,
     "y": 508,
     "z": 2900,
-    "width": 472,
+    "width": 504,
     "height": 172,
     "tabOrder": 2900
   },
@@ -39,11 +39,11 @@
                       "Entity": "Trend Notes"
                     }
                   },
-                  "Property": "Day"
+                  "Property": "Day Label"
                 }
               },
-              "queryRef": "Trend Notes.Day",
-              "nativeQueryRef": "Day",
+              "queryRef": "Trend Notes.Day Label",
+              "nativeQueryRef": "Day Label",
               "active": true,
               "displayName": "Day"
             },
@@ -81,36 +81,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Projects"
-                  }
-                },
-                "Property": "Project"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Trend Notes"
-                  }
-                },
-                "Property": "Day"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -120,7 +90,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -268,7 +238,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "3L"
                 }
               }
             }
@@ -350,7 +320,7 @@
             }
           },
           "selector": {
-            "metadata": "Trend Notes.Day"
+            "metadata": "Trend Notes.Day Label"
           }
         },
         {
@@ -388,7 +358,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "76D"
                 }
               }
             }
@@ -402,13 +372,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "78D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Trend Notes.Day"
+            "metadata": "Trend Notes.Day Label"
           }
         },
         {
@@ -416,7 +386,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "250D"
+                  "Value": "288D"
                 }
               }
             }
@@ -543,57 +513,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "random_failure_visibility",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Random Failures"
-              }
-            },
-            "Property": "Show Random Failure"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "m",
-              "Entity": "Random Failures",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 0,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "m"
-                        }
-                      },
-                      "Property": "Show Random Failure"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "1L"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

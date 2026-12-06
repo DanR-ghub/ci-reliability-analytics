@@ -29,3 +29,7 @@ relationship e0b59095-42b9-5936-be86-d8b90a620999
 relationship bc88bd1b-7767-5300-bf81-79cb14c2b927
 	fromColumn: 'Trend Notes'.Repository
 	toColumn: Projects.Repository
+
+relationship 817253c7-90a6-5eee-8c6a-103e9d97749e
+	fromColumn: 'Recommendation Lines'.Repository
+	toColumn: Projects.Repository

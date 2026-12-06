@@ -74,20 +74,19 @@ table Months
 		formatString: #,0
 		lineageTag: 584e37a4-0237-5a97-a778-6877c2dd56ef
 
-	/// Trend Value of a complete month with at least 25 runs behind it.
-	measure 'Trend Complete' = IF([Trend Runs] >= 25 && SELECTEDVALUE(Months[Status]) = "Complete", [Trend Value])
-		lineageTag: aa5b383a-f8b7-553c-9cf5-47d700f45b6a
+	/// Trend Value of a month with at least 25 runs behind it, for the chart with one line per project.
+	measure 'Trend Chart' = IF([Trend Runs] >= 25, [Trend Value])
+		lineageTag: d99c34a4-b718-509c-91db-2cbb298d94dc
 		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
 
-	/// Trend Value of a month that the data does not cover completely, with at least 25 runs behind it.
-	measure 'Trend Not Complete' = IF([Trend Runs] >= 25 && SELECTEDVALUE(Months[Status]) <> "Complete", [Trend Value])
-		lineageTag: 7e5de88c-8c24-5457-b03d-f07c04112d7b
-		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
-
-	/// Trend Value of a month with fewer than 25 runs behind it, too few to compare.
-	measure 'Trend Too Few' = IF([Trend Runs] < 25, [Trend Value])
-		lineageTag: a48ccc6d-12a1-52de-8474-d4d0507a8b15
-		formatStringDefinition = IF(SELECTEDVALUE('Trend Measure'[Measure]) = "Cost per green run", "\$#,0.00", "0%")
+	/// The top of the scale of the trend chart: the next step above the highest month in it, at most 100% for a share.
+	measure 'Trend Axis End' =
+			VAR __Top = MAXX(SUMMARIZE(Months, Months[Repository], Months[Month]), [Trend Chart])
+			RETURN
+				IF(SELECTEDVALUE('Trend Measure'[Measure], "Rerun rate") = "Cost per green run",
+					CEILING(__Top * 1.1, 0.5),
+					MIN(1, CEILING(__Top, 0.1) + 0.1))
+		lineageTag: 415650d5-bf53-548b-a59a-079a22bec6a8
 
 	/// The title of the trend chart.
 	measure 'Trend Title' =
@@ -123,6 +122,14 @@ table Months
 		lineageTag: 9021efaf-4137-5198-94d5-6623ba094bf6
 		summarizeBy: none
 		sourceColumn: Month
+
+	/// The month in English, such as Nov 2026, whatever the language of Windows. It sorts by Month.
+	column 'Month Label'
+		dataType: string
+		lineageTag: 96245621-1914-5bed-9fb3-344fc0aebba8
+		summarizeBy: none
+		sourceColumn: Month Label
+		sortByColumn: Month
 
 	/// Weeks of the month that the data covers.
 	column Weeks
@@ -196,7 +203,8 @@ table Months
 					Source = ReadReportTable("report_months"),
 					Columns = Table.SelectColumns(Source, {"repository", "month", "weeks", "weeks_in_month", "status", "runs", "failed_runs", "rerun_runs", "recovered_runs", "usd"}),
 					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"month", type date}, {"weeks", Int64.Type}, {"weeks_in_month", Int64.Type}, {"status", type text}, {"runs", Int64.Type}, {"failed_runs", Int64.Type}, {"rerun_runs", Int64.Type}, {"recovered_runs", Int64.Type}, {"usd", Currency.Type}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"month", "Month"}, {"weeks", "Weeks"}, {"weeks_in_month", "Weeks in Month"}, {"status", "Status"}, {"runs", "Runs"}, {"failed_runs", "Failed"}, {"rerun_runs", "Rerun"}, {"recovered_runs", "Green"}, {"usd", "Cost"}})
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"month", "Month"}, {"weeks", "Weeks"}, {"weeks_in_month", "Weeks in Month"}, {"status", "Status"}, {"runs", "Runs"}, {"failed_runs", "Failed"}, {"rerun_runs", "Rerun"}, {"recovered_runs", "Green"}, {"usd", "Cost"}}),
+					Labeled = Table.AddColumn(Renamed, "Month Label", each Date.ToText([Month], [Format = "MMM yyyy", Culture = "en-US"]), type text)
 				in
-					Renamed
+					Labeled
 

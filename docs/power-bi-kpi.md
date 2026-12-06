@@ -10,9 +10,9 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
-| Over time | The rerun rate, the recovery, or the cost per green run of each project by month, with notes on the changes in the projects' CI. The slicer next to the project picks the measure. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
+| Over time | One line per project of the rerun rate, the recovery, or the cost per green run by month, a table of every month, and notes on the changes in the projects' CI. The slicer next to the project picks the measure. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
 | Random failures | The jobs that most often fail and then pass on the same commit, and how often that happens in each project. |
-| Recommendations | What each project should do, why, and a link to the [page with its numbers](analysis/recommendations). |
+| Recommendations | One card per project with what it should do, why, and a link to the [page with its numbers](analysis/recommendations). |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
 
 ## How the numbers are calculated

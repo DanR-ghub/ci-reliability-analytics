@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "notes_tile",
   "position": {
-    "x": 751,
+    "x": 719,
     "y": 472,
     "z": 2700,
-    "width": 494,
+    "width": 526,
     "height": 216,
     "tabOrder": 2700
   },

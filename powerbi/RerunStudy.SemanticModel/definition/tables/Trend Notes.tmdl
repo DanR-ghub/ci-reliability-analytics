@@ -17,6 +17,14 @@ table 'Trend Notes'
 		summarizeBy: none
 		sourceColumn: Day
 
+	/// The day of the change in English, such as Nov 6, 2026, whatever the language of Windows. It sorts by Day.
+	column 'Day Label'
+		dataType: string
+		lineageTag: fc907d6f-d475-5157-a4e2-d2618918d4c4
+		summarizeBy: none
+		sourceColumn: Day Label
+		sortByColumn: Day
+
 	/// Month of the week of the change, the same month as in Months.
 	column Month
 		dataType: dateTime
@@ -48,7 +56,8 @@ table 'Trend Notes'
 					Source = ReadReportTable("report_trend_notes"),
 					Columns = Table.SelectColumns(Source, {"repository", "day", "month", "note", "link"}),
 					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"day", type date}, {"month", type date}, {"note", type text}, {"link", type text}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"day", "Day"}, {"month", "Month"}, {"note", "Note"}, {"link", "Link"}})
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"day", "Day"}, {"month", "Month"}, {"note", "Note"}, {"link", "Link"}}),
+					Labeled = Table.AddColumn(Renamed, "Day Label", each Date.ToText([Day], [Format = "MMM d, yyyy", Culture = "en-US"]), type text)
 				in
-					Renamed
+					Labeled
 

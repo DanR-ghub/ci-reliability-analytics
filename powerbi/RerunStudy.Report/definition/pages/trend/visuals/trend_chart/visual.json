@@ -23,85 +23,18 @@
                       "Entity": "Months"
                     }
                   },
-                  "Property": "Month"
+                  "Property": "Month Label"
                 }
               },
-              "queryRef": "Months.Month",
-              "nativeQueryRef": "Month",
+              "queryRef": "Months.Month Label",
+              "nativeQueryRef": "Month Label",
               "active": true,
               "displayName": "Month"
             }
-          ]
+          ],
+          "showAll": true
         },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Months"
-                    }
-                  },
-                  "Property": "Trend Value"
-                }
-              },
-              "queryRef": "Months.Trend Value",
-              "nativeQueryRef": "Trend Value",
-              "active": true,
-              "displayName": "Every month"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Months"
-                    }
-                  },
-                  "Property": "Trend Complete"
-                }
-              },
-              "queryRef": "Months.Trend Complete",
-              "nativeQueryRef": "Trend Complete",
-              "active": true,
-              "displayName": "Complete month"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Months"
-                    }
-                  },
-                  "Property": "Trend Not Complete"
-                }
-              },
-              "queryRef": "Months.Trend Not Complete",
-              "nativeQueryRef": "Trend Not Complete",
-              "active": true,
-              "displayName": "Month not complete"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Months"
-                    }
-                  },
-                  "Property": "Trend Too Few"
-                }
-              },
-              "queryRef": "Months.Trend Too Few",
-              "nativeQueryRef": "Trend Too Few",
-              "active": true,
-              "displayName": "Under 25 runs, too few to compare"
-            }
-          ]
-        },
-        "Rows": {
+        "Series": {
           "projections": [
             {
               "field": {
@@ -118,6 +51,26 @@
               "nativeQueryRef": "Project",
               "active": true,
               "displayName": "Project"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Months"
+                    }
+                  },
+                  "Property": "Trend Chart"
+                }
+              },
+              "queryRef": "Months.Trend Chart",
+              "nativeQueryRef": "Trend Chart",
+              "active": true,
+              "displayName": "Value"
             }
           ]
         },
@@ -173,14 +126,14 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'TopRight'"
+                  "Value": "'Top'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.6D"
+                  "Value": "9D"
                 }
               }
             },
@@ -253,6 +206,18 @@
                 }
               }
             },
+            "end": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Months"
+                    }
+                  },
+                  "Property": "Trend Axis End"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -300,7 +265,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00876E'"
+                      "Value": "'#00A35C'"
                     }
                   }
                 }
@@ -308,7 +273,30 @@
             }
           },
           "selector": {
-            "metadata": "Months.Trend Value"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Airflow'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -318,7 +306,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00876E'"
+                      "Value": "'#C3002F'"
                     }
                   }
                 }
@@ -326,7 +314,30 @@
             }
           },
           "selector": {
-            "metadata": "Months.Trend Complete"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Angular (Google)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -336,7 +347,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00876E'"
+                      "Value": "'#575757'"
                     }
                   }
                 }
@@ -344,7 +355,30 @@
             }
           },
           "selector": {
-            "metadata": "Months.Trend Not Complete"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'containerd'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         {
@@ -354,7 +388,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#7D8FA3'"
+                      "Value": "'#C99700'"
                     }
                   }
                 }
@@ -362,109 +396,280 @@
             }
           },
           "selector": {
-            "metadata": "Months.Trend Too Few"
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'CPython'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B3D91'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Moby'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8250DF'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Netty'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111111'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Next.js'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8590C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'PyTorch (Meta)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DD00A1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Trino'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#007ACC'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Projects"
+                          }
+                        },
+                        "Property": "Project"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'VS Code (Microsoft)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ],
       "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Months.Trend Value"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'circle'"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Months.Trend Complete"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerShape": {
-              "expr": {
-                "Literal": {
-                  "Value": "'diamond'"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Months.Trend Not Complete"
-          }
-        },
         {
           "properties": {
             "strokeWidth": {
@@ -495,9 +700,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Months.Trend Too Few"
           }
         }
       ],
@@ -574,7 +776,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The measure picked in the slicer, by month, one small chart per project. The table below lists every value.'"
+                  "Value": "'The measure picked in the slicer, by month, one line per project. The table below lists every value.'"
                 }
               }
             }
