@@ -6,6 +6,7 @@ carries its value in data-value, so a test can check that the chart and the tabl
 """
 
 from html import escape
+from html.parser import HTMLParser
 
 from markupsafe import Markup
 
@@ -90,3 +91,65 @@ def data_table(head, rows, summary):
     return Markup(f'<details class="figure-data"><summary>{escape(summary)}</summary>'
                   f'<div class="scroll" tabindex="0" role="region" aria-label="{escape(summary)}">'
                   f'<table><thead><tr>{cells}</tr></thead><tbody>{"".join(body)}</tbody></table></div></details>')
+
+
+class _Figures(HTMLParser):
+    """Reads the rows of every chart and of the table below it, with the values in data-value."""
+
+    def __init__(self):
+        super().__init__()
+        self.figures, self.figure, self.part, self.row, self.label, self.name = {}, None, None, None, None, None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = (attrs.get("class") or "").split()
+        if tag == "figure" and "data-figure" in attrs:
+            self.figure = self.figures.setdefault(attrs["data-figure"], {"chart": {}, "table": {}})
+        elif self.figure is None:
+            return
+        elif tag == "ul" and "hchart" in classes:
+            self.part = "chart"
+        elif tag == "table":
+            self.part = "table"
+        elif self.part == "chart" and tag == "li" and "axis" not in classes:
+            self.row = []
+        elif self.part == "table" and tag == "tr":
+            self.row = []
+        elif self.row is not None and ((self.part == "chart" and "label" in classes)
+                                       or (self.part == "table" and tag == "th")):
+            self.label = ""
+        if self.row is not None and "data-value" in attrs:
+            self.row.extend(attrs["data-value"].split("|"))
+
+    def handle_data(self, data):
+        if self.label is not None:
+            self.label += data
+
+    def handle_endtag(self, tag):
+        if self.label is not None and tag in ("span", "th"):
+            self.name, self.label = self.label.strip(), None
+        elif self.row is not None and tag in ("li", "tr"):
+            if self.row or self.part == "chart":
+                self.figure[self.part][self.name] = self.row
+            self.row = None
+        elif tag in ("ul", "table"):
+            self.part = None
+        elif tag == "figure":
+            self.figure = None
+
+
+def check_figures(html):
+    """Every value that a chart draws is in the same row of the table below it."""
+    reader = _Figures()
+    reader.feed(html)
+    for name, figure in reader.figures.items():
+        if not figure["chart"]:
+            raise ValueError(f"Figure {name} draws no rows")
+        for label, values in figure["chart"].items():
+            table = figure["table"].get(label)
+            if table is None:
+                raise ValueError(f"Figure {name} draws {label}, but its table has no such row")
+            missing = [value for value in values if value not in table]
+            if missing:
+                raise ValueError(f"Figure {name} draws {missing} for {label}, but its table shows {table}")
+    return sorted(reader.figures)

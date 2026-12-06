@@ -132,6 +132,13 @@ class Formats:
     def month(self, value):
         return f"{SHORT_MONTHS[self.language][value.month - 1]} {value.year}"
 
+    def period(self, first, last):
+        """Sep 28 – Nov 22, 2026, or 28 wrz – 22 lis 2026, with the year once when both days fall in it."""
+        start = self.short_day(first) if first.year == last.year else self.short_day(first) + (
+            f" {first.year}" if self.language == "pl" else f", {first.year}")
+        end = f"{self.short_day(last)} {last.year}" if self.language == "pl" else f"{self.short_day(last)}, {last.year}"
+        return f'<span class="nowrap">{start}</span> – <span class="nowrap">{end}</span>'
+
     def of(self, part, whole):
         return f"{self.number(part)} {LABELS[self.language]['of']} {self.number(whole)}"
 
@@ -535,7 +542,7 @@ class Document:
     # The tables. Each returns the head, the rows, and the columns that hold numbers.
     def _table_sample(self):
         f, L = self.fmt, self.label
-        body = [[escape(p.name), f"{f.day(p.first_day)} – {f.day(p.last_day)}", f.number(p.weeks), f.number(p.runs),
+        body = [[escape(p.name), f.period(p.first_day, p.last_day), f.number(p.weeks), f.number(p.runs),
                  f.number(p.failed), f.number(p.rerun), f.number(p.green)] for p in self.values["projects"]]
         return [L["project"], L["period"], L["weeks"], L["runs"], L["failed"], L["rerun"], L["green"]], body, {2, 3, 4, 5, 6}
 
@@ -627,6 +634,7 @@ def render(language, data, fixed):
         if doc.placed[kind] != order:
             raise ValueError(f"study.{language}.html places {doc.placed[kind]}, but the order is {order}")
     check_fields(language, env, values, fixed)
+    charts.check_figures(html)
     return html
 
 

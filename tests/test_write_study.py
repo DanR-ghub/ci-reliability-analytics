@@ -1,0 +1,114 @@
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import jinja2  # noqa: E402
+import study_figures as charts  # noqa: E402
+import write_study  # noqa: E402
+
+DATABASE = ROOT / "data/local/rerun-study.duckdb"
+
+
+def figure(chart, table):
+    return f'<figure class="figure" data-figure="test"><figcaption>Test</figcaption>{chart}{table}</figure>'
+
+
+class NumberTests(unittest.TestCase):
+    def test_interval_matches_the_power_bi_report(self):
+        # Trino on the Results page shows 82–92%.
+        low, high = write_study.wilson(125, 142)
+        self.assertEqual((82, 92), (round(low * 100), round(high * 100)))
+
+    def test_no_interval_below_25_runs(self):
+        self.assertEqual((None, None), write_study.wilson(10, 24))
+
+    def test_numbers_follow_the_language(self):
+        en, pl = write_study.Formats("en"), write_study.Formats("pl")
+        day = date(2026, 11, 22)
+        self.assertEqual(["15,521", "5,611", "8.3%", "November 22, 2026", "three"],
+                         [en.number(15521), en.number(5611), en.share(0.0834), en.day(day), en.words(3)])
+        # Polish groups the thousands with a space only from 10 000 and writes a decimal comma.
+        self.assertEqual(["15 521", "5611", "8,3%", "22 listopada 2026", "trzy"],
+                         [pl.number(15521), pl.number(5611), pl.share(0.0834), pl.day(day), pl.words(3)])
+
+
+class FigureTests(unittest.TestCase):
+    def test_a_chart_that_matches_its_table_passes(self):
+        chart = charts.dots([("One", 0.5, 0.4, 0.6, "50%")], 1.0, [(0, "0%"), (1, "100%")], "Recovery")
+        table = charts.data_table(["Project", "Recovery", "Interval"],
+                                  [["One", ("50%", 0.5), ("40–60%", "0.400000|0.600000")]], "Numbers")
+        self.assertEqual(["test"], charts.check_figures(figure(chart, table)))
+
+    def test_a_chart_value_missing_from_its_table_stops_the_build(self):
+        chart = charts.bars([("One", 120, "120")], 200, [(0, "0"), (200, "200")], "Runs")
+        table = charts.data_table(["Project", "Runs"], [["One", ("121", 121)]], "Numbers")
+        with self.assertRaisesRegex(ValueError, "draws"):
+            charts.check_figures(figure(chart, table))
+
+    def test_a_chart_row_missing_from_its_table_stops_the_build(self):
+        chart = charts.dumbbells([("One", 0.1, 0.2, "10% → 20%")], 1.0, [(0, "0%"), (1, "100%")], "Rate")
+        table = charts.data_table(["Project", "Rate"], [["Two", ("10%", 0.1)]], "Numbers")
+        with self.assertRaisesRegex(ValueError, "no such row"):
+            charts.check_figures(figure(chart, table))
+
+
+class FieldTests(unittest.TestCase):
+    def check(self, template, values, fixed):
+        env = jinja2.Environment(loader=jinja2.DictLoader({"study.xx.html": template}))
+        values, fixed = write_study.Tracked(values), write_study.Tracked(fixed)
+        env.from_string(template).render(F=fixed, **values)
+        write_study.check_fields("xx", env, values, fixed)
+
+    def test_every_field_is_used(self):
+        self.check("{{ runs }} runs since {{ F.start }}", {"runs": 3}, {"start": "June"})
+
+    def test_an_unused_field_stops_the_build(self):
+        with self.assertRaisesRegex(ValueError, "does not use failed"):
+            self.check("{{ runs }} runs", {"runs": 3, "failed": 1}, {})
+
+    def test_an_unused_fixed_number_stops_the_build(self):
+        with self.assertRaisesRegex(ValueError, "does not use F.pairs"):
+            self.check("{{ runs }} runs", {"runs": 3}, {"pairs": 20})
+
+    def test_the_text_types_no_number_by_hand(self):
+        # Only the issue number and the confidence level of the intervals are written out.
+        self.assertEqual(["#78", "95%"], write_study.stray_digits("en"))
+
+    def test_every_fixed_number_names_its_source(self):
+        fixed = write_study.read_fixed()
+        self.assertIn("unstarted_removed", fixed)
+        self.assertIsInstance(fixed["gate_day"], date)
+
+
+@unittest.skipUnless(DATABASE.exists(), "The database from scripts/run_rerun_kpis.py is needed for the whole write-up")
+class WriteUpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import duckdb
+        import write_site
+
+        with duckdb.connect(str(DATABASE), read_only=True) as db, duckdb.connect() as gold:
+            db.execute("set timezone = 'UTC'")
+            gold.execute("set timezone = 'UTC'")
+            projects = write_site.rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
+            write_site.read_report_tables(gold, write_site.GOLD)
+            cls.pages, _ = write_study.build(gold, db, projects)
+
+    def test_every_figure_is_drawn_once_in_order(self):
+        html = self.pages["en"]
+        self.assertEqual(sorted(write_study.FIGURES), charts.check_figures(html))
+        positions = [html.index(f'id="fig-{name}"') for name in write_study.FIGURES]
+        self.assertEqual(sorted(positions), positions)
+
+    def test_contents_list_every_section(self):
+        ids = [anchor for anchor, _ in write_study.contents(self.pages["en"])]
+        self.assertEqual(["summary", "question", "road", "data", "method", "results", "errors", "recommendations",
+                          "limits", "learned", "next", "appendix"], ids)
+
+
+if __name__ == "__main__":
+    unittest.main()
