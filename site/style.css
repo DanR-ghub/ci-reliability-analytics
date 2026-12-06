@@ -548,11 +548,12 @@ footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; c
     top: 0;
     z-index: 5;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    /* The brand takes the free space, so the theme switch stays next to the menu button. */
+    grid-template-columns: 1fr auto auto;
+    gap: 8px 12px;
     padding: 8px 16px;
   }
-  .brand { margin-right: 0; font-size: 1.1rem; white-space: nowrap; }
-  .theme { justify-self: center; }
+  .brand { min-width: 0; margin-right: 0; font-size: 1.1rem; white-space: nowrap; }
   .js .menu:not([hidden]) { display: grid; justify-self: end; }
   .filters { top: 56px; }
   .layout { display: block; }
