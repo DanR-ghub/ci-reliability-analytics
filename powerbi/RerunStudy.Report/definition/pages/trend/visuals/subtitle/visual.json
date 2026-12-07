@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday.'"
+                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday.'"
+                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday.'"
+                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday.'"
+                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday.'"
+                  "Value": "'How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday.'"
                 }
               }
             }

@@ -24,7 +24,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | Recovery | Share of rerun failures in which a later attempt succeeded. |
 | Time to green | Median time from the end of the failed run to the end of the first successful rerun. It is an estimate, because GitHub does not publish when an attempt ended. |
 | 95% interval | Wilson interval for recovery. It is wide for small samples. |
-| Estimated cost | Covers the last complete month of each project, so the costs can be compared. The subtitle of the Cost page names the month. Job time in reruns of failed runs, rounded up to full minutes per job, at [GitHub list prices](https://docs.github.com/en/billing/reference/actions-runner-pricing) from December 3, 2026. The projects may pay less or nothing. |
+| Estimated cost | Covers the last complete month of each project, so the costs can be compared. The title of the Cost page names the month, and moves on by itself when the next month is complete. Job time in reruns of failed runs, rounded up to full minutes per job, at [GitHub list prices](https://docs.github.com/en/billing/reference/actions-runner-pricing) from December 3, 2026. The projects may pay less or nothing. |
 | Per green run | Estimated cost of all reruns, divided by the failed runs that turned green. It is too low for PyTorch, VS Code, and Airflow, which also use their own machines. I added it after seeing the results. |
 | Own hours | Job time on machines without a GitHub list price. It is not part of the cost. |
 | Share of partial reruns | How often a job started again in reruns that kept other jobs from the previous attempt. |

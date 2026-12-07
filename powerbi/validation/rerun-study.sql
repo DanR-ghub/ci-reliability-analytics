@@ -1,10 +1,13 @@
 -- Every number the report shows per project. Compare it with rerun-study.dax.
--- Costs cover the last complete month of every project. A week belongs to the month of its Monday.
+-- Costs cover the last complete month of every project. A week belongs to the month of its Thursday.
 with cost_period as (
     select r.run_id, r.recovered
     from analytics.rerun_run_outcomes as r
     join analytics.rerun_workflow_kpis as k using (repository, workflow_id)
-    where date_trunc('month', date_trunc('week', r.created_at)) = date_trunc('month', k.window_end) - interval 1 month
+    -- The month of the last week, or the month before it if the Thursday of the next week is in the same month.
+    where date_trunc('month', date_trunc('week', r.created_at) + interval 3 day)
+        = date_trunc('month', k.window_end - interval 4 day)
+            - case when month(k.window_end + interval 3 day) = month(k.window_end - interval 4 day) then interval 1 month else interval 0 month end
 ),
 
 starters as (

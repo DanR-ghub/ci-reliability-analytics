@@ -2,7 +2,7 @@
 select
     repository,
     day,
-    date_trunc('month', date_trunc('week', day))::date as month,
+    date_trunc('month', date_trunc('week', day) + interval 3 day)::date as month,
     note,
     link
 from {{ ref('trend_notes') }}

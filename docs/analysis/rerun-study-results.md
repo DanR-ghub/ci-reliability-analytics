@@ -16,16 +16,16 @@ This table and the project pages use all the data and are rebuilt every week ([W
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
-| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 16 of 70 second reruns succeeded, compared with 493 of 790 first ones. |
-| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 129 failures and passed 77 times on the same commit. |
-| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 125 failures and passed 113 times on the same commit. |
-| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.79 per run. |
-| [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 39 of 95 second reruns succeeded, compared with 720 of 944 first ones. |
-| [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / TSan (free-threading)` | It ran again after 153 failures and passed 127 times on the same commit. |
-| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.8 hours to rerun. Removing the wait costs about $1.48 per run. |
+| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 16 of 70 second reruns succeeded, compared with 502 of 801 first ones. |
+| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 130 failures and passed 78 times on the same commit. |
+| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 133 failures and passed 121 times on the same commit. |
+| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.80 per run. |
+| [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 40 of 96 second reruns succeeded, compared with 740 of 966 first ones. |
+| [CPython](recommendations/cpython.md) | Fix this job first: `macOS / build and test (macos-26-intel)` | It ran again after 139 failures and passed 132 times on the same commit. |
+| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run. |
 | [Netty](recommendations/netty.md) | Fix this job first: `windows-x86_64-java11-boringssl` | It ran again after 54 failures and passed 40 times on the same commit. |
-| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 99 of 284 second reruns succeeded, compared with 1585 of 2258 first ones. |
-| [Trino](recommendations/trino.md) | Check the failure before a second rerun | 27 of 45 second reruns succeeded, compared with 514 of 633 first ones. |
+| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones. |
+| [Trino](recommendations/trino.md) | Check the failure before a second rerun | 30 of 48 second reruns succeeded, compared with 527 of 650 first ones. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Windows / Electron` | It ran again after 474 failures and passed 379 times on the same commit. |
 
 Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each recommendation needs at least 25 cases behind it.
@@ -225,7 +225,7 @@ The original columns of Angular and Netty cover their 41 weeks, so they do not c
 **Do the summer months differ?** June to August against the original window. PyTorch is left out, because its original window covers most of the summer.
 
 - The rerun rate did not change in any project. The largest differences were Airflow, −7.1 points, and Netty, +6.4.
-- The recovery changed in one project. In containerd, 93.4% of rerun failures turned green from June to August (283 of 303), against 83.0% in the original window (161 of 194), +10.4 points (+4.7 to +16.8). Its recovery was 92–96% in every month from June to September, and 87% in October and 74% in November, which is not complete yet. So the original window falls in its weaker months.
+- The recovery changed in one project. In containerd, 93.4% of rerun failures turned green from June to August (283 of 303), against 83.0% in the original window (161 of 194), +10.4 points (+4.7 to +16.8). Its recovery was 92–96% in every month from June to August, 89% in September and October, and 74% in November, which was not complete yet. So the original window falls in its weaker months.
 
 **Are the jobs that fail at random the same?** Only in Angular, Moby, and Trino is the same job first in the new weeks and in the original window. In VS Code, the first job changes from month to month: from June to November, five different jobs came first.
 

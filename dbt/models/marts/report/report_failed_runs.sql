@@ -30,7 +30,7 @@ select
     r.repository,
     r.run_id,
     r.created_at,
-    date_trunc('month', date_trunc('week', r.created_at))::date = c.cost_month as in_cost_period,
+    date_trunc('month', date_trunc('week', r.created_at) + interval 3 day)::date = c.cost_month as in_cost_period,
     r.rerun_initial_failure as rerun,
     r.recovered,
     case e.first_rerun_by_bot when true then 'Bot' when false then 'Person' end as started_by,

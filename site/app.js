@@ -61,15 +61,15 @@ export const initialState = (data) => ({ project: "", from: 0, to: data.days - 1
 const ENOUGH = 25;
 
 // One row per project and month, as report_months. A week runs from Monday to Sunday and belongs to the month of
-// its Monday, so no week is split between two months.
+// its Thursday, which holds most of its days, so no week is split between two months.
 export function months(data) {
   const when = dates(data);
   const key = (day) => when.date(day).toISOString().slice(0, 7);
   const newest = Math.max(...data.projects.map((p) => p.last));
   const rows = new Map();
   const row = (project, day) => {
-    const id = `${project}|${key(day)}`;
-    if (!rows.has(id)) rows.set(id, { project, key: key(day), weeks: 0, lastMonday: day, runs: 0, failed: 0, rerun: 0, green: 0, usd: 0 });
+    const id = `${project}|${key(day + 3)}`;
+    if (!rows.has(id)) rows.set(id, { project, key: key(day + 3), weeks: 0, lastMonday: day, runs: 0, failed: 0, rerun: 0, green: 0, usd: 0 });
     return rows.get(id);
   };
   // Each window starts on a Monday, so every seventh day from its first day is a Monday.
@@ -95,8 +95,9 @@ export function months(data) {
     const first = Date.UTC(year, month - 1, 1);
     const next = Date.UTC(year, month, 1);
     let weeksInMonth = 0;
-    for (let t = first; t < next; t += DAY) weeksInMonth += new Date(t).getUTCDay() === 1;
-    const endsWithMonth = when.date(r.lastMonday + 7).getTime() >= next;
+    for (let t = first; t < next; t += DAY) weeksInMonth += new Date(t).getUTCDay() === 4;
+    // The month ends with the data if the Thursday of the next week falls in the next month.
+    const endsWithMonth = when.date(r.lastMonday + 10).getTime() >= next;
     const status = r.weeks === weeksInMonth ? "Complete"
       : !endsWithMonth && data.projects[r.project].last === newest ? "In progress" : "Partial";
     const share = (part, total) => (total ? part / total : null);
@@ -472,13 +473,13 @@ function overTime(data, state, focus) {
   return `
 <section id="trend" aria-labelledby="trend-title">
 <h2 id="trend-title">Over time</h2>
-<p>How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday. The newest month grows every week until it is complete.</p>
+<p>How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday. The newest month grows every week until it is complete.</p>
 <div class="switch" role="group" aria-label="Measure">${buttons}</div>
 <div class="panel"><h3 class="table-title" id="trend-chart-title">${measure.title}, by month</h3>
 ${charted.length ? `${trendLegend(charted, focus)}${trendChart(series, axis, measure, top, notes, focus)}` : '<p class="empty">No months match the filters.</p>'}</div>
 ${list ? `<div class="panel"><h3>What changed in the projects’ CI</h3><ol class="trend-notes">${list}</ol></div>` : ""}
 <div class="panel">${table("Results by month", ["Project", "Month", "Weeks", "Failed runs", "Rerun rate", "Recovery", "95% interval", "Cost", "Per green run"], rows, { numeric: [3, 4, 5, 6, 7, 8], focus, rows: 10 })}</div>
-<p class="note">A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The trend counts the cost of every month, not only of the last 56 days, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
+<p class="note">A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The trend counts the cost of every month, not only of the cost month, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
 </section>`;
 }
 

@@ -44,8 +44,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'What do reruns cost?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Cost Title"
                 }
               }
             },
@@ -97,8 +102,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'What do reruns cost?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Cost Title"
                 }
               }
             },
@@ -150,8 +160,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'What do reruns cost?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Cost Title"
                 }
               }
             },
@@ -203,8 +218,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'What do reruns cost?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Cost Title"
                 }
               }
             },
@@ -312,8 +332,13 @@
           "properties": {
             "altText": {
               "expr": {
-                "Literal": {
-                  "Value": "'What do reruns cost?'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Projects"
+                    }
+                  },
+                  "Property": "Cost Title"
                 }
               }
             }

@@ -1,4 +1,4 @@
-/// One row per project and month, for the trend. A week runs from Monday to Sunday and belongs to the month of its Monday.
+/// One row per project and month, for the trend. A week runs from Monday to Sunday and belongs to the month of its Thursday, which holds most of its days.
 table Months
 	lineageTag: eb955536-30e2-50e9-a6f6-93fa47d07a67
 
@@ -145,7 +145,7 @@ table Months
 		summarizeBy: none
 		sourceColumn: Weeks
 
-	/// Mondays in the calendar month, so the weeks of a complete month.
+	/// Thursdays in the calendar month, so the weeks of a complete month.
 	column 'Weeks in Month'
 		dataType: int64
 		isHidden

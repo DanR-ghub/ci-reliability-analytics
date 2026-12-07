@@ -24,7 +24,7 @@ Each project continues where its newest folder in `data/raw` ends. The first stu
 
 Each week gets its own folder, for example `data/raw/microsoft-vscode/2026-11-23--2026-11-30/`. Earlier folders never change. The windows of a project must follow each other without a gap or an overlap, and a dbt test fails if they do not.
 
-Costs always cover the last complete month of each project, so that the projects can be compared. A week belongs to the month of its Monday, as in the trend over time, and the month moves on with the first refresh after it ends. Everything else covers the whole period of each project.
+Costs always cover the last complete month of each project, so that the projects can be compared. A week belongs to the month of its Thursday, as in the trend over time, and the month moves on with the first refresh that collects its last week. Everything else covers the whole period of each project.
 
 ### Why not download the last month and append the new rows
 
@@ -107,7 +107,7 @@ python scripts/refresh_data.py --now 2026-12-14T00:00:00Z
 ## What it does not update
 
 - **PyTorch.** GitHub lists none of its pull request runs for whole weeks, for example 0 runs from October 5 to 11, 2026. The collection stops at an empty week, so PyTorch stays the sample of July 27 to September 20, 2026.
-- **The texts I wrote by hand.** The text of the [study results](analysis/rerun-study-results.md), the numbers at the top of the README, and the [study protocol](analysis/rerun-study-protocol.md) describe the data up to November 22, 2026. So do the notes on the trend over time, until I add new ones. The recommendation table in the study results, the project pages, the browser report, and the Power BI report are rebuilt every week.
+- **The texts I wrote by hand.** The text of the [study results](analysis/rerun-study-results.md) and the [study protocol](analysis/rerun-study-protocol.md) describe the data up to November 22, 2026, and the numbers at the top of the README the data up to November 29. So do the notes on the trend over time, until I add new ones. The recommendation table in the study results, the project pages, the browser report, and the Power BI report are rebuilt every week.
 
 ## Size
 

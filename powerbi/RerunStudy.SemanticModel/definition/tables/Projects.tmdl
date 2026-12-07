@@ -16,14 +16,18 @@ table Projects
 					& ", updated every week"
 		lineageTag: 46488988-fc55-4364-8e34-77f45fac19b8
 
-	/// The subtitle of the Cost page, with the month of the costs. It ignores the filters. The projects that are updated every week share the latest month, and the others are named.
+	/// The title of the Cost page, with the month of the costs: the last complete month of the projects that are updated every week. It ignores the filters, and moves on by itself when a month is complete.
+	measure 'Cost Title' = "What did reruns cost in " & FORMAT(CALCULATE(MAX(Projects[Cost Month]), REMOVEFILTERS()), "mmmm yyyy", "en-US") & "?"
+		lineageTag: 0b6f2d1e-8a47-4c1d-9e35-6f0a2c7d4b18
+
+	/// The subtitle of the Cost page. It ignores the filters, and names the projects whose last complete month is earlier.
 	measure 'Cost Subtitle' =
 			VAR Latest = CALCULATE(MAX(Projects[Cost Month]), REMOVEFILTERS())
 			VAR Others = CALCULATETABLE(SUMMARIZE(Projects, Projects[Project], Projects[Cost Month]), REMOVEFILTERS(), Projects[Cost Month] < Latest)
 			RETURN
-				"Job time in reruns in " & FORMAT(Latest, "mmmm yyyy", "en-US") & ", the last complete month"
+				"Costs cover the last complete month of the data, " & FORMAT(Latest, "mmmm yyyy", "en-US")
 					& CONCATENATEX(Others, ", and " & FORMAT(Projects[Cost Month], "mmmm", "en-US") & " for " & Projects[Project], "", Projects[Cost Month])
-					& ". GitHub list prices of Dec 3, 2026; the projects may pay less."
+					& ". Job time in reruns at GitHub list prices of Dec 3, 2026; the projects may pay less."
 		lineageTag: 6e1361f7-5587-402a-ab8d-280ca28c9cab
 
 	column Repository
@@ -78,7 +82,7 @@ table Projects
 		summarizeBy: none
 		sourceColumn: Last Day
 
-	/// First day of the last month that the project's data covers completely, the period of the costs. A week belongs to the month of its Monday.
+	/// First day of the last month that the project's data covers completely, the period of the costs. A week belongs to the month of its Thursday.
 	column 'Cost Month'
 		dataType: dateTime
 		isHidden
