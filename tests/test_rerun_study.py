@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "rerun_study"))
 
-from capture_data import (PatientActions, finished_weeks, last_end, list_runs, read_attempts,
-                          rerun_attempts_after_failure, resume)
+from capture_data import (PatientActions, earlier_window, finished_weeks, first_start, last_end, list_runs,
+                          read_attempts, rerun_attempts_after_failure, resume)
 from check_data import review
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
@@ -73,6 +73,15 @@ class RerunStudyTests(unittest.TestCase):
             write_batch(window("2026-09-28T00:00:00Z", "2026-11-23T00:00:00Z"), root)
             write_batch(window("2026-11-23T00:00:00Z", "2026-11-30T00:00:00Z"), root)
             self.assertEqual(last_end("example/project", root), parse_utc("2026-11-30T00:00:00Z"))
+            self.assertEqual(first_start("example/project", root), parse_utc("2026-09-28T00:00:00Z"))
+
+    def test_collects_one_earlier_window_up_to_the_oldest_folder(self):
+        start = parse_utc("2026-09-28T00:00:00Z")
+        self.assertEqual(earlier_window(start, parse_utc("2026-06-01T00:00:00Z")), [
+            {"start": "2026-06-01T00:00:00Z", "end": "2026-09-28T00:00:00Z",
+             "attempt_start_cutoff": "2026-10-05T00:00:00Z"},
+        ])
+        self.assertEqual(earlier_window(parse_utc("2026-02-09T00:00:00Z"), parse_utc("2026-06-01T00:00:00Z")), [])
 
     def test_an_empty_week_stops_the_collection_without_saving_anything(self):
         class NoRuns:

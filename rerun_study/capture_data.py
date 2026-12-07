@@ -137,17 +137,27 @@ def resume(path, keys, read):
     return saved
 
 
-def last_end(repository, root=RAW):
-    """Return the end of the newest window collected for a repository."""
-    ends = []
+def windows(repository, root=RAW):
+    """Return the start and the end of each window collected for a repository."""
+    found = []
     for folder in batch_folders(root):
         with gzip.open(folder / "cohorts.jsonl.gz", "rt", encoding="utf-8") as file:
             cohort = json.loads(file.readline())
         if cohort["repository"].lower() == repository.lower():
-            ends.append(parse_utc(cohort["window_end"]))
-    if not ends:
+            found.append((parse_utc(cohort["window_start"]), parse_utc(cohort["window_end"])))
+    if not found:
         raise ValueError(f"No folder of {repository} in {root}. The first window is collected by hand.")
-    return max(ends)
+    return found
+
+
+def last_end(repository, root=RAW):
+    """Return the end of the newest window collected for a repository."""
+    return max(end for _, end in windows(repository, root))
+
+
+def first_start(repository, root=RAW):
+    """Return the start of the oldest window collected for a repository."""
+    return min(start for start, _ in windows(repository, root))
 
 
 def finished_weeks(end, now):
@@ -157,6 +167,13 @@ def finished_weeks(end, now):
         weeks.append({"start": utc(end), "end": utc(end + WEEK), "attempt_start_cutoff": utc(end + WEEK + SETTLE)})
         end += WEEK
     return weeks
+
+
+def earlier_window(start, since):
+    """Return one window from since to the start of the oldest folder, or nothing if it already starts by then."""
+    if since >= start:
+        return []
+    return [{"start": utc(since), "end": utc(start), "attempt_start_cutoff": utc(start + SETTLE)}]
 
 
 def list_runs(api, source, workflow, window, path):
@@ -207,6 +224,9 @@ def main():
     parser.add_argument("--root", type=Path, default=RAW, help="Folder of the raw files. Default: data/raw")
     parser.add_argument("--now", type=parse_utc, default=datetime.now(timezone.utc),
                         help="Collect the weeks finished by this time instead of now, for a test")
+    parser.add_argument("--since", type=parse_utc,
+                        help="Instead of the new weeks, collect one window from this Monday to the start of the oldest "
+                             "folder of each project")
     args = parser.parse_args()
     unknown = set(args.workflow) - WORKFLOWS.keys()
     if unknown:
@@ -214,8 +234,12 @@ def main():
     api = PatientActions(os.environ.get("GITHUB_TOKEN"))
     work = ROOT / "data/local/rerun-study"
     work.mkdir(parents=True, exist_ok=True)
-    plan = {name: finished_weeks(last_end(WORKFLOWS[name][0], args.root), args.now)
-            for name in args.workflow or WORKFLOWS}
+    if args.since:
+        plan = {name: earlier_window(first_start(WORKFLOWS[name][0], args.root), args.since)
+                for name in args.workflow or WORKFLOWS}
+    else:
+        plan = {name: finished_weeks(last_end(WORKFLOWS[name][0], args.root), args.now)
+                for name in args.workflow or WORKFLOWS}
     if not any(plan.values()):
         print("Every finished week is already collected")
     for name, weeks in plan.items():
