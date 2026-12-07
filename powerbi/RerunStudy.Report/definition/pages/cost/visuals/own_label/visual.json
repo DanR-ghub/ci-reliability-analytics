@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "own_label",
   "position": {
-    "x": 772,
+    "x": 644,
     "y": 140,
     "z": 1700,
-    "width": 226,
+    "width": 212,
     "height": 21,
     "tabOrder": 1700
   },
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Job hours on projects'' own machines'"
+                  "Value": "'Job hours on own machines'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Job hours on projects'' own machines'"
+                  "Value": "'Job hours on own machines'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Job hours on projects'' own machines'"
+                  "Value": "'Job hours on own machines'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Job hours on projects'' own machines'"
+                  "Value": "'Job hours on own machines'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Job hours on projects'' own machines'"
+                  "Value": "'Job hours on own machines'"
                 }
               }
             }

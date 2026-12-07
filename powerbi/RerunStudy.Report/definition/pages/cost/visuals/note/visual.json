@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Own hours ran on the projects'' own machines and have no price, so PyTorch, VS Code, and Airflow cost more than shown. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Own hours ran on the projects'' own machines and have no price, so a project with own hours costs more than shown. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Own hours ran on the projects'' own machines and have no price, so PyTorch, VS Code, and Airflow cost more than shown. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Own hours ran on the projects'' own machines and have no price, so a project with own hours costs more than shown. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Own hours ran on the projects'' own machines and have no price, so PyTorch, VS Code, and Airflow cost more than shown. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Own hours ran on the projects'' own machines and have no price, so a project with own hours costs more than shown. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Own hours ran on the projects'' own machines and have no price, so PyTorch, VS Code, and Airflow cost more than shown. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Own hours ran on the projects'' own machines and have no price, so a project with own hours costs more than shown. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Own hours ran on the projects'' own machines and have no price, so PyTorch, VS Code, and Airflow cost more than shown. PyTorch is a sample of about a third of its runs.'"
+                  "Value": "'Own hours ran on the projects'' own machines and have no price, so a project with own hours costs more than shown. PyTorch is a sample of about a third of its runs.'"
                 }
               }
             }
