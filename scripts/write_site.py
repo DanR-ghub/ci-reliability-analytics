@@ -42,8 +42,8 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 
 # The site reads the report tables from data/gold, the same CSV files as the Power BI report.
 PROJECT_ROWS = """
-    select repository, project, first_day as window_start, last_day as window_end, cost_month, all_jobs_read,
-        listed_runs, runs_on_github
+    select repository, project, first_day as window_start, last_day as window_end, cost_month, has_cost_month,
+        all_jobs_read, listed_runs, runs_on_github
     from report_projects
     order by repository
 """
@@ -219,9 +219,10 @@ def export(db):
     return {
         "start": start.isoformat(),
         "days": day(max(project["window_end"] for project in projects)) + 1,
+        "costMonth": f"{projects[0]['cost_month']:%B %Y}",
         "projects": [{"repository": p["repository"], "name": p["project"], "slug": name(p["repository"]),
                       "first": day(p["window_start"]), "last": day(p["window_end"]), "allJobsRead": p["all_jobs_read"],
-                      "costMonth": f"{p['cost_month']:%B %Y}", "sample": sample(p)} for p in projects],
+                      "hasCostMonth": p["has_cost_month"], "sample": sample(p)} for p in projects],
         "dailyRuns": [[index[r["repository"]], day(r["day"]), r["runs"]] for r in rows(db, DAILY_RUNS)],
         "failed": columns(failed, ["project", "day", "in_cost_period", "run_id", "rerun", "recovered", "seconds_to_green",
                                    "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),

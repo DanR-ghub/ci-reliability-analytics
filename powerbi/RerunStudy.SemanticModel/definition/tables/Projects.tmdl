@@ -16,18 +16,18 @@ table Projects
 					& ", updated every week"
 		lineageTag: 46488988-fc55-4364-8e34-77f45fac19b8
 
-	/// The title of the Cost page, with the month of the costs: the last complete month of the projects that are updated every week. It ignores the filters, and moves on by itself when a month is complete.
-	measure 'Cost Title' = "What did reruns cost in " & FORMAT(CALCULATE(MAX(Projects[Cost Month]), REMOVEFILTERS()), "mmmm yyyy", "en-US") & "?"
+	/// The cost month, such as November 2026, for the box on the Cost page. It ignores the filters, and moves on by itself when the next month is complete.
+	measure 'Cost Month Label' = FORMAT(CALCULATE(MAX(Projects[Cost Month]), REMOVEFILTERS()), "mmmm yyyy", "en-US")
 		lineageTag: 0b6f2d1e-8a47-4c1d-9e35-6f0a2c7d4b18
 
-	/// The subtitle of the Cost page. It ignores the filters, and names the projects whose last complete month is earlier.
+	/// The subtitle of the Cost page. It ignores the filters, and names the projects whose data ends before the cost month.
 	measure 'Cost Subtitle' =
-			VAR Latest = CALCULATE(MAX(Projects[Cost Month]), REMOVEFILTERS())
-			VAR Others = CALCULATETABLE(SUMMARIZE(Projects, Projects[Project], Projects[Cost Month]), REMOVEFILTERS(), Projects[Cost Month] < Latest)
+			VAR Missing = CALCULATETABLE(VALUES(Projects[Project]), REMOVEFILTERS(), Projects[Has Cost Month] = FALSE())
 			RETURN
-				"Costs cover the last complete month of the data, " & FORMAT(Latest, "mmmm yyyy", "en-US")
-					& CONCATENATEX(Others, ", and " & FORMAT(Projects[Cost Month], "mmmm", "en-US") & " for " & Projects[Project], "", Projects[Cost Month])
-					& ". Job time in reruns at GitHub list prices of Dec 3, 2026; the projects may pay less."
+				"Job time in reruns at GitHub list prices of Dec 3, 2026. The projects may pay less or nothing."
+					& IF(NOT ISEMPTY(Missing),
+						" " & CONCATENATEX(Missing, Projects[Project], " and ", Projects[Project]) & IF(COUNTROWS(Missing) > 1, " have", " has")
+							& " no data for " & [Cost Month Label] & ".")
 		lineageTag: 6e1361f7-5587-402a-ab8d-280ca28c9cab
 
 	column Repository
@@ -82,7 +82,7 @@ table Projects
 		summarizeBy: none
 		sourceColumn: Last Day
 
-	/// First day of the last month that the project's data covers completely, the period of the costs. A week belongs to the month of its Thursday.
+	/// First day of the cost month, the last complete month of the data. It is the same for every project. A week belongs to the month of its Thursday.
 	column 'Cost Month'
 		dataType: dateTime
 		isHidden
@@ -91,14 +91,22 @@ table Projects
 		summarizeBy: none
 		sourceColumn: Cost Month
 
+	/// True if the project's data covers the cost month. A project whose data ends earlier has no costs.
+	column 'Has Cost Month'
+		dataType: boolean
+		isHidden
+		lineageTag: 3f9c1a52-6d2e-4b8a-a7c4-1e5b9d0f2a63
+		summarizeBy: none
+		sourceColumn: Has Cost Month
+
 	partition Projects = m
 		mode: import
 		source =
 				let
 					Source = ReadReportTable("report_projects"),
-					Columns = Table.SelectColumns(Source, {"repository", "project", "first_day", "last_day", "cost_month", "listed_runs", "all_jobs_read"}),
-					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"first_day", type date}, {"last_day", type date}, {"cost_month", type date}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"first_day", "First Day"}, {"last_day", "Last Day"}, {"cost_month", "Cost Month"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}})
+					Columns = Table.SelectColumns(Source, {"repository", "project", "first_day", "last_day", "cost_month", "has_cost_month", "listed_runs", "all_jobs_read"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"first_day", type date}, {"last_day", type date}, {"cost_month", type date}, {"has_cost_month", type logical}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"first_day", "First Day"}, {"last_day", "Last Day"}, {"cost_month", "Cost Month"}, {"has_cost_month", "Has Cost Month"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}})
 				in
 					Renamed
 

@@ -1,11 +1,11 @@
-repository,project,first_day,last_day,cost_month,listed_runs,runs_on_github,all_jobs_read
-angular/angular,Angular (Google),2026-02-09,2026-11-29,2026-11-01,11577,11577,true
-apache/airflow,Airflow,2026-06-01,2026-11-29,2026-11-01,33756,33756,true
-containerd/containerd,containerd,2026-06-01,2026-11-29,2026-11-01,3320,3320,true
-microsoft/vscode,VS Code (Microsoft),2026-06-01,2026-11-29,2026-11-01,41154,41154,true
-moby/moby,Moby,2026-06-01,2026-11-29,2026-11-01,3044,3044,true
-netty/netty,Netty,2026-02-09,2026-11-29,2026-11-01,3919,3919,true
-python/cpython,CPython,2026-06-01,2026-11-29,2026-11-01,19317,19317,true
-pytorch/pytorch,PyTorch (Meta),2026-06-01,2026-09-20,2026-08-01,16186,51636,true
-trinodb/trino,Trino,2026-06-01,2026-11-29,2026-11-01,9401,9401,true
-vercel/next.js,Next.js,2026-06-01,2026-11-29,2026-11-01,27759,27759,true
+repository,project,first_day,last_day,last_complete_month,cost_month,has_cost_month,listed_runs,runs_on_github,all_jobs_read
+angular/angular,Angular (Google),2026-02-09,2026-11-29,2026-11-01,2026-11-01,true,11577,11577,true
+apache/airflow,Airflow,2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,33756,33756,true
+containerd/containerd,containerd,2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,3320,3320,true
+microsoft/vscode,VS Code (Microsoft),2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,41154,41154,true
+moby/moby,Moby,2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,3044,3044,true
+netty/netty,Netty,2026-02-09,2026-11-29,2026-11-01,2026-11-01,true,3919,3919,true
+python/cpython,CPython,2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,19317,19317,true
+pytorch/pytorch,PyTorch (Meta),2026-06-01,2026-09-20,2026-08-01,2026-11-01,false,16186,51636,true
+trinodb/trino,Trino,2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,9401,9401,true
+vercel/next.js,Next.js,2026-06-01,2026-11-29,2026-11-01,2026-11-01,true,27759,27759,true

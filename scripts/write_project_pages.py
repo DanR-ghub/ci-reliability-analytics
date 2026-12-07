@@ -27,7 +27,7 @@ NOTES = {
 UNCLEAR_COST = {"apache/airflow"}
 DETAILS = """
     select
-        k.repository, k.window_start, k.window_end, p.cost_month, p.listed_runs, p.runs_on_github,
+        k.repository, k.window_start, k.window_end, p.cost_month, p.has_cost_month, p.listed_runs, p.runs_on_github,
         s.first_reruns, s.first_successes, s.second_reruns, s.second_successes,
         b.people, b.people_recovered, b.bots, b.bots_recovered,
         t.*, a.*
@@ -158,15 +158,17 @@ def page(project, details, recommendations, repeated_jobs, random_jobs):
         ]),
         "The ranges are 95% intervals.",
         "## What do reruns cost?",
-        f"These are list prices for {details['cost_month']:%B %Y}, the last complete month of the data, and not what the "
-        "project paid.",
-        table(["Measure", "Result"], [
-            ["Reruns", f"{project['reruns']:,}"],
-            ["Job hours at GitHub prices", f"{project['priced_hours']:,.0f}"],
-            ["Job hours on the project's own machines", f"{project['own_machine_hours'] or 0:,.0f}"],
-            ["Estimated cost", usd(project["cost_usd"])],
-            ["Cost per run that turned green", usd(project["cost_per_green_run"])],
-        ]),
+        *([f"These are list prices for {details['cost_month']:%B %Y}, the last complete month of the data, and not what "
+           "the project paid.",
+           table(["Measure", "Result"], [
+               ["Reruns", f"{project['reruns']:,}"],
+               ["Job hours at GitHub prices", f"{project['priced_hours']:,.0f}"],
+               ["Job hours on the project's own machines", f"{project['own_machine_hours'] or 0:,.0f}"],
+               ["Estimated cost", usd(project["cost_usd"])],
+               ["Cost per run that turned green", usd(project["cost_per_green_run"])],
+           ])] if details["has_cost_month"] else
+          [f"The costs cover {details['cost_month']:%B %Y}, the last complete month of the data, in every project. The "
+           f"data of this project ends on {last:%B} {last.day}, so it has no costs."]),
         "## Which jobs start again most often?",
         table(["Job", "Partial reruns that included it"],
               [[code(job["job_name"]), part(job["repeated_in"], job["partial_reruns"])] for job in repeated_jobs]),

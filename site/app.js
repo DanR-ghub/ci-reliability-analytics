@@ -191,7 +191,9 @@ function derive(data, p) {
     const name = data.jobs[job];
     if (!top || counts.passed > top.passed || (counts.passed === top.passed && name < top.name)) top = { name, ...counts };
   }
-  const cost = p.allJobsRead ? p.usd : null;
+  // A project whose data ends before the cost month has no costs: empty, not zero.
+  const priced = p.allJobsRead && p.hasCostMonth;
+  const cost = priced ? p.usd : null;
   return {
     ...p,
     rerunRate: share(p.rerun, p.failed),
@@ -203,8 +205,9 @@ function derive(data, p) {
     afterBot: enoughStarters ? share(p.botsGreen, p.bots) : null,
     cost,
     costPerGreenRun: cost === null ? null : share(cost, p.greenInCostPeriod),
-    pricedHours: p.allJobsRead ? p.pricedSeconds / 3600 : null,
-    ownHours: p.allJobsRead && p.ownSeconds ? p.ownSeconds / 3600 : null,
+    reruns: p.hasCostMonth ? p.reruns : null,
+    pricedHours: priced ? p.pricedSeconds / 3600 : null,
+    ownHours: priced && p.ownSeconds ? p.ownSeconds / 3600 : null,
     randomShare: share(p.passedLater, p.failuresRunAgain),
     topJob: top,
     // Power BI hides projects with fewer than 100 partial reruns.
@@ -302,7 +305,7 @@ function costs(data, projects, focus) {
   return `
 <section id="cost" aria-labelledby="cost-title">
 <h2 id="cost-title">Cost of reruns</h2>
-<p>Job time in reruns in ${escape(costMonths(data))}, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a> from December 3, 2026. The projects may pay less or nothing.</p>
+<p>Job time in reruns in ${escape(data.costMonth)}, the last complete month of the data, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a> from December 3, 2026. The projects may pay less or nothing.${escape(withoutCosts(data))}</p>
 ${tiles([["Reruns", number(sum(chosen, "reruns"))], ["Hours at GitHub prices", WHOLE.format(sum(chosen, "pricedHours"))],
     ["Hours on own machines", WHOLE.format(sum(chosen, "ownHours"))], ["Estimated cost", usd(sum(chosen, "cost"))]])}
 <div class="panel">${table("Cost of reruns by project", ["Project", "Reruns", "Hours at GitHub prices", "Hours on own machines", "Estimated cost", "Per green run"], rows, { numeric: [1, 2, 3, 4, 5], focus })}</div>
@@ -310,7 +313,7 @@ ${tiles([["Reruns", number(sum(chosen, "reruns"))], ["Hours at GitHub prices", W
 <div class="panel">${bars("Estimated cost of reruns, by project", order.map((p) => ({ project: p.repository, label: p.name, values: [p.cost], texts: [usd(p.cost)] })), ["Estimated cost"], { focus, empty: "No reruns in the cost month match the filters." })}</div>
 <div class="panel">${repeated(projects, focus)}</div>
 </div>
-<p class="note">Per green run divides the estimated cost by the failed runs that turned green. It is too low for PyTorch, VS Code, and Airflow, which also use their own machines.</p>
+<p class="note">Per green run divides the estimated cost by the failed runs that turned green. It is too low for a project that also uses its own machines, such as VS Code and Airflow.</p>
 </section>`;
 }
 
@@ -608,12 +611,11 @@ function filters(data, state) {
 </form>`;
 }
 
-// The month of the costs: the last complete month of the data, and the projects whose data ends earlier.
-function costMonths(data) {
-  const groups = new Map();
-  for (const p of data.projects) groups.set(p.costMonth, [...(groups.get(p.costMonth) ?? []), p.name]);
-  const [latest, ...earlier] = [...groups].sort((a, b) => b[1].length - a[1].length);
-  return [`${latest[0]}, the last complete month of the data`, ...earlier.map(([month, names]) => `${month.split(" ")[0]} for ${names.join(" and ")}`)].join(", and ");
+// The projects whose data ends before the cost month, so they have no costs.
+function withoutCosts(data) {
+  const names = data.projects.filter((p) => !p.hasCostMonth).map((p) => p.name);
+  if (!names.length) return "";
+  return ` ${names.join(" and ")} ${names.length > 1 ? "have" : "has"} no data for that month.`;
 }
 
 // When the projects do not all start on the same day, name the ones that start apart from most of them.

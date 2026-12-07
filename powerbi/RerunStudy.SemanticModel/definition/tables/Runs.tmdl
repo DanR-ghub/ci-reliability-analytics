@@ -103,7 +103,7 @@ table Runs
 		summarizeBy: none
 		sourceColumn: Created UTC
 
-	/// True in the weeks of the cost month of the project, its last complete month. A week belongs to the month of its Thursday.
+	/// True in the weeks of the cost month, the last complete month of the data. A week belongs to the month of its Thursday.
 	column 'In Cost Period'
 		dataType: boolean
 		isHidden

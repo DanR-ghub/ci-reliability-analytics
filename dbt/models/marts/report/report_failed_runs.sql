@@ -1,5 +1,12 @@
--- One row per failed run. Costs count only in the last complete month of each project.
-with reruns as (
+-- One row per failed run. Costs count only in the cost month: the last complete month of the data, the same
+-- calendar month for every project. A project whose data ends earlier has no costs.
+with cost_month as (
+    select max(last_complete_month) as month
+    from {{ ref('int_rerun_periods') }}
+    where repository in (select repository from {{ ref('projects') }})
+),
+
+reruns as (
     select
         repository,
         workflow_id,
@@ -30,7 +37,8 @@ select
     r.repository,
     r.run_id,
     r.created_at,
-    date_trunc('month', date_trunc('week', r.created_at) + interval 3 day)::date = c.cost_month as in_cost_period,
+    date_trunc('month', date_trunc('week', r.created_at) + interval 3 day)::date = (select month from cost_month)
+        as in_cost_period,
     r.rerun_initial_failure as rerun,
     r.recovered,
     case e.first_rerun_by_bot when true then 'Bot' when false then 'Person' end as started_by,
