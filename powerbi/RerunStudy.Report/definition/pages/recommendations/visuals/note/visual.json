@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last 56 days of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last 56 days of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last 56 days of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last 56 days of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last 56 days of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
                 }
               }
             }

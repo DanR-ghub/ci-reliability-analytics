@@ -22,6 +22,11 @@ table Months
 		formatString: \$#,0.00
 		lineageTag: 68834525-75c8-5b46-b27f-7cc002863442
 
+	/// Month Cost of a complete month, for the cost chart. A month with fewer weeks would look cheaper.
+	measure 'Month Cost Chart' = IF(SELECTEDVALUE(Months[Status]) = "Complete", [Month Cost])
+		formatString: \$#,0
+		lineageTag: 74b58bdf-4352-4684-9e58-59d759395adc
+
 	/// Share of the failed runs in the month that were rerun.
 	measure 'Month Rerun Rate' = DIVIDE([Month Rerun Runs], [Month Failed Runs])
 		formatString: 0.0%
@@ -195,6 +200,13 @@ table Months
 		lineageTag: f6b92803-074d-5d8b-9cf9-7a361e35aedd
 		summarizeBy: none
 		sourceColumn: Cost
+
+	/// True from the month in which the last project starts, when every project has data. The charts on the Over time page show only these months, and the table every month.
+	column 'All Projects Started' = Months[Month] >= EOMONTH(MAX(Projects[First Day]), -1) + 1
+		dataType: boolean
+		isHidden
+		lineageTag: 48657d66-0411-4b7a-b1f8-505f66c185b5
+		summarizeBy: none
 
 	partition Months = m
 		mode: import

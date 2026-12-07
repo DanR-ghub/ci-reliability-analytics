@@ -12,6 +12,16 @@ table Runs
 		formatString: #,0
 		lineageTag: dbcdc3d9-a187-5429-b27a-3be79e84f473
 
+	/// The note under the chart of who started the reruns, for the projects that it leaves out because bots reran fewer than 10 of their failed runs.
+	measure 'Starter Note' =
+			VAR Others = FILTER(ALLSELECTED(Projects[Project]), [Rerun Runs] > 0 && CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Bot")) < 10)
+			VAR WithBots = FILTER(Others, CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Bot")) > 0)
+			VAR BotList = CONCATENATEX(WithBots, FORMAT(CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Bot")), "#,0") & " in " & Projects[Project], " and ", CALCULATE([Rerun Runs], KEEPFILTERS(Runs[Started By] = "Bot")), DESC)
+			RETURN
+				IF(NOT ISEMPTY(Others),
+					"Other projects: people reran every failed run" & IF(NOT ISEMPTY(WithBots), " except " & BotList) & ".")
+		lineageTag: 54b977ac-fa58-4766-9b6b-93421ce5bd97
+
 	/// Failed runs with a later successful attempt.
 	measure 'Recovered Runs' = CALCULATE(COUNTROWS(Runs), KEEPFILTERS(Runs[Recovered] = TRUE()))
 		formatString: #,0
@@ -93,7 +103,7 @@ table Runs
 		summarizeBy: none
 		sourceColumn: Created UTC
 
-	/// The last 56 days of each project's window. Costs cover the same length of time in every project.
+	/// True in the weeks of the cost month of the project, its last complete month. A week belongs to the month of its Monday.
 	column 'In Cost Period'
 		dataType: boolean
 		isHidden
