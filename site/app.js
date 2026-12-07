@@ -222,7 +222,7 @@ function slug(text) {
 }
 
 // A table in a region that scrolls sideways on small screens. Clicking a project highlights it everywhere.
-function table(caption, head, body, { numeric, focus = "", note = "", compact = false } = {}) {
+function table(caption, head, body, { numeric, focus = "", note = "", compact = false, rows = 0 } = {}) {
   const key = slug(caption);
   const align = (i) => (numeric.includes(i) ? ' class="num"' : "");
   const cells = head.map((h, i) => `<th scope="col"${align(i)}>${h}</th>`).join("");
@@ -235,7 +235,7 @@ function table(caption, head, body, { numeric, focus = "", note = "", compact = 
   });
   const empty = body.length ? "" : `<p class="empty">No runs match the filters.</p>`;
   return `<h3 class="table-title" id="${key}">${caption}</h3>${note}` +
-    `<div class="scroll" role="region" aria-labelledby="${key}" tabindex="0"><table aria-labelledby="${key}"${compact ? ' class="compact"' : ""}>` +
+    `<div class="scroll${rows ? " limited" : ""}"${rows ? ` style="--rows: ${rows}"` : ""} role="region" aria-labelledby="${key}" tabindex="0"><table aria-labelledby="${key}"${compact ? ' class="compact"' : ""}>` +
     `<thead><tr>${cells}</tr></thead><tbody>${lines.join("")}</tbody></table></div>${empty}`;
 }
 
@@ -340,57 +340,95 @@ function weeksText(m) {
   return `${m.weeks} of ${m.weeksInMonth}${m.status === "In progress" ? " so far" : ""}`;
 }
 
-// A small line chart of one project. A month with fewer than 25 runs behind it is gray and has no interval, and a
-// month that the data does not cover completely is an open circle with a dashed line to it.
-function trendChart(name, rows, axis, measure, top, notes) {
-  const [width, height, left, right, above, below] = [320, 160, 40, 10, 16, 24];
+// The class of each project's color, as in the Power BI report. style.css sets the colors of both themes.
+const PROJECT_COLORS = {
+  "apache/airflow": "airflow", "angular/angular": "angular", "containerd/containerd": "containerd",
+  "python/cpython": "cpython", "moby/moby": "moby", "netty/netty": "netty", "vercel/next.js": "nextjs",
+  "pytorch/pytorch": "pytorch", "trinodb/trino": "trino", "microsoft/vscode": "vscode",
+};
+const colorOf = (repository) => `p-${PROJECT_COLORS[repository] ?? "other"}`;
+
+// The text of the tooltip for each month of the chart, kept between renders for the pointer handler.
+let trendTips = new Map();
+
+// Every project on one line chart, in the colors of the Power BI report. A month with fewer than 25 runs behind it
+// is a small dot that no line reaches, and a month that the data does not cover completely is an open circle with
+// a dashed line to it. The highlighted project is drawn last and thicker, and the others fade.
+function trendChart(series, axis, measure, top, notes, focus) {
+  const [width, height, left, right, above, below] = [720, 300, 46, 16, 22, 26];
   const x = (key) => left + (axis.length === 1 ? (width - left - right) / 2 : (axis.indexOf(key) * (width - left - right)) / (axis.length - 1));
   const y = (value) => above + (height - above - below) * (1 - Math.min(value, top) / top);
   const few = (m) => measure.count(m) < ENOUGH;
   const part = (m) => m.status !== "Complete";
-  const grid = [0, top / 2, top].map((v) =>
+  const steps = measure === MEASURES.cost ? [0, top / 2, top] : [0, 0.25, 0.5, 0.75, 1];
+  const grid = steps.map((v) =>
     `<line class="t-grid" x1="${left}" x2="${width - right}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>` +
     `<text class="t-tick" x="${left - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${measure.tick(v)}</text>`).join("");
   const ticks = axis.map((key, i) =>
     `<text class="t-tick" x="${x(key).toFixed(1)}" y="${height - 6}" text-anchor="middle">${monthTick(key, i === 0)}</text>`).join("");
-  const marks = notes.map((n) =>
-    `<line class="t-note" x1="${x(n.month).toFixed(1)}" x2="${x(n.month).toFixed(1)}" y1="${above - 2}" y2="${height - below}"/>` +
-    `<text class="t-note-number" x="${(x(n.month) + 4).toFixed(1)}" y="${above - 5}">${n.number}</text>`).join("");
-  const shown = rows.filter((m) => measure.value(m) !== null);
-  const lines = shown.slice(1).map((m, i) => {
-    const before = shown[i];
-    if (axis.indexOf(m.key) !== axis.indexOf(before.key) + 1) return "";
-    const kind = `${few(m) || few(before) ? " few" : ""}${part(m) || part(before) ? " part" : ""}`;
-    return `<line class="t-line${kind}" x1="${x(before.key).toFixed(1)}" y1="${y(measure.value(before)).toFixed(1)}" x2="${x(m.key).toFixed(1)}" y2="${y(measure.value(m)).toFixed(1)}"/>`;
+  // Notes in the same month share one line, and their numbers stand side by side.
+  const byMonth = Map.groupBy(notes, (n) => n.month);
+  const marks = [...byMonth].map(([month, list]) =>
+    `<line class="t-note" x1="${x(month).toFixed(1)}" x2="${x(month).toFixed(1)}" y1="${above - 4}" y2="${height - below}"/>` +
+    `<text class="t-note-number" x="${(x(month) + 4).toFixed(1)}" y="${above - 8}">${list.map((n) => n.number).join(" ")}</text>`).join("");
+  const ordered = [...series].sort((a, b) => (a.p.repository === focus) - (b.p.repository === focus));
+  const lines = ordered.map(({ p, rows }) => {
+    const shown = rows.filter((m) => measure.value(m) !== null);
+    const segments = shown.slice(1).map((m, i) => {
+      const before = shown[i];
+      if (axis.indexOf(m.key) !== axis.indexOf(before.key) + 1 || few(m) || few(before)) return "";
+      return `<line class="t-line${part(m) || part(before) ? " part" : ""}" x1="${x(before.key).toFixed(1)}" y1="${y(measure.value(before)).toFixed(1)}" x2="${x(m.key).toFixed(1)}" y2="${y(measure.value(m)).toFixed(1)}"/>`;
+    }).join("");
+    const dots = shown.map((m) => {
+      const kind = `t-dot${few(m) ? " few" : ""}${part(m) ? " part" : ""}`;
+      // Only a month with too few runs can be above the scale. It shows as a triangle at the top.
+      if (measure.value(m) > top) {
+        const [cx, cy] = [x(m.key), y(top)];
+        return `<path class="${kind}" d="M${(cx - 4).toFixed(1)} ${(cy + 3).toFixed(1)}L${cx.toFixed(1)} ${(cy - 4).toFixed(1)}L${(cx + 4).toFixed(1)} ${(cy + 3).toFixed(1)}Z"/>`;
+      }
+      return `<circle class="${kind}" cx="${x(m.key).toFixed(1)}" cy="${y(measure.value(m)).toFixed(1)}" r="${few(m) ? 2.5 : 3.5}"/>`;
+    }).join("");
+    const state = !focus ? "" : p.repository === focus ? " on" : " dim";
+    return `<g class="t-series ${colorOf(p.repository)}${state}">${segments}${dots}</g>`;
   }).join("");
-  const dots = shown.map((m) => {
-    const value = measure.value(m);
-    const range = measure.part && !few(m) ? bounds(measure.part(m), measure.count(m)) : null;
-    const whisker = range ? `<line class="t-interval" x1="${x(m.key).toFixed(1)}" x2="${x(m.key).toFixed(1)}" y1="${y(range[0]).toFixed(1)}" y2="${y(range[1]).toFixed(1)}"/>` : "";
-    const facts = [`${m.label}, ${weeksText(m)} weeks`, `${measure.label} ${measure.text(value)}`,
-      measure.part ? `${number(measure.part(m))} of ${number(measure.count(m))} ${measure.of}` : `${number(measure.count(m))} ${measure.of}`,
-      range ? `95% interval ${wilson(measure.part(m), measure.count(m))}` : few(m) ? "too few runs to compare" : ""].filter(Boolean);
-    const kind = `t-dot${few(m) ? " few" : ""}${part(m) ? " part" : ""}`;
-    const title = `<title>${escape(facts.join(" · "))}</title>`;
-    // Only a month with too few runs can be above the scale. It shows as a triangle at the top.
-    if (value > top) {
-      const [cx, cy] = [x(m.key), y(top)];
-      return `<path class="${kind}" d="M${(cx - 4).toFixed(1)} ${(cy + 3).toFixed(1)}L${cx.toFixed(1)} ${(cy - 4).toFixed(1)}L${(cx + 4).toFixed(1)} ${(cy + 3).toFixed(1)}Z">${title}</path>`;
-    }
-    return `${whisker}<circle class="${kind}" cx="${x(m.key).toFixed(1)}" cy="${y(value).toFixed(1)}" r="${few(m) ? 3.5 : 4.5}">${title}</circle>`;
-  }).join("");
-  return `<svg class="trend" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(`${measure.label} of ${name} by month. The table below lists every value.`)}">${grid}${ticks}${marks}${lines}${dots}</svg>`;
+  // Each month is a column that shows the tooltip. The table below gives the same values to a screen reader.
+  const step = axis.length > 1 ? (width - left - right) / (axis.length - 1) : width - left - right;
+  const hits = axis.map((key) =>
+    `<rect class="t-hit" data-month="${key}" data-x="${x(key).toFixed(1)}" x="${(x(key) - step / 2).toFixed(1)}" y="${above}" width="${step.toFixed(1)}" height="${height - above - below}"/>`).join("");
+  const label = `${measure.label} of each project by month. The table below lists every value.`;
+  return `<div class="trend-box"><div class="trend-scroll" role="region" aria-labelledby="trend-chart-title" tabindex="0"><svg class="trend" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(label)}">` +
+    `${grid}${ticks}${marks}${lines}<line class="t-cross" x1="0" x2="0" y1="${above}" y2="${height - below}" visibility="hidden"/>` +
+    `<g aria-hidden="true">${hits}</g></svg></div><div class="trend-tip" hidden></div></div>`;
 }
 
-function trendLegend() {
+// The projects, as buttons that highlight a line, and the marks of the chart.
+function trendLegend(charted, focus) {
   const icon = (body) => `<svg viewBox="0 0 28 14" aria-hidden="true">${body}</svg>`;
-  return `<ul class="legend trend-legend">
-<li>${icon('<line class="t-line" x1="2" y1="7" x2="26" y2="7"/><circle class="t-dot" cx="14" cy="7" r="4.5"/>')}Complete month</li>
-<li>${icon('<circle class="t-dot few" cx="14" cy="7" r="3.5"/>')}Under 25 runs, too few to compare</li>
-<li>${icon('<line class="t-line part" x1="2" y1="7" x2="26" y2="7"/><circle class="t-dot part" cx="14" cy="7" r="4.5"/>')}Month not complete</li>
-<li>${icon('<line class="t-interval" x1="14" y1="1" x2="14" y2="13"/>')}95% interval</li>
+  const projects = charted.map((p) =>
+    `<li><button type="button" class="pick ${colorOf(p.repository)}" data-project="${escape(p.repository)}" data-key="legend:${escape(p.repository)}" aria-pressed="${p.repository === focus}">` +
+    `${icon('<line class="t-line" x1="2" y1="7" x2="26" y2="7"/><circle class="t-dot" cx="14" cy="7" r="3.5"/>')}${escape(p.name)}</button></li>`).join("");
+  return `<ul class="legend trend-projects">${projects}</ul>
+<ul class="legend trend-legend t-series p-key">
+<li>${icon('<line class="t-line" x1="2" y1="7" x2="26" y2="7"/><circle class="t-dot" cx="14" cy="7" r="3.5"/>')}Complete month</li>
+<li>${icon('<line class="t-line part" x1="2" y1="7" x2="26" y2="7"/><circle class="t-dot part" cx="14" cy="7" r="3.5"/>')}Month not complete</li>
+<li>${icon('<circle class="t-dot few" cx="14" cy="7" r="2.5"/>')}Under 25 runs, too few to compare</li>
 <li>${icon('<line class="t-note" x1="14" y1="1" x2="14" y2="13"/>')}Change in the project’s CI, see the notes</li>
 </ul>`;
+}
+
+// The tooltip of one month: every project, the highest value first.
+function trendTip(label, entries, measure) {
+  const rows = entries
+    .sort((a, b) => (measure.value(b.m) ?? -1) - (measure.value(a.m) ?? -1))
+    .map(({ p, m }) => {
+      const value = measure.value(m);
+      const small = measure.count(m) < ENOUGH;
+      const counts = measure.part ? `${number(measure.part(m))} of ${number(measure.count(m))}` : `${number(measure.count(m))} ${measure.of}`;
+      const notes = [counts, m.status === "Complete" ? "" : `${weeksText(m)} weeks`, small ? "under 25 runs" : ""].filter(Boolean).join(" · ");
+      return `<li class="${colorOf(p.repository)}${small ? " few" : ""}"><span class="swatch"></span><span class="tip-name">${escape(p.name)}</span>` +
+        `<span class="tip-value">${value === null ? dash : measure.text(value)}</span><span class="tip-note">${notes}</span></li>`;
+    }).join("");
+  return `<strong>${label}</strong><ul>${rows}</ul>`;
 }
 
 function overTime(data, state, focus) {
@@ -413,11 +451,11 @@ function overTime(data, state, focus) {
   const values = all.filter((m) => charted.some((p) => p.index === m.project) && measure.count(m) >= ENOUGH)
     .map(measure.value).filter((v) => v !== null);
   const top = measure === MEASURES.cost ? niceTop(Math.max(0, ...values)) : 1;
-  const panels = charted.map((p) => {
-    const mark = !focus ? "" : p.repository === focus ? " on" : " dim";
-    return `<figure class="panel trend-panel${mark}"><figcaption><button type="button" class="pick" data-project="${escape(p.repository)}" data-key="trend:${escape(p.repository)}" aria-pressed="${p.repository === focus}">${escape(p.name)}</button></figcaption>` +
-      `${trendChart(p.name, own(p), axis, measure, top, notes.filter((n) => n.project === p.index))}</figure>`;
-  }).join("");
+  const series = charted.map((p) => ({ p, rows: own(p) }));
+  trendTips = new Map(axis.map((key) => {
+    const entries = series.flatMap(({ p, rows }) => rows.filter((m) => m.key === key).map((m) => ({ p, m })));
+    return [key, trendTip(entries[0]?.m.label ?? key, entries, measure)];
+  }));
   const few = (count, text) => (count < ENOUGH ? `<span class="few">${text}<span class="sr"> (under 25 runs)</span></span>` : text);
   const rows = charted.flatMap((p) => own(p).map((m) => ({
     project: p.repository,
@@ -436,11 +474,11 @@ function overTime(data, state, focus) {
 <h2 id="trend-title">Over time</h2>
 <p>How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Monday. The newest month grows every week until it is complete.</p>
 <div class="switch" role="group" aria-label="Measure">${buttons}</div>
-<div class="panel"><h3 class="table-title" id="trend-chart-title">${measure.title}, by month</h3>${trendLegend()}
-${charted.length ? `<div class="trend-grid">${panels}</div>` : '<p class="empty">No months match the filters.</p>'}</div>
+<div class="panel"><h3 class="table-title" id="trend-chart-title">${measure.title}, by month</h3>
+${charted.length ? `${trendLegend(charted, focus)}${trendChart(series, axis, measure, top, notes, focus)}` : '<p class="empty">No months match the filters.</p>'}</div>
 ${list ? `<div class="panel"><h3>What changed in the projects’ CI</h3><ol class="trend-notes">${list}</ol></div>` : ""}
-<div class="panel">${table("Results by month", ["Project", "Month", "Weeks", "Failed runs", "Rerun rate", "Recovery", "95% interval", "Cost", "Per green run"], rows, { numeric: [3, 4, 5, 6, 7, 8], focus })}</div>
-<p class="note">A share or an average from fewer than 25 runs is gray: the rerun rate needs 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A gray month above the scale shows as a triangle at the top. The trend counts the cost of every month, not only of the last 56 days, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the charts.</p>
+<div class="panel">${table("Results by month", ["Project", "Month", "Weeks", "Failed runs", "Rerun rate", "Recovery", "95% interval", "Cost", "Per green run"], rows, { numeric: [3, 4, 5, 6, 7, 8], focus, rows: 10 })}</div>
+<p class="note">A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The trend counts the cost of every month, not only of the last 56 days, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
 </section>`;
 }
 
@@ -698,6 +736,35 @@ async function start() {
     else if (target.hasAttribute("data-more")) state = { ...state, show: state.show + PAGE };
     else state = { ...state, focus: state.focus === target.dataset.project ? "" : target.dataset.project, show: PAGE };
     update();
+  });
+  report.addEventListener("pointerover", (event) => {
+    const hit = event.target.closest(".t-hit");
+    const box = event.target.closest(".trend-box");
+    if (!box) return;
+    const tip = box.querySelector(".trend-tip");
+    const cross = box.querySelector(".t-cross");
+    if (!hit) {
+      tip.hidden = true;
+      cross.setAttribute("visibility", "hidden");
+      return;
+    }
+    tip.innerHTML = trendTips.get(hit.dataset.month) ?? "";
+    tip.hidden = false;
+    cross.setAttribute("x1", hit.dataset.x);
+    cross.setAttribute("x2", hit.dataset.x);
+    cross.setAttribute("visibility", "visible");
+    // The tooltip sits beside the month, on the side with more room.
+    const area = box.getBoundingClientRect();
+    const at = hit.getBoundingClientRect();
+    const middle = at.left + at.width / 2 - area.left;
+    const room = area.width - middle;
+    tip.style.left = `${room > tip.offsetWidth + 16 ? middle + 12 : Math.max(0, middle - tip.offsetWidth - 12)}px`;
+  });
+  report.addEventListener("pointerout", (event) => {
+    const box = event.target.closest(".trend-box");
+    if (!box || box.contains(event.relatedTarget)) return;
+    box.querySelector(".trend-tip").hidden = true;
+    box.querySelector(".t-cross").setAttribute("visibility", "hidden");
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && state.focus) {
