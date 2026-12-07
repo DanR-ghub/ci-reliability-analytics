@@ -18,8 +18,11 @@ PAGES = ROOT / "docs/analysis/recommendations"
 # Why a project whose data is a sample is not updated every week.
 NOT_UPDATED = {"pytorch/pytorch": "PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
 NOTES = {
-    "microsoft/vscode": "Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I read, the system "
-                        "killed a process, which usually means that the machine ran out of memory.",
+    "microsoft/vscode": "The job that fails at random most often changes from month to month. From June to November, "
+                        "five different jobs came first, and `Windows / Electron` only in June and September. In the "
+                        "original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its "
+                        "failures that I read, the system killed a process, which usually means that the machine ran "
+                        "out of memory.",
 }
 UNCLEAR_COST = {"apache/airflow"}
 DETAILS = """
