@@ -27,7 +27,7 @@ NOTES = {
 UNCLEAR_COST = {"apache/airflow"}
 DETAILS = """
     select
-        k.repository, k.window_start, k.window_end, p.listed_runs, p.runs_on_github,
+        k.repository, k.window_start, k.window_end, p.cost_month, p.listed_runs, p.runs_on_github,
         s.first_reruns, s.first_successes, s.second_reruns, s.second_successes,
         b.people, b.people_recovered, b.bots, b.bots_recovered,
         t.*, a.*
@@ -158,7 +158,8 @@ def page(project, details, recommendations, repeated_jobs, random_jobs):
         ]),
         "The ranges are 95% intervals.",
         "## What do reruns cost?",
-        "These are list prices for the last 56 days, and not what the project paid.",
+        f"These are list prices for {details['cost_month']:%B %Y}, the last complete month of the data, and not what the "
+        "project paid.",
         table(["Measure", "Result"], [
             ["Reruns", f"{project['reruns']:,}"],
             ["Job hours at GitHub prices", f"{project['priced_hours']:,.0f}"],

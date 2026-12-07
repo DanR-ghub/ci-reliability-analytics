@@ -27,15 +27,15 @@ The ranges are 95% intervals.
 
 ## What do reruns cost?
 
-These are list prices for the last 56 days, and not what the project paid.
+These are list prices for October 2026, the last complete month of the data, and not what the project paid.
 
 | Measure | Result |
 | --- | ---: |
-| Reruns | 746 |
-| Job hours at GitHub prices | 586 |
+| Reruns | 353 |
+| Job hours at GitHub prices | 267 |
 | Job hours on the project's own machines | 0 |
-| Estimated cost | $1,042 |
-| Cost per run that turned green | $2.02 |
+| Estimated cost | $478 |
+| Cost per run that turned green | $1.93 |
 
 ## Which jobs start again most often?
 

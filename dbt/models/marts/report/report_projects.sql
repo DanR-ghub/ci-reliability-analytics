@@ -4,6 +4,7 @@ select
     p.project,
     c.window_start::date as first_day,
     (c.window_end - interval 1 day)::date as last_day,
+    c.cost_month,
     k.observed_runs as listed_runs,
     -- More than the listed runs only for a project whose folders hold a sample of its runs. Folders from before
     -- the weekly refresh do not record the count, and they hold every run of their window.

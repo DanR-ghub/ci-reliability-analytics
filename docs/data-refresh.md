@@ -24,7 +24,7 @@ Each project continues where its newest folder in `data/raw` ends. The first stu
 
 Each week gets its own folder, for example `data/raw/microsoft-vscode/2026-11-23--2026-11-30/`. Earlier folders never change. The windows of a project must follow each other without a gap or an overlap, and a dbt test fails if they do not.
 
-Costs always cover the last 56 days of each project, so that the projects can be compared. Everything else covers the whole period of each project.
+Costs always cover the last complete month of each project, so that the projects can be compared. A week belongs to the month of its Monday, as in the trend over time, and the month moves on with the first refresh after it ends. Everything else covers the whole period of each project.
 
 ### Why not download the last month and append the new rows
 

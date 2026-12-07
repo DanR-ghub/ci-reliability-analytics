@@ -16,6 +16,9 @@ models:
         description: First day of the window, in UTC.
       - name: last_day
         description: Last day of the window, in UTC.
+      - name: cost_month
+        description: First day of the last month that the window covers completely, the period of the costs. A week belongs to the month of its Monday.
+        data_tests: [not_null]
       - name: listed_runs
         description: Runs created in the window that the data holds.
       - name: runs_on_github
@@ -24,7 +27,7 @@ models:
         description: True if the jobs of every rerun of a failed run were collected.
 
   - name: report_failed_runs
-    description: One row per failed run. Costs count only in the last 56 days of each project.
+    description: One row per failed run. Costs count only in the last complete month of each project.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, run_id)"
@@ -38,7 +41,7 @@ models:
       - name: created_at
         description: When GitHub created the run, in UTC.
       - name: in_cost_period
-        description: True if the run was created in the last 56 days of the window, the period of the costs.
+        description: True if the run was created in a week of the cost month of its project, the period of the costs.
       - name: rerun
         description: True if the run was rerun before the cutoff.
       - name: recovered

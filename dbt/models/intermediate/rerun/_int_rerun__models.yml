@@ -27,6 +27,8 @@ models:
         description: The cutoff of the last window. Each run is checked against the cutoff of its own window.
       - name: windows
         description: The number of collections, one per folder in data/raw.
+      - name: cost_month
+        description: First day of the last month that the windows cover completely, the period of the costs.
 
   - name: int_rerun_attempts
     description: Every attempt with the start of the attempt before it and the cutoff of the window of its run.

@@ -1,4 +1,4 @@
--- One row per failed run. Costs count only in the last 56 days of each project.
+-- One row per failed run. Costs count only in the last complete month of each project.
 with reruns as (
     select
         repository,
@@ -30,7 +30,7 @@ select
     r.repository,
     r.run_id,
     r.created_at,
-    r.created_at >= c.window_end - interval 56 days as in_cost_period,
+    date_trunc('month', date_trunc('week', r.created_at))::date = c.cost_month as in_cost_period,
     r.rerun_initial_failure as rerun,
     r.recovered,
     case e.first_rerun_by_bot when true then 'Bot' when false then 'Person' end as started_by,

@@ -290,7 +290,7 @@ ${tiles([["Workflow runs", number(sum(chosen, "workflowRuns"))], ["Failed runs",
 </section>`;
 }
 
-function costs(projects, focus) {
+function costs(data, projects, focus) {
   const chosen = focus ? projects.filter((p) => p.repository === focus) : projects;
   const order = projects.filter((p) => p.cost !== null && p.reruns > 0).sort(by("cost"));
   const rows = order.map((p) => ({
@@ -301,12 +301,12 @@ function costs(projects, focus) {
   return `
 <section id="cost" aria-labelledby="cost-title">
 <h2 id="cost-title">Cost of reruns</h2>
-<p>Job time in reruns during the last 56 days of each project, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a> from December 3, 2026. The projects may pay less or nothing.</p>
+<p>Job time in reruns in ${escape(costMonths(data))}, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a> from December 3, 2026. The projects may pay less or nothing.</p>
 ${tiles([["Reruns", number(sum(chosen, "reruns"))], ["Hours at GitHub prices", WHOLE.format(sum(chosen, "pricedHours"))],
     ["Hours on own machines", WHOLE.format(sum(chosen, "ownHours"))], ["Estimated cost", usd(sum(chosen, "cost"))]])}
 <div class="panel">${table("Cost of reruns by project", ["Project", "Reruns", "Hours at GitHub prices", "Hours on own machines", "Estimated cost", "Per green run"], rows, { numeric: [1, 2, 3, 4, 5], focus })}</div>
 <div class="grid wide-right">
-<div class="panel">${bars("Estimated cost of reruns, by project", order.map((p) => ({ project: p.repository, label: p.name, values: [p.cost], texts: [usd(p.cost)] })), ["Estimated cost"], { focus, empty: "No reruns in the last 56 days match the filters." })}</div>
+<div class="panel">${bars("Estimated cost of reruns, by project", order.map((p) => ({ project: p.repository, label: p.name, values: [p.cost], texts: [usd(p.cost)] })), ["Estimated cost"], { focus, empty: "No reruns in the cost month match the filters." })}</div>
 <div class="panel">${repeated(projects, focus)}</div>
 </div>
 <p class="note">Per green run divides the estimated cost by the failed runs that turned green. It is too low for PyTorch, VS Code, and Airflow, which also use their own machines.</p>
@@ -590,7 +590,7 @@ export function renderReport(data, state) {
   const projects = compute(data, state);
   const focus = projects.some((p) => p.repository === state.focus) ? state.focus : "";
   if (!projects.length) return `<p class="empty big">No failed runs match the filters. <button type="button" class="more" data-clear data-key="clear">Clear filters</button></p>`;
-  return results(projects, focus) + costs(projects, focus) + overTime(data, state, focus) + random(projects, focus) + advice(data, projects, focus) +
+  return results(projects, focus) + costs(data, projects, focus) + overTime(data, state, focus) + random(projects, focus) + advice(data, projects, focus) +
     evidence(data, { ...state, focus }, projects, dates(data));
 }
 
@@ -605,6 +605,14 @@ function filters(data, state) {
 <button type="button" id="filter-clear">Clear filters</button>
 <p id="filter-status" class="status" role="status"></p>
 </form>`;
+}
+
+// The month of the costs: the last complete month of the data, and the projects whose data ends earlier.
+function costMonths(data) {
+  const groups = new Map();
+  for (const p of data.projects) groups.set(p.costMonth, [...(groups.get(p.costMonth) ?? []), p.name]);
+  const [latest, ...earlier] = [...groups].sort((a, b) => b[1].length - a[1].length);
+  return [`${latest[0]}, the last complete month of the data`, ...earlier.map(([month, names]) => `${month.split(" ")[0]} for ${names.join(" and ")}`)].join(", and ");
 }
 
 // When the projects do not all start on the same day, name the ones that start apart from most of them.
