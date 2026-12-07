@@ -33,11 +33,11 @@ These are list prices for August 2026, the last complete month of the data, and 
 
 | Measure | Result |
 | --- | ---: |
-| Reruns | 99 |
+| Reruns | 85 |
 | Job hours at GitHub prices | 4 |
-| Job hours on the project's own machines | 605 |
-| Estimated cost | $1.48 |
-| Cost per run that turned green | $0.06 |
+| Job hours on the project's own machines | 455 |
+| Estimated cost | $1.47 |
+| Cost per run that turned green | $0.08 |
 
 ## Which jobs start again most often?
 
