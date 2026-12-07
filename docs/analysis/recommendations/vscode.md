@@ -1,6 +1,6 @@
 # VS Code (Microsoft)
 
-Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from September 28 to November 22, 2026.
+Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from September 28 to November 29, 2026.
 
 ## What to do
 
@@ -12,18 +12,18 @@ Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I re
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 16,728 |
-| Failed runs | 2,856 |
-| Failed runs that were rerun | 993 of 2,856 (34.8%) |
-| Turned green after a rerun | 834 of 993 (84.0%, 81.6–86.1%) |
-| First rerun succeeded | 747 of 993 (75.2%, 72.4–77.8%) |
-| Second rerun succeeded | 71 of 104 (68.3%, 58.8–76.4%) |
-| Green after a person reran it | 818 of 975 (83.9%) |
+| Workflow runs | 18,681 |
+| Failed runs | 3,085 |
+| Failed runs that were rerun | 1,096 of 3,085 (35.5%) |
+| Turned green after a rerun | 924 of 1,096 (84.3%, 82.0–86.3%) |
+| First rerun succeeded | 833 of 1,096 (76.0%, 73.4–78.4%) |
+| Second rerun succeeded | 74 of 107 (69.2%, 59.9–77.1%) |
+| Green after a person reran it | 908 of 1,078 (84.2%) |
 | Green after a bot reran it | 16 of 18 |
 | Typical time to green | 24 min |
-| Middle half of runs | 14 min – 53 min |
+| Middle half of runs | 13 min – 51 min |
 | Typical wait before the successful rerun | 7 min |
-| Typical length of that rerun | 14 min |
+| Typical length of that rerun | 12 min |
 
 The ranges are 95% intervals.
 
@@ -33,26 +33,26 @@ These are list prices for the last 56 days, and not what the project paid.
 
 | Measure | Result |
 | --- | ---: |
-| Reruns | 1,124 |
-| Job hours at GitHub prices | 232 |
-| Job hours on the project's own machines | 143 |
-| Estimated cost | $717 |
-| Cost per run that turned green | $0.86 |
+| Reruns | 1,073 |
+| Job hours at GitHub prices | 229 |
+| Job hours on the project's own machines | 103 |
+| Estimated cost | $704 |
+| Cost per run that turned green | $0.88 |
 
 ## Which jobs start again most often?
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `Linux / Electron-Smoke` | 223 of 1,112 (20.1%) |
-| `Windows / Electron` | 183 of 1,112 (16.5%) |
-| `Windows / Electron-Unit` | 160 of 1,112 (14.4%) |
-| `Linux / Electron-Unit` | 156 of 1,112 (14.0%) |
-| `Compile & Hygiene` | 145 of 1,112 (13.0%) |
-| `Linux / Electron-Smoke (shard 3/3)` | 63 of 1,112 (5.7%) |
-| `Linux / CLI` | 38 of 1,112 (3.4%) |
-| `Linux / Electron-Smoke (shard 2/3)` | 32 of 1,112 (2.9%) |
-| `Windows / Electron-Smoke (shard 1/3)` | 30 of 1,112 (2.7%) |
-| `Windows (shard 1/2) / Electron-Smoke` | 26 of 1,112 (2.3%) |
+| `Linux / Electron-Smoke` | 223 of 1,216 (18.3%) |
+| `Windows / Electron` | 183 of 1,216 (15.0%) |
+| `Windows / Electron-Unit` | 160 of 1,216 (13.2%) |
+| `Linux / Electron-Unit` | 156 of 1,216 (12.8%) |
+| `Compile & Hygiene` | 145 of 1,216 (11.9%) |
+| `Linux / Electron-Smoke (shard 3/3)` | 76 of 1,216 (6.2%) |
+| `Linux / Remote (integration)` | 64 of 1,216 (5.3%) |
+| `Linux / CLI` | 38 of 1,216 (3.1%) |
+| `Linux / Electron (extension host)` | 37 of 1,216 (3.0%) |
+| `Linux / Electron-Smoke (shard 2/3)` | 36 of 1,216 (3.0%) |
 
 ## Which jobs fail at random?
 
@@ -64,12 +64,12 @@ These jobs failed and then passed in a rerun of the same commit.
 | `Linux / Electron-Smoke` | 118 | 105 (89%) |
 | `Windows / Electron` | 95 | 79 (83%) |
 | `Windows / Electron-Unit` | 86 | 67 (78%) |
-| `Linux / Electron-Smoke (shard 3/3)` | 56 | 48 (86%) |
+| `Linux / Remote (integration)` | 64 | 61 (95%) |
+| `Linux / Electron-Smoke (shard 3/3)` | 68 | 59 (87%) |
 | `Linux / CLI` | 36 | 33 (92%) |
-| `Linux / Electron-Smoke (shard 2/3)` | 30 | 25 (83%) |
+| `Linux / Electron (extension host)` | 36 | 31 (86%) |
+| `Linux / Electron-Smoke (shard 2/3)` | 34 | 28 (82%) |
 | `Windows / Electron-Smoke (shard 1/3)` | 25 | 24 (96%) |
-| `Windows (shard 1/2) / Electron-Smoke` | 24 | 23 (96%) |
-| `macOS (unit) / Browser` | 24 | 20 (83%) |
 
 ## Would automatic reruns pay off?
 
@@ -77,12 +77,12 @@ This compares one automatic rerun after every failure with what people did.
 
 | Measure | Result |
 | --- | ---: |
-| Runs green sooner per week | 91.4 |
+| Runs green sooner per week | 90.8 |
 | Typical wait removed | 5 min |
-| Extra job hours per week | 142 |
-| Extra cost per week | $202 |
-| Cost per run, if the failures nobody reran never pass | $2.21 |
-| Cost per run, if they pass half as often as the others | $1.13 |
-| Cost per run, if they pass as often as the others | $0.76 |
+| Extra job hours per week | 128 |
+| Extra cost per week | $184 |
+| Cost per run, if the failures nobody reran never pass | $2.02 |
+| Cost per run, if they pass half as often as the others | $1.05 |
+| Cost per run, if they pass as often as the others | $0.71 |
 
 The [study results](../rerun-study-results.md) compare all projects, and the [protocol](../rerun-study-protocol.md) explains how I calculated the numbers.

@@ -1,11 +1,11 @@
 repository,project,first_day,last_day,listed_runs,all_jobs_read
-angular/angular,Angular (Google),2026-02-09,2026-11-22,11343,true
-apache/airflow,Airflow,2026-09-28,2026-11-22,12940,true
-containerd/containerd,containerd,2026-09-28,2026-11-22,1076,true
-microsoft/vscode,VS Code (Microsoft),2026-09-28,2026-11-22,16728,true
-moby/moby,Moby,2026-09-28,2026-11-22,880,true
-netty/netty,Netty,2026-02-09,2026-11-22,3773,true
-python/cpython,CPython,2026-09-28,2026-11-22,6608,true
+angular/angular,Angular (Google),2026-02-09,2026-11-29,11577,true
+apache/airflow,Airflow,2026-09-28,2026-11-29,13904,true
+containerd/containerd,containerd,2026-09-28,2026-11-29,1180,true
+microsoft/vscode,VS Code (Microsoft),2026-09-28,2026-11-29,18681,true
+moby/moby,Moby,2026-09-28,2026-11-29,1043,true
+netty/netty,Netty,2026-02-09,2026-11-29,3919,true
+python/cpython,CPython,2026-09-28,2026-11-29,7203,true
 pytorch/pytorch,PyTorch (Meta),2026-07-27,2026-09-20,10000,true
-trinodb/trino,Trino,2026-09-28,2026-11-22,3116,true
-vercel/next.js,Next.js,2026-09-28,2026-11-22,9048,true
+trinodb/trino,Trino,2026-09-28,2026-11-29,3476,true
+vercel/next.js,Next.js,2026-09-28,2026-11-29,11095,true

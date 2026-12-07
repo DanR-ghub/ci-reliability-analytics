@@ -14,16 +14,15 @@ This table and the project pages are rebuilt every week with the new data ([Week
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
-| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 5 of 30 second reruns succeeded, compared with 225 of 359 first ones. |
-| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 129 failures and passed 77 times on the same commit. |
-| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 70 failures and passed 59 times on the same commit. |
-| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.1 hours to rerun. Removing the wait costs about $1.36 per run. |
-| [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / ASan` | It ran again after 47 failures and passed 44 times on the same commit. |
-| [Moby](recommendations/moby.md) | Fix this job first: `test (amd64, graphdriver) / docker-py` | It ran again after 45 failures and passed 39 times on the same commit. |
-| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.81 per run. |
+| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 5 of 30 second reruns succeeded, compared with 234 of 370 first ones. |
+| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 130 failures and passed 78 times on the same commit. |
+| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 78 failures and passed 67 times on the same commit. |
+| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.2 hours to rerun. Removing the wait costs about $1.42 per run. |
+| [CPython](recommendations/cpython.md) | Fix this job first: `macOS / build and test (macos-26-intel)` | It ran again after 49 failures and passed 47 times on the same commit. |
+| [Moby](recommendations/moby.md) | Fix this job first: `test (amd64, graphdriver) / docker-py` | It ran again after 46 failures and passed 40 times on the same commit. |
 | [Netty](recommendations/netty.md) | Fix this job first: `windows-x86_64-java11-boringssl` | It ran again after 54 failures and passed 40 times on the same commit. |
-| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 22 of 55 second reruns succeeded, compared with 483 of 667 first ones. |
-| [Trino](recommendations/trino.md) | Fix this job first: `test (testing/trino-tests)` | It ran again after 27 failures and passed 26 times on the same commit. |
+| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 24 of 57 second reruns succeeded, compared with 556 of 758 first ones. |
+| [Trino](recommendations/trino.md) | Fix this job first: `test (testing/trino-tests)` | It ran again after 36 failures and passed 35 times on the same commit. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Compile & Hygiene` | It ran again after 131 failures and passed 107 times on the same commit. |
 
 Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each recommendation needs at least 25 cases behind it.
