@@ -1,26 +1,27 @@
 # CPython
 
-Pull request runs of [python/cpython](https://github.com/python/cpython) from September 28 to November 22, 2026.
+Pull request runs of [python/cpython](https://github.com/python/cpython) from June 1 to November 22, 2026.
 
 ## What to do
 
-- **Fix this job first: `Sanitizers / ASan`.** It ran again after 47 failures and passed 44 times on the same commit.
+- **Check the failure before a second rerun.** 39 of 95 second reruns succeeded, compared with 720 of 944 first ones.
+- **Fix this job first: `Sanitizers / TSan (free-threading)`.** It ran again after 153 failures and passed 127 times on the same commit.
 
 ## Do reruns help?
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 6,608 |
-| Failed runs | 1,163 |
-| Failed runs that were rerun | 295 of 1,163 (25.4%) |
-| Turned green after a rerun | 257 of 295 (87.1%, 82.8–90.5%) |
-| First rerun succeeded | 243 of 295 (82.4%, 77.6–86.3%) |
-| Second rerun succeeded | 11 of 17 |
-| Green after a person reran it | 257 of 295 (87.1%) |
-| Typical time to green | 1.7 h |
-| Middle half of runs | 34 min – 14.6 h |
-| Typical wait before the successful rerun | 1.3 h |
-| Typical length of that rerun | 21 min |
+| Workflow runs | 18,722 |
+| Failed runs | 3,641 |
+| Failed runs that were rerun | 944 of 3,641 (25.9%) |
+| Turned green after a rerun | 783 of 944 (82.9%, 80.4–85.2%) |
+| First rerun succeeded | 720 of 944 (76.3%, 73.5–78.9%) |
+| Second rerun succeeded | 39 of 95 (41.1%, 31.7–51.1%) |
+| Green after a person reran it | 783 of 944 (82.9%) |
+| Typical time to green | 1.2 h |
+| Middle half of runs | 33 min – 9.9 h |
+| Typical wait before the successful rerun | 56 min |
+| Typical length of that rerun | 20 min |
 
 The ranges are 95% intervals.
 
@@ -40,16 +41,16 @@ These are list prices for the last 56 days, and not what the project paid.
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `Sanitizers / ASan` | 50 of 311 (16.1%) |
-| `macOS / build and test (macos-26-intel)` | 47 of 311 (15.1%) |
-| `Sanitizers / TSan (free-threading)` | 36 of 311 (11.6%) |
-| `Sanitizers / MSan` | 25 of 311 (8.0%) |
-| `Android (x86_64)` | 24 of 311 (7.7%) |
-| `macOS (free-threading) / build and test (macos-26)` | 19 of 311 (6.1%) |
-| `Windows (free-threading) / Build and test (x64, switch-case)` | 17 of 311 (5.5%) |
-| `Hypothesis tests on Ubuntu` | 14 of 311 (4.5%) |
-| `Sanitizers / UBSan` | 13 of 311 (4.2%) |
-| `Emscripten / build and test` | 11 of 311 (3.5%) |
+| `Sanitizers / TSan (free-threading)` | 189 of 1,022 (18.5%) |
+| `macOS / build and test (macos-26-intel)` | 147 of 1,022 (14.4%) |
+| `iOS` | 62 of 1,022 (6.1%) |
+| `Windows / Build and test (x64, switch-case)` | 60 of 1,022 (5.9%) |
+| `Sanitizers / ASan` | 50 of 1,022 (4.9%) |
+| `Windows (free-threading) / Build and test (x64, switch-case)` | 48 of 1,022 (4.7%) |
+| `macOS (free-threading) / build and test (macos-26)` | 48 of 1,022 (4.7%) |
+| `Windows / Build and test (Win32, switch-case)` | 47 of 1,022 (4.6%) |
+| `Docs / Check for removed HTML IDs / Check for removed HTML IDs` | 45 of 1,022 (4.4%) |
+| `Windows / Build and test (x64, tail-call)` | 40 of 1,022 (3.9%) |
 
 ## Which jobs fail at random?
 
@@ -57,16 +58,16 @@ These jobs failed and then passed in a rerun of the same commit.
 
 | Job | Failed and ran again | Then passed |
 | --- | ---: | ---: |
+| `Sanitizers / TSan (free-threading)` | 153 | 127 (83%) |
+| `macOS / build and test (macos-26-intel)` | 133 | 126 (95%) |
+| `iOS` | 58 | 55 (95%) |
+| `Windows (free-threading) / Build and test (x64, switch-case)` | 50 | 48 (96%) |
+| `Windows / Build and test (x64, switch-case)` | 56 | 48 (86%) |
 | `Sanitizers / ASan` | 47 | 44 (94%) |
-| `macOS / build and test (macos-26-intel)` | 43 | 41 (95%) |
-| `Sanitizers / TSan (free-threading)` | 34 | 32 (94%) |
-| `Android (x86_64)` | 25 | 22 (88%) |
-| `Sanitizers / MSan` | 23 | 22 (96%) |
-| `Windows (free-threading) / Build and test (x64, switch-case)` | 18 | 18 (100%) |
-| `macOS (free-threading) / build and test (macos-26)` | 17 | 15 (88%) |
-| `Sanitizers / UBSan` | 13 | 12 (92%) |
-| `Windows (free-threading) / Build and test (x64, tail-call)` | 9 | 9 (100%) |
-| `Windows / Build and test (Win32, switch-case)` | 10 | 9 (90%) |
+| `Windows / Build and test (Win32, switch-case)` | 44 | 40 (91%) |
+| `macOS (free-threading) / build and test (macos-26)` | 44 | 39 (89%) |
+| `Windows / Build and test (x64, tail-call)` | 37 | 34 (92%) |
+| `Android (x86_64)` | 36 | 31 (86%) |
 
 ## Would automatic reruns pay off?
 
@@ -74,12 +75,12 @@ This compares one automatic rerun after every failure with what people did.
 
 | Measure | Result |
 | --- | ---: |
-| Runs green sooner per week | 30.4 |
-| Typical wait removed | 1.0 h |
-| Extra job hours per week | 131 |
-| Extra cost per week | $167 |
-| Cost per run, if the failures nobody reran never pass | $5.48 |
-| Cost per run, if they pass half as often as the others | $2.22 |
-| Cost per run, if they pass as often as the others | $1.39 |
+| Runs green sooner per week | 28.8 |
+| Typical wait removed | 51 min |
+| Extra job hours per week | 118 |
+| Extra cost per week | $160 |
+| Cost per run, if the failures nobody reran never pass | $5.55 |
+| Cost per run, if they pass half as often as the others | $2.29 |
+| Cost per run, if they pass as often as the others | $1.44 |
 
 The [study results](../rerun-study-results.md) compare all projects, and the [protocol](../rerun-study-protocol.md) explains how I calculated the numbers.

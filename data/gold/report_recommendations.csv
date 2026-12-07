@@ -1,12 +1,12 @@
 repository,recommendation,reason
 angular/angular,Fix this job first: test,It ran again after 129 failures and passed 77 times on the same commit.
-apache/airflow,Check the failure before a second rerun,"5 of 30 second reruns succeeded, compared with 225 of 359 first ones."
-containerd/containerd,Fix this job first: E2E / Kubernetes Node,It ran again after 70 failures and passed 59 times on the same commit.
-containerd/containerd,"Rerun the failed jobs once, automatically",People typically wait 1.1 hours to rerun. Removing the wait costs about $1.36 per run.
-microsoft/vscode,Fix this job first: Compile & Hygiene,It ran again after 131 failures and passed 107 times on the same commit.
-moby/moby,"Fix this job first: test (amd64, graphdriver) / docker-py",It ran again after 45 failures and passed 39 times on the same commit.
-moby/moby,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.81 per run.
+apache/airflow,Check the failure before a second rerun,"16 of 70 second reruns succeeded, compared with 493 of 790 first ones."
+containerd/containerd,Fix this job first: E2E / Kubernetes Node,It ran again after 125 failures and passed 113 times on the same commit.
+containerd/containerd,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.79 per run.
+microsoft/vscode,Fix this job first: Windows / Electron,It ran again after 474 failures and passed 379 times on the same commit.
+moby/moby,"Rerun the failed jobs once, automatically",People typically wait 1.8 hours to rerun. Removing the wait costs about $1.48 per run.
 netty/netty,Fix this job first: windows-x86_64-java11-boringssl,It ran again after 54 failures and passed 40 times on the same commit.
-python/cpython,Fix this job first: Sanitizers / ASan,It ran again after 47 failures and passed 44 times on the same commit.
-trinodb/trino,Fix this job first: test (testing/trino-tests),It ran again after 27 failures and passed 26 times on the same commit.
-vercel/next.js,Check the failure before a second rerun,"22 of 55 second reruns succeeded, compared with 483 of 667 first ones."
+python/cpython,Check the failure before a second rerun,"39 of 95 second reruns succeeded, compared with 720 of 944 first ones."
+python/cpython,Fix this job first: Sanitizers / TSan (free-threading),It ran again after 153 failures and passed 127 times on the same commit.
+trinodb/trino,Check the failure before a second rerun,"27 of 45 second reruns succeeded, compared with 514 of 633 first ones."
+vercel/next.js,Check the failure before a second rerun,"99 of 284 second reruns succeeded, compared with 1585 of 2258 first ones."

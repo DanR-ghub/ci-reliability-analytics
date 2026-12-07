@@ -1,28 +1,28 @@
 # VS Code (Microsoft)
 
-Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from September 28 to November 22, 2026.
+Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from June 1 to November 22, 2026.
 
 ## What to do
 
-- **Fix this job first: `Compile & Hygiene`.** It ran again after 131 failures and passed 107 times on the same commit.
+- **Fix this job first: `Windows / Electron`.** It ran again after 474 failures and passed 379 times on the same commit.
 
-Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I read, the system killed a process, which usually means that the machine ran out of memory.
+The job that fails at random most often changes from month to month. From June to November, five different jobs came first, and `Windows / Electron` only in June and September. In the original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its failures that I read, the system killed a process, which usually means that the machine ran out of memory.
 
 ## Do reruns help?
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 16,728 |
-| Failed runs | 2,856 |
-| Failed runs that were rerun | 993 of 2,856 (34.8%) |
-| Turned green after a rerun | 834 of 993 (84.0%, 81.6–86.1%) |
-| First rerun succeeded | 747 of 993 (75.2%, 72.4–77.8%) |
-| Second rerun succeeded | 71 of 104 (68.3%, 58.8–76.4%) |
-| Green after a person reran it | 818 of 975 (83.9%) |
-| Green after a bot reran it | 16 of 18 |
-| Typical time to green | 24 min |
-| Middle half of runs | 14 min – 53 min |
-| Typical wait before the successful rerun | 7 min |
+| Workflow runs | 39,201 |
+| Failed runs | 7,643 |
+| Failed runs that were rerun | 2,657 of 7,643 (34.8%) |
+| Turned green after a rerun | 2,190 of 2,657 (82.4%, 80.9–83.8%) |
+| First rerun succeeded | 1,933 of 2,657 (72.8%, 71.0–74.4%) |
+| Second rerun succeeded | 211 of 316 (66.8%, 61.4–71.7%) |
+| Green after a person reran it | 2,173 of 2,637 (82.4%) |
+| Green after a bot reran it | 17 of 20 |
+| Typical time to green | 28 min |
+| Middle half of runs | 17 min – 1.2 h |
+| Typical wait before the successful rerun | 10 min |
 | Typical length of that rerun | 14 min |
 
 The ranges are 95% intervals.
@@ -43,16 +43,16 @@ These are list prices for the last 56 days, and not what the project paid.
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `Linux / Electron-Smoke` | 223 of 1,112 (20.1%) |
-| `Windows / Electron` | 183 of 1,112 (16.5%) |
-| `Windows / Electron-Unit` | 160 of 1,112 (14.4%) |
-| `Linux / Electron-Unit` | 156 of 1,112 (14.0%) |
-| `Compile & Hygiene` | 145 of 1,112 (13.0%) |
-| `Linux / Electron-Smoke (shard 3/3)` | 63 of 1,112 (5.7%) |
-| `Linux / CLI` | 38 of 1,112 (3.4%) |
-| `Linux / Electron-Smoke (shard 2/3)` | 32 of 1,112 (2.9%) |
-| `Windows / Electron-Smoke (shard 1/3)` | 30 of 1,112 (2.7%) |
-| `Windows (shard 1/2) / Electron-Smoke` | 26 of 1,112 (2.3%) |
+| `macOS / Electron` | 640 of 3,095 (20.7%) |
+| `Windows / Electron` | 621 of 3,095 (20.1%) |
+| `Linux / Electron-Smoke` | 475 of 3,095 (15.3%) |
+| `Linux / Electron` | 429 of 3,095 (13.9%) |
+| `Windows / Electron-Smoke` | 323 of 3,095 (10.4%) |
+| `macOS / Electron-Smoke` | 287 of 3,095 (9.3%) |
+| `Compile & Hygiene` | 252 of 3,095 (8.1%) |
+| `Windows / Remote` | 242 of 3,095 (7.8%) |
+| `macOS / Browser` | 239 of 3,095 (7.7%) |
+| `Linux / Remote` | 213 of 3,095 (6.9%) |
 
 ## Which jobs fail at random?
 
@@ -60,16 +60,16 @@ These jobs failed and then passed in a rerun of the same commit.
 
 | Job | Failed and ran again | Then passed |
 | --- | ---: | ---: |
-| `Compile & Hygiene` | 131 | 107 (82%) |
-| `Linux / Electron-Smoke` | 118 | 105 (89%) |
-| `Windows / Electron` | 95 | 79 (83%) |
-| `Windows / Electron-Unit` | 86 | 67 (78%) |
-| `Linux / Electron-Smoke (shard 3/3)` | 56 | 48 (86%) |
-| `Linux / CLI` | 36 | 33 (92%) |
-| `Linux / Electron-Smoke (shard 2/3)` | 30 | 25 (83%) |
-| `Windows / Electron-Smoke (shard 1/3)` | 25 | 24 (96%) |
-| `Windows (shard 1/2) / Electron-Smoke` | 24 | 23 (96%) |
-| `macOS (unit) / Browser` | 24 | 20 (83%) |
+| `Windows / Electron` | 474 | 379 (80%) |
+| `macOS / Electron` | 447 | 363 (81%) |
+| `Linux / Electron-Smoke` | 342 | 284 (83%) |
+| `Linux / Electron` | 276 | 209 (76%) |
+| `Windows / Electron-Smoke` | 230 | 182 (79%) |
+| `Compile & Hygiene` | 218 | 154 (71%) |
+| `macOS / Electron-Smoke` | 178 | 145 (81%) |
+| `macOS / Browser` | 158 | 124 (78%) |
+| `Windows / Remote` | 136 | 102 (75%) |
+| `Linux / Remote` | 116 | 97 (84%) |
 
 ## Would automatic reruns pay off?
 
@@ -77,12 +77,12 @@ This compares one automatic rerun after every failure with what people did.
 
 | Measure | Result |
 | --- | ---: |
-| Runs green sooner per week | 91.4 |
-| Typical wait removed | 5 min |
-| Extra job hours per week | 142 |
-| Extra cost per week | $202 |
-| Cost per run, if the failures nobody reran never pass | $2.21 |
-| Cost per run, if they pass half as often as the others | $1.13 |
-| Cost per run, if they pass as often as the others | $0.76 |
+| Runs green sooner per week | 76.6 |
+| Typical wait removed | 7 min |
+| Extra job hours per week | 111 |
+| Extra cost per week | $175 |
+| Cost per run, if the failures nobody reran never pass | $2.29 |
+| Cost per run, if they pass half as often as the others | $1.18 |
+| Cost per run, if they pass as often as the others | $0.79 |
 
 The [study results](../rerun-study-results.md) compare all projects, and the [protocol](../rerun-study-protocol.md) explains how I calculated the numbers.

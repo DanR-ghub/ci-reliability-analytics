@@ -1,8 +1,8 @@
 # PyTorch (Meta)
 
-Pull request runs of [pytorch/pytorch](https://github.com/pytorch/pytorch) from July 27 to September 20, 2026.
+Pull request runs of [pytorch/pytorch](https://github.com/pytorch/pytorch) from June 1 to September 20, 2026.
 
-The numbers cover a random sample of 10,000 of the 31,902 runs. PyTorch is not updated every week, because GitHub lists none of its runs for some weeks.
+The numbers cover a random sample of 16,186 of the 51,636 runs. PyTorch is not updated every week, because GitHub lists none of its runs for some weeks.
 
 ## What to do
 
@@ -12,18 +12,18 @@ The data is not enough for a recommendation.
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 10,000 |
-| Failed runs | 1,087 |
-| Failed runs that were rerun | 146 of 1,087 (13.4%) |
-| Turned green after a rerun | 44 of 146 (30.1%, 23.3–38.0%) |
-| First rerun succeeded | 43 of 146 (29.5%, 22.7–37.3%) |
-| Second rerun succeeded | 0 of 6 |
-| Green after a person reran it | 10 of 17 |
-| Green after a bot reran it | 34 of 129 (26.4%) |
-| Typical time to green | 41 min |
-| Middle half of runs | 25 min – 59 min |
+| Workflow runs | 16,186 |
+| Failed runs | 2,327 |
+| Failed runs that were rerun | 429 of 2,327 (18.4%) |
+| Turned green after a rerun | 146 of 429 (34.0%, 29.7–38.6%) |
+| First rerun succeeded | 130 of 429 (30.3%, 26.1–34.8%) |
+| Second rerun succeeded | 12 of 42 (28.6%, 17.2–43.6%) |
+| Green after a person reran it | 30 of 60 (50.0%) |
+| Green after a bot reran it | 116 of 369 (31.4%) |
+| Typical time to green | 47 min |
+| Middle half of runs | 26 min – 2.4 h |
 | Typical wait before the successful rerun | under 1 min |
-| Typical length of that rerun | 33 min |
+| Typical length of that rerun | 36 min |
 
 The ranges are 95% intervals.
 
@@ -43,16 +43,16 @@ These are list prices for the last 56 days, and not what the project paid.
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build` | 62 of 147 (42.2%) |
-| `linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build` | 59 of 147 (40.1%) |
-| `linux-noble-xpu-n-py3.10 / build` | 30 of 147 (20.4%) |
-| `linux-jammy-rocm-py3.10 / build` | 26 of 147 (17.7%) |
-| `linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build` | 22 of 147 (15.0%) |
-| `linux-jammy-py3.10-gcc11-no-ops / build` | 22 of 147 (15.0%) |
-| `dynamo-cpython-build / build` | 21 of 147 (14.3%) |
-| `linux-jammy-py3.14-clang21 / build` | 20 of 147 (13.6%) |
-| `linux-jammy-py3.10-clang21 / build` | 19 of 147 (12.9%) |
-| `linux-jammy-py3.10-gcc11 / build` | 19 of 147 (12.9%) |
+| `linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build` | 63 of 472 (13.3%) |
+| `linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build` | 60 of 472 (12.7%) |
+| `linux-jammy-aarch64-py3.10 / build-osdc` | 53 of 472 (11.2%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)` | 49 of 472 (10.4%) |
+| `linux-docs / build-docs-python-false` | 47 of 472 (10.0%) |
+| `linux-docs / build-docs-cpp-false` | 45 of 472 (9.5%) |
+| `linux-jammy-rocm-py3.10 / build` | 41 of 472 (8.7%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 1, 8, mt-l-x86iamx-8-64)` | 39 of 472 (8.3%) |
+| `linux-noble-xpu-n-py3.10 / build` | 39 of 472 (8.3%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iamx-8-64)` | 38 of 472 (8.1%) |
 
 ## Which jobs fail at random?
 
@@ -60,16 +60,16 @@ These jobs failed and then passed in a rerun of the same commit.
 
 | Job | Failed and ran again | Then passed |
 | --- | ---: | ---: |
-| `linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build` | 13 | 6 (46%) |
-| `linux-jammy-rocm-py3.10 / build` | 16 | 6 (38%) |
-| `linux-jammy-py3.14t-clang21 / build` | 12 | 5 (42%) |
-| `get-label-type / runner-determinator` | 5 | 4 (80%) |
-| `linux-jammy-aarch64-py3.10 / build` | 6 | 4 (67%) |
-| `linux-jammy-py3.10-clang21 / build` | 10 | 4 (40%) |
-| `linux-jammy-py3.14-clang21 / build` | 11 | 4 (36%) |
-| `dynamo-cpython-build / build` | 14 | 3 (21%) |
-| `linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build` | 51 | 3 (6%) |
-| `linux-jammy-py3.10-clang21-asan / build` | 9 | 3 (33%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)` | 30 | 24 (80%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 1, 8, mt-l-x86iamx-8-64)` | 23 | 17 (74%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iamx-8-64)` | 22 | 17 (77%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 3, 8, mt-l-x86iamx-8-64)` | 17 | 14 (82%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 4, 8, mt-l-x86iamx-8-64)` | 19 | 13 (68%) |
+| `linux-jammy-rocm-py3.10 / build-osdc` | 20 | 13 (65%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 8, 8, mt-l-x86iamx-8-64)` | 15 | 12 (80%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 2, 8, mt-l-x86iamx-8-64)` | 16 | 11 (69%) |
+| `linux-jammy-rocm-py3.10 / build` | 29 | 11 (38%) |
+| `linux-jammy-py3.10-gcc11 / test (distributed, 7, 8, mt-l-x86iamx-8-64)` | 16 | 10 (62%) |
 
 ## Would automatic reruns pay off?
 

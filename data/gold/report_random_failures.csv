@@ -6,381 +6,625 @@ angular/angular,lint,13,5,7
 angular/angular,test,129,77,1
 angular/angular,vscode-ng-language-service,14,10,3
 angular/angular,zone-js,7,6,6
-apache/airflow,Additional CI image checks / Check that image builds quickly,3,3,55
-apache/airflow,Additional PROD image tests / Airflow CTL integration tests with PROD image,3,1,95
-apache/airflow,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests,5,4,41
-apache/airflow,Additional PROD image tests / Docker Compose quick start with PROD image verifying,1,1,96
-apache/airflow,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test,4,4,42
-apache/airflow,Additional PROD image tests / Event driven tests with PROD image / Event driven e2e test,2,2,64
-apache/airflow,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests,9,6,26
-apache/airflow,Additional PROD image tests / Go SDK e2e tests with PROD image / Go SDK e2e test,3,3,56
-apache/airflow,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,8,7,19
-apache/airflow,Additional PROD image tests / Language SDK XCom object storage backend tests with PROD image / Language SDK XCom object storage backend e2e test,1,1,97
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.0.6, true) / OpenLineage e2e compat 3.0.6",1,1,98
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.1.8, true) / OpenLineage e2e compat 3.1.8",1,1,99
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.2.2, true) / OpenLineage e2e compat 3.2.2",1,1,100
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.0.6, true) / OpenLineage e2e compat 3.0.6",1,1,101
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.1.8, true) / OpenLineage e2e compat 3.1.8",1,0,170
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.2.2, true) / OpenLineage e2e compat 3.2.2",2,2,65
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.3.2, true) / OpenLineage e2e compat 3.3.2",1,1,102
-apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.4.0, true) / OpenLineage e2e compat 3.4.0",4,0,171
-apache/airflow,Additional PROD image tests / OpenLineage e2e tests with PROD image / OpenLineage e2e test,7,4,43
-apache/airflow,Additional PROD image tests / OpenSearch remote logging tests with PROD image / OpenSearch remote logging e2e test,1,1,103
-apache/airflow,Additional PROD image tests / Task SDK integration tests with PROD image,1,1,104
-apache/airflow,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,11,10,10
-apache/airflow,Additional PROD image tests / Test examples of PROD image building,14,1,105
-apache/airflow,Additional PROD image tests / TypeScript SDK e2e tests with PROD image / TypeScript SDK e2e test,3,3,57
-apache/airflow,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,19,14,5
-apache/airflow,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test,2,2,66
-apache/airflow,Basic tests / Breeze integration tests,2,2,67
-apache/airflow,Basic tests / Breeze unit tests,4,4,44
-apache/airflow,Basic tests / React UI tests,7,5,35
-apache/airflow,Basic tests / Shared distributions tests,7,0,172
-apache/airflow,Basic tests / Static checks: basic checks only,1,0,173
-apache/airflow,Basic tests / Test Airflow standalone commands,4,4,45
-apache/airflow,Build CI images / Build CI linux/amd64 image 3.10,1,0,174
-apache/airflow,Build CI images / Build CI linux/amd64 image 3.11,20,15,3
-apache/airflow,Build CI images / Build CI linux/amd64 image 3.12,2,0,175
-apache/airflow,Build CI images / Build CI linux/amd64 image 3.14,2,1,106
-apache/airflow,Build PROD images / Build Airflow and provider distributions,1,1,107
-apache/airflow,Build PROD images / Build PROD Regular image 3.11,8,4,46
-apache/airflow,Build PROD images / Build PROD Regular image 3.12,1,1,108
-apache/airflow,Build PROD images / Build PROD Regular image 3.13,1,1,109
-apache/airflow,Build PROD images / Build PROD Regular image 3.14,1,1,110
-apache/airflow,CI image checks / Build documentation,24,14,6
-apache/airflow,CI image checks / Build documentation (--docs-only),3,3,58
-apache/airflow,CI image checks / Build documentation (--spellcheck-only),2,1,111
-apache/airflow,CI image checks / Publish documentation and validate versions,4,4,47
-apache/airflow,CI image checks / Static checks,33,25,2
-apache/airflow,CI image checks / Test Python API client,2,2,68
-apache/airflow,Dependency upgrade summary / Deps 3.11:constraints-source-providers,1,1,112
-apache/airflow,Generate constraints / Generate constraints for 3.10 on linux/amd64,4,4,48
-apache/airflow,Generate constraints / Generate constraints for 3.11 on linux/amd64,34,28,1
-apache/airflow,Generate constraints / Generate constraints for 3.12 on linux/amd64,1,1,113
-apache/airflow,Generate constraints / Generate constraints for 3.13 on linux/amd64,1,1,114
-apache/airflow,Generate constraints / Generate constraints for 3.14 on linux/amd64,3,2,69
-apache/airflow,Helm tests / Release Helm,1,1,115
-apache/airflow,Helm tests / Unit tests Helm: airflow_aux (K8S 1.31.12),1,1,116
-apache/airflow,Integration and System Tests / Integration core kerberos,2,0,176
-apache/airflow,Integration and System Tests / Integration core redis,2,2,70
-apache/airflow,Integration and System Tests / Integration: providers drill,1,1,117
-apache/airflow,Integration and System Tests / Integration: providers opensearch,2,2,71
-apache/airflow,Integration and System Tests / Integration: providers pinot,1,1,118
-apache/airflow,Integration and System Tests / Integration: providers qdrant,1,1,119
-apache/airflow,Integration and System Tests / Integration: providers tinkerpop,1,1,120
-apache/airflow,Integration and System Tests / Integration: providers ydb,2,2,72
-apache/airflow,Integration and System Tests / System Tests,4,4,49
-apache/airflow,Java SDK docs,7,5,36
-apache/airflow,Java SDK tests,4,2,73
-apache/airflow,Kubernetes tests / K8S Lang-SDK:3.10-v1.31.12,2,2,74
-apache/airflow,Kubernetes tests / K8S Lang-SDK:3.11-v1.31.12,11,6,27
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-false,5,5,37
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-true,6,6,28
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.35.8-false,1,1,121
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.12-v1.32.11-false,1,1,122
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.12-v1.36.4-false,1,1,123
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.13-v1.33.12-false,1,1,124
-apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.13-v1.37.0-false,1,1,125
-apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-false,9,9,12
-apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-true,8,8,17
-apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.14-v1.34.11-true,1,1,126
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-false,6,6,29
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-true,3,3,59
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.35.8-false,1,1,127
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.13-v1.33.12-false,1,1,128
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.13-v1.33.12-true,1,1,129
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.13-v1.37.0-true,1,1,130
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.11-false,1,1,131
-apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.11-true,1,1,132
-apache/airflow,Kustomize overlays smoke tests / Overlay smoke test: kerberos,2,2,75
-apache/airflow,Lang SDK serialization conformance (java),4,2,76
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:edge3...microsoft.mss,1,1,133
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:mysql...presto,1,1,134
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:samba...zendesk,1,1,135
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:airbyte...apache.tinker,2,2,77
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:airbyte...common.sql,1,1,136
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:amazon-hooks...standard-pyth,2,2,78
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:amazon...common.ai,1,0,177
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:apprise...duckdb,1,0,178
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:databricks...odbc,2,2,79
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:microsoft.psr...salesforce,1,1,137
-apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:openai...zendesk,1,1,138
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.10:Core...Serialization,1,1,139
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.11:API...CLI,5,5,38
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.11:API...Serialization,8,7,20
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization,12,7,21
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.12:API...Serialization,2,0,179
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.12:Core...Serialization,1,0,180
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.13:API...Serialization,1,1,140
-apache/airflow,Low dep tests:core / core:LowestDeps:14:3.14:API...Serialization,1,1,141
-apache/airflow,MyPy providers checks,2,1,142
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI,1,0,181
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Always,1,0,182
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI,11,10,11
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,9,9,13
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization,17,9,14
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.13:API...CLI,2,2,80
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...CLI,1,1,143
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...Serialization,2,0,183
-apache/airflow,MySQL tests: core / DB-core:MySQL:8.4:3.12:Core...Serialization,1,0,184
-apache/airflow,"MySQL tests: providers / DB-prov:MySQL:8.0:3.11:-amazon,celer...standard",1,1,144
-apache/airflow,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk,3,2,81
-apache/airflow,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth,2,1,145
-apache/airflow,Non-DB tests: core / Non-DB-core::3.11:API...Serialization,1,0,185
-apache/airflow,Non-DB tests: providers / Non-DB-prov::3.10:amazon...standard,1,1,146
-apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.11:-amazon,celer...standard",2,1,147
-apache/airflow,Non-DB tests: providers / Non-DB-prov::3.11:Providers,1,1,148
-apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa",4,4,50
-apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.14:-amazon,celer...standard",1,0,186
-apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:API...Always,2,2,82
-apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:API...CLI,8,8,18
-apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:API...Serialization,6,6,30
-apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:Always,2,2,83
-apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:Core...Serialization,15,7,22
-apache/airflow,Postgres tests: core / DB-core:Postgres:15:3.12:API...Serialization,2,0,187
-apache/airflow,Postgres tests: core / DB-core:Postgres:15:3.12:Core...Serialization,2,1,149
-apache/airflow,Postgres tests: core / DB-core:Postgres:16:3.13:API...Serialization,1,1,150
-apache/airflow,Postgres tests: core / DB-core:Postgres:17:3.14:API...Serialization,1,1,151
-apache/airflow,Postgres tests: core / DB-core:Postgres:18:3.11:API...CLI,1,1,152
-apache/airflow,"Postgres tests: providers / DB-prov:Postgres:14:3.11:-amazon,celer...standard",4,4,51
-apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.11:airbyte...zendesk,1,1,153
-apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.11:amazon-hooks...standard-pyth,3,3,60
-apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.11:amazon...google,1,1,154
-apache/airflow,"Postgres tests: providers / DB-prov:Postgres:15:3.11:-amazon,celer...standard",1,1,155
-apache/airflow,"Provider distributions tests / Compat 2.11.1:P3.10:-amazon,celer...standard",1,1,156
-apache/airflow,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard",19,15,4
-apache/airflow,Provider distributions tests / Compat 2.11.1:P3.11:airbyte...zendesk,1,0,188
-apache/airflow,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,2,2,84
-apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.10:-amazon,celer...standard",4,2,85
-apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard",13,9,15
-apache/airflow,Provider distributions tests / Compat 3.0.6:P3.11:airbyte...zendesk,1,0,189
-apache/airflow,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,5,3,61
-apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.11:common.compat,fab",1,1,157
-apache/airflow,"Provider distributions tests / Compat 3.1.8:P3.10:-amazon,celer...standard",2,1,158
-apache/airflow,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard",11,11,9
-apache/airflow,Provider distributions tests / Compat 3.1.8:P3.11:airbyte...zendesk,1,0,190
-apache/airflow,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,2,2,86
-apache/airflow,"Provider distributions tests / Compat 3.2.2:P3.10:-amazon,celer...standard",2,1,159
-apache/airflow,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",14,14,7
-apache/airflow,Provider distributions tests / Compat 3.2.2:P3.11:airbyte...zendesk,1,0,191
-apache/airflow,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard,4,1,160
-apache/airflow,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard",13,13,8
-apache/airflow,Provider distributions tests / Compat 3.3.2:P3.11:airbyte...zendesk,1,0,192
-apache/airflow,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard,2,2,87
-apache/airflow,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard",2,2,88
-apache/airflow,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,2,2,89
-apache/airflow,Provider distributions tests / Providers sdist tests,5,5,39
-apache/airflow,Provider distributions tests / Providers wheel tests,9,9,16
-apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...CLI,4,4,52
-apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...Serialization,7,6,31
-apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:Core...Serialization,6,2,90
-apache/airflow,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.11:-amazon,celer...standard",2,2,91
-apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:API...CLI,1,1,161
-apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:Core...Serialization,1,1,162
-apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...CLI,2,2,92
-apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...Serialization,7,7,23
-apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:Core...Serialization,8,4,53
-apache/airflow,"Special tests / Latest SQLAlchemy test: providers / DB-prov:LatestSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard",2,2,93
-apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI,6,5,40
-apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...Serialization,6,6,32
-apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization,8,3,62
-apache/airflow,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard",4,4,54
-apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...CLI,1,1,163
-apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization,9,7,24
-apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:Core...Serialization,5,1,164
-apache/airflow,"Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:14:3.10:-amazon,celer...standard",1,1,165
-apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI,7,7,25
-apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization,6,6,33
-apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization,10,6,34
-apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.12:API...Serialization,3,1,166
-apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.12:Core...Serialization,1,0,193
-apache/airflow,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard",3,3,63
-apache/airflow,Sqlite tests: providers / DB-prov:Sqlite:3.11:airbyte...zendesk,2,2,94
-apache/airflow,"Sqlite tests: providers / DB-prov:Sqlite:3.11:common.compat,fab",1,1,167
-apache/airflow,Task SDK tests / task-sdk:P3.11 tests,2,1,168
-apache/airflow,Task SDK tests / task-sdk:P3.12 tests,1,1,169
-containerd/containerd,CRI-in-UserNS (cgroupfs),2,2,23
-containerd/containerd,CRI-in-UserNS (systemd),2,2,24
-containerd/containerd,E2E / Kubernetes Node,70,59,1
-containerd/containerd,Kata Containers integration (non-blocking) cgroupfs,1,1,25
-containerd/containerd,Kata Containers integration (non-blocking) systemd,1,1,26
-containerd/containerd,Linters (ubuntu-24.04),1,1,27
-containerd/containerd,Linters (windows-latest),1,1,28
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)",9,7,16
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",20,17,6
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",23,20,5
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",18,15,7
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, cgroupfs)",10,8,13
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)",11,8,14
-containerd/containerd,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",27,23,3
-containerd/containerd,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",26,21,4
-containerd/containerd,Project Checks,1,1,29
-containerd/containerd,"VM integration (almalinux-10, cgroupfs, runc)",9,6,18
-containerd/containerd,"VM integration (almalinux-10, systemd, runc)",8,5,20
-containerd/containerd,"VM integration (almalinux-8, cgroupfs, runc)",15,15,8
-containerd/containerd,"VM integration (almalinux-8, systemd, runc)",15,14,9
-containerd/containerd,"VM integration (almalinux-9, cgroupfs, runc)",18,14,10
-containerd/containerd,"VM integration (almalinux-9, systemd, runc)",11,7,17
-containerd/containerd,"VM integration (fedora-44, cgroupfs, crun)",8,8,15
-containerd/containerd,"VM integration (fedora-44, cgroupfs, runc)",9,9,11
-containerd/containerd,"VM integration (fedora-44, systemd, crun)",9,9,12
-containerd/containerd,"VM integration (fedora-44, systemd, runc)",6,6,19
-containerd/containerd,"Windows Integration (windows-2022, cgroupfs)",30,24,2
-containerd/containerd,runsc (gVisor) integration (cgroupfs),9,5,21
-containerd/containerd,runsc (gVisor) integration (systemd),7,3,22
-microsoft/vscode,Agent-Host-E2E / Linux,2,2,44
-microsoft/vscode,Bench Windows 16-core shard 1/2 / Electron-Smoke,1,1,51
-microsoft/vscode,Bench Windows 64-core / Electron-Unit,1,1,52
-microsoft/vscode,"Benchmark Linux (16-core, smoke x8) / Electron-Smoke",1,1,53
-microsoft/vscode,Benchmark Linux 32-core (c) 1 / Electron,1,1,54
-microsoft/vscode,"Benchmark Windows (16-core, smoke x8) / Electron-Smoke",1,1,55
-microsoft/vscode,"Benchmark Windows (32-core, smoke x4) / Electron-Smoke",1,1,56
-microsoft/vscode,"Benchmark Windows (32-core, smoke x8) / Electron-Smoke",1,1,57
-microsoft/vscode,"Benchmark Windows (64-core, smoke x8) / Electron-Smoke",1,1,58
-microsoft/vscode,Browser / Linux,5,5,26
-microsoft/vscode,Browser / Windows,1,1,59
-microsoft/vscode,Browser-Unit / Linux,4,4,29
-microsoft/vscode,Compile & Hygiene,131,107,1
-microsoft/vscode,Copilot - Test (Linux),14,12,13
-microsoft/vscode,Copilot - Test (Windows),10,8,14
-microsoft/vscode,Electron / Linux,4,4,30
-microsoft/vscode,Electron / Windows,1,0,76
-microsoft/vscode,Electron-Smoke (shard 1/2) / Linux,6,6,20
-microsoft/vscode,Electron-Smoke (shard 1/3) / Windows,1,1,60
-microsoft/vscode,Electron-Smoke (shard 2/2) / Linux,6,6,21
-microsoft/vscode,Electron-Smoke (shard 2/3) / Windows,8,8,15
-microsoft/vscode,Electron-Smoke (shard 3/3) / Windows,3,2,45
-microsoft/vscode,Electron-Unit (electron) / Linux,8,5,27
-microsoft/vscode,Electron-Unit (node) / Linux,7,4,31
-microsoft/vscode,Electron-Unit / Linux,1,1,61
-microsoft/vscode,Electron-Unit / Windows,1,0,77
-microsoft/vscode,Electron-Unit / macOS,1,0,78
-microsoft/vscode,Linux (run) / Electron,1,1,62
-microsoft/vscode,Linux (run) / Electron-Unit,5,2,46
-microsoft/vscode,Linux (run) / Remote,3,3,35
-microsoft/vscode,Linux (shard 1/2) / Electron-Smoke,1,1,63
-microsoft/vscode,Linux (shard 2/2) / Electron-Smoke,3,3,36
-microsoft/vscode,Linux (unit) / Browser,7,5,28
-microsoft/vscode,Linux / Browser-Unit,2,0,79
-microsoft/vscode,Linux / CLI,36,33,6
-microsoft/vscode,Linux / Electron (extension host),9,6,22
-microsoft/vscode,Linux / Electron (node.js),2,1,64
-microsoft/vscode,Linux / Electron-Smoke,118,105,2
-microsoft/vscode,Linux / Electron-Smoke (shard 1/3),3,3,37
-microsoft/vscode,Linux / Electron-Smoke (shard 2/2),4,4,32
-microsoft/vscode,Linux / Electron-Smoke (shard 2/3),30,25,7
-microsoft/vscode,Linux / Electron-Smoke (shard 3/3),56,48,5
-microsoft/vscode,Linux / Electron-Unit (electron),5,3,38
-microsoft/vscode,Linux / Electron-Unit (node),1,1,65
-microsoft/vscode,Linux / Remote (integration),14,14,12
-microsoft/vscode,Linux / Remote (smoke),2,2,47
-microsoft/vscode,Monaco Editor,15,6,23
-microsoft/vscode,Remote (smoke) / Windows,3,3,39
-microsoft/vscode,Remote / Linux,6,6,24
-microsoft/vscode,Remote / Windows,1,1,66
-microsoft/vscode,Telemetry,1,1,67
-microsoft/vscode,Windows (run) / Electron,3,3,40
-microsoft/vscode,Windows (run) / Electron-Unit,12,7,16
-microsoft/vscode,Windows (run) / Remote,1,1,68
-microsoft/vscode,Windows (shard 1/2) / Electron-Smoke,24,23,9
-microsoft/vscode,Windows (shard 2/2) / Agent-Host-E2E,1,1,69
-microsoft/vscode,Windows (unit) / Browser,5,3,41
-microsoft/vscode,Windows / Browser (integration),2,2,48
-microsoft/vscode,Windows / Browser (smoke),1,1,70
-microsoft/vscode,Windows / Browser-Unit,2,0,80
-microsoft/vscode,Windows / Electron,95,79,3
-microsoft/vscode,Windows / Electron (extension host),1,1,71
-microsoft/vscode,Windows / Electron (node.js),1,0,81
-microsoft/vscode,Windows / Electron-Smoke (WSL),19,19,11
-microsoft/vscode,Windows / Electron-Smoke (shard 1/3),25,24,8
-microsoft/vscode,Windows / Electron-Smoke (shard 2/3),7,7,17
-microsoft/vscode,Windows / Electron-Smoke (shard 3/3),5,4,33
-microsoft/vscode,Windows / Electron-Unit,86,67,4
-microsoft/vscode,Windows / Remote (integration),1,1,72
-microsoft/vscode,Windows / Remote (smoke),3,3,42
-microsoft/vscode,"Windows / Remote (smoke, shard 2/2)",2,2,49
-microsoft/vscode,chat-lib tests (windows-latest),1,1,73
-microsoft/vscode,macOS (integration & smoke) / Browser,8,7,18
-microsoft/vscode,macOS (run) / Electron,7,7,19
-microsoft/vscode,macOS (run) / Electron-Unit,9,6,25
-microsoft/vscode,macOS (run) / Remote,4,4,34
-microsoft/vscode,macOS (shard 2/2) / Electron-Smoke,4,3,43
-microsoft/vscode,macOS (unit) / Browser,24,20,10
-microsoft/vscode,macOS / Browser-Unit,3,2,50
-microsoft/vscode,macOS / Electron-Smoke (shard 1/2),1,1,74
-microsoft/vscode,macOS / Electron-Smoke (shard 2/2),2,1,75
-moby/moby,build-dev (amd64),4,4,14
-moby/moby,"build-dev (amd64, firewalld)",5,5,10
-moby/moby,"build-dev (amd64, systemd)",3,3,19
-moby/moby,build-dev (arm64),5,5,11
-moby/moby,"build-dev (arm64, firewalld)",3,3,20
-moby/moby,"build-dev (arm64, systemd)",5,5,12
-moby/moby,"smoke (binary-smoketest, linux/amd64)",2,2,23
-moby/moby,"smoke (binary-smoketest, linux/arm/v6)",2,2,24
-moby/moby,"smoke (binary-smoketest, linux/arm/v7)",2,2,25
-moby/moby,"smoke (binary-smoketest, linux/arm64)",2,2,26
-moby/moby,"smoke (binary-smoketest, linux/ppc64le)",3,3,21
-moby/moby,"smoke (binary-smoketest, linux/s390x)",2,2,27
-moby/moby,smoke (linux/arm/v6),1,0,54
-moby/moby,smoke (linux/s390x),1,0,55
-moby/moby,"test (amd64, graphdriver) / docker-py",45,39,1
-moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-22.04)",12,12,4
-moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-22.04, systemd)",12,12,5
-moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, systemd)",1,1,38
-moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, userns)",7,4,15
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLIBuildSuite)",7,4,16
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",2,2,28
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLINetworkSuite|DockerCLIPluginLogDriverSuite|DockerCLIPluginsSuite|Docker...",1,1,39
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLIRunSuite)",2,2,29
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",1,1,40
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerSwarmSuite)",7,7,8
-moby/moby,"test (amd64, snapshotter) / docker-py",32,23,2
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04, rootless)",2,2,30
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04, systemd)",5,5,13
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04)",1,1,41
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, embedded)",1,1,42
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, iptables+firewalld)",9,9,6
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, nftables)",2,0,56
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless)",1,1,43
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless-systemd)",1,1,44
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, systemd)",2,1,45
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLIBuildSuite)",4,0,57
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPluginLogDriverSuite|DockerCLIPluginsSuite|Docker...",2,2,31
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLIRunSuite)",2,2,32
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",2,2,33
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerNetworkSuite|DockerExternalVolumeSuite|DockerPluginSuite)",1,1,46
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerSwarmSuite)",4,4,17
-moby/moby,"test (arm64, snapshotter) / docker-py",17,17,3
-moby/moby,"test (arm64, snapshotter) / integration (arm64, ubuntu-26.04-arm)",1,1,47
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLIBuildSuite)",10,6,9
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",1,1,48
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPluginLogDriverSuite|DockerCLIPluginsSuite|Docker...",2,2,34
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLIRunSuite)",2,2,35
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",1,1,49
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerNetworkSuite, nftables+firewalld)",1,1,50
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerSwarmSuite)",8,8,7
-moby/moby,test (graphdriver) / docker-py,1,1,51
-moby/moby,test (graphdriver) / integration (ubuntu-22.04),1,0,58
-moby/moby,"test (graphdriver) / integration (ubuntu-22.04, firewalld)",1,0,59
-moby/moby,"test (graphdriver) / integration (ubuntu-22.04, rootless)",1,0,60
-moby/moby,"test (graphdriver) / integration (ubuntu-22.04, systemd)",1,0,61
-moby/moby,test (graphdriver) / integration (ubuntu-24.04),1,0,62
-moby/moby,"test (graphdriver) / integration (ubuntu-24.04, firewalld)",1,0,63
-moby/moby,"test (graphdriver) / integration (ubuntu-24.04, systemd)",1,0,64
-moby/moby,test (snapshotter) / integration (ubuntu-22.04),1,0,65
-moby/moby,"test (snapshotter) / integration (ubuntu-22.04, firewalld)",1,0,66
-moby/moby,"test (snapshotter) / integration (ubuntu-22.04, rootless)",2,1,52
-moby/moby,"test (snapshotter) / integration (ubuntu-22.04, systemd)",1,0,67
-moby/moby,test (snapshotter) / integration (ubuntu-24.04),1,0,68
-moby/moby,"test (snapshotter) / integration (ubuntu-24.04, firewalld)",1,0,69
-moby/moby,"test (snapshotter) / integration (ubuntu-24.04, systemd)",1,0,70
-moby/moby,test-unit (amd64) / unit,4,3,22
-moby/moby,test-unit (amd64) / unit (firewalld),2,1,53
-moby/moby,"test-unit (arm64, -arm) / unit",3,2,36
-moby/moby,"test-unit (arm64, -arm) / unit (firewalld)",5,4,18
-moby/moby,validate (api-swagger),2,2,37
-moby/moby,validate (golangci-lint),3,0,71
-moby/moby,validate (vendor),1,0,72
+apache/airflow,Additional CI image checks / Check that image builds quickly,9,9,20
+apache/airflow,Additional PROD image tests / Airflow CTL integration tests with PROD image,12,7,30
+apache/airflow,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests,19,9,21
+apache/airflow,Additional PROD image tests / Docker Compose quick start with PROD image verifying,5,2,107
+apache/airflow,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test,10,7,31
+apache/airflow,Additional PROD image tests / Event driven tests with PROD image / Event driven e2e test,7,5,52
+apache/airflow,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests,29,16,6
+apache/airflow,Additional PROD image tests / Go SDK e2e tests with PROD image / Go SDK e2e test,7,5,53
+apache/airflow,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,18,10,16
+apache/airflow,Additional PROD image tests / Language SDK XCom object storage backend tests with PROD image / Language SDK XCom object storage backend e2e test,1,1,171
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.0.6, true) / OpenLineage e2e compat 3.0.6",1,1,172
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.1.8, true) / OpenLineage e2e compat 3.1.8",2,1,173
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.2.2, true) / OpenLineage e2e compat 3.2.2",1,1,174
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.3.0, true) / OpenLineage e2e compat 3.3.0",1,1,175
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.3.1, true) / OpenLineage e2e compat 3.3.1",1,1,176
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.0.6, true) / OpenLineage e2e compat 3.0.6",1,1,177
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.1.8, true) / OpenLineage e2e compat 3.1.8",1,0,280
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.2.2, true) / OpenLineage e2e compat 3.2.2",2,2,108
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.3.2, true) / OpenLineage e2e compat 3.3.2",1,1,178
+apache/airflow,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.4.0, true) / OpenLineage e2e compat 3.4.0",4,0,281
+apache/airflow,Additional PROD image tests / OpenLineage e2e tests with PROD image / OpenLineage e2e test,7,4,63
+apache/airflow,Additional PROD image tests / OpenSearch remote logging tests with PROD image / OpenSearch remote logging e2e test,4,2,109
+apache/airflow,Additional PROD image tests / Provider E2E tests openlineage / Provider E2E tests OpenLineage,1,1,179
+apache/airflow,Additional PROD image tests / Remote logging tests with PROD image / Remote logging e2e test,6,4,64
+apache/airflow,Additional PROD image tests / Task SDK integration tests with PROD image,4,2,110
+apache/airflow,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,28,24,5
+apache/airflow,Additional PROD image tests / Test examples of PROD image building,16,2,111
+apache/airflow,Additional PROD image tests / TypeScript SDK e2e tests with PROD image / TypeScript SDK e2e test,6,5,54
+apache/airflow,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,47,31,2
+apache/airflow,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test,8,6,44
+apache/airflow,Basic tests / Breeze integration tests,5,5,55
+apache/airflow,Basic tests / Breeze unit tests,5,4,65
+apache/airflow,Basic tests / React UI tests,10,7,32
+apache/airflow,Basic tests / Shared distributions tests,7,0,282
+apache/airflow,Basic tests / Static checks: basic checks only,3,1,180
+apache/airflow,Build CI images / Build CI linux/amd64 image 3.10,10,8,26
+apache/airflow,Build CI images / Build CI linux/amd64 image 3.11,21,16,7
+apache/airflow,Build CI images / Build CI linux/amd64 image 3.12,4,1,181
+apache/airflow,Build CI images / Build CI linux/amd64 image 3.13,2,2,112
+apache/airflow,Build CI images / Build CI linux/amd64 image 3.14,3,2,113
+apache/airflow,Build PROD images / Build Airflow and provider distributions,6,6,45
+apache/airflow,Build PROD images / Build PROD Regular image 3.10,7,5,56
+apache/airflow,Build PROD images / Build PROD Regular image 3.11,9,4,66
+apache/airflow,Build PROD images / Build PROD Regular image 3.12,3,2,114
+apache/airflow,Build PROD images / Build PROD Regular image 3.13,2,1,182
+apache/airflow,Build PROD images / Build PROD Regular image 3.14,2,1,183
+apache/airflow,CI image checks / Build documentation,24,14,9
+apache/airflow,CI image checks / Build documentation (--docs-only),13,7,33
+apache/airflow,CI image checks / Build documentation (--spellcheck-only),13,7,34
+apache/airflow,CI image checks / Publish documentation and validate versions,6,5,57
+apache/airflow,CI image checks / Static checks,106,76,1
+apache/airflow,CI image checks / Test Python API client,3,2,115
+apache/airflow,Dependency upgrade summary / Deps 3.11:constraints-source-providers,1,1,184
+apache/airflow,Finalize tests / Deps 3.10:constraints,1,1,185
+apache/airflow,Generate constraints / Generate constraints for 3.10 on linux/amd64,34,28,3
+apache/airflow,Generate constraints / Generate constraints for 3.11 on linux/amd64,34,28,4
+apache/airflow,Generate constraints / Generate constraints for 3.12 on linux/amd64,1,1,186
+apache/airflow,Generate constraints / Generate constraints for 3.13 on linux/amd64,2,2,116
+apache/airflow,Generate constraints / Generate constraints for 3.14 on linux/amd64,4,3,84
+apache/airflow,Helm tests / Release Helm,4,3,85
+apache/airflow,Helm tests / Unit tests Helm: airflow_aux (K8S 1.30.13),1,1,187
+apache/airflow,Helm tests / Unit tests Helm: airflow_aux (K8S 1.31.12),1,1,188
+apache/airflow,Helm tests / Unit tests Helm: airflow_core (K8S 1.30.13),1,0,283
+apache/airflow,Helm tests / Unit tests Helm: apiserver (K8S 1.30.13),2,1,189
+apache/airflow,Helm tests / Unit tests Helm: apiserver (K8S 1.35.0),1,1,190
+apache/airflow,Helm tests / Unit tests Helm: other (K8S 1.30.13),2,2,117
+apache/airflow,Helm tests / Unit tests Helm: redis (K8S 1.30.13),2,2,118
+apache/airflow,Helm tests / Unit tests Helm: security (K8S 1.30.13),3,2,119
+apache/airflow,Helm tests / Unit tests Helm: statsd (K8S 1.30.13),2,2,120
+apache/airflow,Integration and System Tests / Integration core kerberos,2,0,284
+apache/airflow,Integration and System Tests / Integration core otel,3,0,285
+apache/airflow,Integration and System Tests / Integration core redis,5,5,58
+apache/airflow,Integration and System Tests / Integration: providers cassandra,3,3,86
+apache/airflow,Integration and System Tests / Integration: providers celery,2,2,121
+apache/airflow,Integration and System Tests / Integration: providers drill,1,1,191
+apache/airflow,Integration and System Tests / Integration: providers elasticsearch,1,0,286
+apache/airflow,Integration and System Tests / Integration: providers kafka,1,1,192
+apache/airflow,Integration and System Tests / Integration: providers mongo,3,3,87
+apache/airflow,Integration and System Tests / Integration: providers opensearch,2,2,122
+apache/airflow,Integration and System Tests / Integration: providers pinot,3,2,123
+apache/airflow,Integration and System Tests / Integration: providers qdrant,2,2,124
+apache/airflow,Integration and System Tests / Integration: providers redis,1,1,193
+apache/airflow,Integration and System Tests / Integration: providers tinkerpop,1,1,194
+apache/airflow,Integration and System Tests / Integration: providers trino,4,4,67
+apache/airflow,Integration and System Tests / Integration: providers ydb,2,2,125
+apache/airflow,Integration and System Tests / System Tests,7,7,35
+apache/airflow,Java SDK docs,10,8,27
+apache/airflow,Java SDK tests,5,3,88
+apache/airflow,Kubernetes tests / K8S Lang-SDK:3.10-v1.30.13,4,1,195
+apache/airflow,Kubernetes tests / K8S Lang-SDK:3.10-v1.31.12,2,2,126
+apache/airflow,Kubernetes tests / K8S Lang-SDK:3.11-v1.31.12,11,6,46
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.10-v1.30.13-false,4,3,89
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.10-v1.30.13-true,5,3,90
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-false,5,5,59
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-true,6,6,47
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.35.8-false,1,1,196
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.12-v1.32.11-false,1,1,197
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.12-v1.36.4-false,1,1,198
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.13-v1.33.12-false,1,1,199
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.13-v1.33.4-false,1,1,200
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.13-v1.37.0-false,1,1,201
+apache/airflow,Kubernetes tests / K8S System:CeleryExecutor-3.14-v1.34.0-true,2,2,127
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.10-v1.30.13-false,5,4,68
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.10-v1.30.13-true,4,3,91
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-false,9,9,22
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-true,8,8,28
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.13-v1.33.4-false,1,0,287
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.14-v1.34.0-false,1,0,288
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.14-v1.34.0-true,2,2,128
+apache/airflow,Kubernetes tests / K8S System:KubernetesExecutor-3.14-v1.34.11-true,1,1,202
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.10-v1.30.13-false,4,3,92
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.10-v1.30.13-true,2,1,203
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-false,7,7,36
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-true,3,3,93
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.35.8-false,1,1,204
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.13-v1.33.12-false,1,1,205
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.13-v1.33.12-true,1,1,206
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.13-v1.37.0-true,1,1,207
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.0-true,2,2,129
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.11-false,1,1,208
+apache/airflow,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.11-true,1,1,209
+apache/airflow,Kustomize overlays smoke tests / Overlay smoke test: kerberos,4,2,130
+apache/airflow,Lang SDK serialization conformance (java),4,2,131
+apache/airflow,Low dep tests: providers / All-prov:LowestDeps:14:3.10:airbyte...arangodb,1,0,289
+apache/airflow,Low dep tests: providers / All-prov:LowestDeps:14:3.10:asana...exasol,2,2,132
+apache/airflow,Low dep tests: providers / All-prov:LowestDeps:14:3.10:fab...microsoft.win,3,3,94
+apache/airflow,Low dep tests: providers / All-prov:LowestDeps:14:3.10:segment...zendesk,1,0,290
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:apprise...duckdb,1,1,210
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:arangodb...edge3,1,1,211
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:edge3...microsoft.mss,3,2,133
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.mss,4,3,95
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.psr,5,4,69
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:fab...microsoft.win,1,1,212
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:microsoft.psr...salesforce,1,1,213
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:microsoft.win...samba,1,0,291
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:mysql...presto,1,1,214
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:samba...trino,1,1,215
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:samba...zendesk,1,1,216
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.10:segment...zendesk,3,2,134
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:airbyte...apache.tinker,2,2,135
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:airbyte...common.sql,1,1,217
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:amazon-hooks...standard-pyth,2,2,136
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:amazon...common.ai,1,0,292
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:apprise...duckdb,1,0,293
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:databricks...odbc,2,2,137
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:microsoft.psr...salesforce,1,1,218
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.11:openai...zendesk,1,1,219
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.12:elasticsearch...microsoft.mss,1,1,220
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.12:segment...zendesk,1,1,221
+apache/airflow,Low dep tests: providers / prov:LowestDeps:14:3.14:segment...zendesk,1,1,222
+apache/airflow,Low dep tests:core / All-core:LowestDeps:14:3.10:API...CLI,1,1,223
+apache/airflow,Low dep tests:core / All-core:LowestDeps:14:3.10:Core...Serialization,9,4,70
+apache/airflow,Low dep tests:core / All-core:LowestDeps:14:3.11:API...CLI,1,1,224
+apache/airflow,Low dep tests:core / All-core:LowestDeps:14:3.12:Core...Serialization,1,1,225
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.10:API...Always,2,0,294
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.10:API...CLI,4,1,226
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.10:Always,1,1,227
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.10:Core...Serialization,3,2,138
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.11:API...CLI,5,5,60
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.11:API...Serialization,8,7,37
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization,12,7,38
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.12:API...Serialization,2,0,295
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.12:Core...Serialization,1,0,296
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.13:API...Serialization,1,1,228
+apache/airflow,Low dep tests:core / core:LowestDeps:14:3.14:API...Serialization,1,1,229
+apache/airflow,Migration round-trip check,1,1,230
+apache/airflow,MyPy providers checks,7,3,96
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI,12,10,17
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.10:Always,1,1,231
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.10:Always...CLI,1,1,232
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization,17,11,13
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Always,1,0,297
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI,11,10,18
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,9,9,23
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization,17,9,24
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.12:Core...Serialization,1,1,233
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.13:API...CLI,2,2,139
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.0:3.14:Core...Serialization,2,1,234
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...CLI,1,1,235
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...Serialization,2,0,298
+apache/airflow,MySQL tests: core / DB-core:MySQL:8.4:3.12:Core...Serialization,1,0,299
+apache/airflow,"MySQL tests: providers / DB-prov:MySQL:8.0:3.10:-amazon,celer...standard",3,3,97
+apache/airflow,"MySQL tests: providers / DB-prov:MySQL:8.0:3.11:-amazon,celer...standard",1,1,236
+apache/airflow,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk,3,2,140
+apache/airflow,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth,2,1,237
+apache/airflow,Non-DB tests: core / Non-DB-core::3.10:API...Always,2,2,141
+apache/airflow,Non-DB tests: core / Non-DB-core::3.10:API...CLI,6,5,61
+apache/airflow,Non-DB tests: core / Non-DB-core::3.10:Core...Serialization,3,2,142
+apache/airflow,Non-DB tests: core / Non-DB-core::3.11:API...Serialization,1,0,300
+apache/airflow,Non-DB tests: core / Non-DB-core::3.14:Core...Serialization,1,1,238
+apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.10:-amazon,celer...standard",5,3,98
+apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.10:akeyless,comm...google",1,0,301
+apache/airflow,Non-DB tests: providers / Non-DB-prov::3.10:amazon...standard,2,2,143
+apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.10:common.compat,edge3",1,1,239
+apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.11:-amazon,celer...standard",2,1,240
+apache/airflow,Non-DB tests: providers / Non-DB-prov::3.11:Providers,1,1,241
+apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa",4,4,71
+apache/airflow,"Non-DB tests: providers / Non-DB-prov::3.14:-amazon,celer...standard",4,2,144
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.10:API...Always,1,1,242
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.10:API...CLI,5,4,72
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.10:Always,1,1,243
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization,20,11,14
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:API...Always,2,2,145
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:API...CLI,8,8,29
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:API...Serialization,6,6,48
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:Always,2,2,146
+apache/airflow,Postgres tests: core / DB-core:Postgres:14:3.11:Core...Serialization,15,7,39
+apache/airflow,Postgres tests: core / DB-core:Postgres:15:3.11:API...CLI,1,1,244
+apache/airflow,Postgres tests: core / DB-core:Postgres:15:3.12:API...Serialization,2,0,302
+apache/airflow,Postgres tests: core / DB-core:Postgres:15:3.12:Core...Serialization,2,1,245
+apache/airflow,Postgres tests: core / DB-core:Postgres:16:3.13:API...Serialization,1,1,246
+apache/airflow,Postgres tests: core / DB-core:Postgres:17:3.14:API...Serialization,1,1,247
+apache/airflow,Postgres tests: core / DB-core:Postgres:18:3.11:API...CLI,1,1,248
+apache/airflow,"Postgres tests: providers / DB-prov:Postgres:14:3.10:-amazon,celer...standard",1,1,249
+apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.10:amazon...common.compat,1,1,250
+apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.10:amazon...standard,1,1,251
+apache/airflow,"Postgres tests: providers / DB-prov:Postgres:14:3.11:-amazon,celer...standard",4,4,73
+apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.11:airbyte...zendesk,1,1,252
+apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.11:amazon-hooks...standard-pyth,3,3,99
+apache/airflow,Postgres tests: providers / DB-prov:Postgres:14:3.11:amazon...google,1,1,253
+apache/airflow,"Postgres tests: providers / DB-prov:Postgres:15:3.11:-amazon,celer...standard",1,1,254
+apache/airflow,Provider distributions tests / Compat 2.11.1:P3.10:,5,2,147
+apache/airflow,"Provider distributions tests / Compat 2.11.1:P3.10:-amazon,celer...standard",2,1,255
+apache/airflow,"Provider distributions tests / Compat 2.11.1:P3.10:common.compat,openai",1,0,303
+apache/airflow,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard",19,15,8
+apache/airflow,Provider distributions tests / Compat 2.11.1:P3.11:airbyte...zendesk,1,0,304
+apache/airflow,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,2,2,148
+apache/airflow,Provider distributions tests / Compat 3.0.6:P3.10:,7,3,100
+apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.10:-amazon,celer...standard",5,2,149
+apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.10:common.ai,com...standard",1,1,256
+apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard",13,9,25
+apache/airflow,Provider distributions tests / Compat 3.0.6:P3.11:airbyte...zendesk,1,0,305
+apache/airflow,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,5,3,101
+apache/airflow,"Provider distributions tests / Compat 3.0.6:P3.11:common.compat,fab",1,1,257
+apache/airflow,Provider distributions tests / Compat 3.1.8:P3.10:,6,3,102
+apache/airflow,"Provider distributions tests / Compat 3.1.8:P3.10:-amazon,celer...standard",2,1,258
+apache/airflow,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard",11,11,15
+apache/airflow,Provider distributions tests / Compat 3.1.8:P3.11:airbyte...zendesk,1,0,306
+apache/airflow,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,2,2,150
+apache/airflow,Provider distributions tests / Compat 3.2.2:P3.10:,3,2,151
+apache/airflow,"Provider distributions tests / Compat 3.2.2:P3.10:-amazon,celer...standard",2,1,259
+apache/airflow,Provider distributions tests / Compat 3.2.2:P3.10:amazon...standard,1,1,260
+apache/airflow,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",14,14,10
+apache/airflow,Provider distributions tests / Compat 3.2.2:P3.11:airbyte...zendesk,1,0,307
+apache/airflow,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard,4,1,261
+apache/airflow,Provider distributions tests / Compat 3.3.0:P3.10:,3,2,152
+apache/airflow,Provider distributions tests / Compat 3.3.1:P3.10:,2,2,153
+apache/airflow,"Provider distributions tests / Compat 3.3.1:P3.10:-amazon,celer...standard",1,0,308
+apache/airflow,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard",13,13,12
+apache/airflow,Provider distributions tests / Compat 3.3.2:P3.11:airbyte...zendesk,1,0,309
+apache/airflow,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard,2,2,154
+apache/airflow,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard",2,2,155
+apache/airflow,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,2,2,156
+apache/airflow,Provider distributions tests / Providers sdist tests,11,10,19
+apache/airflow,Provider distributions tests / Providers wheel tests,15,14,11
+apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.10:Always,1,1,262
+apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.10:Core...Serialization,4,4,74
+apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...CLI,4,4,75
+apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...Serialization,7,6,49
+apache/airflow,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:Core...Serialization,6,2,157
+apache/airflow,"Special tests / Latest Boto test: providers / All-prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard",7,3,103
+apache/airflow,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard",10,2,158
+apache/airflow,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.11:-amazon,celer...standard",2,2,159
+apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:API...CLI,4,4,76
+apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:Core...Serialization,4,2,160
+apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...CLI,2,2,161
+apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...Serialization,7,7,40
+apache/airflow,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:Core...Serialization,8,4,77
+apache/airflow,"Special tests / Latest SQLAlchemy test: providers / DB-prov:LatestSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard",1,1,263
+apache/airflow,"Special tests / Latest SQLAlchemy test: providers / DB-prov:LatestSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard",2,2,162
+apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.10:API...CLI,3,1,264
+apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.10:Core...Serialization,4,2,163
+apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI,6,5,62
+apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...Serialization,6,6,50
+apache/airflow,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization,8,3,104
+apache/airflow,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard",4,3,105
+apache/airflow,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard",4,4,78
+apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.10:API...CLI,1,1,265
+apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.10:Core...Serialization,3,2,164
+apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...CLI,1,1,266
+apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization,9,7,41
+apache/airflow,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:Core...Serialization,5,1,267
+apache/airflow,"Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:14:3.10:-amazon,celer...standard",9,4,79
+apache/airflow,Special tests / System test: / System-core:SystemTest:14:3.10:API...CLI,1,1,268
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.10:API...Always,1,1,269
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.10:API...CLI,4,4,80
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.10:Always,1,1,270
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.10:CLI,1,1,271
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization,8,2,165
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI,7,7,42
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization,6,6,51
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization,11,7,43
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.12:API...Serialization,3,1,272
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.12:Core...Serialization,1,0,310
+apache/airflow,Sqlite tests: core / DB-core:Sqlite:3.14:Core...Serialization,1,1,273
+apache/airflow,"Sqlite tests: providers / DB-prov:Sqlite:3.10:-amazon,celer...standard",2,2,166
+apache/airflow,Sqlite tests: providers / DB-prov:Sqlite:3.10:amazon...standard,1,1,274
+apache/airflow,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard",3,3,106
+apache/airflow,Sqlite tests: providers / DB-prov:Sqlite:3.11:airbyte...zendesk,2,2,167
+apache/airflow,"Sqlite tests: providers / DB-prov:Sqlite:3.11:common.compat,fab",1,1,275
+apache/airflow,Summarize warnings,1,1,276
+apache/airflow,Task SDK tests / task-sdk:P3.10 tests,3,2,168
+apache/airflow,Task SDK tests / task-sdk:P3.11 tests,2,1,277
+apache/airflow,Task SDK tests / task-sdk:P3.12 tests,1,1,278
+apache/airflow,provider distributions tests / Compat 2.11.1:P3.10:,5,4,81
+apache/airflow,provider distributions tests / Compat 3.0.6:P3.10:,3,2,169
+apache/airflow,provider distributions tests / Compat 3.1.8:P3.10:,2,1,279
+apache/airflow,provider distributions tests / Compat 3.2.2:P3.10:,5,4,82
+apache/airflow,provider distributions tests / Providers sdist tests,4,4,83
+apache/airflow,provider distributions tests / Providers wheel tests,2,2,170
+containerd/containerd,"Binaries (macos-latest, 1.26.5)",1,1,47
+containerd/containerd,"Binaries (ubuntu-24.04-arm, 1.26.5)",1,1,48
+containerd/containerd,"Binaries (windows-latest, 1.25.12)",1,1,49
+containerd/containerd,CRI-in-UserNS (cgroupfs),8,8,28
+containerd/containerd,CRI-in-UserNS (systemd),9,9,26
+containerd/containerd,"Crossbuild Binaries (linux, arm, 7)",1,1,50
+containerd/containerd,E2E / Kubernetes Node,125,113,1
+containerd/containerd,Kata Containers integration (non-blocking) cgroupfs,1,1,51
+containerd/containerd,Kata Containers integration (non-blocking) systemd,1,1,52
+containerd/containerd,Linters (ubuntu-24.04),1,1,53
+containerd/containerd,Linters (ubuntu-24.04-arm),6,4,37
+containerd/containerd,Linters (ubuntu-latest),4,4,38
+containerd/containerd,Linters (windows-latest),2,1,54
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, crun, ubuntu-24.04)",1,1,55
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, sandboxed, ubuntu-24.04-arm)",1,1,56
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)",34,30,12
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",56,50,4
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04)",1,1,57
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",45,39,8
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",47,42,6
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm)",1,1,58
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, cgroupfs)",40,36,9
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)",46,41,7
+containerd/containerd,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",27,23,15
+containerd/containerd,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",26,21,16
+containerd/containerd,MacOS unit tests,4,3,39
+containerd/containerd,Project Checks,1,1,59
+containerd/containerd,Protobuf,2,2,42
+containerd/containerd,"VM integration (almalinux-10, cgroupfs, runc)",24,20,17
+containerd/containerd,"VM integration (almalinux-10, systemd, runc)",20,15,20
+containerd/containerd,"VM integration (almalinux-8, cgroupfs, runc)",60,58,3
+containerd/containerd,"VM integration (almalinux-8, systemd, runc)",48,43,5
+containerd/containerd,"VM integration (almalinux-9, cgroupfs, runc)",40,35,10
+containerd/containerd,"VM integration (almalinux-9, systemd, runc)",22,17,19
+containerd/containerd,"VM integration (fedora-44, cgroupfs, crun)",33,29,13
+containerd/containerd,"VM integration (fedora-44, cgroupfs, runc)",30,29,14
+containerd/containerd,"VM integration (fedora-44, cgroupfs, runsc)",1,0,62
+containerd/containerd,"VM integration (fedora-44, systemd, crun)",32,31,11
+containerd/containerd,"VM integration (fedora-44, systemd, runc)",20,18,18
+containerd/containerd,"VM integration (fedora-44, systemd, runsc)",1,0,63
+containerd/containerd,"Vagrant integration (almalinux/10, cgroupfs, runc)",11,8,29
+containerd/containerd,"Vagrant integration (almalinux/10, systemd, runc)",9,7,30
+containerd/containerd,"Vagrant integration (almalinux/8, cgroupfs, runc)",18,15,21
+containerd/containerd,"Vagrant integration (almalinux/8, io.containerd.runc.v1)",1,1,60
+containerd/containerd,"Vagrant integration (almalinux/8, io.containerd.runc.v2)",2,2,43
+containerd/containerd,"Vagrant integration (almalinux/8, systemd, runc)",9,7,31
+containerd/containerd,"Vagrant integration (almalinux/9, cgroupfs, runc)",12,9,27
+containerd/containerd,"Vagrant integration (almalinux/9, io.containerd.runc.v2)",2,2,44
+containerd/containerd,"Vagrant integration (almalinux/9, systemd, runc)",16,13,22
+containerd/containerd,"Vagrant integration (fedora/43-cloud-base, cgroupfs, crun)",2,2,45
+containerd/containerd,"Vagrant integration (fedora/43-cloud-base, cgroupfs, runc)",1,1,61
+containerd/containerd,"Vagrant integration (fedora/43-cloud-base, io.containerd.runc.v2)",3,3,40
+containerd/containerd,"Vagrant integration (fedora/43-cloud-base, systemd, crun)",7,6,34
+containerd/containerd,"Vagrant integration (fedora/43-cloud-base, systemd, runc)",2,2,46
+containerd/containerd,"Vagrant integration (fedora/44-cloud-base, cgroupfs, crun)",14,12,23
+containerd/containerd,"Vagrant integration (fedora/44-cloud-base, cgroupfs, runc)",13,11,24
+containerd/containerd,"Vagrant integration (fedora/44-cloud-base, systemd, crun)",9,7,32
+containerd/containerd,"Vagrant integration (fedora/44-cloud-base, systemd, runc)",13,10,25
+containerd/containerd,Windows Integration (windows-2022),5,5,35
+containerd/containerd,"Windows Integration (windows-2022, cgroupfs)",120,108,2
+containerd/containerd,"Windows Integration (windows-2022, sandboxed)",7,7,33
+containerd/containerd,runsc (gVisor) integration (cgroupfs),10,5,36
+containerd/containerd,runsc (gVisor) integration (systemd),7,3,41
+microsoft/vscode,Agent-Host-E2E / Linux,2,2,55
+microsoft/vscode,Bench Windows 16-core shard 1/2 / Electron-Smoke,1,1,62
+microsoft/vscode,Bench Windows 64-core / Electron-Unit,1,1,63
+microsoft/vscode,"Benchmark Linux (16-core, smoke x8) / Electron-Smoke",1,1,64
+microsoft/vscode,Benchmark Linux 32-core (c) 1 / Electron,1,1,65
+microsoft/vscode,"Benchmark Windows (16-core, smoke x8) / Electron-Smoke",1,1,66
+microsoft/vscode,"Benchmark Windows (32-core, smoke x4) / Electron-Smoke",1,1,67
+microsoft/vscode,"Benchmark Windows (32-core, smoke x8) / Electron-Smoke",1,1,68
+microsoft/vscode,"Benchmark Windows (64-core, smoke x8) / Electron-Smoke",1,1,69
+microsoft/vscode,Browser / Linux,5,5,37
+microsoft/vscode,Browser / Windows,1,1,70
+microsoft/vscode,Browser-Unit / Linux,4,4,40
+microsoft/vscode,Compile & Hygiene,218,154,6
+microsoft/vscode,Copilot - Test (Linux),53,37,17
+microsoft/vscode,Copilot - Test (Windows),41,29,19
+microsoft/vscode,Electron / Linux,4,4,41
+microsoft/vscode,Electron / Windows,1,0,87
+microsoft/vscode,Electron-Smoke (shard 1/2) / Linux,6,6,31
+microsoft/vscode,Electron-Smoke (shard 1/3) / Windows,1,1,71
+microsoft/vscode,Electron-Smoke (shard 2/2) / Linux,6,6,32
+microsoft/vscode,Electron-Smoke (shard 2/3) / Windows,8,8,26
+microsoft/vscode,Electron-Smoke (shard 3/3) / Windows,3,2,56
+microsoft/vscode,Electron-Unit (electron) / Linux,8,5,38
+microsoft/vscode,Electron-Unit (node) / Linux,7,4,42
+microsoft/vscode,Electron-Unit / Linux,1,1,72
+microsoft/vscode,Electron-Unit / Windows,1,0,88
+microsoft/vscode,Electron-Unit / macOS,1,0,89
+microsoft/vscode,Linux (run) / Electron,1,1,73
+microsoft/vscode,Linux (run) / Electron-Unit,5,2,57
+microsoft/vscode,Linux (run) / Remote,3,3,46
+microsoft/vscode,Linux (shard 1/2) / Electron-Smoke,1,1,74
+microsoft/vscode,Linux (shard 2/2) / Electron-Smoke,3,3,47
+microsoft/vscode,Linux (unit) / Browser,7,5,39
+microsoft/vscode,Linux / Browser-Unit,2,0,90
+microsoft/vscode,Linux / CLI,40,36,18
+microsoft/vscode,Linux / Electron,276,209,4
+microsoft/vscode,Linux / Electron (extension host),9,6,33
+microsoft/vscode,Linux / Electron (node.js),2,1,75
+microsoft/vscode,Linux / Electron-Smoke,342,284,3
+microsoft/vscode,Linux / Electron-Smoke (shard 1/3),3,3,48
+microsoft/vscode,Linux / Electron-Smoke (shard 2/2),4,4,43
+microsoft/vscode,Linux / Electron-Smoke (shard 2/3),30,25,20
+microsoft/vscode,Linux / Electron-Smoke (shard 3/3),56,48,16
+microsoft/vscode,Linux / Electron-Unit,82,56,14
+microsoft/vscode,Linux / Electron-Unit (electron),5,3,49
+microsoft/vscode,Linux / Electron-Unit (node),1,1,76
+microsoft/vscode,Linux / Remote,116,97,10
+microsoft/vscode,Linux / Remote (integration),14,14,25
+microsoft/vscode,Linux / Remote (smoke),2,2,58
+microsoft/vscode,Monaco Editor,15,6,34
+microsoft/vscode,Remote (smoke) / Windows,3,3,50
+microsoft/vscode,Remote / Linux,6,6,35
+microsoft/vscode,Remote / Windows,1,1,77
+microsoft/vscode,Telemetry,1,1,78
+microsoft/vscode,Windows (run) / Electron,3,3,51
+microsoft/vscode,Windows (run) / Electron-Unit,12,7,27
+microsoft/vscode,Windows (run) / Remote,1,1,79
+microsoft/vscode,Windows (shard 1/2) / Electron-Smoke,24,23,22
+microsoft/vscode,Windows (shard 2/2) / Agent-Host-E2E,1,1,80
+microsoft/vscode,Windows (unit) / Browser,5,3,52
+microsoft/vscode,Windows / Browser,89,49,15
+microsoft/vscode,Windows / Browser (integration),2,2,59
+microsoft/vscode,Windows / Browser (smoke),1,1,81
+microsoft/vscode,Windows / Browser-Unit,2,0,91
+microsoft/vscode,Windows / Electron,474,379,1
+microsoft/vscode,Windows / Electron (extension host),1,1,82
+microsoft/vscode,Windows / Electron (node.js),1,0,92
+microsoft/vscode,Windows / Electron-Smoke,230,182,5
+microsoft/vscode,Windows / Electron-Smoke (WSL),19,19,24
+microsoft/vscode,Windows / Electron-Smoke (shard 1/3),25,24,21
+microsoft/vscode,Windows / Electron-Smoke (shard 2/3),7,7,28
+microsoft/vscode,Windows / Electron-Smoke (shard 3/3),5,4,44
+microsoft/vscode,Windows / Electron-Unit,123,95,11
+microsoft/vscode,Windows / Remote,136,102,9
+microsoft/vscode,Windows / Remote (integration),1,1,83
+microsoft/vscode,Windows / Remote (smoke),3,3,53
+microsoft/vscode,"Windows / Remote (smoke, shard 2/2)",2,2,60
+microsoft/vscode,chat-lib tests (windows-latest),1,1,84
+microsoft/vscode,macOS (integration & smoke) / Browser,8,7,29
+microsoft/vscode,macOS (run) / Electron,7,7,30
+microsoft/vscode,macOS (run) / Electron-Unit,9,6,36
+microsoft/vscode,macOS (run) / Remote,4,4,45
+microsoft/vscode,macOS (shard 2/2) / Electron-Smoke,4,3,54
+microsoft/vscode,macOS (unit) / Browser,24,20,23
+microsoft/vscode,macOS / Browser,158,124,8
+microsoft/vscode,macOS / Browser-Unit,3,2,61
+microsoft/vscode,macOS / Electron,447,363,2
+microsoft/vscode,macOS / Electron-Smoke,178,145,7
+microsoft/vscode,macOS / Electron-Smoke (shard 1/2),1,1,85
+microsoft/vscode,macOS / Electron-Smoke (shard 2/2),2,1,86
+microsoft/vscode,macOS / Electron-Unit,90,62,13
+microsoft/vscode,macOS / Remote,76,64,12
+moby/moby,build-dev (amd64),12,12,16
+moby/moby,"build-dev (amd64, firewalld)",8,8,20
+moby/moby,"build-dev (amd64, systemd)",7,7,30
+moby/moby,build-dev (arm64),8,8,21
+moby/moby,"build-dev (arm64, firewalld)",6,6,35
+moby/moby,"build-dev (arm64, systemd)",8,8,22
+moby/moby,"smoke (binary-smoketest, linux/amd64)",5,5,40
+moby/moby,"smoke (binary-smoketest, linux/arm/v6)",4,3,65
+moby/moby,"smoke (binary-smoketest, linux/arm/v7)",7,7,31
+moby/moby,"smoke (binary-smoketest, linux/arm64)",4,4,47
+moby/moby,"smoke (binary-smoketest, linux/ppc64le)",6,6,36
+moby/moby,"smoke (binary-smoketest, linux/s390x)",5,4,48
+moby/moby,smoke (linux/arm/v6),1,0,132
+moby/moby,smoke (linux/s390x),1,0,133
+moby/moby,"test (amd64, graphdriver) / docker-py",95,85,1
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-22.04)",25,23,7
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-22.04, rootless)",7,5,41
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-22.04, systemd)",21,19,11
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-24.04)",9,8,23
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-24.04, rootless)",4,3,66
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-24.04, systemd)",7,6,37
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-24.04, userns)",2,2,81
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04)",6,4,49
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, rootless)",3,2,82
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, systemd)",4,3,67
+moby/moby,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, userns)",12,8,24
+moby/moby,"test (amd64, graphdriver) / integration-cli (./...)",4,4,50
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerAPISuite|DockerBenchmarkSuite|DockerCLIAttachSuite)",3,2,83
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLIBuildSuite)",8,5,42
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",8,8,25
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLINetworkSuite|DockerCLIPluginLogDriverSuite|DockerCLIPluginsSuite|Docker...",4,4,51
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLIRunSuite)",8,7,32
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",4,3,68
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerNetworkSuite|DockerExternalVolumeSuite|DockerPluginSuite)",2,2,84
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerSwarmSuite)",29,29,5
+moby/moby,"test (amd64, graphdriver) / integration-flaky",1,1,110
+moby/moby,"test (amd64, snapshotter) / docker-py",71,58,2
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04)",14,12,17
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04, rootless)",23,20,9
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04, systemd)",17,14,15
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04)",7,6,38
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, embedded)",2,2,85
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, iptables+firewalld)",17,12,18
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, nftables)",5,4,52
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, nftables+firewalld)",9,8,26
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, rootless)",13,11,19
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, rootless-systemd)",1,1,111
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, systemd)",8,7,33
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04)",6,5,43
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, embedded)",7,6,39
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, iptables+firewalld)",24,20,10
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, nftables)",5,2,86
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, nftables+firewalld)",8,7,34
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless)",5,4,53
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless-systemd)",4,3,69
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, systemd)",7,5,44
+moby/moby,"test (amd64, snapshotter) / integration-cli (./...)",2,2,87
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerAPISuite|DockerBenchmarkSuite|DockerCLIAttachSuite)",4,3,70
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLIBuildSuite)",7,3,71
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",4,4,54
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPluginLogDriverSuite|DockerCLIPluginsSuite|Docker...",8,8,27
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, iptables+firewalld)",6,5,45
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables)",2,1,112
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables+firewalld)",3,2,88
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLIRunSuite)",9,8,28
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",5,4,55
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerNetworkSuite, iptables+firewalld)",2,2,89
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerNetworkSuite, nftables)",2,2,90
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerNetworkSuite, nftables+firewalld)",3,3,72
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerNetworkSuite|DockerExternalVolumeSuite|DockerPluginSuite)",4,4,56
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerSwarmSuite)",28,26,6
+moby/moby,"test (amd64, snapshotter) / integration-flaky",3,3,73
+moby/moby,"test (amd64, snapshotter, [""rootless"", ""systemd"", ""iptables+firewalld"", ""nftables"", ""nftables+fir... / integration (amd64, ubuntu-24.04, nftables)",1,1,113
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / docker-py",2,2,91
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration (ubuntu-22.04)",2,2,92
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration (ubuntu-22.04, rootless)",1,1,114
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration (ubuntu-22.04, systemd)",3,2,93
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration (ubuntu-24.04)",1,1,115
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration-cli (./...)",1,1,116
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",2,1,117
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",1,0,134
+moby/moby,"test (amd64, ubuntu-24.04, graphdriver) / integration-cli (DockerSwarmSuite)",1,1,118
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / docker-py",4,4,57
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration (ubuntu-22.04)",5,4,58
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration (ubuntu-22.04, rootless)",4,4,59
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration (ubuntu-24.04)",1,1,119
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration (ubuntu-24.04, iptables+firewalld)",2,2,94
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration (ubuntu-24.04, nftables+firewalld)",3,3,74
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-cli (./...)",1,1,120
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",1,0,135
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, iptables+firewalld)",1,0,136
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables)",2,0,137
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables+firewalld)",2,1,121
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",2,1,122
+moby/moby,"test (amd64, ubuntu-24.04, snapshotter) / integration-flaky",1,1,123
+moby/moby,"test (arm64, snapshotter) / docker-py",44,40,4
+moby/moby,"test (arm64, snapshotter) / integration (arm64, ubuntu-24.04-arm)",4,3,75
+moby/moby,"test (arm64, snapshotter) / integration (arm64, ubuntu-26.04-arm)",3,2,95
+moby/moby,"test (arm64, snapshotter) / integration-cli (./...)",2,2,96
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerAPISuite|DockerBenchmarkSuite|DockerCLIAttachSuite)",3,2,97
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLIBuildSuite)",12,8,29
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",2,2,98
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPluginLogDriverSuite|DockerCLIPluginsSuite|Docker...",4,4,60
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, iptables+firewalld)",4,3,76
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables)",3,2,99
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables+firewalld)",4,3,77
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLIRunSuite)",5,4,61
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",5,4,62
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerNetworkSuite, iptables+firewalld)",2,2,100
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerNetworkSuite, nftables)",2,2,101
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerNetworkSuite, nftables+firewalld)",3,3,78
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerNetworkSuite|DockerExternalVolumeSuite|DockerPluginSuite)",2,2,102
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerSwarmSuite)",43,42,3
+moby/moby,"test (arm64, snapshotter) / integration-flaky",2,2,103
+moby/moby,"test (arm64, snapshotter, -arm, []) / integration-cli (DockerSwarmSuite)",1,1,124
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / docker-py",3,2,104
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration (ubuntu-24.04-arm)",1,1,125
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration (ubuntu-24.04-arm, iptables+firewalld)",2,2,105
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration (ubuntu-24.04-arm, nftables+firewalld)",1,1,126
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration (ubuntu-24.04-arm, rootless)",3,2,106
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration-cli (DockerCLICommitSuite|DockerCLICpSuite|DockerCLICreateSuite|DockerCLIEventSuite|D...",1,0,138
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, iptables+firewalld)",1,0,139
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables)",1,0,140
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration-cli (DockerCLINetworkSuite|DockerCLIPortSuite|DockerDaemonSuite, nftables+firewalld)",1,0,141
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",1,0,142
+moby/moby,"test (arm64, ubuntu-24.04-arm, snapshotter) / integration-cli (DockerSwarmSuite)",3,3,79
+moby/moby,test (graphdriver) / docker-py,3,3,80
+moby/moby,test (graphdriver) / integration (ubuntu-22.04),2,1,127
+moby/moby,"test (graphdriver) / integration (ubuntu-22.04, firewalld)",1,0,143
+moby/moby,"test (graphdriver) / integration (ubuntu-22.04, rootless)",1,0,144
+moby/moby,"test (graphdriver) / integration (ubuntu-22.04, systemd)",2,0,145
+moby/moby,test (graphdriver) / integration (ubuntu-24.04),1,0,146
+moby/moby,"test (graphdriver) / integration (ubuntu-24.04, firewalld)",1,0,147
+moby/moby,"test (graphdriver) / integration (ubuntu-24.04, systemd)",2,1,128
+moby/moby,test (snapshotter) / docker-py,1,1,129
+moby/moby,test (snapshotter) / integration (ubuntu-22.04),2,1,130
+moby/moby,"test (snapshotter) / integration (ubuntu-22.04, firewalld)",1,0,148
+moby/moby,"test (snapshotter) / integration (ubuntu-22.04, rootless)",2,1,131
+moby/moby,"test (snapshotter) / integration (ubuntu-22.04, systemd)",1,0,149
+moby/moby,test (snapshotter) / integration (ubuntu-24.04),1,0,150
+moby/moby,"test (snapshotter) / integration (ubuntu-24.04, firewalld)",1,0,151
+moby/moby,"test (snapshotter) / integration (ubuntu-24.04, systemd)",1,0,152
+moby/moby,test-unit (amd64) / unit,26,19,12
+moby/moby,test-unit (amd64) / unit (firewalld),21,17,14
+moby/moby,"test-unit (amd64, ubuntu-24.04) / unit",3,2,107
+moby/moby,"test-unit (amd64, ubuntu-24.04) / unit (firewalld)",1,0,153
+moby/moby,"test-unit (arm64, -arm) / unit",29,23,8
+moby/moby,"test-unit (arm64, -arm) / unit (firewalld)",22,18,13
+moby/moby,"test-unit (arm64, ubuntu-24.04-arm) / unit",1,0,154
+moby/moby,"test-unit (arm64, ubuntu-24.04-arm) / unit (firewalld)",3,2,108
+moby/moby,validate (api-swagger),4,4,63
+moby/moby,validate (generate-files),4,4,64
+moby/moby,validate (golangci-lint),12,5,46
+moby/moby,validate (vendor),6,2,109
 netty/netty,linux-aarch64-verify-native,4,4,22
 netty/netty,linux-x86_64-java11 build,17,15,10
 netty/netty,linux-x86_64-java11-adaptive build,2,2,24
@@ -409,345 +653,730 @@ netty/netty,macos-x86_64-java8-boringssl  build,2,1,27
 netty/netty,verify-pr,3,3,23
 netty/netty,windows-x86_64-java11-boringssl,54,40,1
 netty/netty,windows-x86_64-java25-boringssl,30,16,9
-python/cpython,Address sanitizer (ubuntu-26.04),1,1,45
-python/cpython,Android (aarch64),3,3,28
-python/cpython,Android (x86_64),25,22,4
-python/cpython,CIFuzz / cpython3 (address),5,5,16
-python/cpython,CIFuzz / cpython3 (memory),8,4,21
-python/cpython,CIFuzz / cpython3 (undefined),6,4,22
-python/cpython,CIFuzz / python3-libraries (address),3,2,38
-python/cpython,Check if generated files are up to date,2,2,39
-python/cpython,Cross build Linux,3,3,29
-python/cpython,Docs / Docs,1,0,47
-python/cpython,Emscripten / build and test,11,8,12
-python/cpython,Hypothesis tests on Ubuntu,13,5,17
-python/cpython,Lazy imports enabled / Run Tests with lazy_imports=all,3,3,30
-python/cpython,Sanitizers / ASan,47,44,1
-python/cpython,Sanitizers / MSan,23,22,5
-python/cpython,Sanitizers / TSan,5,5,18
-python/cpython,Sanitizers / TSan (free-threading),34,32,3
-python/cpython,Sanitizers / UBSan,13,12,8
-python/cpython,Thread sanitizer / Thread sanitizer,2,2,40
-python/cpython,Ubuntu  (bolt) / build and test (ubuntu-26.04),3,3,31
-python/cpython,Ubuntu (free-threading) / build and test (ubuntu-26.04),5,5,19
-python/cpython,Ubuntu (free-threading) / build and test (ubuntu-26.04-arm),4,4,23
-python/cpython,"Ubuntu (installed) / build, install and test",2,2,41
-python/cpython,Ubuntu / build and test (ubuntu-26.04),4,4,24
-python/cpython,Ubuntu / build and test (ubuntu-26.04-arm),3,3,32
-python/cpython,"Ubuntu SSL tests (ubuntu-26.04, aws-lc, 5.10.0)",4,4,25
-python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 1.1.1w)",3,3,33
-python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.4.8)",2,2,42
-python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.5.9)",3,3,34
-python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.6.5)",2,2,43
-python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 4.0.3)",3,3,35
-python/cpython,WASI / build and test,3,3,36
-python/cpython,Windows (free-threading) / Build and test (arm64),2,2,44
-python/cpython,"Windows (free-threading) / Build and test (arm64, switch-case)",4,4,26
-python/cpython,Windows (free-threading) / Build and test (x64),4,4,27
-python/cpython,"Windows (free-threading) / Build and test (x64, switch-case)",18,18,6
-python/cpython,"Windows (free-threading) / Build and test (x64, tail-call)",9,9,9
-python/cpython,"Windows / Build and test (Win32, switch-case)",10,9,10
-python/cpython,"Windows / Build and test (arm64, switch-case)",3,3,37
-python/cpython,Windows / Build and test (x64),1,1,46
-python/cpython,"Windows / Build and test (x64, switch-case)",6,6,14
-python/cpython,"Windows / Build and test (x64, tail-call)",9,9,11
-python/cpython,iOS,8,7,13
-python/cpython,iOS (free-threading),6,5,20
-python/cpython,macOS (free-threading) / build and test (macos-26),17,15,7
-python/cpython,macOS / build and test (macos-26),6,6,15
-python/cpython,macOS / build and test (macos-26-intel),43,41,2
-pytorch/pytorch,before-test / llm-retrieval,2,2,16
-pytorch/pytorch,dynamo-cpython-build / build,14,3,8
-pytorch/pytorch,get-label-type / runner-determinator,5,4,4
-pytorch/pytorch,gpu-coverage / gpu-coverage,3,0,64
-pytorch/pytorch,job-filter / compute,2,2,17
-pytorch/pytorch,linux-jammy-aarch64-py3.10 / build,6,4,5
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 1, 7, mt-l-arm64g4-16-62)",1,0,65
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 2, 7, mt-l-arm64g4-16-62)",1,0,66
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 3, 7, mt-l-arm64g4-16-62)",1,0,67
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 4, 7, mt-l-arm64g4-16-62)",1,1,25
-pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (openreg, 1, 1, mt-l-arm64g4-16-62)",1,1,26
-pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang18 / build,1,0,68
-pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,48,2,18
-pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang18 / build,1,0,69
-pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,51,3,9
-pytorch/pytorch,linux-jammy-cuda13.4-cudnn9-py3.10-clang20 / build,1,0,70
-pytorch/pytorch,linux-jammy-py3.10-clang21 / build,10,4,6
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 1, 5, mt-l-x86iavx512-8-64)",2,1,27
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 4, 5, mt-l-x86iavx512-8-64)",1,1,28
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,71
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 10, 10, lf-l-x86iavx512-16-128)",1,1,29
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 4, 10, mt-l-x86iavx512-16-128)",2,2,19
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 7, 10, mt-l-x86iavx512-16-128)",1,1,30
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (dynamo_wrapped, 1, 6, mt-l-x86iavx512-8-64)",2,1,31
-pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,32
-pytorch/pytorch,linux-jammy-py3.10-clang21-asan / build,9,3,10
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 1, 18, mt-l-x86iavx512-16-128)",2,1,33
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 10, 18, lf-l-x86iavx512-16-128)",1,1,34
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 12, 18, mt-l-x86iavx512-16-128)",1,1,35
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 14, 18, mt-l-x86iavx512-16-128)",1,1,36
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 15, 18, mt-l-x86iavx512-16-128)",1,1,37
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, lf-l-x86iavx512-16-128)",1,1,38
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, mt-l-x86iavx512-16-128)",1,1,39
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 2, 18, mt-l-x86iavx512-16-128)",3,2,20
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 3, 18, mt-l-x86iavx512-16-128)",1,1,40
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 5, 18, mt-l-x86iavx512-16-128)",3,3,11
-pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 6, 18, mt-l-x86iavx512-16-128)",2,2,21
-pytorch/pytorch,linux-jammy-py3.10-gcc11 / build,10,3,12
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,72
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 2, 10, mt-l-x86iavx512-16-128)",1,1,41
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 6, 10, mt-l-x86iavx512-16-128)",1,1,42
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 1, 8, mt-l-x86iamx-8-64)",1,1,43
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 4, 8, mt-l-x86iamx-8-64)",1,1,44
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iamx-8-64)",2,2,22
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, lf-l-x86iamx-8-64)",1,1,45
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)",1,1,46
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (numpy_2_x, 1, 1, mt-l-x86iavx512-8-64)",1,1,47
-pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",1,1,48
-pytorch/pytorch,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,13,6,1
-pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build,13,3,13
-pytorch/pytorch,linux-jammy-py3.14-clang21 / build,11,4,7
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,73
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 10, 10, mt-l-x86iavx512-16-128)",1,1,49
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 3, 10, mt-l-x86iavx512-16-128)",2,1,50
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 9, 10, mt-l-x86iavx512-16-128)",1,1,51
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 1, 7, mt-l-x86iavx512-8-64)",5,3,14
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 4, 7, mt-l-x86iavx512-8-64)",1,1,52
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 5, 7, mt-l-x86iavx512-8-64)",1,0,74
-pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 6, 7, mt-l-x86iavx512-8-64)",1,1,53
-pytorch/pytorch,linux-jammy-py3.14t-clang21 / build,12,5,3
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 1, 11, mt-l-x86iavx512-16-128)",1,0,75
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 11, 11, mt-l-x86iavx512-16-128)",1,1,54
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 3, 11, mt-l-x86iavx512-16-128)",1,1,55
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 5, 11, mt-l-x86iavx512-16-128)",1,1,56
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 7, 11, mt-l-x86iavx512-16-128)",1,1,57
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 8, 11, mt-l-x86iavx512-16-128)",1,1,58
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 9, 11, mt-l-x86iavx512-16-128)",1,1,59
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 1, 8, mt-l-x86iavx512-16-128)",2,1,60
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 6, 8, mt-l-x86iavx512-16-128)",2,2,23
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 7, 8, mt-l-x86iavx512-16-128)",1,1,61
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 8, 8, mt-l-x86iavx512-16-128)",1,1,62
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,63
-pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",2,2,24
-pytorch/pytorch,linux-jammy-rocm-py3.10 / build,16,6,2
-pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,21,3,15
-trinodb/trino,artifact-checks,2,2,25
-trinodb/trino,build-pt,3,3,15
-trinodb/trino,build-test-matrix,1,1,38
-trinodb/trino,check-commit (0d408967f65d05fc7a9fd0bb2e13fd2e39263314),1,0,79
-trinodb/trino,check-commit (0f0896c4db16d77137000a87253b014547541c39),1,0,80
-trinodb/trino,check-commit (17b2ee3095bf5ca22cf6ca5be0077ab19936888b),1,1,39
-trinodb/trino,check-commit (20bdebe1a8bb5bf9cb8889f739ddb6f955ac56bd),1,1,40
-trinodb/trino,check-commit (2e0fe6674eb8123e695e6cbfb6cdbfa6747ff117),1,0,81
-trinodb/trino,check-commit (40f5fefcd43ec43b65251028627c6ce27c8fba9d),1,0,82
-trinodb/trino,check-commit (41cc2c3aaa8874af15f2a76a3b90058f0345da7b),1,0,83
-trinodb/trino,check-commit (43feab99195aa661e60a00ce2eb9351ea3d09c6d),1,0,84
-trinodb/trino,check-commit (49d0c3d521b562c6cf2560fb0fd2dc5bb585bd55),1,0,85
-trinodb/trino,check-commit (4c3b9a35d1cf1e39fe3c4a50af1714284ffa4f51),1,1,41
-trinodb/trino,check-commit (500f0f2e67dec20c962cc339bbaea6ffcf861768),1,0,86
-trinodb/trino,check-commit (5181398f17aa61f6b1af28b3d6a09e5a5a612402),1,0,87
-trinodb/trino,check-commit (59be0a6a8fec3dd623da3dc92f8d2ebe6300eea1),1,0,88
-trinodb/trino,check-commit (669f28341a0bc93a3d545ad4d70242a7ae704fc6),1,0,89
-trinodb/trino,check-commit (6d0eba9978abf557d1f19e2ca950d717e132b175),1,1,42
-trinodb/trino,check-commit (71a8144860393e67f754987c6475418aeeabbbba),1,0,90
-trinodb/trino,check-commit (71f84ed71ccfbbdf16bb73af30fa05e3b2ba612e),1,1,43
-trinodb/trino,check-commit (789fd229f31ccca20b6cafabe13b560e683e63fa),1,1,44
-trinodb/trino,check-commit (9624498ed97c224441430b61d3c22df26dd7659a),1,1,45
-trinodb/trino,check-commit (9c178233bb95a386960d236c5a5d6986ff69784f),1,1,46
-trinodb/trino,check-commit (a2016e77ef31339d8ab00efec1132b9e3cca5930),1,0,91
-trinodb/trino,check-commit (a69d459f4eafc0a095cf3927f2663f54d76e9f02),1,0,92
-trinodb/trino,check-commit (a8c50e816ed6c2a3cbe7e6871f1d972711df8eae),1,1,47
-trinodb/trino,check-commit (b2f8ccfc8df6afbdcf0e4f05e52b0b36ff37e807),1,1,48
-trinodb/trino,check-commit (cbb2e0e0362e6f035a76a746e2a028405ad5327b),1,0,93
-trinodb/trino,check-commit (ce4221cc43f61ee37e9bdfc243b69c095accd553),1,1,49
-trinodb/trino,check-commit (d0e3543ac010d025e13296e0ae4cffcef93c7a74),1,0,94
-trinodb/trino,check-commit (d20db5d7eb422ed21ecf4963c2eb9eb77797a974),1,1,50
-trinodb/trino,check-commit (d3e34f78b19e99d201fc30cc1467a9a4c3056da1),1,1,51
-trinodb/trino,check-commit (db6a14dcbddfa964a3770d292149577b1130f5c8),1,1,52
-trinodb/trino,check-commit (f0f0e53213bc31e5f3e2b185fd334a3090e2d25f),1,0,95
-trinodb/trino,check-commit (f34f61954e6c7975bce7c5b045415718c8bc14ef),1,1,53
-trinodb/trino,check-commit (f3eefcacbf08982d2b1aadf3c972ecfaa4babba1),1,0,96
-trinodb/trino,error-prone-checks,2,2,26
-trinodb/trino,maven-checks 25.0.4,2,2,27
-trinodb/trino,maven-checks 25.0.5,1,1,54
-trinodb/trino,maven-checks 25.0.5.1.2,1,1,55
-trinodb/trino,maven-checks 27,2,2,28
-trinodb/trino,maven-checks 28-ea,2,2,29
-trinodb/trino,mvnd-build,1,1,56
-trinodb/trino,pt (SuiteAuthorization),1,1,57
-trinodb/trino,pt (SuiteAzure),1,1,58
-trinodb/trino,pt (SuiteCompatibility),9,6,6
-trinodb/trino,pt (SuiteDeltaLakeDatabricks154),1,1,59
-trinodb/trino,pt (SuiteDeltaLakeDatabricks18),1,1,60
-trinodb/trino,pt (SuiteDeltaLakeOss),2,2,30
-trinodb/trino,pt (SuiteHiveSpark),3,3,16
-trinodb/trino,pt (SuiteHiveStorageFormats),1,1,61
-trinodb/trino,pt (SuiteHiveTransactional),8,8,4
-trinodb/trino,pt (SuiteHmsOnly),3,3,17
-trinodb/trino,pt (SuiteHudi),1,1,62
-trinodb/trino,pt (SuiteIceberg),3,3,18
-trinodb/trino,pt (SuiteIcebergVariants),4,4,9
-trinodb/trino,pt (SuiteJdbcKerberos),1,1,63
-trinodb/trino,pt (SuiteParquet),1,1,64
-trinodb/trino,pt (SuiteRanger),1,1,65
-trinodb/trino,pt (SuiteStorageFormatsDetailed),3,2,31
-trinodb/trino,pt (SuiteTpcds),4,4,10
-trinodb/trino,pt (SuiteTwoHives),5,4,11
-trinodb/trino,"test (client/trino-jdbc, core/trino-spi, core/trino-web-ui)",1,1,66
-trinodb/trino,test (core/trino-main),4,3,19
-trinodb/trino,"test (lib/trino-filesystem, lib/trino-filesystem-azure, lib/trino-filesystem-gcs, lib/trino-filesystem-manager, lib/trino-filesystem-s3, lib/trino-hdfs, lib/trino-hive-formats, plugin/trino-blob-cache-alluxio, plugin/trino-blob-cache-memory)",5,4,12
-trinodb/trino,"test (lib/trino-orc, lib/trino-parquet)",1,1,67
-trinodb/trino,"test (plugin/trino-base-jdbc, plugin/trino-faker, plugin/trino-geospatial, plugin/trino-memory, plugin/trino-openlineage, plugin/trino-thrift)",8,8,5
-trinodb/trino,test (plugin/trino-bigquery),3,2,32
-trinodb/trino,test (plugin/trino-delta-lake),4,4,13
-trinodb/trino,"test (plugin/trino-delta-lake, cloud-tests)",1,1,68
-trinodb/trino,"test (plugin/trino-delta-lake, fte-tests)",3,3,20
-trinodb/trino,test (plugin/trino-elasticsearch),3,3,21
-trinodb/trino,"test (plugin/trino-exchange-filesystem, cloud-tests)",1,0,97
-trinodb/trino,test (plugin/trino-hive),12,10,2
-trinodb/trino,"test (plugin/trino-hive, fte-tests)",1,1,69
-trinodb/trino,"test (plugin/trino-hive, test-parquet)",2,2,33
-trinodb/trino,test (plugin/trino-hudi),1,1,70
-trinodb/trino,test (plugin/trino-iceberg),13,9,3
-trinodb/trino,"test (plugin/trino-iceberg, cloud-tests)",2,2,34
-trinodb/trino,"test (plugin/trino-iceberg, floci-and-avro)",3,3,22
-trinodb/trino,"test (plugin/trino-iceberg, fte-tests)",1,1,71
-trinodb/trino,test (plugin/trino-lakehouse),3,3,23
-trinodb/trino,test (plugin/trino-mongodb),1,1,72
-trinodb/trino,test (plugin/trino-mysql),1,1,73
-trinodb/trino,test (plugin/trino-oracle),2,2,35
-trinodb/trino,test (plugin/trino-postgresql),5,5,7
-trinodb/trino,test (plugin/trino-redshift),2,2,36
-trinodb/trino,"test (plugin/trino-redshift, cloud-tests)",1,1,74
-trinodb/trino,"test (plugin/trino-redshift, fte-tests)",1,1,75
-trinodb/trino,test (plugin/trino-sqlserver),5,5,8
-trinodb/trino,"test (testing/trino-faulttolerant-tests, default)",1,1,76
-trinodb/trino,"test (testing/trino-faulttolerant-tests, test-fault-tolerant-delta)",1,1,77
-trinodb/trino,"test (testing/trino-faulttolerant-tests, test-fault-tolerant-hive)",2,2,37
-trinodb/trino,"test (testing/trino-faulttolerant-tests, test-fault-tolerant-iceberg)",1,1,78
-trinodb/trino,test (testing/trino-tests),27,26,1
-trinodb/trino,test-jdbc-compatibility,3,3,24
-trinodb/trino,test-other-modules,4,4,14
-vercel/next.js,Test new and changed tests for flakes (dev) (1/5) / build,14,12,42
-vercel/next.js,Test new and changed tests for flakes (prod) (1/5) / build,14,11,46
-vercel/next.js,Test new and changed tests for flakes (prod) (2/5) / build,13,13,36
-vercel/next.js,Test new and changed tests when deployed (1/5) / build,7,6,70
-vercel/next.js,Test new and changed tests when deployed (5/5) / build,1,1,100
-vercel/next.js,"Test new and changed tests when deployed (adapter, 1/5) / build",12,7,66
-vercel/next.js,"Test new and changed tests when deployed (adapter, 2/5) / build",7,5,77
-vercel/next.js,"Test new and changed tests when deployed (adapter, 3/5) / build",6,4,82
-vercel/next.js,"Test new and changed tests when deployed (adapter, 4/5) / build",7,5,78
-vercel/next.js,"Test new and changed tests when deployed (adapter, 5/5) / build",5,4,83
-vercel/next.js,Test new and changed tests when deployed (cache components) (1/5) / build,9,6,71
-vercel/next.js,Test new and changed tests when deployed (cache components) (4/5) / build,2,1,101
-vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 1/5) / build",9,4,84
-vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 2/5) / build",8,6,72
-vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 3/5) / build",8,6,73
-vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 4/5) / build",5,3,88
-vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 5/5) / build",8,7,67
-vercel/next.js,"Test new and changed tests when deployed (cache components, non-adapter, 1/5) / build",3,1,102
-vercel/next.js,"Test new and changed tests when deployed (cache components, non-adapter, 2/5) / build",1,0,121
-vercel/next.js,"Test new and changed tests when deployed (cache components, non-adapter, 3/5) / build",1,0,122
-vercel/next.js,"Test new and changed tests when deployed (non-adapter, 1/5) / build",15,10,52
-vercel/next.js,"Test new and changed tests when deployed (non-adapter, 2/5) / build",8,7,68
-vercel/next.js,"Test new and changed tests when deployed (non-adapter, 3/5) / build",6,5,79
-vercel/next.js,"Test new and changed tests when deployed (non-adapter, 4/5) / build",5,4,85
-vercel/next.js,"Test new and changed tests when deployed (non-adapter, 5/5) / build",4,3,89
-vercel/next.js,Wait for preview tarball,34,26,7
-vercel/next.js,build-native-windows / build,22,19,18
-vercel/next.js,build-next / build,11,9,56
-vercel/next.js,lint / build,8,6,74
-vercel/next.js,rustdoc check / build,12,11,47
-vercel/next.js,test cache components dev (1/6) / build,20,15,31
-vercel/next.js,test cache components dev (2/6) / build,25,17,26
-vercel/next.js,test cache components dev (3/6) / build,18,11,48
-vercel/next.js,test cache components dev (4/6) / build,25,18,22
-vercel/next.js,test cache components dev (5/6) / build,23,13,37
-vercel/next.js,test cache components dev (6/6) / build,25,14,33
-vercel/next.js,test cache components prod (1/7) / build,15,10,53
-vercel/next.js,test cache components prod (2/7) / build,13,8,61
-vercel/next.js,test cache components prod (3/7) / build,16,10,54
-vercel/next.js,test cache components prod (4/7) / build,11,8,62
-vercel/next.js,test cache components prod (5/7) / build,15,9,57
-vercel/next.js,test cache components prod (6/7) / build,13,9,58
-vercel/next.js,test cache components prod (7/7) / build,16,14,34
-vercel/next.js,test cargo benches / Test,2,2,90
-vercel/next.js,test cargo unit (miri) / build,8,8,63
-vercel/next.js,test cargo unit / build,67,59,1
-vercel/next.js,test dev (1/10) / build,22,21,15
-vercel/next.js,test dev (10/10) / build,21,21,16
-vercel/next.js,test dev (2/10) / build,15,13,38
-vercel/next.js,test dev (2/6) / build,1,1,103
-vercel/next.js,test dev (3/10) / build,24,21,17
-vercel/next.js,test dev (4/10) / build,19,17,27
-vercel/next.js,test dev (5/10) / build,22,17,28
-vercel/next.js,test dev (6/10) / build,26,24,11
-vercel/next.js,"test dev (6/10, 18.3.1) / build",1,0,123
-vercel/next.js,test dev (6/6) / build,1,1,104
-vercel/next.js,test dev (7/10) / build,23,19,19
-vercel/next.js,test dev (8/10) / build,23,22,14
-vercel/next.js,test dev (9/10) / build,17,13,39
-vercel/next.js,test dev windows / build,8,8,64
-vercel/next.js,test firefox and safari / build,9,9,59
-vercel/next.js,test integration (13/13) / build,1,1,105
-vercel/next.js,test integration windows / build,10,9,60
-vercel/next.js,test next-config-ts-native-ts dev (22) / build,7,6,75
-vercel/next.js,test next-config-ts-native-ts dev (24.15.0) / build,6,6,76
-vercel/next.js,test next-config-ts-native-ts prod (22) / build,4,4,86
-vercel/next.js,test next-config-ts-native-ts prod (24.15.0) / build,5,5,80
-vercel/next.js,test next-swc wasi / build,12,11,49
-vercel/next.js,test next-swc wasm / build,13,11,50
-vercel/next.js,test ppr prod (4/7) / build,1,1,106
-vercel/next.js,test prod (1/10) / build,42,36,2
-vercel/next.js,"test prod (1/10, 18.3.1) / build",2,2,91
-vercel/next.js,test prod (10/10) / build,33,28,5
-vercel/next.js,"test prod (10/10, 18.3.1) / build",1,1,107
-vercel/next.js,test prod (2/10) / build,32,27,6
-vercel/next.js,"test prod (2/10, 18.3.1) / build",2,2,92
-vercel/next.js,test prod (3/10) / build,40,34,3
-vercel/next.js,test prod (4/10) / build,19,19,20
-vercel/next.js,"test prod (4/10, 18.3.1) / build",1,1,108
-vercel/next.js,test prod (4/7) / build,1,1,109
-vercel/next.js,test prod (5/10) / build,29,26,8
-vercel/next.js,"test prod (5/10, 18.3.1) / build",1,1,110
-vercel/next.js,test prod (5/7) / build,1,1,111
-vercel/next.js,test prod (6/10) / build,30,25,9
-vercel/next.js,"test prod (6/10, 18.3.1) / build",1,1,112
-vercel/next.js,test prod (7/10) / build,24,19,21
-vercel/next.js,"test prod (7/10, 18.3.1) / build",1,1,113
-vercel/next.js,test prod (8/10) / build,41,34,4
-vercel/next.js,"test prod (8/10, 18.3.1) / build",2,2,93
-vercel/next.js,test prod (9/10) / build,29,25,10
-vercel/next.js,"test prod (9/10, 18.3.1) / build",2,1,114
-vercel/next.js,test prod windows / build,8,8,65
-vercel/next.js,test turbopack dev (1/7) / build,20,10,55
-vercel/next.js,"test turbopack dev (1/7, 18.3.1) / build",2,2,94
-vercel/next.js,test turbopack dev (2/7) / build,19,13,40
-vercel/next.js,"test turbopack dev (2/7, 18.3.1) / build",2,2,95
-vercel/next.js,test turbopack dev (3/7) / build,18,13,41
-vercel/next.js,"test turbopack dev (3/7, 18.3.1) / build",2,2,96
-vercel/next.js,test turbopack dev (4/7) / build,22,17,29
-vercel/next.js,"test turbopack dev (4/7, 18.3.1) / build",2,2,97
-vercel/next.js,test turbopack dev (5/7) / build,22,15,32
-vercel/next.js,"test turbopack dev (5/7, 18.3.1) / build",2,2,98
-vercel/next.js,test turbopack dev (6/7) / build,23,12,43
-vercel/next.js,"test turbopack dev (6/7, 18.3.1) / build",1,1,115
-vercel/next.js,test turbopack dev (7/7) / build,13,5,81
-vercel/next.js,"test turbopack dev (7/7, 18.3.1) / build",2,2,99
-vercel/next.js,test turbopack production (1/7) / build,30,18,23
-vercel/next.js,"test turbopack production (1/7, 18.3.1) / build",1,1,116
-vercel/next.js,test turbopack production (2/7) / build,31,18,24
-vercel/next.js,"test turbopack production (2/7, 18.3.1) / build",1,1,117
-vercel/next.js,test turbopack production (3/7) / build,31,16,30
-vercel/next.js,test turbopack production (4/7) / build,27,12,44
-vercel/next.js,"test turbopack production (4/7, 18.3.1) / build",1,1,118
-vercel/next.js,test turbopack production (5/7) / build,32,23,13
-vercel/next.js,test turbopack production (6/7) / build,37,18,25
-vercel/next.js,"test turbopack production (6/7, 18.3.1) / build",1,1,119
-vercel/next.js,test turbopack production (7/7) / build,37,24,12
-vercel/next.js,"test turbopack production (7/7, 18.3.1) / build",1,1,120
-vercel/next.js,test unit (20) / build,7,7,69
-vercel/next.js,test unit (22) / build,13,11,51
-vercel/next.js,test unit windows (20) / build,15,12,45
-vercel/next.js,test unit windows (22) / build,16,14,35
-vercel/next.js,types and precompiled / build,4,4,87
+python/cpython,Address sanitizer (ubuntu-24.04),2,2,48
+python/cpython,Address sanitizer (ubuntu-26.04),3,2,49
+python/cpython,Android (aarch64),14,14,18
+python/cpython,Android (x86_64),36,31,10
+python/cpython,CIFuzz / cpython3 (address),15,13,19
+python/cpython,CIFuzz / cpython3 (memory),29,10,23
+python/cpython,CIFuzz / cpython3 (undefined),24,8,26
+python/cpython,CIFuzz / python3-libraries (address),17,5,31
+python/cpython,Check if generated files are up to date,2,2,50
+python/cpython,Cross build Linux,3,3,42
+python/cpython,Docs / Check EPUB,2,2,51
+python/cpython,Docs / Check for removed HTML IDs / Check for removed HTML IDs,15,12,22
+python/cpython,Docs / Docs,33,27,12
+python/cpython,Docs / Doctest,8,5,32
+python/cpython,Emscripten / build and test,20,10,24
+python/cpython,Hypothesis tests on Ubuntu,17,8,27
+python/cpython,Lazy imports enabled / Run Tests with lazy_imports=all,3,3,43
+python/cpython,Sanitizers / ASan,47,44,6
+python/cpython,Sanitizers / MSan,23,22,15
+python/cpython,Sanitizers / TSan,18,18,16
+python/cpython,Sanitizers / TSan (free-threading),153,127,1
+python/cpython,Sanitizers / UBSan,28,25,13
+python/cpython,Thread sanitizer / Thread sanitizer,7,7,28
+python/cpython,Ubuntu  (bolt) / build and test (ubuntu-24.04),5,4,36
+python/cpython,Ubuntu  (bolt) / build and test (ubuntu-26.04),8,6,30
+python/cpython,Ubuntu (free-threading) / build and test (ubuntu-24.04),3,2,52
+python/cpython,Ubuntu (free-threading) / build and test (ubuntu-24.04-arm),5,4,37
+python/cpython,Ubuntu (free-threading) / build and test (ubuntu-26.04),10,9,25
+python/cpython,Ubuntu (free-threading) / build and test (ubuntu-26.04-arm),8,7,29
+python/cpython,"Ubuntu (installed) / build, install and test",4,4,38
+python/cpython,Ubuntu / build and test (ubuntu-24.04),2,1,57
+python/cpython,Ubuntu / build and test (ubuntu-24.04-arm),3,2,53
+python/cpython,Ubuntu / build and test (ubuntu-26.04),5,4,39
+python/cpython,Ubuntu / build and test (ubuntu-26.04-arm),4,3,44
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, aws-lc, 5.10.0)",4,4,40
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 1.1.1w)",5,5,33
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.4.6)",1,1,58
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.4.8)",2,2,54
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.5.9)",3,3,45
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.6.3)",1,1,59
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 3.6.5)",2,2,55
+python/cpython,"Ubuntu SSL tests (ubuntu-26.04, openssl, 4.0.3)",3,3,46
+python/cpython,WASI / build and test,16,13,20
+python/cpython,Windows (free-threading) / Build and test (arm64),4,3,47
+python/cpython,"Windows (free-threading) / Build and test (arm64, switch-case)",16,13,21
+python/cpython,Windows (free-threading) / Build and test (x64),4,4,41
+python/cpython,"Windows (free-threading) / Build and test (x64, switch-case)",50,48,4
+python/cpython,"Windows (free-threading) / Build and test (x64, tail-call)",29,28,11
+python/cpython,Windows / Build and test (Win32),1,1,60
+python/cpython,"Windows / Build and test (Win32, switch-case)",44,40,7
+python/cpython,"Windows / Build and test (arm64, switch-case)",19,15,17
+python/cpython,Windows / Build and test (x64),1,1,61
+python/cpython,"Windows / Build and test (x64, switch-case)",56,48,5
+python/cpython,"Windows / Build and test (x64, tail-call)",37,34,9
+python/cpython,Windows / build and test (x64),2,2,56
+python/cpython,iOS,58,55,3
+python/cpython,iOS (free-threading),6,5,34
+python/cpython,macOS,4,0,62
+python/cpython,macOS (free-threading) / build and test (macos-26),44,39,8
+python/cpython,macOS / build and test (macos-15-intel),8,5,35
+python/cpython,macOS / build and test (macos-26),36,25,14
+python/cpython,macOS / build and test (macos-26-intel),133,126,2
+pytorch/pytorch,before-test / llm-retrieval,2,2,40
+pytorch/pytorch,before-test / target-determination,1,1,69
+pytorch/pytorch,dynamo-cpython-build / build,18,5,14
+pytorch/pytorch,dynamo-cpython-build / build-osdc,5,4,19
+pytorch/pytorch,"dynamo-cpython-test / test (dynamo_cpython, 1, 1, lf-l-x86iavx512-8-64)",1,1,70
+pytorch/pytorch,"dynamo-cpython-test / test (dynamo_cpython, 1, 1, linux.c7i.2xlarge)",1,1,71
+pytorch/pytorch,"dynamo-cpython-test / test (dynamo_cpython, 1, 1, mt-l-x86iavx512-8-64)",4,0,183
+pytorch/pytorch,"dynamo-cpython-test / test-osdc (dynamo_cpython, 1, 1, mt-l-x86iavx512-8-64)",1,0,184
+pytorch/pytorch,gpu-coverage / gpu-coverage,3,0,185
+pytorch/pytorch,linux-docs / build-docs-cpp-false,38,0,186
+pytorch/pytorch,linux-docs / build-docs-python-false,40,1,72
+pytorch/pytorch,linux-jammy-aarch64-py3.10 / build,11,4,20
+pytorch/pytorch,linux-jammy-aarch64-py3.10 / build-osdc,51,0,187
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 1, 7, mt-l-arm64g4-16-62)",5,1,73
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 2, 7, lf-l-arm64g4-16-62)",1,1,74
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 2, 7, mt-l-arm64g4-16-62)",5,1,75
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 3, 7, mt-l-arm64g4-16-62)",5,0,188
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 4, 5, lf.linux.arm64.m8g.4xlarge)",1,0,189
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 4, 7, mt-l-arm64g4-16-62)",5,1,76
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 5, 7, mt-l-arm64g4-16-62)",5,3,27
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 6, 7, mt-l-arm64g4-16-62)",4,1,77
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (default, 7, 7, mt-l-arm64g4-16-62)",3,0,190
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test (openreg, 1, 1, mt-l-arm64g4-16-62)",2,1,78
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test-osdc (default, 1, 5, mt-l-arm64g4-16-62)",1,1,79
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test-osdc (default, 3, 5, mt-l-arm64g4-16-62)",2,1,80
+pytorch/pytorch,"linux-jammy-aarch64-py3.10 / test-osdc (default, 4, 5, lf-l-arm64g4-16-62)",1,1,81
+pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang18 / build,7,3,28
+pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang18 / build-osdc,11,3,29
+pytorch/pytorch,linux-jammy-cuda13.0-cudnn9-py3.10-clang20 / build,49,2,41
+pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang18 / build,11,0,191
+pytorch/pytorch,linux-jammy-cuda13.2-cudnn9-py3.10-clang20 / build,52,3,30
+pytorch/pytorch,linux-jammy-cuda13.4-cudnn9-py3.10-clang20 / build,1,0,192
+pytorch/pytorch,linux-jammy-py3.10-clang18 / build,3,1,82
+pytorch/pytorch,linux-jammy-py3.10-clang18 / build-osdc,5,5,15
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 1, 2, linux.2xlarge)",1,0,193
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 1, 5, mt-l-x86iavx512-8-64)",4,0,194
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 2, 5, mt-l-x86iavx512-8-64)",3,0,195
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 3, 5, lf-l-x86iavx512-8-64)",1,1,83
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 3, 5, mt-l-x86iavx512-8-64)",3,0,196
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 4, 5, mt-l-x86iavx512-8-64)",1,0,197
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 5, 5, lf-l-x86iavx512-8-64)",1,1,84
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (crossref, 5, 5, mt-l-x86iavx512-8-64)",5,2,42
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 1, 10, mt-l-x86iavx512-16-128)",6,1,85
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 10, 10, lf-l-x86iavx512-16-128)",1,1,86
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 10, 10, mt-l-x86iavx512-16-128)",4,1,87
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 2, 10, mt-l-x86iavx512-16-128)",3,0,198
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 3, 10, mt-l-x86iavx512-16-128)",5,2,43
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 4, 10, mt-l-x86iavx512-16-128)",4,1,88
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 5, 10, lf-l-x86iavx512-16-128)",1,1,89
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 5, 10, mt-l-x86iavx512-16-128)",3,0,199
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 5, 5, lf.linux.4xlarge)",1,0,200
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 6, 10, mt-l-x86iavx512-16-128)",2,0,201
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 7, 10, mt-l-x86iavx512-16-128)",5,2,44
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 8, 10, mt-l-x86iavx512-16-128)",4,2,45
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (default, 9, 10, mt-l-x86iavx512-16-128)",2,0,202
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 1, 6, mt-l-x86iavx512-8-64)",4,0,203
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 2, 6, lf-l-x86iavx512-8-64)",1,1,90
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 2, 6, mt-l-x86iavx512-8-64)",2,0,204
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 3, 3, linux.2xlarge)",1,0,205
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 3, 6, mt-l-x86iavx512-8-64)",1,0,206
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 4, 6, mt-l-x86iavx512-8-64)",4,2,46
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 5, 6, mt-l-x86iavx512-8-64)",4,0,207
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (dynamo_wrapped, 6, 6, mt-l-x86iavx512-8-64)",2,1,91
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (einops, 1, 1, lf-l-x86iavx512-8-64)",2,2,47
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,0,208
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",1,0,209
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (crossref, 1, 2, mt-l-x86iavx512-8-64)",2,0,210
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (crossref, 2, 2, mt-l-x86iavx512-8-64)",2,2,48
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (default, 1, 5, mt-l-x86iavx512-16-128)",2,0,211
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (dynamo_wrapped, 1, 3, lf-l-x86iavx512-8-64)",1,0,212
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (dynamo_wrapped, 1, 3, mt-l-x86iavx512-8-64)",2,0,213
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (dynamo_wrapped, 2, 3, lf-l-x86iavx512-8-64)",1,0,214
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (dynamo_wrapped, 3, 3, mt-l-x86iavx512-8-64)",1,0,215
+pytorch/pytorch,"linux-jammy-py3.10-clang18 / test-osdc (openreg, 1, 1, mt-l-x86iavx512-8-64)",1,1,92
+pytorch/pytorch,linux-jammy-py3.10-clang18-asan / build,3,1,93
+pytorch/pytorch,linux-jammy-py3.10-clang18-asan / build-osdc,5,5,16
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 1, 18, lf-l-x86iavx512-16-128)",1,1,94
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 1, 18, mt-l-x86iavx512-16-128)",5,1,95
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 10, 18, mt-l-x86iavx512-16-128)",3,0,216
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 11, 18, mt-l-x86iavx512-16-128)",4,1,96
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 12, 18, mt-l-x86iavx512-16-128)",3,0,217
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 13, 18, mt-l-x86iavx512-16-128)",4,0,218
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 14, 18, mt-l-x86iavx512-16-128)",6,3,31
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 15, 18, mt-l-x86iavx512-16-128)",3,0,219
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 16, 18, mt-l-x86iavx512-16-128)",3,1,97
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 17, 18, mt-l-x86iavx512-16-128)",4,1,98
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 18, 18, mt-l-x86iavx512-16-128)",2,1,99
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 2, 18, mt-l-x86iavx512-16-128)",2,0,220
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 3, 18, mt-l-x86iavx512-16-128)",3,0,221
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 3, 7, lf.linux.4xlarge)",1,0,222
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 4, 18, mt-l-x86iavx512-16-128)",5,2,49
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 5, 18, mt-l-x86iavx512-16-128)",3,1,100
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 6, 18, mt-l-x86iavx512-16-128)",3,1,101
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 7, 18, mt-l-x86iavx512-16-128)",5,2,50
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 8, 18, lf-l-x86iavx512-16-128)",1,1,102
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 8, 18, mt-l-x86iavx512-16-128)",4,2,51
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (default, 9, 18, mt-l-x86iavx512-16-128)",4,1,103
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test (openreg, 1, 1, mt-l-x86iavx512-16-128)",1,0,223
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test-osdc (default, 2, 7, mt-l-x86iavx512-16-128)",1,1,104
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test-osdc (default, 3, 7, mt-l-x86iavx512-16-128)",1,1,105
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test-osdc (default, 5, 7, mt-l-x86iavx512-16-128)",1,1,106
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test-osdc (default, 7, 7, mt-l-x86iavx512-16-128)",1,0,224
+pytorch/pytorch,"linux-jammy-py3.10-clang18-asan / test-osdc (openreg, 1, 1, mt-l-x86iavx512-16-128)",1,1,107
+pytorch/pytorch,linux-jammy-py3.10-clang21 / build,10,4,21
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 1, 5, mt-l-x86iavx512-8-64)",2,1,108
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (crossref, 4, 5, mt-l-x86iavx512-8-64)",1,1,109
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,225
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 10, 10, lf-l-x86iavx512-16-128)",1,1,110
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 4, 10, mt-l-x86iavx512-16-128)",2,2,52
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (default, 7, 10, mt-l-x86iavx512-16-128)",1,1,111
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (dynamo_wrapped, 1, 6, mt-l-x86iavx512-8-64)",2,1,112
+pytorch/pytorch,"linux-jammy-py3.10-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,113
+pytorch/pytorch,linux-jammy-py3.10-clang21-asan / build,9,3,32
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 1, 18, mt-l-x86iavx512-16-128)",2,1,114
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 10, 18, lf-l-x86iavx512-16-128)",1,1,115
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 12, 18, mt-l-x86iavx512-16-128)",1,1,116
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 14, 18, mt-l-x86iavx512-16-128)",1,1,117
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 15, 18, mt-l-x86iavx512-16-128)",1,1,118
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, lf-l-x86iavx512-16-128)",1,1,119
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 17, 18, mt-l-x86iavx512-16-128)",1,1,120
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 2, 18, mt-l-x86iavx512-16-128)",4,2,53
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 3, 18, mt-l-x86iavx512-16-128)",1,1,121
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 5, 18, mt-l-x86iavx512-16-128)",3,3,33
+pytorch/pytorch,"linux-jammy-py3.10-clang21-asan / test (default, 6, 18, mt-l-x86iavx512-16-128)",2,2,54
+pytorch/pytorch,linux-jammy-py3.10-gcc11 / build,13,4,22
+pytorch/pytorch,linux-jammy-py3.10-gcc11 / build-osdc,18,3,34
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (backwards_compat, 1, 1, lf-l-x86iavx512-8-64)",1,1,122
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (backwards_compat, 1, 1, mt-l-x86iavx512-8-64)",7,2,55
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 1, 10, mt-l-x86iavx512-16-128)",6,1,123
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 10, 10, mt-l-x86iavx512-16-128)",4,1,124
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 2, 10, mt-l-x86iavx512-16-128)",4,1,125
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 3, 10, mt-l-x86iavx512-16-128)",3,1,126
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 3, 5, lf.linux.4xlarge)",1,0,226
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 4, 10, mt-l-x86iavx512-16-128)",4,1,127
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 5, 10, mt-l-x86iavx512-16-128)",4,1,128
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 6, 10, mt-l-x86iavx512-16-128)",5,3,35
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 7, 10, mt-l-x86iavx512-16-128)",3,0,227
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 8, 10, mt-l-x86iavx512-16-128)",4,1,129
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 9, 10, lf-l-x86iavx512-16-128)",1,1,130
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (default, 9, 10, mt-l-x86iavx512-16-128)",2,0,228
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 1, 8, mt-l-x86iamx-8-64)",23,17,2
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 2, 8, mt-l-x86iamx-8-64)",16,11,8
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 3, 8, mt-l-x86iamx-8-64)",17,14,4
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 4, 8, lf-l-x86iamx-8-64)",1,1,131
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 4, 8, mt-l-x86iamx-8-64)",19,13,5
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iamx-8-64)",22,17,3
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, lf-l-x86iamx-8-64)",1,1,132
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)",30,24,1
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 7, 8, mt-l-x86iamx-8-64)",16,10,10
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 8, 8, mt-l-x86iamx-8-64)",15,12,7
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (docs_test, 1, 1, mt-l-x86iavx512-8-64)",1,0,229
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (jit_legacy, 1, 1, mt-l-x86iavx512-8-64)",1,0,230
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (libtorch_agnostic_targetting, 1, 1, lf-l-x86iavx512-8-64)",2,2,56
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (libtorch_agnostic_targetting, 1, 1, mt-l-x86iavx512-8-64)",3,2,57
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (numpy_2_x, 1, 1, mt-l-x86iavx512-8-64)",4,2,58
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (openreg, 1, 1, lf-l-x86iavx512-8-64)",1,1,133
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",3,2,59
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (backwards_compat, 1, 1, mt-l-x86iavx512-8-64)",2,0,231
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (distributed, 1, 3, mt-l-x86iamx-8-64)",3,1,134
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (distributed, 2, 3, mt-l-x86iamx-8-64)",2,2,60
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (distributed, 3, 3, mt-l-x86iamx-8-64)",1,0,232
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (docs_test, 1, 1, mt-l-x86iavx512-8-64)",1,1,135
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (jit_legacy, 1, 1, mt-l-x86iavx512-8-64)",1,1,136
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (libtorch_agnostic_targetting, 1, 1, mt-l-x86iavx512-8-64)",1,1,137
+pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test-osdc (openreg, 1, 1, lf-l-x86iavx512-8-64)",1,1,138
+pytorch/pytorch,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build,16,7,11
+pytorch/pytorch,linux-jammy-py3.10-gcc11-mobile-lightweight-dispatch-build / build-osdc,19,4,23
+pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build,16,4,24
+pytorch/pytorch,linux-jammy-py3.10-gcc11-no-ops / build-osdc,20,5,17
+pytorch/pytorch,linux-jammy-py3.14-clang18 / build,5,3,36
+pytorch/pytorch,linux-jammy-py3.14-clang18 / build-osdc,2,2,61
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 1, 2, linux.2xlarge)",1,0,233
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 1, 5, mt-l-x86iavx512-8-64)",4,0,234
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 2, 2, lf.linux.2xlarge)",1,1,139
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 2, 5, mt-l-x86iavx512-8-64)",3,0,235
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 3, 5, lf-l-x86iavx512-8-64)",1,1,140
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 3, 5, mt-l-x86iavx512-8-64)",3,0,236
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 4, 5, mt-l-x86iavx512-8-64)",1,0,237
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (crossref, 5, 5, mt-l-x86iavx512-8-64)",2,0,238
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 1, 10, mt-l-x86iavx512-16-128)",5,0,239
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 10, 10, lf-l-x86iavx512-16-128)",1,1,141
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 10, 10, mt-l-x86iavx512-16-128)",3,0,240
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 2, 10, mt-l-x86iavx512-16-128)",3,0,241
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 3, 10, mt-l-x86iavx512-16-128)",2,0,242
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 4, 10, lf-l-x86iavx512-16-128)",1,1,142
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 4, 10, mt-l-x86iavx512-16-128)",2,0,243
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 5, 10, mt-l-x86iavx512-16-128)",4,1,143
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 5, 5, lf.linux.4xlarge)",1,0,244
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 6, 10, mt-l-x86iavx512-16-128)",2,0,245
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 7, 10, mt-l-x86iavx512-16-128)",3,0,246
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 8, 10, mt-l-x86iavx512-16-128)",3,0,247
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 9, 10, lf-l-x86iavx512-16-128)",1,1,144
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (default, 9, 10, mt-l-x86iavx512-16-128)",4,1,145
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 1, 7, mt-l-x86iavx512-8-64)",4,0,248
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 2, 7, mt-l-x86iavx512-8-64)",2,0,249
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 3, 3, linux.2xlarge)",1,0,250
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 3, 7, mt-l-x86iavx512-8-64)",2,1,146
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 4, 7, mt-l-x86iavx512-8-64)",1,0,251
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 5, 7, mt-l-x86iavx512-8-64)",1,0,252
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 6, 7, mt-l-x86iavx512-8-64)",3,0,253
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (dynamo_wrapped, 7, 7, mt-l-x86iavx512-8-64)",2,0,254
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,0,255
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",2,1,147
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (crossref, 1, 2, mt-l-x86iavx512-8-64)",3,0,256
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (crossref, 2, 2, mt-l-x86iavx512-8-64)",2,2,62
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (default, 1, 5, mt-l-x86iavx512-16-128)",2,0,257
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (default, 2, 5, mt-l-x86iavx512-16-128)",3,3,37
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (default, 3, 5, mt-l-x86iavx512-16-128)",1,1,148
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (dynamo_wrapped, 1, 3, mt-l-x86iavx512-8-64)",3,1,149
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (dynamo_wrapped, 3, 3, mt-l-x86iavx512-8-64)",1,0,258
+pytorch/pytorch,"linux-jammy-py3.14-clang18 / test-osdc (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,150
+pytorch/pytorch,linux-jammy-py3.14-clang21 / build,11,4,25
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 1, 10, mt-l-x86iavx512-16-128)",1,0,259
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 10, 10, mt-l-x86iavx512-16-128)",1,1,151
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 3, 10, mt-l-x86iavx512-16-128)",2,1,152
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (default, 9, 10, mt-l-x86iavx512-16-128)",1,1,153
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 1, 7, mt-l-x86iavx512-8-64)",5,3,38
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 4, 7, mt-l-x86iavx512-8-64)",1,1,154
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 5, 7, mt-l-x86iavx512-8-64)",1,0,260
+pytorch/pytorch,"linux-jammy-py3.14-clang21 / test (dynamo_wrapped, 6, 7, mt-l-x86iavx512-8-64)",1,1,155
+pytorch/pytorch,linux-jammy-py3.14t-clang18 / build,3,1,156
+pytorch/pytorch,linux-jammy-py3.14t-clang18 / build-osdc,6,6,12
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 1, 6, lf-l-x86iavx512-8-64)",1,1,157
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 1, 6, mt-l-x86iavx512-8-64)",5,0,261
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 2, 2, linux.2xlarge)",1,0,262
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 2, 6, lf-l-x86iavx512-8-64)",1,1,158
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 2, 6, mt-l-x86iavx512-8-64)",1,0,263
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 3, 6, mt-l-x86iavx512-8-64)",2,0,264
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 4, 6, mt-l-x86iavx512-8-64)",4,1,159
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 5, 6, lf-l-x86iavx512-8-64)",1,1,160
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 5, 6, mt-l-x86iavx512-8-64)",3,1,161
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (crossref, 6, 6, mt-l-x86iavx512-8-64)",2,0,265
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 1, 11, mt-l-x86iavx512-16-128)",6,1,162
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 10, 11, mt-l-x86iavx512-16-128)",3,1,163
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 11, 11, mt-l-x86iavx512-16-128)",6,3,39
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 2, 11, mt-l-x86iavx512-16-128)",3,0,266
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 3, 11, mt-l-x86iavx512-16-128)",4,2,63
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 4, 11, mt-l-x86iavx512-16-128)",2,0,267
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 5, 11, mt-l-x86iavx512-16-128)",3,0,268
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 5, 5, lf.linux.4xlarge)",1,0,269
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 6, 11, mt-l-x86iavx512-16-128)",4,1,164
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 7, 11, mt-l-x86iavx512-16-128)",5,1,165
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 8, 11, mt-l-x86iavx512-16-128)",2,0,270
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (default, 9, 11, mt-l-x86iavx512-16-128)",3,1,166
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 1, 8, mt-l-x86iavx512-16-128)",5,1,167
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 2, 8, mt-l-x86iavx512-16-128)",2,1,168
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 3, 8, mt-l-x86iavx512-16-128)",4,2,64
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 4, 8, mt-l-x86iavx512-16-128)",3,2,65
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 5, 8, mt-l-x86iavx512-16-128)",2,1,169
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 6, 8, mt-l-x86iavx512-16-128)",3,1,170
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 7, 8, mt-l-x86iavx512-16-128)",4,2,66
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (dynamo_wrapped, 8, 8, mt-l-x86iavx512-16-128)",2,0,271
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,0,272
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",1,0,273
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test-osdc (crossref, 1, 2, mt-l-x86iavx512-8-64)",2,0,274
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test-osdc (default, 1, 5, mt-l-x86iavx512-16-128)",3,1,171
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test-osdc (dynamo_wrapped, 1, 3, mt-l-x86iavx512-16-128)",2,0,275
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test-osdc (dynamo_wrapped, 3, 3, mt-l-x86iavx512-16-128)",1,0,276
+pytorch/pytorch,"linux-jammy-py3.14t-clang18 / test-osdc (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,172
+pytorch/pytorch,linux-jammy-py3.14t-clang21 / build,12,5,18
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 1, 11, mt-l-x86iavx512-16-128)",1,0,277
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 11, 11, mt-l-x86iavx512-16-128)",1,1,173
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 3, 11, mt-l-x86iavx512-16-128)",1,1,174
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 5, 11, mt-l-x86iavx512-16-128)",1,1,175
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 7, 11, mt-l-x86iavx512-16-128)",1,1,176
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 8, 11, mt-l-x86iavx512-16-128)",1,1,177
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (default, 9, 11, mt-l-x86iavx512-16-128)",1,1,178
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 1, 8, mt-l-x86iavx512-16-128)",2,1,179
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 6, 8, mt-l-x86iavx512-16-128)",2,2,67
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 7, 8, mt-l-x86iavx512-16-128)",1,1,180
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (dynamo_wrapped, 8, 8, mt-l-x86iavx512-16-128)",1,1,181
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (einops, 1, 1, mt-l-x86iavx512-8-64)",1,1,182
+pytorch/pytorch,"linux-jammy-py3.14t-clang21 / test (openreg, 1, 1, mt-l-x86iavx512-8-64)",2,2,68
+pytorch/pytorch,linux-jammy-rocm-py3.10 / build,29,11,9
+pytorch/pytorch,linux-jammy-rocm-py3.10 / build-osdc,20,13,6
+pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,26,4,26
+pytorch/pytorch,linux-noble-xpu-n-py3.10 / build-osdc,20,6,13
+trinodb/trino,artifact-checks,7,6,35
+trinodb/trino,build-pt,10,7,28
+trinodb/trino,build-test-matrix,2,2,82
+trinodb/trino,check-commit (0d408967f65d05fc7a9fd0bb2e13fd2e39263314),1,0,177
+trinodb/trino,check-commit (0f0896c4db16d77137000a87253b014547541c39),1,0,178
+trinodb/trino,check-commit (17b2ee3095bf5ca22cf6ca5be0077ab19936888b),1,1,109
+trinodb/trino,check-commit (19bf33f007ca565e7ebb311780714d96a963ed4a),1,1,110
+trinodb/trino,check-commit (20bdebe1a8bb5bf9cb8889f739ddb6f955ac56bd),1,1,111
+trinodb/trino,check-commit (2e0fe6674eb8123e695e6cbfb6cdbfa6747ff117),1,0,179
+trinodb/trino,check-commit (40f5fefcd43ec43b65251028627c6ce27c8fba9d),1,0,180
+trinodb/trino,check-commit (41cc2c3aaa8874af15f2a76a3b90058f0345da7b),1,0,181
+trinodb/trino,check-commit (43feab99195aa661e60a00ce2eb9351ea3d09c6d),1,0,182
+trinodb/trino,check-commit (49d0c3d521b562c6cf2560fb0fd2dc5bb585bd55),1,0,183
+trinodb/trino,check-commit (4c3b9a35d1cf1e39fe3c4a50af1714284ffa4f51),1,1,112
+trinodb/trino,check-commit (500f0f2e67dec20c962cc339bbaea6ffcf861768),1,0,184
+trinodb/trino,check-commit (5181398f17aa61f6b1af28b3d6a09e5a5a612402),1,0,185
+trinodb/trino,check-commit (59be0a6a8fec3dd623da3dc92f8d2ebe6300eea1),1,0,186
+trinodb/trino,check-commit (669f28341a0bc93a3d545ad4d70242a7ae704fc6),1,0,187
+trinodb/trino,check-commit (6d0eba9978abf557d1f19e2ca950d717e132b175),1,1,113
+trinodb/trino,check-commit (71a8144860393e67f754987c6475418aeeabbbba),1,0,188
+trinodb/trino,check-commit (71f84ed71ccfbbdf16bb73af30fa05e3b2ba612e),1,1,114
+trinodb/trino,check-commit (789fd229f31ccca20b6cafabe13b560e683e63fa),1,1,115
+trinodb/trino,check-commit (85e05d664a3487db6d9252c11a703561a44c2fe4),1,1,116
+trinodb/trino,check-commit (9624498ed97c224441430b61d3c22df26dd7659a),1,1,117
+trinodb/trino,check-commit (9c178233bb95a386960d236c5a5d6986ff69784f),1,1,118
+trinodb/trino,check-commit (a2016e77ef31339d8ab00efec1132b9e3cca5930),1,0,189
+trinodb/trino,check-commit (a69d459f4eafc0a095cf3927f2663f54d76e9f02),1,0,190
+trinodb/trino,check-commit (a8c50e816ed6c2a3cbe7e6871f1d972711df8eae),1,1,119
+trinodb/trino,check-commit (b2f8ccfc8df6afbdcf0e4f05e52b0b36ff37e807),1,1,120
+trinodb/trino,check-commit (cbb2e0e0362e6f035a76a746e2a028405ad5327b),1,0,191
+trinodb/trino,check-commit (ce4221cc43f61ee37e9bdfc243b69c095accd553),1,1,121
+trinodb/trino,check-commit (d0e3543ac010d025e13296e0ae4cffcef93c7a74),1,0,192
+trinodb/trino,check-commit (d20db5d7eb422ed21ecf4963c2eb9eb77797a974),1,1,122
+trinodb/trino,check-commit (d3e34f78b19e99d201fc30cc1467a9a4c3056da1),1,1,123
+trinodb/trino,check-commit (db6a14dcbddfa964a3770d292149577b1130f5c8),1,1,124
+trinodb/trino,check-commit (f0f0e53213bc31e5f3e2b185fd334a3090e2d25f),1,0,193
+trinodb/trino,check-commit (f34f61954e6c7975bce7c5b045415718c8bc14ef),1,1,125
+trinodb/trino,check-commit (f3eefcacbf08982d2b1aadf3c972ecfaa4babba1),1,0,194
+trinodb/trino,check-commit (f47a51baa02c71e58cd5c030963756d88e443975),1,0,195
+trinodb/trino,error-prone-checks,3,2,83
+trinodb/trino,maven-checks 25.0.2,1,1,126
+trinodb/trino,maven-checks 25.0.4,2,2,84
+trinodb/trino,maven-checks 25.0.5,1,1,127
+trinodb/trino,maven-checks 25.0.5.1.2,1,1,128
+trinodb/trino,maven-checks 26,3,3,64
+trinodb/trino,maven-checks 27,2,2,85
+trinodb/trino,maven-checks 27-ea,8,6,36
+trinodb/trino,maven-checks 28-ea,2,2,86
+trinodb/trino,mvnd-build,1,1,129
+trinodb/trino,pt (SuiteAllConnectorsSmoke),2,2,87
+trinodb/trino,pt (SuiteAuthorization),2,2,88
+trinodb/trino,pt (SuiteAzure),1,1,130
+trinodb/trino,pt (SuiteCassandra),1,1,131
+trinodb/trino,pt (SuiteClients),1,1,132
+trinodb/trino,pt (SuiteCompatibility),15,12,14
+trinodb/trino,pt (SuiteDeltaLakeAlluxioCaching),1,1,133
+trinodb/trino,pt (SuiteDeltaLakeDatabricks154),1,1,134
+trinodb/trino,pt (SuiteDeltaLakeDatabricks18),8,6,37
+trinodb/trino,pt (SuiteDeltaLakeFloci),1,1,135
+trinodb/trino,pt (SuiteDeltaLakeHdfs),3,3,65
+trinodb/trino,pt (SuiteDeltaLakeOss),3,2,89
+trinodb/trino,pt (SuiteHdfsImpersonation),14,11,16
+trinodb/trino,pt (SuiteHive4),1,1,136
+trinodb/trino,pt (SuiteHiveAlluxioCaching),1,1,137
+trinodb/trino,pt (SuiteHiveBasic),2,2,90
+trinodb/trino,pt (SuiteHiveSpark),6,5,43
+trinodb/trino,pt (SuiteHiveStorageFormats),5,4,53
+trinodb/trino,pt (SuiteHiveTransactional),14,14,10
+trinodb/trino,pt (SuiteHmsOnly),4,4,54
+trinodb/trino,pt (SuiteHudi),4,4,55
+trinodb/trino,pt (SuiteIceberg),5,5,44
+trinodb/trino,pt (SuiteIcebergVariants),7,7,29
+trinodb/trino,pt (SuiteJdbcKerberos),2,2,91
+trinodb/trino,pt (SuiteKafka),1,1,138
+trinodb/trino,pt (SuiteLdap),1,1,139
+trinodb/trino,pt (SuiteMysql),1,1,140
+trinodb/trino,pt (SuiteParquet),4,4,56
+trinodb/trino,pt (SuiteRanger),1,1,141
+trinodb/trino,pt (SuiteSnowflake),2,0,196
+trinodb/trino,pt (SuiteSqlCancel),1,1,142
+trinodb/trino,pt (SuiteSqlServer),1,1,143
+trinodb/trino,pt (SuiteStorageFormatsDetailed),5,4,57
+trinodb/trino,pt (SuiteTls),1,1,144
+trinodb/trino,pt (SuiteTpcds),28,28,3
+trinodb/trino,pt (SuiteTpch),2,2,92
+trinodb/trino,pt (SuiteTwoHives),10,9,20
+trinodb/trino,"pt (apache-hive3, suite-hms-only, )",1,1,145
+trinodb/trino,pt (cloud-object-store),2,2,93
+trinodb/trino,pt (connector-smoke),1,1,146
+trinodb/trino,pt (databricks-164),1,1,147
+trinodb/trino,pt (databricks-173),1,1,148
+trinodb/trino,"pt (default, suite-1, )",2,2,94
+trinodb/trino,"pt (default, suite-2, )",3,3,66
+trinodb/trino,"pt (default, suite-3, )",3,2,95
+trinodb/trino,"pt (default, suite-5, )",4,3,67
+trinodb/trino,"pt (default, suite-7-non-generic, )",6,6,38
+trinodb/trino,"pt (default, suite-azure, )",1,1,149
+trinodb/trino,"pt (default, suite-cassandra, )",1,1,150
+trinodb/trino,"pt (default, suite-clients, )",4,4,58
+trinodb/trino,"pt (default, suite-compatibility, )",5,4,59
+trinodb/trino,"pt (default, suite-delta-lake-databricks133, )",3,3,68
+trinodb/trino,"pt (default, suite-delta-lake-databricks164, )",1,1,151
+trinodb/trino,"pt (default, suite-delta-lake-databricks173, )",3,2,96
+trinodb/trino,"pt (default, suite-delta-lake-oss, )",3,0,197
+trinodb/trino,"pt (default, suite-exasol, )",1,1,152
+trinodb/trino,"pt (default, suite-hive-transactional, )",18,16,8
+trinodb/trino,"pt (default, suite-hive4, )",1,1,153
+trinodb/trino,"pt (default, suite-hudi, )",3,3,69
+trinodb/trino,"pt (default, suite-iceberg, )",8,5,45
+trinodb/trino,"pt (default, suite-ignite, )",1,1,154
+trinodb/trino,"pt (default, suite-kafka, )",8,8,25
+trinodb/trino,"pt (default, suite-ldap, )",3,3,70
+trinodb/trino,"pt (default, suite-loki, )",1,1,155
+trinodb/trino,"pt (default, suite-mysql, )",1,1,156
+trinodb/trino,"pt (default, suite-parquet, )",3,3,71
+trinodb/trino,"pt (default, suite-ranger, )",1,1,157
+trinodb/trino,"pt (default, suite-storage-formats-detailed, )",3,3,72
+trinodb/trino,"pt (default, suite-tpcds, )",1,1,158
+trinodb/trino,"pt (default, suite-tpch, )",3,3,73
+trinodb/trino,pt (delta-lake),7,7,30
+trinodb/trino,pt (hive-basic),2,2,97
+trinodb/trino,pt (hive-kerberos),14,11,17
+trinodb/trino,pt (hive-storage),1,1,159
+trinodb/trino,pt (hive-transactional),7,7,31
+trinodb/trino,pt (iceberg),2,2,98
+trinodb/trino,pt (jdbc-core),14,14,11
+trinodb/trino,pt-junit (auth-and-clients),1,1,160
+trinodb/trino,pt-junit (delta-lake),1,1,161
+trinodb/trino,pt-junit (hive-kerberos),2,1,162
+trinodb/trino,pt-junit (hive-storage),1,0,198
+trinodb/trino,pt-junit (hive-transactional),5,5,46
+trinodb/trino,pt-junit (iceberg),1,1,163
+trinodb/trino,pt-junit (jdbc-core),8,5,47
+trinodb/trino,pt-junit (jdbc-external),1,1,164
+trinodb/trino,"test (client/trino-jdbc, core/trino-spi, core/trino-web-ui)",1,1,165
+trinodb/trino,test (core/trino-main),11,9,21
+trinodb/trino,"test (lib/trino-filesystem, lib/trino-filesystem-azure, lib/trino-filesystem-gcs, lib/trino-filesystem-manager, lib/trino-filesystem-s3, lib/trino-hdfs, lib/trino-hive-formats, plugin/trino-blob-cache-alluxio, plugin/trino-blob-cache-memory)",6,5,48
+trinodb/trino,"test (lib/trino-filesystem,lib/trino-filesystem-azure,lib/trino-filesystem-cache-alluxio,lib/trin...",4,3,74
+trinodb/trino,"test (lib/trino-filesystem,lib/trino-filesystem-azure,lib/trino-filesystem-gcs,lib/trino-filesyst...",18,18,7
+trinodb/trino,"test (lib/trino-filesystem,lib/trino-filesystem-azure,lib/trino-filesystem-gcs,lib/trino-filesystem-manager,lib/trino-filesystem-s3,lib/trino-hdfs,lib/trino-hive-formats,plugin/trino-blob-cache-alluxio,plugin/trino-blob-cache-memory, )",1,1,166
+trinodb/trino,"test (lib/trino-filesystem-gcs, cloud-tests)",1,1,167
+trinodb/trino,"test (lib/trino-filesystem-s3, cloud-tests)",1,1,168
+trinodb/trino,"test (lib/trino-orc, lib/trino-parquet)",1,1,169
+trinodb/trino,"test (lib/trino-orc,lib/trino-parquet)",1,0,199
+trinodb/trino,"test (plugin/trino-base-jdbc, plugin/trino-faker, plugin/trino-geospatial, plugin/trino-memory, plugin/trino-openlineage, plugin/trino-thrift)",12,11,18
+trinodb/trino,"test (plugin/trino-base-jdbc,plugin/trino-faker,plugin/trino-geospatial,plugin/trino-memory,plugi...",6,4,60
+trinodb/trino,test (plugin/trino-bigquery),22,20,5
+trinodb/trino,"test (plugin/trino-bigquery, )",1,1,170
+trinodb/trino,"test (plugin/trino-bigquery, cloud-tests-1)",2,1,171
+trinodb/trino,"test (plugin/trino-bigquery, cloud-tests-2)",12,10,19
+trinodb/trino,test (plugin/trino-cassandra),9,9,22
+trinodb/trino,test (plugin/trino-clickhouse),3,3,75
+trinodb/trino,test (plugin/trino-delta-lake),13,12,15
+trinodb/trino,"test (plugin/trino-delta-lake, )",1,1,172
+trinodb/trino,"test (plugin/trino-delta-lake, cloud-tests)",4,3,76
+trinodb/trino,"test (plugin/trino-delta-lake, fte-tests)",7,7,32
+trinodb/trino,test (plugin/trino-druid),5,3,77
+trinodb/trino,test (plugin/trino-duckdb),2,2,99
+trinodb/trino,test (plugin/trino-elasticsearch),8,8,26
+trinodb/trino,test (plugin/trino-exasol),2,2,100
+trinodb/trino,"test (plugin/trino-exchange-filesystem, cloud-tests)",1,0,200
+trinodb/trino,"test (plugin/trino-google-sheets, cloud-tests)",2,2,101
+trinodb/trino,test (plugin/trino-hive),22,20,6
+trinodb/trino,"test (plugin/trino-hive, )",1,1,173
+trinodb/trino,"test (plugin/trino-hive, cloud-tests)",2,2,102
+trinodb/trino,"test (plugin/trino-hive, fte-tests)",6,6,39
+trinodb/trino,"test (plugin/trino-hive, test-parquet)",3,3,78
+trinodb/trino,test (plugin/trino-hudi),5,4,61
+trinodb/trino,"test (plugin/trino-hudi, )",1,1,174
+trinodb/trino,test (plugin/trino-iceberg),30,25,4
+trinodb/trino,"test (plugin/trino-iceberg, )",5,5,49
+trinodb/trino,"test (plugin/trino-iceberg, cloud-tests)",18,13,13
+trinodb/trino,"test (plugin/trino-iceberg, floci-and-avro)",8,7,33
+trinodb/trino,"test (plugin/trino-iceberg, fte-tests)",3,3,79
+trinodb/trino,"test (plugin/trino-iceberg, minio-and-avro)",6,6,40
+trinodb/trino,test (plugin/trino-lakehouse),8,8,27
+trinodb/trino,"test (plugin/trino-lakehouse, )",1,1,175
+trinodb/trino,test (plugin/trino-mongodb),6,6,41
+trinodb/trino,test (plugin/trino-mysql),6,5,50
+trinodb/trino,test (plugin/trino-opensearch),7,7,34
+trinodb/trino,test (plugin/trino-oracle),11,9,23
+trinodb/trino,test (plugin/trino-pinot),5,5,51
+trinodb/trino,test (plugin/trino-postgresql),42,41,2
+trinodb/trino,"test (plugin/trino-postgresql, )",2,2,103
+trinodb/trino,test (plugin/trino-redis),2,2,104
+trinodb/trino,test (plugin/trino-redshift),2,2,105
+trinodb/trino,"test (plugin/trino-redshift, cloud-tests)",2,2,106
+trinodb/trino,"test (plugin/trino-redshift, fte-tests)",4,4,62
+trinodb/trino,test (plugin/trino-singlestore),3,3,80
+trinodb/trino,test (plugin/trino-snowflake),2,2,107
+trinodb/trino,"test (plugin/trino-snowflake, cloud-tests)",2,2,108
+trinodb/trino,test (plugin/trino-sqlserver),14,14,12
+trinodb/trino,"test (testing/trino-faulttolerant-tests, default)",4,3,81
+trinodb/trino,"test (testing/trino-faulttolerant-tests, test-fault-tolerant-delta)",5,5,52
+trinodb/trino,"test (testing/trino-faulttolerant-tests, test-fault-tolerant-hive)",17,16,9
+trinodb/trino,"test (testing/trino-faulttolerant-tests, test-fault-tolerant-iceberg)",6,6,42
+trinodb/trino,test (testing/trino-tests),72,65,1
+trinodb/trino,"test (testing/trino-tests, )",2,1,176
+trinodb/trino,test-jdbc-compatibility,5,4,63
+trinodb/trino,test-other-modules,18,9,24
+vercel/next.js,Test new and changed tests for flakes (dev) (1/10) / build,1,0,162
+vercel/next.js,Test new and changed tests for flakes (dev) (1/5) / build,29,17,62
+vercel/next.js,Test new and changed tests for flakes (dev) (2/10) / build,1,0,163
+vercel/next.js,Test new and changed tests for flakes (dev) (6/10) / build,3,2,110
+vercel/next.js,Test new and changed tests for flakes (dev) (9/10) / build,1,1,129
+vercel/next.js,Test new and changed tests for flakes (prod) (1/5) / build,31,23,54
+vercel/next.js,Test new and changed tests for flakes (prod) (2/5) / build,17,17,63
+vercel/next.js,Test new and changed tests for flakes (prod) (4/10) / build,1,1,130
+vercel/next.js,Test new and changed tests when deployed (1/5) / build,52,27,49
+vercel/next.js,Test new and changed tests when deployed (2/5) / build,25,19,59
+vercel/next.js,Test new and changed tests when deployed (3/5) / build,17,12,68
+vercel/next.js,Test new and changed tests when deployed (4/5) / build,14,9,78
+vercel/next.js,Test new and changed tests when deployed (5/5) / build,15,10,73
+vercel/next.js,"Test new and changed tests when deployed (adapter, 1/5) / build",12,7,81
+vercel/next.js,"Test new and changed tests when deployed (adapter, 2/5) / build",7,5,91
+vercel/next.js,"Test new and changed tests when deployed (adapter, 3/5) / build",6,4,95
+vercel/next.js,"Test new and changed tests when deployed (adapter, 4/5) / build",7,5,92
+vercel/next.js,"Test new and changed tests when deployed (adapter, 5/5) / build",5,4,96
+vercel/next.js,Test new and changed tests when deployed (cache components) (1/5) / build,44,25,51
+vercel/next.js,Test new and changed tests when deployed (cache components) (2/5) / build,22,15,66
+vercel/next.js,Test new and changed tests when deployed (cache components) (3/5) / build,17,10,74
+vercel/next.js,Test new and changed tests when deployed (cache components) (4/5) / build,12,7,82
+vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 1/5) / build",9,4,97
+vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 2/5) / build",8,6,87
+vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 3/5) / build",8,6,88
+vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 4/5) / build",5,3,101
+vercel/next.js,"Test new and changed tests when deployed (cache components, adapter, 5/5) / build",8,7,83
+vercel/next.js,"Test new and changed tests when deployed (cache components, non-adapter, 1/5) / build",3,1,131
+vercel/next.js,"Test new and changed tests when deployed (cache components, non-adapter, 2/5) / build",1,0,164
+vercel/next.js,"Test new and changed tests when deployed (cache components, non-adapter, 3/5) / build",1,0,165
+vercel/next.js,"Test new and changed tests when deployed (non-adapter, 1/5) / build",15,10,75
+vercel/next.js,"Test new and changed tests when deployed (non-adapter, 2/5) / build",8,7,84
+vercel/next.js,"Test new and changed tests when deployed (non-adapter, 3/5) / build",6,5,93
+vercel/next.js,"Test new and changed tests when deployed (non-adapter, 4/5) / build",5,4,98
+vercel/next.js,"Test new and changed tests when deployed (non-adapter, 5/5) / build",4,3,102
+vercel/next.js,Test new tests for flakes (prod) (1/5) / build,1,1,132
+vercel/next.js,Test new tests for flakes (prod) (3/5) / build,1,1,133
+vercel/next.js,Test new tests for flakes (prod) (4/5) / build,1,1,134
+vercel/next.js,Test new tests for flakes (prod) (5/5) / build,2,1,135
+vercel/next.js,Wait for preview tarball,54,39,42
+vercel/next.js,build-native-windows / build,36,30,46
+vercel/next.js,lint / build,26,15,67
+vercel/next.js,rustdoc check / build,23,21,58
+vercel/next.js,test cache components dev (1/6) / build,90,73,24
+vercel/next.js,test cache components dev (2/6) / build,73,52,41
+vercel/next.js,test cache components dev (3/6) / build,84,59,37
+vercel/next.js,test cache components dev (4/6) / build,102,79,21
+vercel/next.js,test cache components dev (5/6) / build,85,55,39
+vercel/next.js,test cache components dev (6/6) / build,83,60,35
+vercel/next.js,test cache components prod (1/7) / build,45,25,52
+vercel/next.js,test cache components prod (2/7) / build,41,22,57
+vercel/next.js,test cache components prod (3/7) / build,38,28,47
+vercel/next.js,test cache components prod (4/7) / build,41,26,50
+vercel/next.js,test cache components prod (5/7) / build,34,17,64
+vercel/next.js,test cache components prod (6/7) / build,34,23,55
+vercel/next.js,test cache components prod (7/7) / build,51,36,45
+vercel/next.js,test cargo benches / Test,9,4,99
+vercel/next.js,test cargo unit (miri) / build,9,9,79
+vercel/next.js,test cargo unit / build,129,106,4
+vercel/next.js,test dev (1/10) / build,101,92,11
+vercel/next.js,test dev (10/10) / build,83,72,26
+vercel/next.js,test dev (2/10) / build,83,70,27
+vercel/next.js,test dev (2/6) / build,1,1,136
+vercel/next.js,test dev (3/10) / build,109,91,13
+vercel/next.js,test dev (4/10) / build,105,85,18
+vercel/next.js,test dev (4/6) / build,1,1,137
+vercel/next.js,test dev (5/10) / build,85,70,28
+vercel/next.js,test dev (5/6) / build,1,1,138
+vercel/next.js,test dev (6/10) / build,103,86,17
+vercel/next.js,"test dev (6/10, 18.3.1) / build",1,0,166
+vercel/next.js,test dev (6/6) / build,2,2,111
+vercel/next.js,test dev (7/10) / build,105,91,14
+vercel/next.js,test dev (8/10) / build,102,92,12
+vercel/next.js,test dev (9/10) / build,95,85,19
+vercel/next.js,test dev windows / build,20,19,60
+vercel/next.js,test firefox and safari / build,35,28,48
+vercel/next.js,test integration (12/13) / build,1,0,167
+vercel/next.js,test integration (13/13) / build,1,1,139
+vercel/next.js,test integration windows / build,50,39,43
+vercel/next.js,test next-config-ts-native-ts dev (22) / build,11,10,76
+vercel/next.js,test next-config-ts-native-ts dev (24.15.0) / build,7,7,85
+vercel/next.js,test next-config-ts-native-ts prod (22) / build,12,9,80
+vercel/next.js,test next-config-ts-native-ts prod (24.15.0) / build,12,10,77
+vercel/next.js,test next-swc wasi / build,15,12,69
+vercel/next.js,test next-swc wasm / build,19,17,65
+vercel/next.js,test node streams cache components dev (1/6) / build,4,4,100
+vercel/next.js,test node streams cache components dev (2/6) / build,1,1,140
+vercel/next.js,test node streams cache components dev (3/6) / build,1,1,141
+vercel/next.js,test node streams cache components dev (4/6) / build,1,1,142
+vercel/next.js,test node streams cache components dev (5/6) / build,2,2,112
+vercel/next.js,test node streams cache components dev (6/6) / build,2,2,113
+vercel/next.js,test node streams cache components prod (2/7) / build,2,0,168
+vercel/next.js,test node streams cache components prod (3/7) / build,1,0,169
+vercel/next.js,test node streams cache components prod (5/7) / build,1,0,170
+vercel/next.js,test node streams cache components prod (7/7) / build,1,0,171
+vercel/next.js,test node streams dev (1/6) / build,1,1,143
+vercel/next.js,test node streams dev (2/6) / build,1,1,144
+vercel/next.js,test node streams dev (3/6) / build,2,2,114
+vercel/next.js,test node streams prod (2/7) / build,2,0,172
+vercel/next.js,test node streams prod (4/7) / build,1,0,173
+vercel/next.js,test node streams prod (5/7) / build,1,0,174
+vercel/next.js,test node streams prod (6/7) / build,1,0,175
+vercel/next.js,test ppr dev (1/6) / build,5,5,94
+vercel/next.js,test ppr dev (2/6) / build,1,1,145
+vercel/next.js,test ppr dev (3/6) / build,4,3,103
+vercel/next.js,test ppr dev (4/6) / build,2,2,115
+vercel/next.js,test ppr dev (5/6) / build,3,3,104
+vercel/next.js,test ppr dev (6/6) / build,2,2,116
+vercel/next.js,test ppr prod (1/7) / build,2,2,117
+vercel/next.js,test ppr prod (4/7) / build,1,1,146
+vercel/next.js,test ppr prod (5/7) / build,1,1,147
+vercel/next.js,test ppr prod (7/7) / build,1,1,148
+vercel/next.js,test prod (1/10) / build,137,106,5
+vercel/next.js,"test prod (1/10, 18.3.1) / build",2,2,118
+vercel/next.js,test prod (1/7) / build,3,3,105
+vercel/next.js,test prod (10/10) / build,152,119,2
+vercel/next.js,"test prod (10/10, 18.3.1) / build",1,1,149
+vercel/next.js,test prod (2/10) / build,135,99,8
+vercel/next.js,"test prod (2/10, 18.3.1) / build",2,2,119
+vercel/next.js,test prod (2/7) / build,4,3,106
+vercel/next.js,test prod (3/10) / build,125,102,6
+vercel/next.js,test prod (3/7) / build,7,7,86
+vercel/next.js,test prod (4/10) / build,103,81,20
+vercel/next.js,"test prod (4/10, 18.3.1) / build",3,3,107
+vercel/next.js,test prod (4/7) / build,6,6,89
+vercel/next.js,test prod (5/10) / build,119,95,10
+vercel/next.js,"test prod (5/10, 18.3.1) / build",1,1,150
+vercel/next.js,test prod (5/7) / build,11,11,72
+vercel/next.js,test prod (6/10) / build,114,89,16
+vercel/next.js,"test prod (6/10, 18.3.1) / build",2,2,120
+vercel/next.js,test prod (6/7) / build,1,1,151
+vercel/next.js,test prod (7/10) / build,121,90,15
+vercel/next.js,"test prod (7/10, 18.3.1) / build",1,1,152
+vercel/next.js,test prod (7/7) / build,6,6,90
+vercel/next.js,test prod (8/10) / build,123,98,9
+vercel/next.js,"test prod (8/10, 18.3.1) / build",2,2,121
+vercel/next.js,test prod (9/10) / build,133,101,7
+vercel/next.js,"test prod (9/10, 18.3.1) / build",2,1,153
+vercel/next.js,test prod windows / build,28,23,56
+vercel/next.js,test rspack dev (1/5) / build,1,0,176
+vercel/next.js,test rspack dev (2/5) / build,2,1,154
+vercel/next.js,test rspack dev (3/5) / build,1,0,177
+vercel/next.js,test rspack dev (4/5) / build,2,0,178
+vercel/next.js,test rspack dev (5/5) / build,2,0,179
+vercel/next.js,test rspack production (1/7) / build,2,0,180
+vercel/next.js,test rspack production (2/7) / build,1,0,181
+vercel/next.js,test rspack production (3/7) / build,2,0,182
+vercel/next.js,test rspack production (4/7) / build,1,0,183
+vercel/next.js,test rspack production (5/7) / build,1,0,184
+vercel/next.js,test rspack production (6/7) / build,2,0,185
+vercel/next.js,test rspack production (7/7) / build,1,0,186
+vercel/next.js,test turbopack dev (1/7) / build,168,138,1
+vercel/next.js,"test turbopack dev (1/7, 18.3.1) / build",3,3,108
+vercel/next.js,test turbopack dev (2/7) / build,87,66,33
+vercel/next.js,"test turbopack dev (2/7, 18.3.1) / build",2,2,122
+vercel/next.js,test turbopack dev (3/7) / build,88,70,29
+vercel/next.js,"test turbopack dev (3/7, 18.3.1) / build",2,2,123
+vercel/next.js,test turbopack dev (4/5) / build,2,2,124
+vercel/next.js,test turbopack dev (4/7) / build,94,73,25
+vercel/next.js,"test turbopack dev (4/7, 18.3.1) / build",3,3,109
+vercel/next.js,test turbopack dev (5/7) / build,134,111,3
+vercel/next.js,"test turbopack dev (5/7, 18.3.1) / build",2,2,125
+vercel/next.js,test turbopack dev (6/7) / build,95,69,30
+vercel/next.js,"test turbopack dev (6/7, 18.3.1) / build",1,1,155
+vercel/next.js,test turbopack dev (7/7) / build,82,60,36
+vercel/next.js,"test turbopack dev (7/7, 18.3.1) / build",2,2,126
+vercel/next.js,test turbopack development integration (4/6) / build,1,0,187
+vercel/next.js,test turbopack integration (9/13) / build,1,1,156
+vercel/next.js,test turbopack production (1/7) / build,108,58,38
+vercel/next.js,"test turbopack production (1/7, 18.3.1) / build",1,1,157
+vercel/next.js,test turbopack production (2/7) / build,117,67,31
+vercel/next.js,"test turbopack production (2/7, 18.3.1) / build",2,2,127
+vercel/next.js,test turbopack production (3/7) / build,108,65,34
+vercel/next.js,test turbopack production (4/7) / build,110,53,40
+vercel/next.js,"test turbopack production (4/7, 18.3.1) / build",1,1,158
+vercel/next.js,test turbopack production (5/7) / build,125,77,22
+vercel/next.js,test turbopack production (6/7) / build,119,67,32
+vercel/next.js,"test turbopack production (6/7, 18.3.1) / build",1,1,159
+vercel/next.js,test turbopack production (7/7) / build,140,74,23
+vercel/next.js,"test turbopack production (7/7, 18.3.1) / build",1,1,160
+vercel/next.js,test turbopack production integration (2/7) / build,1,0,188
+vercel/next.js,test turbopack production integration (4/7) / build,1,1,161
+vercel/next.js,test unit (20) / build,12,12,70
+vercel/next.js,test unit (22) / build,21,19,61
+vercel/next.js,test unit windows (18) / build,2,2,128
+vercel/next.js,test unit windows (20) / build,42,39,44
+vercel/next.js,test unit windows (22) / build,27,25,53
+vercel/next.js,types and precompiled / build,17,12,71
