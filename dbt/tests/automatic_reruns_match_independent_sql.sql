@@ -28,8 +28,10 @@ partial as (
     where j.run_attempt = 2 and j.started_at >= r.created_at and j.started_at < a.run_started_at
 ),
 
-rerun_time as (
-    select r.repository, sum(epoch(j.completed_at - j.started_at)) as seconds
+-- A partial rerun counts only if it started a job. A rerun cancelled before any job started says nothing about
+-- what a rerun costs.
+rerun_jobs as (
+    select r.repository, r.run_id, sum(epoch(j.completed_at - j.started_at)) as seconds
     from {{ ref('rerun_run_outcomes') }} as r
     join {{ source('rerun_input', 'attempts') }} as a using (repository, workflow_id, run_id)
     join {{ source('rerun_input', 'jobs') }} as j using (repository, workflow_id, run_id, run_attempt)
@@ -37,7 +39,13 @@ rerun_time as (
         and j.started_at >= greatest(a.run_started_at, r.created_at) and j.completed_at > j.started_at
         and j.status = 'completed' and j.conclusion in ('success', 'failure', 'cancelled', 'timed_out')
         and r.run_id in (select run_id from partial)
-    group by r.repository
+    group by r.repository, r.run_id
+),
+
+rerun_time as (
+    select repository, sum(seconds) as seconds
+    from rerun_jobs
+    group by repository
 ),
 
 -- The failed job time of the unrepeated failures, estimated from the sample of each window.
@@ -59,7 +67,7 @@ extra as (
         any_value(u.seconds) * any_value(t.seconds)
             / sum(f.seconds) filter (where f.rerun_initial_failure and p.run_id is not null) / 3600 as job_hours
     from failed as f
-    left join partial as p using (repository, run_id)
+    left join rerun_jobs as p using (repository, run_id)
     join unrepeated as u using (repository)
     join rerun_time as t using (repository)
     group by f.repository
