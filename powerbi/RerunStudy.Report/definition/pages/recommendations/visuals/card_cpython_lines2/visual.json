@@ -321,7 +321,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recommendation 2 for Moby'"
+                  "Value": "'Recommendation 2 for CPython'"
                 }
               }
             }
@@ -409,7 +409,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'moby/moby'"
+                          "Value": "'python/cpython'"
                         }
                       }
                     ]
@@ -479,7 +479,7 @@
       }
     ]
   },
-  "name": "card_moby_lines2",
+  "name": "card_cpython_lines2",
   "position": {
     "x": 865,
     "y": 534,

@@ -1,7 +1,7 @@
 table Projects
 	lineageTag: 39092311-4284-55f9-b792-3af0303f8849
 
-	/// Pull request runs in the study window. PyTorch is a random sample of 10,000.
+	/// Pull request runs in the study window. PyTorch is a random sample of about a third of its runs.
 	measure 'Workflow Runs' = SUM(Projects[Listed Runs])
 		formatString: #,0
 		lineageTag: ef87049d-df33-545f-9be7-43820d344884
