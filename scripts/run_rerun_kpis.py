@@ -21,6 +21,8 @@ create table rerun_input.cohorts (
     window_start timestamptz not null,
     window_end timestamptz not null,
     attempt_start_cutoff timestamptz not null,
+    -- Runs GitHub listed in the window. A folder that holds a sample has fewer runs than this.
+    listed_runs bigint,
     primary key (repository, workflow_id, window_start),
     check (window_start < window_end)
 );

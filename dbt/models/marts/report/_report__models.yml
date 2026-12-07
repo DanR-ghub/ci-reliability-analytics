@@ -17,7 +17,9 @@ models:
       - name: last_day
         description: Last day of the window, in UTC.
       - name: listed_runs
-        description: Runs created in the window.
+        description: Runs created in the window that the data holds.
+      - name: runs_on_github
+        description: Runs that GitHub listed in the window. Larger than listed_runs only for PyTorch, which is a random sample.
       - name: all_jobs_read
         description: True if the jobs of every rerun of a failed run were collected.
 

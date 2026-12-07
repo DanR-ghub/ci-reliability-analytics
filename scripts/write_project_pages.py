@@ -15,7 +15,8 @@ with (ROOT / "dbt/seeds/projects.csv").open(encoding="utf-8", newline="") as fil
 
 RESULTS = ROOT / "docs/analysis/rerun-study-results.md"
 PAGES = ROOT / "docs/analysis/recommendations"
-SAMPLES = {"pytorch/pytorch": "The numbers cover a random sample of 10,000 of the 31,902 runs. PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
+# Why a project whose data is a sample is not updated every week.
+NOT_UPDATED = {"pytorch/pytorch": "PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
 NOTES = {
     "microsoft/vscode": "Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I read, the system "
                         "killed a process, which usually means that the machine ran out of memory.",
@@ -23,11 +24,12 @@ NOTES = {
 UNCLEAR_COST = {"apache/airflow"}
 DETAILS = """
     select
-        k.repository, k.window_start, k.window_end,
+        k.repository, k.window_start, k.window_end, p.listed_runs, p.runs_on_github,
         s.first_reruns, s.first_successes, s.second_reruns, s.second_successes,
         b.people, b.people_recovered, b.bots, b.bots_recovered,
         t.*, a.*
     from analytics.rerun_workflow_kpis as k
+    join report.report_projects as p using (repository)
     join (
         select repository,
             sum(reruns) filter (where rerun_number = 1) as first_reruns,
@@ -130,7 +132,8 @@ def page(project, details, recommendations, repeated_jobs, random_jobs):
         f"# {PROJECTS[repository]}",
         f"Pull request runs of [{repository}](https://github.com/{repository}) from {first:%B} {first.day} to "
         f"{last:%B} {last.day}, {last.year}.",
-        *([SAMPLES[repository]] if repository in SAMPLES else []),
+        *([f"The numbers cover a random sample of {details['listed_runs']:,} of the {details['runs_on_github']:,} runs. "
+           + NOT_UPDATED.get(repository, "")] if details["runs_on_github"] > details["listed_runs"] else []),
         "## What to do",
         "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)
         or "The data is not enough for a recommendation.",
