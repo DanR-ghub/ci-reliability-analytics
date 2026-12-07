@@ -35,6 +35,10 @@ GitHub no longer lists most PyTorch runs created from October 2 to 21 and from O
 
 Angular and Netty had only 41 and 33 failed runs that were rerun. On December 4, 2026, I extended their window to `[2026-02-09T00:00:00Z, 2026-11-23T00:00:00Z)`, which is every full week GitHub still lists. GitHub lists their older runs only partly. I chose the window from the run counts, before reading the new outcomes. Costs still cover the last 56 days of each project, so that they can be compared.
 
+On December 6, 2026, I extended the other projects back to June 1, so that the trend over time covers about six months ([#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78)). Before reading any outcome, I counted the runs GitHub still lists in each week. It lists every week from June 1 completely, so their window is now `[2026-06-01T00:00:00Z, 2026-11-23T00:00:00Z)`. Each earlier window counts attempts that started within 7 days after it ends, like every week. GitHub also lists the PyTorch runs from June 1 to July 26 completely, so I drew a random sample of the same share as before, 6,186 of its 19,734 runs. The PyTorch window is now `[2026-06-01T00:00:00Z, 2026-09-21T00:00:00Z)`. Costs still cover the last 56 days of each project.
+
+Before reading the new weeks, I also fixed how I would compare them with the original window ([the rules](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927)). A difference counts if both periods have at least 25 runs behind the share, the 95% Newcombe interval of the difference excludes zero, and the difference is at least 10 percentage points. Ten projects mean ten comparisons for each question, and I do not adjust the threshold for that. [Runs from June 1](rerun-study-results.md#runs-from-june-1) shows every result.
+
 Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns started by people and by bots separately.
 
 ## Measures

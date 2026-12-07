@@ -30,7 +30,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | Share of partial reruns | How often a job started again in reruns that kept other jobs from the previous attempt. |
 | Jobs that fail at random | Jobs that failed and then passed in a rerun of the same commit. The share is among the failures that ran again. |
 
-Most projects start on September 28, 2026. Angular and Netty start on February 9, because they rerun fewer runs. Every project except PyTorch gets a new week every Monday ([Weekly data refresh](data-refresh.md)), and the subtitle of the Results page shows the last day of the data. PyTorch is a random sample of 10,000 of its 31,902 runs from July 27 to September 20, so its counts, hours, and cost are about a third of the full numbers.
+Most projects start on June 1, 2026. Angular and Netty start on February 9, because they rerun fewer runs. Every project except PyTorch gets a new week every Monday ([Weekly data refresh](data-refresh.md)), and the subtitle of the Results page shows the last day of the data. PyTorch is a random sample of 16,186 of its 51,636 runs from June 1 to September 20, so its counts, hours, and cost are about a third of the full numbers. The notes on the Results and Random failures pages say when the projects start.
 
 The report hides groups that are too small to compare:
 
