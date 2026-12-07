@@ -4,7 +4,8 @@ import re
 import time
 from datetime import timedelta
 from email.utils import parsedate_to_datetime
-from urllib.error import HTTPError, URLError
+from http.client import HTTPException
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -80,7 +81,8 @@ class GitHubActions:
                 with error:
                     delay = retry_delay(error, attempt, self.clock())
                 reason = f"HTTP {error.code}"
-            except (URLError, TimeoutError):
+            # A dropped connection can also cut a response short while it is read.
+            except (OSError, HTTPException):
                 delay = 2**attempt
                 reason = "connection error"
             if delay is None or delay > 120 or attempt == 3:

@@ -1,5 +1,7 @@
 import sys
 import unittest
+from http.client import IncompleteRead
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -127,6 +129,25 @@ class RerunStudyTests(unittest.TestCase):
         with patch.object(GitHubActions, "get", side_effect=answers):
             self.assertEqual(PatientActions(sleep=waits.append).get("url"), ({}, ""))
         self.assertEqual(waits, [905, 30])
+
+
+    def test_tries_again_when_the_connection_drops(self):
+        class Response(BytesIO):
+            headers = {}
+
+        answers = [IncompleteRead(b"{", 10), ConnectionResetError(), Response(b"{}")]
+
+        class Opener:
+            def open(self, request, timeout):
+                answer = answers.pop(0)
+                if isinstance(answer, Exception):
+                    raise answer
+                return answer
+
+        waits = []
+        actions = GitHubActions(opener=Opener(), sleep=waits.append)
+        self.assertEqual(actions.get("https://api.github.com/repos/o/r/actions/runs"), ({}, ""))
+        self.assertEqual(waits, [1, 2])
 
 
 if __name__ == "__main__":
