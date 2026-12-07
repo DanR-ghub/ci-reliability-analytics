@@ -607,13 +607,23 @@ function filters(data, state) {
 </form>`;
 }
 
+// When the projects do not all start on the same day, name the ones that start apart from most of them.
+function starts(data, when) {
+  const groups = new Map();
+  for (const p of data.projects) groups.set(p.first, [...(groups.get(p.first) ?? []), p.name]);
+  if (groups.size < 2) return "";
+  const [usual, ...apart] = [...groups].sort((a, b) => b[1].length - a[1].length || a[0] - b[0]);
+  const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)} start` : `${names[0]} starts`);
+  return `${apart.map(([day, names]) => `${list(names)} on ${when.label(day)}`).join(", ")}, the other projects on ${when.label(usual[0])}.`;
+}
+
 export function render(data, state = initialState(data)) {
   const when = dates(data);
   return `
 <section class="hero" aria-labelledby="title">
 <h1 id="title">Do CI reruns help?</h1>
 <p class="lead">How often does a rerun turn a failed pull request run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google).</p>
-<p class="subtitle">Runs from ${when.label(0)} to ${when.label(data.days - 1)}, ${when.date(data.days - 1).getUTCFullYear()}, updated every week · ${escape(data.projects.map((p) => p.sample).filter(Boolean).join(" "))}</p>
+<p class="subtitle">Runs from ${when.label(0)} to ${when.label(data.days - 1)}, ${when.date(data.days - 1).getUTCFullYear()}, updated every week · ${escape([starts(data, when), ...data.projects.map((p) => p.sample)].filter(Boolean).join(" "))}</p>
 <aside class="about"><strong>A lighter version of the <a href="${POWER_BI}">Power BI report</a>.</strong> The filters work, and a click on a project in a chart or table highlights it on every page, as in Power BI. A static page has limits, so some details are only in Power BI: the reruns and jobs of each run, and drill-through between pages.</aside>
 </section>
 ${filters(data, state)}
