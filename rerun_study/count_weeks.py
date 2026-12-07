@@ -9,11 +9,10 @@ import os
 from datetime import timedelta
 from urllib.parse import urlencode
 
-from capture_data import WEEK, WORKFLOWS, PatientActions
+from capture_data import PROJECTS, WEEK, PatientActions
 from ingest_github import parse_utc
 
 SECOND = timedelta(seconds=1)
-PROJECTS = {**WORKFLOWS, "pytorch": ("pytorch/pytorch", 16521569)}
 
 
 def listed_runs(api, repository, workflow, start, end):

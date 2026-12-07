@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "rerun_study"))
 
-from capture_data import (PatientActions, earlier_window, finished_weeks, first_start, last_end, list_runs,
+from capture_data import (PatientActions, draw_sample, earlier_window, finished_weeks, first_start, last_end, list_runs,
                           read_attempts, rerun_attempts_after_failure, resume)
 from check_data import review
 from github_actions_api import GitHubActions
@@ -84,6 +84,13 @@ class RerunStudyTests(unittest.TestCase):
              "attempt_start_cutoff": "2026-10-05T00:00:00Z"},
         ])
         self.assertEqual(earlier_window(parse_utc("2026-02-09T00:00:00Z"), parse_utc("2026-06-01T00:00:00Z")), [])
+
+    def test_a_sample_keeps_the_same_share_of_runs_every_time(self):
+        runs = range(1, 101)
+        sample = draw_sample(runs, 0.3, "pytorch-2026-06-01")
+        self.assertEqual(30, len(sample))
+        self.assertEqual(sample, draw_sample(reversed(runs), 0.3, "pytorch-2026-06-01"))
+        self.assertEqual(list(runs), draw_sample(runs, None, "next.js-2026-06-01"))
 
     def test_an_empty_week_stops_the_collection_without_saving_anything(self):
         class NoRuns:
