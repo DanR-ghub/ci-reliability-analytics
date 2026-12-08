@@ -5,10 +5,10 @@ import { accessibilityProblems, expect, test } from "./fixtures.mjs";
 const PAGES = ["results", "cost", "trend", "random", "recommendations", "runs"];
 const PROJECTS = JSON.parse(readFileSync(new URL("../../site/data.json", import.meta.url), "utf-8")).projects;
 
-// The report is ready when data.json has loaded and the filters are shown.
+// The report is ready when data.json has loaded and the filters are on. The Recommendations page does not show them.
 async function open(page, address) {
   await page.goto(address);
-  await expect(page.locator("#filters")).toBeVisible();
+  await expect(page.locator("#filters:not([hidden])")).toBeAttached();
   await expect(page.locator("#report [data-project]").first()).toBeAttached();
 }
 
@@ -30,7 +30,7 @@ test("the filters and the highlight change the report and the address", async ({
 
   await page.locator("#filter-project").selectOption("microsoft/vscode");
   await expect(page).toHaveURL(/project=microsoft%2Fvscode/);
-  // The recommendations use all the data, so the list of runs shows whether the filter works.
+  // The list of runs shows whether the filter works.
   const projects = await report.locator("#runs tbody th[scope=row]").allTextContents();
   expect(projects.length).toBeGreaterThan(0);
   expect(new Set(projects)).toEqual(new Set(["VS Code (Microsoft)"]));
@@ -50,6 +50,16 @@ test("the filters and the highlight change the report and the address", async ({
 
   await page.locator("#filter-clear").click();
   await expect(page).toHaveURL(/index\.html$/);
+});
+
+test("the recommendations show every project and have no filters", async ({ page }) => {
+  await open(page, "index.html?project=netty%2Fnetty&focus=netty%2Fnetty#recommendations");
+  await expect(page.locator("#filters")).toBeHidden();
+  await expect(page.locator("#recommendations .card")).toHaveCount(PROJECTS.length);
+  // The other pages keep the filter.
+  await page.goto("index.html?project=netty%2Fnetty#runs");
+  await expect(page.locator("#filters")).toBeVisible();
+  await expect(page.locator("#filter-project")).toHaveValue("netty/netty");
 });
 
 test("the list of runs shows more on request and links to GitHub", async ({ page }) => {
@@ -131,6 +141,7 @@ test("the cards and the charts over time fit the width of the screen", async ({ 
     list.map((column) => ({
       height: column.getBoundingClientRect().height,
       projects: [...column.querySelectorAll(".card")].map((card) => card.dataset.repository),
+      importance: [...column.querySelectorAll(".card")].map((card) => Number(card.dataset.importance)),
     })));
   const sideBySide = async () => {
     const [first, second] = await page.locator(".trend-figure").evaluateAll((list) => list.map((figure) => figure.getBoundingClientRect().top));
@@ -145,6 +156,10 @@ test("the cards and the charts over time fit the width of the screen", async ({ 
   expect(three.map((column) => column.projects[0])).toEqual(["microsoft/vscode", "pytorch/pytorch", "angular/angular"]);
   const heights = three.map((column) => column.height);
   expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(120);
+  // Under them, the more important card is higher, and the least important one ends a column.
+  for (const column of three) expect(column.importance.slice(1)).toEqual([...column.importance.slice(1)].sort((a, b) => a - b));
+  const last = Math.max(...three.flatMap((column) => column.importance));
+  expect(three.some((column) => column.importance.at(-1) === last)).toBe(true);
   await page.goto("index.html#trend");
   expect(await sideBySide()).toBe(true);
   for (const scroll of await page.locator(".trend-scroll").all()) {

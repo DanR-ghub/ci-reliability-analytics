@@ -209,6 +209,8 @@ main { min-width: 0; padding: 0 0 48px; }
   [data-page="runs"] #report > #runs { display: block; }
   [data-page]:not([data-page="results"]) .hero { display: none; }
   [data-page]:not([data-page="results"]) .filters { margin-top: 32px; }
+  /* The recommendations use all the data, so the filters would change nothing there. */
+  [data-page="recommendations"] .filters { display: none; }
 }
 .enter { animation: enter 220ms ease-out; }
 @keyframes enter {
@@ -469,9 +471,12 @@ table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant
 /* A note under a table title belongs to it, so it follows without a gap. */
 .table-title:has(+ .note) { margin-bottom: 0; }
 .table-title + .note { margin: 4px 0 12px; }
-/* The jobs table: the header stays on one line and long job names take less room, so the table stays short. */
+/* The jobs table: the headers keep their lines and long job names take less room, so the table stays short. */
 .compact th { white-space: nowrap; }
 .compact .small { font-size: 0.8rem; }
+/* A long header takes two short lines, so the job names have more room. */
+.compact th:has(.two-lines) { line-height: 1.15; }
+.compact .two-lines { display: inline-block; }
 .compact td code { font-size: 0.78rem; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 thead th { background: var(--track); border-bottom: 2px solid var(--muted); vertical-align: bottom; }
