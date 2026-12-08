@@ -5,12 +5,12 @@
     "x": 46,
     "y": 506,
     "z": 2900,
-    "width": 575,
+    "width": 698,
     "height": 184,
     "tabOrder": 2900
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {

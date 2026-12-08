@@ -3,9 +3,9 @@
 // node scripts/render_site.mjs site/data.json numbers  prints the numbers of each project as JSON, to check them
 // node scripts/render_site.mjs site/data.json months   prints the numbers of each project and month as JSON
 import { readFileSync } from "node:fs";
-import { compute, initialState, months, render } from "../site/app.js";
+import { compute, initialState, months, render, unpack } from "../site/app.js";
 
-const data = JSON.parse(readFileSync(process.argv[2], "utf-8"));
+const data = unpack(JSON.parse(readFileSync(process.argv[2], "utf-8")));
 const state = initialState(data);
 if (process.argv[3] === "numbers") {
   const rows = compute(data, state).map((p) => ({

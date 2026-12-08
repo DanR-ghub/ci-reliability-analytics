@@ -60,7 +60,7 @@ select
     repository,
     position as priority,
     case when position = 1 then 'Fix this job first: ' else 'Then fix this job: ' end || job_label as recommendation,
-    format('It ran again after {} failures and passed {} times on the same commit, the last time on {}.',
+    format('It ran again after {:,} failures and passed {:,} times on the same commit, the last time on {}.',
         failures_run_again, random_failures, strftime(timezone('UTC', last_random_failure), '%B %-d')) as reason
 from fix_jobs
 where jobs <= 2
@@ -71,7 +71,7 @@ select
     repository,
     1,
     'Fix these jobs first: ' || string_agg(job_group, '; ' order by position),
-    format('Together, their shards ran again after {} failures and passed {} times on the same commit.',
+    format('Together, their shards ran again after {:,} failures and passed {:,} times on the same commit.',
         sum(failures_run_again), sum(random_failures))
 from fix_jobs
 where jobs >= 3
@@ -84,7 +84,7 @@ select
     repository,
     5,
     'Find the tests that fail at random',
-    format('In the last four weeks, {} jobs failed at random {} times.', jobs, recent_random_failures)
+    format('In the last four weeks, {:,} jobs failed at random {:,} times.', jobs, recent_random_failures)
 from spread
 where recent_random_failures >= 25
 
@@ -106,7 +106,7 @@ select
     f.repository,
     20,
     'Check the failure before a second rerun',
-    format('{} of {} second reruns succeeded, compared with {} of {} first ones.',
+    format('{:,} of {:,} second reruns succeeded, compared with {:,} of {:,} first ones.',
         s.successful_reruns, s.reruns, f.successful_reruns, f.reruns)
 from success as f
 join success as s using (repository)
@@ -120,7 +120,7 @@ select
     repository,
     30,
     'Limit the reruns that bots start',
-    format('{} of {} reruns that a bot started failed again, and took {} job hours.',
+    format('{:,} of {:,} reruns that a bot started failed again, and took {:,} job hours.',
         failed_reruns, reruns, round(failed_hours)::bigint)
 from bot_success
 where reruns >= 25 and center + margin < 0.5
