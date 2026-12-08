@@ -110,7 +110,8 @@
               "active": true,
               "displayName": "Own hours"
             }
-          ]
+          ],
+          "showAll": true
         }
       },
       "sortDefinition": {

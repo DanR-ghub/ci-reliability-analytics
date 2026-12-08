@@ -5,7 +5,7 @@
     "x": 46,
     "y": 250,
     "z": 2300,
-    "width": 1188,
+    "width": 646,
     "height": 208,
     "tabOrder": 2300
   },
@@ -44,11 +44,11 @@
                       "Entity": "Projects"
                     }
                   },
-                  "Property": "Project"
+                  "Property": "Short Name"
                 }
               },
-              "queryRef": "Projects.Project",
-              "nativeQueryRef": "Project",
+              "queryRef": "Projects.Short Name",
+              "nativeQueryRef": "Short Name",
               "active": true,
               "displayName": "Project"
             }
@@ -133,7 +133,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -285,7 +285,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -326,12 +326,12 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Angular (Google)'"
+                        "Value": "'Angular'"
                       }
                     }
                   }
@@ -367,7 +367,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -408,7 +408,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -449,7 +449,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -490,7 +490,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -531,7 +531,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -572,12 +572,12 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'PyTorch (Meta)'"
+                        "Value": "'PyTorch'"
                       }
                     }
                   }
@@ -613,7 +613,7 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
@@ -654,12 +654,12 @@
                             "Entity": "Projects"
                           }
                         },
-                        "Property": "Project"
+                        "Property": "Short Name"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'VS Code (Microsoft)'"
+                        "Value": "'VS Code'"
                       }
                     }
                   }
@@ -776,7 +776,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The measure picked in the slicer, by month, one line per project. The table below lists every value.'"
+                  "Value": "'The measure picked in the slicer, by month from the month in which every project has data, one line per project. The table below lists every month.'"
                 }
               }
             }
@@ -785,5 +785,64 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "all_projects_started",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Months"
+              }
+            },
+            "Property": "All Projects Started"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Months",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "m"
+                          }
+                        },
+                        "Property": "All Projects Started"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true
+      }
+    ]
   }
 }

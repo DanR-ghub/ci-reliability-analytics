@@ -35,6 +35,10 @@ GitHub no longer lists most PyTorch runs created from October 2 to 21 and from O
 
 Angular and Netty had only 41 and 33 failed runs that were rerun. On December 4, 2026, I extended their window to `[2026-02-09T00:00:00Z, 2026-11-23T00:00:00Z)`, which is every full week GitHub still lists. GitHub lists their older runs only partly. I chose the window from the run counts, before reading the new outcomes. Costs still cover the last 56 days of each project, so that they can be compared.
 
+On December 6, 2026, I extended the other projects back to June 1, so that the trend over time covers about six months ([#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78)). Before reading any outcome, I counted the runs GitHub still lists in each week. It lists every week from June 1 completely, so their window is now `[2026-06-01T00:00:00Z, 2026-11-23T00:00:00Z)`. Each earlier window counts attempts that started within 7 days after it ends, like every week. GitHub also lists the PyTorch runs from June 1 to July 26 completely, so I drew a random sample of the same share as before, 6,186 of its 19,734 runs. The PyTorch window is now `[2026-06-01T00:00:00Z, 2026-09-21T00:00:00Z)`. Costs then still covered the last 56 days of each project. [Cost](#cost-repeated-jobs-and-second-reruns) says how I changed that on December 7.
+
+Before reading the new weeks, I also fixed how I would compare them with the original window ([the rules](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927)). A difference counts if both periods have at least 25 runs behind the share, the 95% Newcombe interval of the difference excludes zero, and the difference is at least 10 percentage points. Ten projects mean ten comparisons for each question, and I do not adjust the threshold for that. [Runs from June 1](rerun-study-results.md#runs-from-june-1) shows every result.
+
 Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns started by people and by bots separately.
 
 ## Measures
@@ -66,6 +70,8 @@ I added these measures on December 3, 2026, while the job data was still being c
 | Does a second rerun help? | Failed runs whose second rerun succeeded, divided by failed runs whose first rerun also failed and that were rerun again |
 
 - **Cost** is an estimate from the [GitHub price list](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 3, 2026. It is not what the projects paid, because GitHub provides standard machines to public repositories for free. I match each job to a price by the operating system, processor type, and core count in its machine label. Jobs on other machines, including a project's own, are reported in hours only.
+  Until December 7, 2026, costs covered the last 56 days of each project. After seeing the costs, I changed the period to the last complete month of the data, the same calendar month for every project, so that the reports can name it and compare it with the months of the trend. A week belongs to the month of its Thursday, so a month has four or five weeks. With the runs up to November 29, it is November 2026. A project whose data ends earlier has no costs, so PyTorch, whose sample ends on September 20, has none. The change does not affect the recommendations, which do not use this period.
+  On the same day, I changed which month a week belongs to: from the month of its Monday to the month of its Thursday, which holds most of its days, as the weeks of ISO 8601 do. With the Monday rule, November would be complete only on December 14, because its last week ran to December 6. The change moves a week into the next month when it starts on the last Monday to Wednesday of a month. It applies to the costs and to the [trend over time](trends-over-time.md). The comparisons fixed in #78 keep their own periods, so their results do not change.
 - **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
   On December 4, 2026, I added [jobs that fail at random](#jobs-that-fail-at-random) to answer that question.
 - **Second reruns** are compared with first reruns using 95% Wilson intervals. Only VS Code and Next.js have many of them, so the other workflows will have wide intervals.
@@ -139,11 +145,16 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 
 I wrote these rules on December 4, 2026, after seeing all the results. They only sum up what the data already shows. Every project goes through the same rules, and a recommendation needs at least 25 cases.
 
+On December 8, 2026, I checked every recommendation against the newest weeks and changed the rules for jobs to fix and for bots. On the same day, I added the rule for the tests that fail at random ([why](rerun-study-results.md#new-recommendation-rules)). These rules are also written after seeing the results.
+
 | Recommendation | When I give it |
 | --- | --- |
-| Fix this job first | The job has the most random failures in the project, and at least 10% of all of them. |
+| Fix this job first | The job has at least 25 random failures and at least 10% of all of them in the project, and it still fails at random: its last four weeks have at least half the random failures of an average four weeks. The shards of a job, such as `test prod (3/10)`, count as one job. Every job that qualifies gets a recommendation, the one with the most random failures first. With three or more, they share one recommendation. |
+| Find the tests that fail at random | No job qualifies for the rule above, and the project's jobs failed at random at least 25 times in the last four weeks. Jobs with a median time under a minute are left out, and the shards of a job count as one job. |
 | Check the failure before a second rerun | The second rerun succeeds less often than the first, and their 95% intervals do not overlap. |
 | Rerun the failed jobs once, automatically | People typically wait at least an hour, and removing the wait costs at most $2 per run, even if none of the failures nobody reran would pass. |
-| Limit the reruns that bots start | Fewer than 10% of the runs turn green after a bot reruns them. |
+| Limit the reruns that bots start | Most reruns that bots start fail again: with at least 25 of them, the 95% interval of their success is below 50%. |
+
+A project's recommendations come in this order: jobs to fix or the tests to find, the automatic rerun, the second rerun, and bots. Costs in the recommendations are GitHub list prices from December 3, 2026, over all weeks of the data.
 
 A project gets no advice where its numbers are too small or too close to call.

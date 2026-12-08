@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_angular",
   "position": {
-    "x": 444,
-    "y": 140,
+    "x": 35,
+    "y": 588,
     "z": 2600,
     "width": 392,
-    "height": 128,
+    "height": 110,
     "tabOrder": 2600
   },
   "visual": {

@@ -1,45 +1,65 @@
 # Results over time
 
-The weekly refresh adds a week to each project every Monday, so the reports can show whether reruns help more or less over time. The Over time page of the [browser report](../browser-report.md) and of the [Power BI report](../power-bi-kpi.md) shows the rerun rate, the recovery, and the cost per green run of each project by month.
+The weekly refresh adds a week to each project every Monday, so the reports can show whether reruns help more or less over time. The Over time page of the [browser report](../browser-report.md) and of the [Power BI report](../power-bi-kpi.md) shows the rerun rate, the recovery, and the cost per green run of each project by month, and a second chart of the estimated cost of reruns in each complete month. Both charts start in June 2026, the month in which every project has data, and the table lists every month.
 
 ## Months, not weeks
 
 A week has too few runs. Angular and Netty rerun a median of 4 to 5 failed runs a week, and every one of their 41 weeks has fewer than 25. A month has about four times as many, and the large projects have several hundred.
 
-A week runs from Monday to Sunday in UTC and belongs to the month of its Monday, so no week is split between two months. The model [`report_months`](../../dbt/models/marts/report/report_months.sql) counts the weeks that the data covers in each month and gives each month a status:
+A week runs from Monday to Sunday in UTC and belongs to the month of its Thursday, which holds most of its days, as the weeks of ISO 8601 do. So no week is split between two months. Until December 7, 2026, a week belonged to the month of its Monday. I changed it so that a month is complete as soon as its last week has been collected: November 2026 ends on Sunday, November 29, and not with the week to December 6 ([protocol](rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns)). The model [`report_months`](../../dbt/models/marts/report/report_months.sql) counts the weeks that the data covers in each month and gives each month a status:
 
 | Status | Meaning | In the browser report |
 | --- | --- | --- |
-| Complete | The data covers every week of the month. | A filled circle |
+| Complete | The data covers every week of the month. | A filled dot |
 | In progress | The newest data ends inside the month, so the next weeks add to it. | An open circle and a dashed line |
-| Partial | The data of the project starts or ends inside the month, so it will never be complete. September has one week for most projects, because their data starts on September 28. | The same as In progress |
+| Partial | The data of the project starts or ends inside the month, so it will never be complete. February has three weeks for Angular and Netty, because their data starts on February 9, and September has three of four for PyTorch, because its sample ends on September 20. | The same as In progress |
 
 The table of months in both reports shows how many weeks each month covers, such as `3 of 5 so far`.
 
 ## Months with too few runs
 
-A share or an average needs at least 25 runs behind it, the same rule as for the 95% intervals in the rest of the report: 25 failed runs for the rerun rate, 25 rerun failures for the recovery, and 25 runs that turned green for the cost per green run. A month with fewer is gray and has no interval. In the browser report it stays in the chart, because hiding it would hide 8 of the 10 months of recovery for Angular.
+A share or an average needs at least 25 runs behind it, the same rule as for the 95% intervals in the rest of the report: 25 failed runs for the rerun rate, 25 rerun failures for the recovery, and 25 runs that turned green for the cost per green run. A month with fewer has no interval and is gray in the tables. The browser report keeps it in the chart as a small open dot that no line reaches, because hiding it would hide 9 of the 10 months of recovery for Angular.
 
-In the browser report, the scale of the cost fits the months with enough runs, so that one month with 15 green runs cannot squeeze the others. A gray month above the scale shows as a triangle at the top.
+In the browser report, the scale of the cost fits the months with enough runs, so that one month with 15 green runs cannot squeeze the others. A month with too few runs above the scale shows as a triangle at the top.
 
-## One chart in Power BI
+## One chart for all projects
 
-The browser report draws one small chart per project. Power BI draws all projects on one chart, so they can be compared on one scale. Each project has a color close to the one in its logo: blue for VS Code, red for Angular, orange for PyTorch, yellow for CPython, green for Airflow, black for Next.js, dark blue for Moby, and pink for Trino. Netty and containerd have no strong color of their own, so they are purple and gray. Ten lines are more than colors can tell apart reliably, especially for readers with color vision deficiency, so the legend, the tooltip, the project slicer, and the table below give the same information.
+Both reports draw all projects on one chart, so they can be compared on one scale. Each project has a color close to the one in its logo: blue for VS Code, red for Angular, orange for PyTorch, yellow for CPython, green for Airflow, black for Next.js, dark blue for Moby, and pink for Trino. Netty and containerd have no strong color of their own, so they are purple and gray. Ten lines are more than colors can tell apart reliably, especially for readers with color vision deficiency, so the legend, the tooltip, the project filter, the highlight, and the table below give the same information. In the dark theme of the browser report, Next.js, Moby, and containerd get lighter versions of their colors, because black, dark blue, and dark gray would not show on the dark background.
 
-One line per project cannot mark single months, so the Power BI chart leaves a gap in the line for a month with fewer than 25 runs and does not mark the months that are not complete. The table below the chart lists every month, with the small ones in gray. The scale starts at zero and ends one step above the highest month: at most 100% for a share, and rounded to 50 cents for the cost.
+In the browser report, a click on a project in the legend highlights its line, and the tooltip of a month lists every project, the highest value first, with the runs behind it. The table of months shows about ten rows and scrolls the rest under its header, as in Power BI.
+
+Power BI cannot mark single months on a line, so its chart leaves a gap in the line for a month with fewer than 25 runs and does not mark the months that are not complete. The table below the chart lists every month, with the small ones in gray. The scale starts at zero and ends one step above the highest month: at most 100% for a share, and rounded to 50 cents for the cost.
 
 ## Notes on larger changes
 
-I looked for the months in which a result changes more than chance explains: two months in a row, each with at least 25 runs, whose 95% intervals do not overlap. Five projects had one. For each, I read the history of the project's workflow file through the GitHub API, the jobs that failed in the reruns, and the machines the jobs ran on. The seed [`trend_notes.csv`](../../dbt/seeds/trend_notes.csv) keeps one note per change, with a link to the pull request or commit, and the reports show it on the chart and below it.
+I looked for the months in which a result changes more than chance explains: two months in a row, each with at least 25 runs, whose 95% intervals do not overlap. With the runs up to November 22, eight projects had 21 such pairs of months, for the rerun rate or the recovery. Ten projects, two measures, and up to nine pairs of months make many comparisons, so some of these changes are chance.
+
+The rule that puts a week in a month matters too. With the Monday rule that I used until December 7, the changes in Moby and the rise in Angular from March to April passed the test, and the changes in CPython, in Trino from July to August and from October to November, in Netty from March to April, and in the PyTorch rerun rate from August to September did not. Moving one week to the next month is enough to cross the line, which is one more sign that a single change between two months can be chance.
+
+For each change, I read the history of the project's workflow file through the GitHub API, the jobs that failed in the reruns, and the machines the jobs ran on. The seed [`trend_notes.csv`](../../dbt/seeds/trend_notes.csv) keeps one note per change that I could tie to a change in the project's CI, or that needs a warning, with a link to the pull request or commit. The reports show it on the chart and below it.
 
 | Project | Change | What I checked |
 | --- | --- | --- |
-| PyTorch | Recovery rose from 27% in August to 55% in September. In August, 38 of the 92 rerun failures had failed in the CUDA 13 builds with clang20, and 3 of them turned green. In September, 2 of 31 had. | Most of these failures came in the week of August 24, when the project added a GPU architecture to the builds ([#194685](https://github.com/pytorch/pytorch/pull/194685)). The data does not show that the change caused them, and September has few reruns. |
+| PyTorch | Recovery rose from 22% in June to 42% in July. In June, 76 of the 125 rerun failures had failed in the aarch64 jobs or the docs build, and 2 of them turned green. Of the other 49, 26 did, about the same share as the other failures in July, 71 of 143. | The project moved the docs build to a workflow of its own on June 1, and built aarch64 with GCC 15 from June 16 until it reverted the change on June 29 ([commit](https://github.com/pytorch/pytorch/commit/d8407653cb83447ecee64ce609a1b1bc18c5fb60)). The data does not show that these changes caused the failures. |
+| PyTorch | Recovery rose from 23% in August to 53% in September. In August, 36 of the 78 rerun failures had failed in the CUDA 13 builds with clang20, and 2 of them turned green. In September, 4 of 45 had. | Most of these failures came in the week of August 24, when the project added a GPU architecture to the builds ([#194685](https://github.com/pytorch/pytorch/pull/194685)). The data does not show that the change caused them, and September has few reruns. |
 | Airflow | From October 25, runs of maintainers use Airflow's own AWS machines through RunsOn ([#74889](https://github.com/apache/airflow/pull/74889)). RunsOn reruns a job by itself when AWS takes back a Spot machine. | Rerun hours on machines without a GitHub price rose from 9 to 273 in the week of October 26. Bots started 58 of the 102 reruns that week, against 4 a week before. |
 | VS Code | From October 16, pull request checks skip the jobs and tests that a change cannot affect ([#342091](https://github.com/microsoft/vscode/pull/342091)). | The share of failed runs that were rerun fell from 46% in the three weeks before October 19 to 25% in the five weeks after. |
 | VS Code | On November 6, pull request checks stopped running the macOS jobs ([#346383](https://github.com/microsoft/vscode/pull/346383)), after the Windows and Linux jobs had moved to 8-core machines. | Rerun hours on `macos-26-xlarge`, the most expensive machine, fell from 14 to 18 a week in mid-October to none from November 2. |
 | Netty | Fewer failed runs were rerun after September 18. Netty started to cache its Docker build images that day ([#17530](https://github.com/netty/netty/pull/17530)) and to build only the modules a change affects on October 2 ([#17736](https://github.com/netty/netty/pull/17736)). | The data does not show which change mattered. |
 | Angular | The share of failed runs that were rerun fell from 18% in the first two weeks to 3% in March. | The workflow file changed in these weeks only to update shared actions and dependencies. The data has no jobs of first attempts from then, so I found no cause, and the note says so. |
+
+The other changes have no note:
+
+| Project | Change |
+| --- | --- |
+| VS Code | The rerun rate fell from 39% in June to 29% in July, and rose from 30% in August to 39% in September. |
+| PyTorch | The rerun rate rose from 18% in June to 25% in July, and fell to 17% in August and 10% in September. The recovery fell from 42% in July to 23% in August. |
+| Trino | Recovery fell from 94% in June to 79% in July, and rose from 82% in October to 98% in November, which was not complete yet. The rerun rate fell from 26% in July to 18% in August. |
+| Next.js | The rerun rate fell from 29% in August to 21% in September, and rose to 27% in October. |
+| CPython | The rerun rate fell from 30% in August to 21% in September. |
+| Netty | Recovery rose from 46% in February to 76% in March, and the rerun rate fell from 30% in March to 15% in April. |
+
+For the changes in VS Code, PyTorch from June to August, Trino from June to July, and Next.js, the workflow history shows no single change that could explain them. Most of them go back to the level of the month before. I have not yet read the workflow history for the changes that the Thursday rule added: CPython, Trino from July to August and from October to November, Netty from March to April, and the PyTorch rerun rate in September. The Netty recovery change was already in the data before the runs from June 1, and its February failures that did not turn green came from many different jobs, so I did not look further.
 
 ## What the notes mean for the results
 

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "reruns_label",
   "position": {
-    "x": 1006,
+    "x": 874,
     "y": 140,
     "z": 1900,
-    "width": 226,
+    "width": 112,
     "height": 21,
     "tabOrder": 1900
   },

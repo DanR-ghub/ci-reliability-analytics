@@ -8,7 +8,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project, whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns at GitHub list prices, the job hours on the projects' own machines, and the jobs that start again most often. |
-| Over time | One small chart per project of the rerun rate, the recovery, or the cost per green run by month, a table of every month, and notes on the changes in the projects' CI. [Results over time](analysis/trends-over-time.md) explains it. |
+| Over time | Two charts from the month in which every project has data, as in Power BI: one line per project of the rerun rate, the recovery, or the cost per green run by month, and the estimated cost of reruns in each complete month. Below them, notes on the changes in the projects' CI and a table of every month. [Results over time](analysis/trends-over-time.md) explains it. |
 | Random failures | How often job failures passed on the same commit, and the job with the most random failures in each project. |
 | Recommendations | What each project should do, and a link to the page with its numbers. |
 | Run evidence | The failed runs that were rerun, newest first, with a link to each run on GitHub. One page for each project lists all of its runs. |

@@ -4,7 +4,23 @@ select
     p.project,
     c.window_start::date as first_day,
     (c.window_end - interval 1 day)::date as last_day,
+    c.last_complete_month,
+    -- The cost month: the last complete month of the data, the same for every project.
+    max(c.last_complete_month) over () as cost_month,
+    c.last_complete_month >= max(c.last_complete_month) over () as has_cost_month,
     k.observed_runs as listed_runs,
+    -- More than the listed runs only for a project whose folders hold a sample of its runs. Folders from before
+    -- the weekly refresh do not record the count, and they hold every run of their window.
+    (
+        select sum(coalesce(w.listed_runs, (
+            select count(*)
+            from {{ ref('stg_rerun__runs') }} as r
+            where r.repository = w.repository and r.workflow_id = w.workflow_id
+                and r.created_at >= w.window_start and r.created_at < w.window_end
+        )))
+        from {{ ref('stg_rerun__cohorts') }} as w
+        where w.repository = k.repository and w.workflow_id = k.workflow_id
+    )::bigint as runs_on_github,
     not exists (
         from {{ ref('reruns_after_failure') }} as r
         where r.repository = k.repository and not r.has_job_listing
