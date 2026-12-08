@@ -91,5 +91,8 @@ select
     eligibility,
     case when eligibility = 'eligible' then first_conclusion = 'failure' else false end as initially_failed,
     initially_failed and has_rerun as rerun_initial_failure,
-    initially_failed and has_later_success as recovered
+    initially_failed and has_later_success as recovered,
+    -- Also for the runs that do not count as failed, to show what leaving them out changes.
+    has_rerun,
+    has_later_success
 from classified

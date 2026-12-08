@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/pages.yml'
+      - 'scripts/print_study.mjs'
       - 'site/**'
   workflow_dispatch:
 
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -30,6 +31,26 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      # scripts/write_site.py leaves the write-up out while a section waits for data, so this only catches
+      # a page that was copied or edited by hand.
+      - name: Stop if a section of the write-up still waits for data
+        run: |
+          if grep -rl --include='*.html' 'data-pending' site; then
+            echo "::error::The pages above have a section that waits for data."
+            exit 1
+          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install Playwright at the version in package-lock.json
+        run: npm ci --no-fund --no-audit
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      # The PDF is printed from the page that is published, so it is not kept in git.
+      - name: Print the write-up to PDF
+        run: node scripts/print_study.mjs
       - name: Set up GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload the site

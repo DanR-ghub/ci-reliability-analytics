@@ -46,6 +46,12 @@ models:
       - name: recovered
         description: True if the run failed first and a rerun before the cutoff succeeded.
         data_tests: [not_null]
+      - name: has_rerun
+        description: True if the run was rerun before the cutoff, whatever its first result.
+        data_tests: [not_null]
+      - name: has_later_success
+        description: True if a rerun before the cutoff succeeded, whatever the first result.
+        data_tests: [not_null]
 
   - name: rerun_workflow_kpis
     description: One row per workflow with its run counts, its reasons for leaving runs out, and its rerun rates.

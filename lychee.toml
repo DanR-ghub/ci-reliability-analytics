@@ -8,7 +8,8 @@ include_fragments = "anchor-only"
 
 # The project pages link to every failed run that was rerun, about 4,000 runs on GitHub. The run IDs come from data
 # that the pipeline already checks.
-exclude = ['^https://github\.com/[^/]+/[^/]+/actions/runs/\d+']
+# study.pdf is printed from study.html when the site is published, so it is not in the repository.
+exclude = ['^https://github\.com/[^/]+/[^/]+/actions/runs/\d+', 'study\.pdf$']
 
 max_retries = 3
 retry_wait_time = 5

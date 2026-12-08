@@ -10,5 +10,7 @@ select
     eligibility,
     initially_failed,
     rerun_initial_failure,
-    recovered
+    recovered,
+    has_rerun,
+    has_later_success
 from {{ ref('int_rerun_runs') }}

@@ -18,10 +18,14 @@ from pathlib import Path
 
 import duckdb
 
+import write_study
 from export_report_data import GOLD
 from write_project_pages import ROOT, duration, rows
 
 SITE = ROOT / "site"
+# A draft of the site, with the sections of the write-up that still wait for data. GitHub Pages publishes the whole
+# site folder, so the draft stays outside it.
+DRAFT = ROOT / "data/local/site-draft"
 REPOSITORY = "https://github.com/DanR-ghub/ci-reliability-analytics"
 ADDRESS = "https://danr-ghub.github.io/ci-reliability-analytics/"
 # The same holder as in LICENSE, on every page, so that a copy of a page still names its author.
@@ -37,6 +41,7 @@ PAGE_ICONS = {
     "random": '<path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>',
     "recommendations": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    "study": '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14M8 7h8M8 11h6"/>',
 }
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
         "rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' "
@@ -128,14 +133,25 @@ MENU_BUTTON = ('<button class="menu" type="button" aria-expanded="false" aria-co
                '</button>')
 
 
-def page(title, description, body, depth=0, script=False, current=""):
+def page(title, description, body, depth=0, script=False, current="", nav=None, path="", study=False):
+    """A page of the site. nav replaces the menu of report pages, and path is the address of the page in the site.
+
+    study adds a link to the write-up below the menu. It is set only when the write-up is written, so the published
+    site never links to a page that is not there.
+    """
     up = "../" * depth
     mark = lambda anchor: ' aria-current="page"' if anchor == current else ""
     # On the report itself the links only change the page, so they keep the address of the page it was opened at.
-    links = "".join(f'<a href="{up + "index.html" if depth else ""}#{anchor}" data-page="{anchor}"{mark(anchor)}>'
-                    f'<svg viewBox="0 0 24 24" aria-hidden="true">{PAGE_ICONS[anchor]}</svg>{label}</a>'
-                    for anchor, label in SECTIONS)
-    url = ADDRESS + ("" if not depth else "runs/")
+    links = nav or "".join(f'<a href="{up + "index.html" if depth else ""}#{anchor}" data-page="{anchor}"{mark(anchor)}>'
+                           f'<svg viewBox="0 0 24 24" aria-hidden="true">{PAGE_ICONS[anchor]}</svg>{label}</a>'
+                           for anchor, label in SECTIONS)
+    if study and not nav:
+        links += (f'<a class="study-link" href="{up}study.html"><svg viewBox="0 0 24 24" aria-hidden="true">'
+                  f'{PAGE_ICONS["study"]}</svg>The full study</a>')
+    url = ADDRESS + (path or ("" if not depth else "runs/"))
+    # The report runs app.js, and the write-up runs study.js, which marks the section being read in its contents.
+    scripts = (f'<script type="module" src="app.js?v={version(SITE / "app.js")}"></script>' if script else
+               f'<script src="{up}study.js?v={version(SITE / "study.js")}" defer></script>' if nav else "")
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-version="{version(SITE / 'data.json')}">
 <head>
@@ -150,7 +166,7 @@ def page(title, description, body, depth=0, script=False, current=""):
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{up}style.css?v={version(SITE / 'style.css')}">
 <script src="{up}header.js?v={version(SITE / 'header.js')}"></script>
-{f'<script type="module" src="app.js?v={version(SITE / "app.js")}"></script>' if script else ''}
+{scripts}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -159,8 +175,8 @@ def page(title, description, body, depth=0, script=False, current=""):
 {THEME_BUTTON}
 {MENU_BUTTON}
 </header>
-<div class="layout">
-<nav class="side" id="pages" aria-label="Pages">{links}</nav>
+<div class="layout{' study' if nav else ''}">
+<nav class="side{' toc' if nav else ''}" id="pages" aria-label="{'Contents' if nav else 'Pages'}">{links}</nav>
 <main id="main">
 {body}
 </main>
@@ -298,7 +314,7 @@ def check_months(data_path, expected):
                 raise ValueError(f"{row['repository']} {row['month']} {key}: the page shows {mine}, the SQL gives {value}")
 
 
-def runs_page(project, title, runs, recovered, minutes_to_green):
+def runs_page(project, title, runs, recovered, minutes_to_green, study=False):
     repository = project["repository"]
     lines = [[f'<a href="https://github.com/{repository}/actions/runs/{run["run_id"]}">{run["run_id"]}'
               f'<span class="sr">, open on GitHub</span> ↗</a>',
@@ -320,7 +336,17 @@ def runs_page(project, title, runs, recovered, minutes_to_green):
 <p class="note"><a href="{NUMBERS}{name(repository)}.md">All numbers and recommendations for {escape(title)} ↗</a></p>
 </section>
 """
-    return page(f"{title} runs · CI reliability", f"Failed CI runs of {title} that were rerun.", body, depth=1, current="runs")
+    return page(f"{title} runs · CI reliability", f"Failed CI runs of {title} that were rerun.", body, depth=1, current="runs",
+                study=study)
+
+
+def study_page(body):
+    """The write-up, with its sections in the menu instead of the pages of the report."""
+    toc = '<a href="index.html" class="back">← The report</a>' + "".join(
+        f'<a href="#{anchor}">{label}</a>' for anchor, label in write_study.contents(body))
+    return page("Do CI reruns help? The full study · CI reliability",
+                "How often a rerun turns a failed CI run green in ten open-source projects, how I found out, and the "
+                "errors I found in my own data.", f'<article class="paper">{body}</article>', nav=toc, path="study.html")
 
 
 def main():
@@ -328,6 +354,9 @@ def main():
     parser.add_argument("database", type=Path,
                         help="DuckDB database produced by scripts/run_rerun_kpis.py, for the check against rerun-study.sql")
     parser.add_argument("--data", type=Path, default=GOLD, help="Folder of the report tables as CSV files")
+    parser.add_argument("--draft", action="store_true",
+                        help=f"Write the site to {DRAFT.relative_to(ROOT).as_posix()}, also with sections of the write-up "
+                             "that still wait for data")
     args = parser.parse_args()
     with duckdb.connect() as db:
         db.execute("set timezone = 'UTC'")
@@ -337,30 +366,44 @@ def main():
         repeated = rows(db, TOP_REPEATED_JOBS)
         names = dict(db.execute("select repository, project from report_projects").fetchall())
     # The check compares the page with SQL on the database, which does not go through the CSV files.
-    with duckdb.connect(str(args.database), read_only=True) as db:
+    with duckdb.connect(str(args.database), read_only=True) as db, duckdb.connect() as gold:
         db.execute("set timezone = 'UTC'")
         projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
         trend = rows(db, (ROOT / "powerbi/validation/rerun-trend.sql").read_text(encoding="utf-8"))
+        gold.execute("set timezone = 'UTC'")
+        read_report_tables(gold, args.data)
+        study, pending = write_study.build(gold, db, projects)
+    # The published site gets the write-up only when no section waits for data. Until then the build leaves it out,
+    # so the weekly refresh and the check in CI keep working, and --draft shows the whole text outside site/.
+    write_up = args.draft or not pending
 
-    (SITE / "runs").mkdir(parents=True, exist_ok=True)
-    data_path = SITE / "data.json"
+    out = DRAFT if args.draft else SITE
+    if args.draft:
+        shutil.copytree(SITE, out, dirs_exist_ok=True)
+    (out / "runs").mkdir(parents=True, exist_ok=True)
+    data_path = out / "data.json"
     data_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     check(data_path, projects, repeated)
     check_months(data_path, trend)
     body = node(data_path)
-    (SITE / "index.html").write_text(page(
+    (out / "index.html").write_text(page(
         "Do CI reruns help? · CI reliability",
         "How often a rerun turns a failed CI run green in ten open-source projects, and what it costs.",
-        body, script=True), encoding="utf-8", newline="\n")
+        body, script=True, study=write_up), encoding="utf-8", newline="\n")
     for project in projects:
         own = [run for run in runs if run["repository"] == project["repository"]]
         if len(own) != project["rerun_runs"]:
             raise ValueError(f"{project['repository']} lists {len(own)} runs, but the results count {project['rerun_runs']}")
-        path = SITE / "runs" / f"{name(project['repository'])}.html"
+        path = out / "runs" / f"{name(project['repository'])}.html"
         path.write_text(runs_page(project, names[project["repository"]], own, project["recovered_runs"],
-                                  project["minutes_to_green"]),
+                                  project["minutes_to_green"], study=write_up),
                         encoding="utf-8", newline="\n")
-    print(f"Wrote the browser report with {len(data['failed']['day']):,} failed runs in {len(projects)} projects")
+    if write_up:
+        (out / "study.html").write_text(study_page(study["en"]), encoding="utf-8", newline="\n")
+    else:
+        print("Left out the write-up, because a section of it waits for data. See it with --draft.")
+    print(f"Wrote the browser report with {len(data['failed']['day']):,} failed runs in {len(projects)} projects"
+          + (f" to {out}" if args.draft else ""))
 
 
 if __name__ == "__main__":

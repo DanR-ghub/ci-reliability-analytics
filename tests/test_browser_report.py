@@ -135,7 +135,7 @@ class RightsTests(unittest.TestCase):
             self.assertIn("© 2026 Danylo Rohoza (DanR-ghub). All rights reserved.", html)
             self.assertIn("/blob/main/LICENSE", html)
         # The published pages are built with the same footer.
-        for path in [ROOT / "site/index.html", *sorted((ROOT / "site/runs").glob("*.html"))]:
+        for path in [ROOT / "site/index.html", *ROOT.glob("site/study.html"), *sorted((ROOT / "site/runs").glob("*.html"))]:
             self.assertIn(write_site.RIGHTS, path.read_text(encoding="utf-8"), path.name)
 
 
