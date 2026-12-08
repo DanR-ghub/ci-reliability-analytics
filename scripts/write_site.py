@@ -28,6 +28,8 @@ SITE = ROOT / "site"
 DRAFT = ROOT / "data/local/site-draft"
 REPOSITORY = "https://github.com/DanR-ghub/ci-reliability-analytics"
 ADDRESS = "https://danr-ghub.github.io/ci-reliability-analytics/"
+# The same holder as in LICENSE, on every page, so that a copy of a page still names its author.
+RIGHTS = "© 2026 Danylo Rohoza (DanR-ghub). All rights reserved."
 NUMBERS = REPOSITORY + "/blob/main/docs/analysis/recommendations/"
 SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("trend", "Over time"), ("random", "Random failures"),
             ("recommendations", "Recommendations"), ("runs", "Run evidence")]
@@ -182,6 +184,7 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
 <footer>
 <p>Data from the GitHub Actions API. <a href="{REPOSITORY}">Source code and method on GitHub</a> ·
 <a href="{REPOSITORY}/raw/main/powerbi/RerunStudy.pbix">Power BI report</a></p>
+<p class="rights">{RIGHTS} Reuse needs my written permission (<a href="{REPOSITORY}/blob/main/LICENSE">rights notice</a>).</p>
 </footer>
 </body>
 </html>

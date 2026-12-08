@@ -625,6 +625,8 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 }
 
 footer { border-top: 1px solid var(--line); padding: 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+footer p { margin: 0.3em 0; }
+footer .rights { font-size: 0.82rem; }
 
 /* On a narrow screen the menu becomes a row of tabs above the content. */
 /* On a phone the header stays at the top: the name on the left, the theme in the middle, the menu on the right.
