@@ -377,7 +377,7 @@ let trendTips = new Map();
 // is a small dot that no line reaches, and a month that the data does not cover completely is an open circle with
 // a dashed line to it. The highlighted project is drawn last and thicker, and the others fade.
 function trendChart(id, series, axis, measure, top, notes, focus) {
-  const [width, height, left, right, above, below] = [560, 290, 46, 16, 22, 26];
+  const [width, height, left, right, above, below] = [480, 270, 46, 14, 22, 26];
   const x = (key) => left + (axis.length === 1 ? (width - left - right) / 2 : (axis.indexOf(key) * (width - left - right)) / (axis.length - 1));
   const y = (value) => above + (height - above - below) * (1 - Math.min(value, top) / top);
   const few = (m) => measure.count(m) < ENOUGH;
@@ -561,29 +561,65 @@ function random(projects, focus) {
 </section>`;
 }
 
-// The cards start with the projects of Microsoft, Meta, and Google, then CPython, then the rest by name.
-const FIRST_CARDS = ["microsoft/vscode", "pytorch/pytorch", "angular/angular", "python/cpython"];
+// The projects of Microsoft, Meta, and Google open the columns of cards.
+const FIRST_CARDS = ["microsoft/vscode", "pytorch/pytorch", "angular/angular"];
+const CARD_GAP = 16;
 
-// The cards fill up to three columns, one column after another, so a card is as tall as its recommendations.
-function cardOrder(cards) {
-  const rank = (card) => (FIRST_CARDS.includes(card.repository) ? FIRST_CARDS.indexOf(card.repository) : FIRST_CARDS.length);
-  return [...cards].sort((a, b) => rank(a) - rank(b) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+// The number of columns of cards: three on a wide screen, as at 100% zoom on a laptop, two at 110% or on a tablet.
+export const cardColumns = (wide, medium) => (wide ? 3 : medium ? 2 : 1);
+const CARD_QUERIES = ["(min-width: 1200px)", "(min-width: 700px)"];
+
+// Put the cards in columns of about the same height. The projects of Microsoft, Meta, and Google come first, one at
+// the top of each column. The other cards go under them, the taller ones higher, in the columns whose tallest one is
+// as short as possible. Each card is { repository, name, height }.
+export function arrangeCards(cards, n) {
+  const rank = (card) => FIRST_CARDS.indexOf(card.repository);
+  const first = cards.filter((card) => rank(card) >= 0).sort((a, b) => rank(a) - rank(b));
+  const rest = cards.filter((card) => rank(card) < 0)
+    .sort((a, b) => b.height - a.height || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  const columns = Array.from({ length: n }, () => []);
+  const height = (column) => column.reduce((total, card) => total + card.height + CARD_GAP, 0);
+  const shortest = (list) => list.reduce((best, column) => (height(column) < height(best) ? column : best));
+  first.forEach((card, i) => (i < n ? columns[i] : shortest(columns)).push(card));
+  const base = columns.map(height);
+  // Try every way to share the other cards between the columns, up to ten cards over three columns.
+  let best = null;
+  if (n > 1 && n ** rest.length <= 60000) {
+    for (let code = 0; code < n ** rest.length; code++) {
+      const sums = [...base];
+      for (let i = 0, c = code; i < rest.length; i++, c = Math.floor(c / n)) sums[c % n] += rest[i].height + CARD_GAP;
+      const score = [Math.max(...sums), Math.max(...sums) - Math.min(...sums)];
+      if (!best || score[0] < best.score[0] || (score[0] === best.score[0] && score[1] < best.score[1])) best = { code, score };
+    }
+    for (let i = 0, c = best.code; i < rest.length; i++, c = Math.floor(c / n)) columns[c % n].push(rest[i]);
+  } else {
+    for (const card of rest) shortest(columns).push(card);
+  }
+  return columns;
+}
+
+// Without a browser the height of a card is a guess from its text. The page measures the cards and arranges them again.
+function guessHeight(items) {
+  const lines = (text, perLine) => Math.max(1, Math.ceil(text.length / perLine));
+  return 88 + items.reduce((total, r) => total + 14 + 21 * lines(`${r.recommendation}.`, 34) + 20 * lines(r.reason, 40), 0);
 }
 
 function advice(data, projects, focus) {
-  const chosen = cardOrder(focus ? projects.filter((p) => p.repository === focus) : projects);
+  const chosen = focus ? projects.filter((p) => p.repository === focus) : projects;
   const cards = chosen.map((p) => {
     const items = data.recommendations.filter((r) => r.repository === p.repository);
     const list = items.length
       ? `<ol class="advice">${items.map((r) => `<li><strong>${escape(r.recommendation)}.</strong> <span>${escape(r.reason)}</span></li>`).join("")}</ol>`
       : "<p>No rule gives a recommendation for this project.</p>";
-    return `<article class="card"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
+    const html = `<article class="card" data-repository="${escape(p.repository)}"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
+    return { repository: p.repository, name: p.name, height: guessHeight(items), html };
   });
+  const columns = arrangeCards(cards, cardColumns(true, true));
   return `
 <section id="recommendations" aria-labelledby="advice-title">
 <h2 id="advice-title">What should each project do?</h2>
 <p>The same rules apply to every project. A recommendation needs at least 25 cases behind it, and it uses all the data, not only the filtered runs.</p>
-<div class="cards">${cards.join("")}</div>
+<div class="cards" style="--columns: ${columns.length}">${columns.map((column) => `<div class="card-column">${column.map((card) => card.html).join("")}</div>`).join("")}</div>
 </section>`;
 }
 
@@ -741,6 +777,29 @@ function pages() {
   if (fromHash()) addEventListener("load", () => setTimeout(() => window.scrollTo({ top: 0 })), { once: true });
 }
 
+// Arrange the cards by their real heights, in as many columns as the screen has room for. Cards in different columns
+// have the same width, so their heights do not depend on the column they are in.
+function balanceCards(report) {
+  const box = report.querySelector(".cards");
+  if (!box?.offsetWidth) return;
+  const n = cardColumns(...CARD_QUERIES.map((query) => matchMedia(query).matches));
+  const place = (columns) => {
+    const now = [...box.children].map((column) => [...column.children]);
+    if (now.length === columns.length && now.every((list, i) => list.length === columns[i].length && list.every((card, j) => card === columns[i][j]))) return;
+    box.style.setProperty("--columns", columns.length);
+    box.replaceChildren(...columns.map((list) => {
+      const column = document.createElement("div");
+      column.className = "card-column";
+      column.append(...list);
+      return column;
+    }));
+  };
+  const nodes = [...box.querySelectorAll(".card")];
+  if (box.children.length !== n) place(Array.from({ length: n }, (_, i) => nodes.filter((_, j) => j % n === i)));
+  const cards = nodes.map((node) => ({ node, repository: node.dataset.repository, name: node.querySelector("h3").textContent, height: node.offsetHeight }));
+  place(arrangeCards(cards, n).map((column) => column.map((card) => card.node)));
+}
+
 async function start() {
   pages();
   const data = await (await fetch(`data.json?v=${document.documentElement.dataset.version}`)).json();
@@ -760,8 +819,11 @@ async function start() {
     const name = data.projects.find((p) => p.repository === state.focus)?.name;
     status.textContent = name ? `${name} is highlighted. Select it again or press Escape to clear.` : "";
     writeState(data, state);
+    balanceCards(report);
     if (key) report.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus();
   };
+  // The report changes size when another page opens or the window changes, so the cards may need other columns.
+  new ResizeObserver(() => balanceCards(report)).observe(report);
 
   form.hidden = false;
   control("filter-project").addEventListener("change", (event) => {
