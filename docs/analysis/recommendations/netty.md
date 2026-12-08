@@ -4,7 +4,7 @@ Pull request runs of [netty/netty](https://github.com/netty/netty) from February
 
 ## What to do
 
-No rule gives a recommendation for this project.
+- **Find the tests that fail at random.** In the last four weeks, 16 jobs failed at random 32 times.
 
 `windows-x86_64-java11-boringssl` failed at random 40 times, but not once in the last four weeks of the data, the last time on October 31. It may be fixed, renamed, or removed, so I give no recommendation for it.
 

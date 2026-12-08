@@ -4,6 +4,7 @@ Pull request runs of [trinodb/trino](https://github.com/trinodb/trino) from June
 
 ## What to do
 
+- **Find the tests that fail at random.** In the last four weeks, 27 jobs failed at random 81 times.
 - **Check the failure before a second rerun.** 30 of 48 second reruns succeeded, compared with 527 of 650 first ones.
 
 ## Do reruns help?

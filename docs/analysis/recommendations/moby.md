@@ -4,6 +4,7 @@ Pull request runs of [moby/moby](https://github.com/moby/moby) from June 1 to No
 
 ## What to do
 
+- **Find the tests that fail at random.** In the last four weeks, 46 jobs failed at random 101 times.
 - **Rerun the failed jobs once, automatically.** People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run.
 
 ## Do reruns help?

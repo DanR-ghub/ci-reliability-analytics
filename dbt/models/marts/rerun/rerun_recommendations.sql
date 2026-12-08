@@ -9,6 +9,17 @@ with fix_jobs as (
     where still_failing
 ),
 
+-- Random failures of the last four weeks in projects with no job to fix. They are spread over many jobs.
+spread as (
+    select
+        repository,
+        sum(recent_random_failures) as recent_random_failures,
+        count(*) filter (where recent_random_failures > 0) as jobs
+    from {{ ref('rerun_random_failure_jobs') }}
+    where repository not in (select repository from fix_jobs)
+    group by repository
+),
+
 -- 95% Wilson intervals for the first and the second rerun.
 success as (
     select
@@ -65,6 +76,17 @@ select
 from fix_jobs
 where jobs >= 3
 group by repository
+
+union all
+
+-- No job fails at random often enough to fix it first, so the tests that fail at random have to be found across jobs.
+select
+    repository,
+    5,
+    'Find the tests that fail at random',
+    format('In the last four weeks, {} jobs failed at random {} times.', jobs, recent_random_failures)
+from spread
+where recent_random_failures >= 25
 
 union all
 

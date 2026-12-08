@@ -4,6 +4,7 @@ Pull request runs of [apache/airflow](https://github.com/apache/airflow) from Ju
 
 ## What to do
 
+- **Find the tests that fail at random.** In the last four weeks, 78 jobs failed at random 186 times.
 - **Check the failure before a second rerun.** 16 of 70 second reruns succeeded, compared with 502 of 801 first ones.
 
 ## Do reruns help?

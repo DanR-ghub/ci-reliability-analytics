@@ -4,7 +4,7 @@
 
 The study covers pull request runs from ten projects. The tables below describe the original window of 56 days, or 41 weeks for Angular and Netty, which rerun fewer runs. The [protocol](rerun-study-protocol.md) defines the measures, and [How I chose and checked the data](../../rerun_study/README.md) explains the sample.
 
-> **I changed the recommendation rules on December 8, 2026.** Some recommended jobs no longer failed at random, the shards of one job split its random failures, and a project got only its first job. The recommendations of six projects changed, and PyTorch has one again. [New recommendation rules](#new-recommendation-rules)
+> **I changed the recommendation rules on December 8, 2026.** Some recommended jobs no longer failed at random, the shards of one job split its random failures, and a project got only its first job. The recommendations of nine projects changed, and every project has one again. [New recommendation rules](#new-recommendation-rules)
 
 > **I added the runs from June 1 on December 7, 2026.** The recovery stayed within 10 percentage points in every project, and four recommendations changed. [Runs from June 1](#runs-from-june-1)
 
@@ -18,6 +18,7 @@ This table and the project pages use all the data and are rebuilt every week ([W
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
+| [Airflow](recommendations/airflow.md) | Find the tests that fail at random | In the last four weeks, 78 jobs failed at random 186 times. |
 | [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 16 of 70 second reruns succeeded, compared with 502 of 801 first ones. |
 | [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 130 failures and passed 78 times on the same commit, the last time on November 25. |
 | [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 133 failures and passed 121 times on the same commit, the last time on November 27. |
@@ -26,10 +27,14 @@ This table and the project pages use all the data and are rebuilt every week ([W
 | [CPython](recommendations/cpython.md) | Fix this job first: `macOS / build and test (macos-26-intel)` | It ran again after 139 failures and passed 132 times on the same commit, the last time on November 26. |
 | [CPython](recommendations/cpython.md) | Then fix this job: `Sanitizers / TSan (free-threading)` | It ran again after 157 failures and passed 131 times on the same commit, the last time on November 24. |
 | [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 40 of 96 second reruns succeeded, compared with 740 of 966 first ones. |
+| [Moby](recommendations/moby.md) | Find the tests that fail at random | In the last four weeks, 46 jobs failed at random 101 times. |
 | [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run. |
+| [Netty](recommendations/netty.md) | Find the tests that fail at random | In the last four weeks, 16 jobs failed at random 32 times. |
 | [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 3938 failures and passed 2982 times on the same commit. |
 | [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones. |
+| [PyTorch (Meta)](recommendations/pytorch.md) | Find the tests that fail at random | In the last four weeks, 32 jobs failed at random 68 times. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 265 of 369 reruns that a bot started failed again, and took 594 job hours. |
+| [Trino](recommendations/trino.md) | Find the tests that fail at random | In the last four weeks, 27 jobs failed at random 81 times. |
 | [Trino](recommendations/trino.md) | Check the failure before a second rerun | 30 of 48 second reruns succeeded, compared with 527 of 650 first ones. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 457 failures and passed 383 times on the same commit, the last time on November 29. |
 
@@ -304,16 +309,21 @@ The rule has two limits. I know the failed jobs only of the failed runs that wer
 
 **Bots in PyTorch.** A bot reruns the failed jobs of most failed PyTorch runs within seconds. 265 of 369 of these reruns failed again, so 28% succeeded (24–33%), and under 50% in every month from June to September. The failed ones took 594 job hours in the sample. None of these runs was stopped on purpose by `[no-ci]`, which [I left out on December 5](#pytorch-runs-that-asked-for-no-ci). The old rule needed fewer than 10% of the runs to turn green after a bot reran them. The new one asks whether most reruns that bots start fail again. People choose which failures to rerun, while the bot reruns them all, so I do not compare the bot with people.
 
+**Random failures spread over many jobs.** With the stricter rule for jobs, Netty had no recommendation. Its jobs still failed at random 32 times in the last four weeks, but 16 jobs shared them, and none of the jobs failed at random often enough to fix it first. Airflow, Moby, PyTorch, and Trino are in the same position. A new rule asks these projects to find the tests that fail at random, when their jobs failed at random at least 25 times in the last four weeks. A project with a job to fix does not get it, because fixing that job comes first.
+
 | Project | Before | Now |
 | --- | --- | --- |
 | containerd | Fix `E2E / Kubernetes Node` first, and rerun the failed jobs once, automatically | Also fix `Windows Integration (windows-2022, cgroupfs)` |
 | CPython | Fix `macOS / build and test (macos-26-intel)` first, and check the failure before a second rerun | Also fix `Sanitizers / TSan (free-threading)` |
 | Next.js | Check the failure before a second rerun | Also fix `test prod`, `test dev`, `test turbopack dev`, and `test turbopack production`, with all their shards |
 | VS Code | Fix `Windows / Electron` first | Fix `Linux / Electron-Smoke` first, with all its shards |
-| Netty | Fix `windows-x86_64-java11-boringssl` first | None. The job did not fail at random in the last four weeks. |
-| PyTorch | None | Limit the reruns that bots start |
+| Netty | Fix `windows-x86_64-java11-boringssl` first | Find the tests that fail at random. The job did not fail at random in the last four weeks. |
+| PyTorch | None | Find the tests that fail at random, and limit the reruns that bots start |
+| Airflow | Check the failure before a second rerun | Also find the tests that fail at random |
+| Moby | Rerun the failed jobs once, automatically | Also find the tests that fail at random |
+| Trino | Check the failure before a second rerun | Also find the tests that fail at random |
 
-The recommendations of Airflow, Angular, Moby, and Trino stay the same.
+The recommendation of Angular stays the same.
 
 ## Rebuild the results
 

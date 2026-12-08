@@ -6,6 +6,7 @@ The numbers cover a random sample of 16,186 of the 51,636 runs. PyTorch is not u
 
 ## What to do
 
+- **Find the tests that fail at random.** In the last four weeks, 32 jobs failed at random 68 times.
 - **Limit the reruns that bots start.** 265 of 369 reruns that a bot started failed again, and took 594 job hours.
 
 `linux-jammy-py3.10-gcc11 / test (distributed, mt-l-x86iamx-8-64)` failed at random 118 times, but only 3 times in the last four weeks of the data, the last time on August 25. It may be fixed, renamed, or removed, so I give no recommendation for it.
