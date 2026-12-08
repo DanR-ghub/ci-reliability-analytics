@@ -4,7 +4,7 @@ Pull request runs of [angular/angular](https://github.com/angular/angular) from 
 
 ## What to do
 
-- **Fix this job first: `test`.** It ran again after 130 failures and passed 78 times on the same commit.
+- **Fix this job first: `test`.** It ran again after 130 failures and passed 78 times on the same commit, the last time on November 25.
 
 ## Do reruns help?
 

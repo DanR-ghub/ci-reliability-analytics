@@ -145,11 +145,15 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 
 I wrote these rules on December 4, 2026, after seeing all the results. They only sum up what the data already shows. Every project goes through the same rules, and a recommendation needs at least 25 cases.
 
+On December 8, 2026, I checked every recommendation against the newest weeks and changed the rules for jobs to fix and for bots ([why](rerun-study-results.md#new-recommendation-rules)). These rules are also written after seeing the results.
+
 | Recommendation | When I give it |
 | --- | --- |
-| Fix this job first | The job has the most random failures in the project, and at least 10% of all of them. |
+| Fix this job first | The job has at least 25 random failures and at least 10% of all of them in the project, and it still fails at random: its last four weeks have at least half the random failures of an average four weeks. The shards of a job, such as `test prod (3/10)`, count as one job. Every job that qualifies gets a recommendation, the one with the most random failures first. With three or more, they share one recommendation. |
 | Check the failure before a second rerun | The second rerun succeeds less often than the first, and their 95% intervals do not overlap. |
 | Rerun the failed jobs once, automatically | People typically wait at least an hour, and removing the wait costs at most $2 per run, even if none of the failures nobody reran would pass. |
-| Limit the reruns that bots start | Fewer than 10% of the runs turn green after a bot reruns them. |
+| Limit the reruns that bots start | Most reruns that bots start fail again: with at least 25 of them, the 95% interval of their success is below 50%. |
+
+A project's recommendations come in this order: jobs to fix, the automatic rerun, the second rerun, and bots. Costs in the recommendations are GitHub list prices from December 3, 2026, over all weeks of the data.
 
 A project gets no advice where its numbers are too small or too close to call.

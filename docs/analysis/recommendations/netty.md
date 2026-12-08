@@ -4,7 +4,9 @@ Pull request runs of [netty/netty](https://github.com/netty/netty) from February
 
 ## What to do
 
-- **Fix this job first: `windows-x86_64-java11-boringssl`.** It ran again after 54 failures and passed 40 times on the same commit.
+No rule gives a recommendation for this project.
+
+`windows-x86_64-java11-boringssl` failed at random 40 times, but not once in the last four weeks of the data, the last time on October 31. It may be fixed, renamed, or removed, so I give no recommendation for it.
 
 ## Do reruns help?
 

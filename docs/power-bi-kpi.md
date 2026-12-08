@@ -12,7 +12,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
 | Over time | Two charts from the month in which every project has data: one line per project of the rerun rate, the recovery, or the cost per green run by month, and the estimated cost of reruns in each complete month. On the cost chart, a dot at $0 is a month I counted whose reruns had no GitHub price, such as PyTorch in June 2026, when all of them ran on its own machines. A gap is a month without complete data. The tooltip gives the exact cost and the hours on own machines. Below them, a table of every month and notes on the changes in the projects' CI. The slicer next to the project picks the measure of the first chart. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
 | Random failures | The jobs that most often fail and then pass on the same commit, and how often that happens in each project. |
-| Recommendations | One card per project with what it should do, why, and a link to the [page with its numbers](analysis/recommendations). |
+| Recommendations | One card per project with its recommendations in the order to do them, why, and a link to the [page with its numbers](analysis/recommendations). A card scrolls if a refresh gives it more recommendations than fit. |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
 
 ## How the numbers are calculated

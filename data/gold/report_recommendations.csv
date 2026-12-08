@@ -1,12 +1,15 @@
-repository,recommendation,reason
-angular/angular,Fix this job first: test,It ran again after 130 failures and passed 78 times on the same commit.
-apache/airflow,Check the failure before a second rerun,"16 of 70 second reruns succeeded, compared with 502 of 801 first ones."
-containerd/containerd,Fix this job first: E2E / Kubernetes Node,It ran again after 133 failures and passed 121 times on the same commit.
-containerd/containerd,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.80 per run.
-microsoft/vscode,Fix this job first: Windows / Electron,It ran again after 474 failures and passed 379 times on the same commit.
-moby/moby,"Rerun the failed jobs once, automatically",People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run.
-netty/netty,Fix this job first: windows-x86_64-java11-boringssl,It ran again after 54 failures and passed 40 times on the same commit.
-python/cpython,Check the failure before a second rerun,"40 of 96 second reruns succeeded, compared with 740 of 966 first ones."
-python/cpython,Fix this job first: macOS / build and test (macos-26-intel),It ran again after 139 failures and passed 132 times on the same commit.
-trinodb/trino,Check the failure before a second rerun,"30 of 48 second reruns succeeded, compared with 527 of 650 first ones."
-vercel/next.js,Check the failure before a second rerun,"101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones."
+repository,priority,recommendation,reason
+angular/angular,1,Fix this job first: test,"It ran again after 130 failures and passed 78 times on the same commit, the last time on November 25."
+apache/airflow,20,Check the failure before a second rerun,"16 of 70 second reruns succeeded, compared with 502 of 801 first ones."
+containerd/containerd,1,Fix this job first: E2E / Kubernetes Node,"It ran again after 133 failures and passed 121 times on the same commit, the last time on November 27."
+containerd/containerd,2,"Then fix this job: Windows Integration (windows-2022, cgroupfs)","It ran again after 124 failures and passed 112 times on the same commit, the last time on November 28."
+containerd/containerd,10,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.80 per run.
+microsoft/vscode,1,Fix this job first: Linux / Electron-Smoke (all shards),"It ran again after 457 failures and passed 383 times on the same commit, the last time on November 29."
+moby/moby,10,"Rerun the failed jobs once, automatically",People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run.
+python/cpython,1,Fix this job first: macOS / build and test (macos-26-intel),"It ran again after 139 failures and passed 132 times on the same commit, the last time on November 26."
+python/cpython,2,Then fix this job: Sanitizers / TSan (free-threading),"It ran again after 157 failures and passed 131 times on the same commit, the last time on November 24."
+python/cpython,20,Check the failure before a second rerun,"40 of 96 second reruns succeeded, compared with 740 of 966 first ones."
+pytorch/pytorch,30,Limit the reruns that bots start,"265 of 369 reruns that a bot started failed again, and took 594 job hours."
+trinodb/trino,20,Check the failure before a second rerun,"30 of 48 second reruns succeeded, compared with 527 of 650 first ones."
+vercel/next.js,1,Fix these jobs first: test prod / build; test dev / build; test turbopack dev / build; test turbopack production / build,"Together, their shards ran again after 3938 failures and passed 2982 times on the same commit."
+vercel/next.js,20,Check the failure before a second rerun,"101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones."

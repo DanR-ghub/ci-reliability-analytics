@@ -487,14 +487,51 @@ models:
       - name: extra_usd
         description: Cost of those job hours at GitHub list prices, in US dollars.
 
-  - name: rerun_recommendations
-    description: What each project should do. Every recommendation needs at least 25 cases behind it.
+  - name: rerun_fix_job_candidates
+    description: >
+      Jobs with at least 25 random failures and at least 10% of those of their project. The shards of a job count as
+      one job. A job still fails at random if its last four weeks have at least half the random failures of an
+      average four weeks.
     data_tests:
       - unique:
-          column_name: "concat_ws('|', repository, recommendation)"
+          column_name: "concat_ws('|', repository, job_group)"
     columns:
       - name: repository
         description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: job_group
+        description: The job name without the shard, such as "test prod / build" for "test prod (3/10) / build".
+        data_tests: [not_null]
+      - name: shards
+        description: Job names in the group.
+      - name: failures_run_again
+        description: Failures of the job that ran again on the same commit.
+      - name: random_failures
+        description: Of those, failures that passed when the job ran again.
+      - name: share
+        description: Share of the random failures of the project.
+      - name: recent_random_failures
+        description: Random failures in the last four weeks of the data.
+      - name: last_random_failure
+        description: When the last run with a random failure of the job was created.
+      - name: still_failing
+        description: True if the last four weeks have at least half the random failures of an average four weeks.
+        data_tests: [not_null]
+
+  - name: rerun_recommendations
+    description: >
+      What each project should do, in the order to do it. Every recommendation needs at least 25 cases behind it.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, recommendation)"
+      - unique:
+          column_name: "concat_ws('|', repository, priority)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: priority
+        description: The order to do the recommendations of a project in, from 1. Jobs to fix come first.
         data_tests: [not_null]
       - name: recommendation
         description: What the project should do.

@@ -78,7 +78,7 @@ RUNS = """
     where rerun
     order by repository, created_at desc, run_id
 """
-RECOMMENDATIONS = "select repository, recommendation, reason from report_recommendations order by all"
+RECOMMENDATIONS = "select repository, recommendation, reason from report_recommendations order by repository, priority"
 # Why the trend of a project changed.
 TREND_NOTES = "select repository, day, month, note, link from report_trend_notes order by repository, day"
 

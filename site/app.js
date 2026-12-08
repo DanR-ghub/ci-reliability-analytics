@@ -543,7 +543,7 @@ function advice(data, projects, focus) {
     const items = p.items;
     const list = items.length
       ? `<ul>${items.map((r) => `<li><strong>${escape(r.recommendation)}.</strong> ${escape(r.reason)}</li>`).join("")}</ul>`
-      : "<p>The data is not enough for a recommendation.</p>";
+      : "<p>No rule gives a recommendation for this project.</p>";
     return `<article class="card${p.tall ? " tall" : ""}"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
   });
   return `

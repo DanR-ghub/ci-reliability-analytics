@@ -166,13 +166,15 @@ models:
         description: 1 for the job that passed most often after a failure.
 
   - name: report_recommendations
-    description: What each project should do, and the numbers behind it.
+    description: What each project should do, in the order to do it, and the numbers behind it.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, recommendation)"
     columns:
       - name: repository
         description: "{{ doc('repository') }}"
+      - name: priority
+        description: The order to do the recommendations of a project in. Jobs to fix come first.
       - name: recommendation
         description: What the project should do.
       - name: reason

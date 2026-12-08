@@ -19,8 +19,9 @@ PAGES = ROOT / "docs/analysis/recommendations"
 NOT_UPDATED = {"pytorch/pytorch": "PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
 NOTES = {
     "microsoft/vscode": "The job that fails at random most often changes from month to month. From June to November, "
-                        "five different jobs came first, and `Windows / Electron` only in June. In the "
-                        "original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its "
+                        "five different jobs came first. At the end of October the project split its Electron smoke "
+                        "tests into shards, and `Windows / Electron` and `macOS / Electron` last appear in the data "
+                        "on November 3 and 10. In the original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its "
                         "failures that I read, the system killed a process, which usually means that the machine ran "
                         "out of memory.",
 }
@@ -122,12 +123,22 @@ def code(text):
 
 
 def advice(text):
-    """Show the job name in a recommendation as code."""
-    action, colon, job = text.partition(": ")
-    return f"{action}: {code(job)}" if colon else text
+    """Show the job names in a recommendation as code. Several jobs are separated by semicolons."""
+    action, colon, jobs = text.partition(": ")
+    return f"{action}: " + ", ".join(code(job) for job in jobs.split("; ")) if colon else text
 
 
-def page(project, details, recommendations, repeated_jobs, random_jobs):
+def stopped(job):
+    """Say why a job with many random failures gets no recommendation."""
+    last = job["last_random_failure"]
+    recent = job["recent_random_failures"]
+    return (f"{code(job['job_group'])} failed at random {job['random_failures']} times, but "
+            + (f"only {recent} times" if recent else "not once")
+            + f" in the last four weeks of the data, the last time on {last:%B} {last.day}. It may be fixed, renamed, "
+            "or removed, so I give no recommendation for it.")
+
+
+def page(project, details, recommendations, stopped_jobs, repeated_jobs, random_jobs):
     repository = project["repository"]
     failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
     first, last = details["window_start"], details["window_end"] - timedelta(days=1)
@@ -139,7 +150,8 @@ def page(project, details, recommendations, repeated_jobs, random_jobs):
            + NOT_UPDATED.get(repository, "")] if details["runs_on_github"] > details["listed_runs"] else []),
         "## What to do",
         "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)
-        or "The data is not enough for a recommendation.",
+        or "No rule gives a recommendation for this project.",
+        *[stopped(job) for job in stopped_jobs],
         *([NOTES[repository]] if repository in NOTES else []),
         "## Do reruns help?",
         table(["Measure", "Result"], [
@@ -212,7 +224,9 @@ def main():
         db.execute("set timezone = 'UTC'")
         projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
         details = {row["repository"]: row for row in rows(db, DETAILS)}
-        recommendations = rows(db, "select * from analytics.rerun_recommendations order by all")
+        recommendations = rows(db, "select * from analytics.rerun_recommendations order by repository, priority")
+        stopped_jobs = rows(db, "select * from analytics.rerun_fix_job_candidates where not still_failing "
+                                "order by repository, random_failures desc")
         jobs = {repository: [rows(db, query, [repository]) for query in (REPEATED_JOBS, RANDOM_JOBS)] for repository in details}
 
     PAGES.mkdir(exist_ok=True)
@@ -221,7 +235,9 @@ def main():
         repository = project["repository"]
         own = [item for item in recommendations if item["repository"] == repository]
         name = repository.split("/")[1] + ".md"
-        (PAGES / name).write_text(page(project, details[repository], own, *jobs[repository]), encoding="utf-8", newline="\n")
+        old = [job for job in stopped_jobs if job["repository"] == repository]
+        (PAGES / name).write_text(page(project, details[repository], own, old, *jobs[repository]), encoding="utf-8",
+                                  newline="\n")
         link = f"[{PROJECTS[repository]}](recommendations/{name})"
         summary += [f"| {link} | {advice(item['recommendation'])} | {item['reason']} |" for item in own]
 

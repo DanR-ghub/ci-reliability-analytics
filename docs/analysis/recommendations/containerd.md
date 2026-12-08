@@ -4,7 +4,8 @@ Pull request runs of [containerd/containerd](https://github.com/containerd/conta
 
 ## What to do
 
-- **Fix this job first: `E2E / Kubernetes Node`.** It ran again after 133 failures and passed 121 times on the same commit.
+- **Fix this job first: `E2E / Kubernetes Node`.** It ran again after 133 failures and passed 121 times on the same commit, the last time on November 27.
+- **Then fix this job: `Windows Integration (windows-2022, cgroupfs)`.** It ran again after 124 failures and passed 112 times on the same commit, the last time on November 28.
 - **Rerun the failed jobs once, automatically.** People typically wait 1.5 hours to rerun. Removing the wait costs about $1.80 per run.
 
 ## Do reruns help?

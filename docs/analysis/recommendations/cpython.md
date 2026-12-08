@@ -4,8 +4,9 @@ Pull request runs of [python/cpython](https://github.com/python/cpython) from Ju
 
 ## What to do
 
+- **Fix this job first: `macOS / build and test (macos-26-intel)`.** It ran again after 139 failures and passed 132 times on the same commit, the last time on November 26.
+- **Then fix this job: `Sanitizers / TSan (free-threading)`.** It ran again after 157 failures and passed 131 times on the same commit, the last time on November 24.
 - **Check the failure before a second rerun.** 40 of 96 second reruns succeeded, compared with 740 of 966 first ones.
-- **Fix this job first: `macOS / build and test (macos-26-intel)`.** It ran again after 139 failures and passed 132 times on the same commit.
 
 ## Do reruns help?
 

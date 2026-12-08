@@ -4,6 +4,7 @@ Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from Ju
 
 ## What to do
 
+- **Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build`.** Together, their shards ran again after 3938 failures and passed 2982 times on the same commit.
 - **Check the failure before a second rerun.** 101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones.
 
 ## Do reruns help?

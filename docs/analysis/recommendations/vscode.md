@@ -4,9 +4,13 @@ Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) fro
 
 ## What to do
 
-- **Fix this job first: `Windows / Electron`.** It ran again after 474 failures and passed 379 times on the same commit.
+- **Fix this job first: `Linux / Electron-Smoke (all shards)`.** It ran again after 457 failures and passed 383 times on the same commit, the last time on November 29.
 
-The job that fails at random most often changes from month to month. From June to November, five different jobs came first, and `Windows / Electron` only in June. In the original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its failures that I read, the system killed a process, which usually means that the machine ran out of memory.
+`Windows / Electron` failed at random 379 times, but only 4 times in the last four weeks of the data, the last time on November 3. It may be fixed, renamed, or removed, so I give no recommendation for it.
+
+`macOS / Electron` failed at random 363 times, but not once in the last four weeks of the data, the last time on October 27. It may be fixed, renamed, or removed, so I give no recommendation for it.
+
+The job that fails at random most often changes from month to month. From June to November, five different jobs came first. At the end of October the project split its Electron smoke tests into shards, and `Windows / Electron` and `macOS / Electron` last appear in the data on November 3 and 10. In the original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its failures that I read, the system killed a process, which usually means that the machine ran out of memory.
 
 ## Do reruns help?
 
