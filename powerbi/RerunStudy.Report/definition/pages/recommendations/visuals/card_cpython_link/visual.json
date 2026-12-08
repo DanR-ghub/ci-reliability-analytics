@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_cpython_link",
   "position": {
-    "x": 1119,
-    "y": 434,
+    "x": 710,
+    "y": 148,
     "z": 3260,
     "width": 110,
     "height": 22,

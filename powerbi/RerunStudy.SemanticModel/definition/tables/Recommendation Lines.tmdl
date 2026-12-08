@@ -1,15 +1,7 @@
-/// One row for each line of a card on the Recommendations page: the advice, then its reason. A table visual wraps
-/// long lines, which the card visual does not.
+/// One row for each recommendation on a card of the Recommendations page, and one for a project without any. A matrix
+/// shows the advice in bold and its reason under it, and wraps long lines, which the card visual does not.
 table 'Recommendation Lines'
 	lineageTag: 2c94cd9e-17e8-5d97-98f0-035b9e011160
-
-	/// Dark for the advice, muted for its reason, for the font of a card.
-	measure 'Line Color' = IF(MIN('Recommendation Lines'[Part]) = 1, "#14263B", "#415A76")
-		lineageTag: a20e800f-51ee-5635-a561-3f57e426538e
-
-	/// A light band behind the advice, so it reads as the heading of its reason.
-	measure 'Line Background' = IF(MIN('Recommendation Lines'[Part]) = 1, "#EEF3F8", "#FFFFFF")
-		lineageTag: dc496bd1-be12-55cf-bcec-9eb49df1ad10
 
 	column Repository
 		dataType: string
@@ -18,30 +10,30 @@ table 'Recommendation Lines'
 		summarizeBy: none
 		sourceColumn: Repository
 
-	/// The order of the lines in a card: two lines for each priority of report_recommendations, the advice and then its reason. A recommendation has the same priority in every project, so each text has one place.
-	column Line
+	/// The order of the recommendations in a card, from report_recommendations. A recommendation has the same priority in every project.
+	column Priority
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: ac906356-ea1b-4dac-812f-d0702a99d2d7
+		lineageTag: 99721368-0139-4886-a7b5-2776f300ff1a
 		summarizeBy: none
-		sourceColumn: Line
+		sourceColumn: Priority
 
-	/// 1 for the advice, 2 for its reason.
-	column Part
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: 9ed89a46-ce9c-5d38-8648-da26ad61ba47
-		summarizeBy: none
-		sourceColumn: Part
-
-	column Text
+	/// What the project should do, in bold above its reason.
+	column Advice
 		dataType: string
-		lineageTag: 9276a544-fbba-5460-9966-3ed39ada3c33
+		lineageTag: d8bd4a79-3e79-4423-9ad8-151c01b1ac4a
 		summarizeBy: none
-		sourceColumn: Text
-		sortByColumn: Line
+		sourceColumn: Advice
+		sortByColumn: Priority
+
+	/// The numbers behind the advice.
+	column Reason
+		dataType: string
+		lineageTag: 0eda52b5-be5f-4838-a9e5-66b571b3360e
+		summarizeBy: none
+		sourceColumn: Reason
+		sortByColumn: Priority
 
 	partition 'Recommendation Lines' = m
 		mode: import
@@ -49,14 +41,12 @@ table 'Recommendation Lines'
 				let
 					Source = ReadReportTable("report_recommendations"),
 					Columns = Table.TransformColumnTypes(Table.SelectColumns(Source, {"repository", "priority", "recommendation", "reason"}), {{"priority", Int64.Type}}, "en-US"),
-					Advice = Table.AddColumn(Table.AddColumn(Columns, "part", each 1), "text", each [recommendation] & "."),
-					Reasons = Table.AddColumn(Table.AddColumn(Columns, "part", each 2), "text", each [reason]),
+					Advice = Table.AddColumn(Columns, "advice", each [recommendation] & "."),
 					Projects = Table.SelectColumns(ReadReportTable("report_projects"), {"repository"}),
 					Without = Table.SelectRows(Projects, each not List.Contains(Columns[repository], [repository])),
-					NoAdvice = Table.AddColumn(Table.AddColumn(Table.AddColumn(Without, "priority", each 0), "part", each 2), "text", each "No rule gives a recommendation for this project."),
-					Lines = Table.Combine(List.Transform({Advice, Reasons, NoAdvice}, each Table.SelectColumns(_, {"repository", "priority", "part", "text"}))),
-					Ordered = Table.AddColumn(Lines, "line", each [priority] * 2 + [part] - 2),
-					Typed = Table.TransformColumnTypes(Ordered, {{"repository", type text}, {"line", Int64.Type}, {"part", Int64.Type}, {"text", type text}}, "en-US"),
-					Renamed = Table.RenameColumns(Table.SelectColumns(Typed, {"repository", "line", "part", "text"}), {{"repository", "Repository"}, {"line", "Line"}, {"part", "Part"}, {"text", "Text"}})
+					NoAdvice = Table.AddColumn(Table.AddColumn(Table.AddColumn(Without, "priority", each 0), "advice", each "No recommendation."), "reason", each "No rule gives a recommendation for this project."),
+					Lines = Table.Combine(List.Transform({Advice, NoAdvice}, each Table.SelectColumns(_, {"repository", "priority", "advice", "reason"}))),
+					Typed = Table.TransformColumnTypes(Lines, {{"repository", type text}, {"priority", Int64.Type}, {"advice", type text}, {"reason", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"priority", "Priority"}, {"advice", "Advice"}, {"reason", "Reason"}})
 				in
 					Renamed

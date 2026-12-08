@@ -3,10 +3,10 @@
   "name": "note",
   "position": {
     "x": 36,
-    "y": 695,
+    "y": 700,
     "z": 3000,
     "width": 1208,
-    "height": 20,
+    "height": 18,
     "tabOrder": 3000
   },
   "visual": {

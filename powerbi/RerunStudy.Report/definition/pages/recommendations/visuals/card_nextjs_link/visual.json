@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_nextjs_link",
   "position": {
-    "x": 710,
-    "y": 280,
+    "x": 1119,
+    "y": 404,
     "z": 3160,
     "width": 110,
     "height": 22,
