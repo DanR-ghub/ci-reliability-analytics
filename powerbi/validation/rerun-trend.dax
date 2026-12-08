@@ -12,6 +12,7 @@ SUMMARIZECOLUMNS (
     "rerun_rate", ROUND ( [Month Rerun Rate], 6 ),
     "recovery", ROUND ( [Month Recovery], 6 ),
     "cost_usd", ROUND ( [Month Cost], 3 ),
-    "cost_per_green_run", ROUND ( [Month Cost per Green Run], 3 )
+    "cost_per_green_run", ROUND ( [Month Cost per Green Run], 3 ),
+    "own_hours", ROUND ( [Month Own Hours], 2 )
 )
 ORDER BY Projects[Repository], Months[Month]

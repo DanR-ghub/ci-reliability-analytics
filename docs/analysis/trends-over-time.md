@@ -1,6 +1,6 @@
 # Results over time
 
-The weekly refresh adds a week to each project every Monday, so the reports can show whether reruns help more or less over time. The Over time page of the [browser report](../browser-report.md) and of the [Power BI report](../power-bi-kpi.md) shows the rerun rate, the recovery, and the cost per green run of each project by month.
+The weekly refresh adds a week to each project every Monday, so the reports can show whether reruns help more or less over time. The Over time page of the [browser report](../browser-report.md) and of the [Power BI report](../power-bi-kpi.md) shows the rerun rate, the recovery, and the cost per green run of each project by month, and a second chart of the estimated cost of reruns in each complete month. Both charts start in June 2026, the month in which every project has data, and the table lists every month.
 
 ## Months, not weeks
 

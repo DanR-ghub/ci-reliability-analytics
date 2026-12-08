@@ -77,9 +77,14 @@ test("the pages open from the menu and from the links at the bottom", async ({ p
 test("the trend shows one line per project, the measure that was picked, and the notes", async ({ page }) => {
   await open(page, "index.html#trend");
   const trend = page.locator("#trend");
-  await expect(trend.locator("svg.trend")).toHaveCount(1);
-  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length);
+  // Two charts, the measure and the cost of each complete month, start in the month in which every project has data.
+  await expect(trend.locator("svg.trend")).toHaveCount(2);
+  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length * 2);
   await expect(trend.locator("#trend-chart-title")).toHaveText("Share of failed runs that were rerun, by month");
+  await expect(trend.locator("#cost-chart-title")).toHaveText("Estimated cost of reruns, by complete month");
+  for (const chart of await trend.locator("svg.trend").all()) {
+    await expect(chart.locator("text.t-tick[text-anchor='middle']").first()).toHaveText("Jun ’26");
+  }
   // Every month of every project is a row of the table, and every note links to its source.
   const months = await trend.locator("table tbody tr").count();
   expect(months).toBeGreaterThan(PROJECTS.length * 2);
@@ -94,11 +99,15 @@ test("the trend shows one line per project, the measure that was picked, and the
   expect(Math.abs(offset)).toBeLessThan(2);
 
   // A month shows every project in the tooltip, and the legend highlights one line.
-  await trend.locator(".t-hit").nth(5).hover({ force: true });
-  await expect(trend.locator(".trend-tip")).toBeVisible();
-  await expect(trend.locator(".trend-tip li").first()).toBeVisible();
+  const [rates, costs] = await trend.locator(".trend-box").all();
+  await rates.locator(".t-hit").nth(3).hover({ force: true });
+  await expect(rates.locator(".trend-tip")).toBeVisible();
+  await expect(rates.locator(".trend-tip li").first()).toBeVisible();
+  await costs.locator(".t-hit").nth(3).hover({ force: true });
+  await expect(costs.locator(".trend-tip")).toBeVisible();
+  await expect(costs.locator(".trend-tip li").first()).toContainText("$");
   await trend.locator(".trend-projects [data-project='moby/moby']").click();
-  await expect(trend.locator(".t-series.on")).toHaveCount(1);
+  await expect(trend.locator(".t-series.on")).toHaveCount(2);
   await page.keyboard.press("Escape");
 
   await trend.locator("[data-metric='cost']").click();
@@ -107,11 +116,11 @@ test("the trend shows one line per project, the measure that was picked, and the
   await expect(trend.locator("#trend-chart-title")).toHaveText("Cost of the reruns per failed run that turned green, by month");
 
   await page.locator("#filter-project").selectOption("netty/netty");
-  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(1);
+  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(2);
   await expect(trend.locator("table tbody th[scope=row]").first()).toHaveText("Netty");
   // Clearing the filters keeps the measure.
   await page.locator("#filter-clear").click();
-  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length);
+  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length * 2);
   await expect(page).toHaveURL(/measure=cost/);
 });
 

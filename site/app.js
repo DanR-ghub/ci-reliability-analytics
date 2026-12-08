@@ -69,7 +69,7 @@ export function months(data) {
   const rows = new Map();
   const row = (project, day) => {
     const id = `${project}|${key(day + 3)}`;
-    if (!rows.has(id)) rows.set(id, { project, key: key(day + 3), weeks: 0, lastMonday: day, runs: 0, failed: 0, rerun: 0, green: 0, usd: 0 });
+    if (!rows.has(id)) rows.set(id, { project, key: key(day + 3), weeks: 0, lastMonday: day, runs: 0, failed: 0, rerun: 0, green: 0, usd: 0, ownSeconds: 0 });
     return rows.get(id);
   };
   // Each window starts on a Monday, so every seventh day from its first day is a Monday.
@@ -89,6 +89,7 @@ export function months(data) {
     r.rerun += f.rerun[i];
     r.green += f.recovered[i];
     r.usd += f.usd[i];
+    r.ownSeconds += f.own_seconds[i];
   }
   return [...rows.values()].map((r) => {
     const [year, month] = r.key.split("-").map(Number);
@@ -105,6 +106,7 @@ export function months(data) {
       ...r, weeksInMonth, status,
       label: new Date(first).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
       rerunRate: share(r.rerun, r.failed), recovery: share(r.green, r.rerun), costPerGreenRun: share(r.usd, r.green),
+      ownHours: r.ownSeconds / 3600,
     };
   }).sort((a, b) => a.project - b.project || a.key.localeCompare(b.key));
 }
@@ -207,7 +209,7 @@ function derive(data, p) {
     costPerGreenRun: cost === null ? null : share(cost, p.greenInCostPeriod),
     reruns: p.hasCostMonth ? p.reruns : null,
     pricedHours: priced ? p.pricedSeconds / 3600 : null,
-    ownHours: priced && p.ownSeconds ? p.ownSeconds / 3600 : null,
+    ownHours: priced ? p.ownSeconds / 3600 : null,
     randomShare: share(p.passedLater, p.failuresRunAgain),
     topJob: top,
     // Power BI hides projects with fewer than 100 partial reruns.
@@ -288,19 +290,30 @@ ${tiles([["Workflow runs", number(sum(chosen, "workflowRuns"))], ["Failed runs",
 <div class="grid three">
 <div class="panel">${bars("Rerun failures that turned green", shown("recovery").map((p) => ({ project: p.repository, label: p.name, values: [p.recovery], texts: [percent(p.recovery)] })), ["Recovery"], { top: 1, focus })}</div>
 <div class="panel">${bars("Does a second rerun help?", [...shown("firstSuccess")].sort(by("firstSuccess")).map((p) => ({ project: p.repository, label: p.name, values: [p.firstSuccess, p.secondSuccess], texts: [percent(p.firstSuccess, 0), percent(p.secondSuccess, 0)] })), ["First rerun succeeded", "Second rerun succeeded"], { top: 1, focus, empty: "No project has 25 second reruns with these filters." })}</div>
-<div class="panel">${bars("Who started the rerun?", [...shown("afterPerson")].sort(by("afterPerson")).map((p) => ({ project: p.repository, label: p.name, values: [p.afterPerson, p.afterBot], texts: [percent(p.afterPerson, 0), percent(p.afterBot, 0)] })), ["Green after a person reran it", "Green after a bot reran it"], { colors: ["s0", "s2"], top: 1, focus, empty: "No project has 10 runs rerun by people and 10 by bots with these filters." })}</div>
+<div class="panel">${bars("Who started the rerun?", [...shown("afterPerson")].sort(by("afterPerson")).map((p) => ({ project: p.repository, label: p.name, values: [p.afterPerson, p.afterBot], texts: [percent(p.afterPerson, 0), percent(p.afterBot, 0)] })), ["Green after a person reran it", "Green after a bot reran it"], { colors: ["s0", "s2"], top: 1, focus, empty: "No project has 10 runs rerun by people and 10 by bots with these filters." })}${starters(projects)}</div>
 </div>
 <p class="note">Recovery is the share of rerun failures that later turned green. Time to green is the median time from the end of the failed run to the end of the first successful rerun. The second and third charts leave out small groups: under 25 second reruns, under 10 runs rerun by people or by bots, or projects where bots start at least half of the reruns.</p>
 </section>`;
 }
 
+// The projects that the chart of who started the rerun leaves out because bots reran fewer than 10 of their runs.
+function starters(projects) {
+  const others = projects.filter((p) => p.rerun > 0 && p.bots < 10);
+  if (!others.length) return "";
+  const withBots = others.filter((p) => p.bots > 0).sort((a, b) => b.bots - a.bots);
+  const except = withBots.map((p) => `${number(p.bots)} in ${escape(p.name)}`).join(" and ");
+  return `<p class="note">Other projects: people reran every failed run${except ? ` except ${except}` : ""}.</p>`;
+}
+
 function costs(data, projects, focus) {
   const chosen = focus ? projects.filter((p) => p.repository === focus) : projects;
   const order = projects.filter((p) => p.cost !== null && p.reruns > 0).sort(by("cost"));
-  const rows = order.map((p) => ({
+  // As in Power BI, the table lists every project: 0 hours is a counted zero, and an empty row has no data.
+  const listed = order.length ? [...order, ...projects.filter((p) => !p.hasCostMonth)] : [];
+  const rows = listed.map((p) => ({
     project: p.repository,
-    cells: [escape(p.name), number(p.reruns), WHOLE.format(p.pricedHours), p.ownHours ? WHOLE.format(p.ownHours) : dash,
-      usd(p.cost), p.costPerGreenRun === null ? dash : cents(p.costPerGreenRun)],
+    cells: p.cost === null ? [escape(p.name), dash, dash, dash, dash, dash] : [escape(p.name), number(p.reruns),
+      WHOLE.format(p.pricedHours), WHOLE.format(p.ownHours), usd(p.cost), p.costPerGreenRun === null ? dash : cents(p.costPerGreenRun)],
   }));
   return `
 <section id="cost" aria-labelledby="cost-title">
@@ -326,6 +339,11 @@ const MEASURES = {
   cost: { label: "Cost per green run", title: "Cost of the reruns per failed run that turned green", of: "runs turned green",
     value: (m) => m.costPerGreenRun, count: (m) => m.green, text: (v) => cents(v), tick: (v) => cents(v) },
 };
+
+// The cost of the reruns in each complete month, as in Power BI. A month with fewer weeks would look cheaper, so it
+// leaves a gap. A month whose reruns ran only on the project's own machines costs $0 and is a dot on the axis.
+const MONTH_COST = { label: "Estimated cost", title: "Estimated cost of reruns, by complete month",
+  value: (m) => (m.status === "Complete" ? m.usd : null), count: () => Infinity, text: (v) => cents(v), tick: (v) => usd(v) };
 
 // The top of a scale: the next 1, 2, 2.5, or 5 times a power of ten.
 function niceTop(value) {
@@ -358,13 +376,13 @@ let trendTips = new Map();
 // Every project on one line chart, in the colors of the Power BI report. A month with fewer than 25 runs behind it
 // is a small dot that no line reaches, and a month that the data does not cover completely is an open circle with
 // a dashed line to it. The highlighted project is drawn last and thicker, and the others fade.
-function trendChart(series, axis, measure, top, notes, focus) {
-  const [width, height, left, right, above, below] = [720, 300, 46, 16, 22, 26];
+function trendChart(id, series, axis, measure, top, notes, focus) {
+  const [width, height, left, right, above, below] = [560, 290, 46, 16, 22, 26];
   const x = (key) => left + (axis.length === 1 ? (width - left - right) / 2 : (axis.indexOf(key) * (width - left - right)) / (axis.length - 1));
   const y = (value) => above + (height - above - below) * (1 - Math.min(value, top) / top);
   const few = (m) => measure.count(m) < ENOUGH;
   const part = (m) => m.status !== "Complete";
-  const steps = measure === MEASURES.cost ? [0, top / 2, top] : [0, 0.25, 0.5, 0.75, 1];
+  const steps = top === 1 ? [0, 0.25, 0.5, 0.75, 1] : [0, top / 2, top];
   const grid = steps.map((v) =>
     `<line class="t-grid" x1="${left}" x2="${width - right}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>` +
     `<text class="t-tick" x="${left - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${measure.tick(v)}</text>`).join("");
@@ -398,9 +416,9 @@ function trendChart(series, axis, measure, top, notes, focus) {
   // Each month is a column that shows the tooltip. The table below gives the same values to a screen reader.
   const step = axis.length > 1 ? (width - left - right) / (axis.length - 1) : width - left - right;
   const hits = axis.map((key) =>
-    `<rect class="t-hit" data-month="${key}" data-x="${x(key).toFixed(1)}" x="${(x(key) - step / 2).toFixed(1)}" y="${above}" width="${step.toFixed(1)}" height="${height - above - below}"/>`).join("");
+    `<rect class="t-hit" data-tip="${id}|${key}" data-x="${x(key).toFixed(1)}" x="${(x(key) - step / 2).toFixed(1)}" y="${above}" width="${step.toFixed(1)}" height="${height - above - below}"/>`).join("");
   const label = `${measure.label} of each project by month. The table below lists every value.`;
-  return `<div class="trend-box"><div class="trend-scroll" role="region" aria-labelledby="trend-chart-title" tabindex="0"><svg class="trend" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(label)}">` +
+  return `<div class="trend-box"><div class="trend-scroll" role="region" aria-labelledby="${id}-chart-title" tabindex="0"><svg class="trend" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(label)}">` +
     `${grid}${ticks}${marks}${lines}<line class="t-cross" x1="0" x2="0" y1="${above}" y2="${height - below}" visibility="hidden"/>` +
     `<g aria-hidden="true">${hits}</g></svg></div><div class="trend-tip" hidden></div></div>`;
 }
@@ -435,6 +453,20 @@ function trendTip(label, entries, measure) {
   return `<strong>${label}</strong><ul>${rows}</ul>`;
 }
 
+// The tooltip of one month of the cost chart: every project with a complete month, the highest cost first.
+function costTip(label, entries) {
+  const rows = entries
+    .filter(({ m }) => m.status === "Complete")
+    .sort((a, b) => b.m.usd - a.m.usd)
+    .map(({ p, m }) => {
+      const notes = [`${number(m.rerun)} failed runs rerun`, m.ownHours >= 0.5 ? `${WHOLE.format(m.ownHours)} h on own machines, no price` : ""]
+        .filter(Boolean).join(" · ");
+      return `<li class="${colorOf(p.repository)}"><span class="swatch"></span><span class="tip-name">${escape(p.name)}</span>` +
+        `<span class="tip-value">${cents(m.usd)}</span><span class="tip-note">${notes}</span></li>`;
+    }).join("");
+  return `<strong>${label}</strong>${rows ? `<ul>${rows}</ul>` : "<p>Not a complete month.</p>"}`;
+}
+
 function overTime(data, state, focus) {
   const measure = MEASURES[state.metric] ?? MEASURES.rerun;
   const when = dates(data);
@@ -445,23 +477,32 @@ function overTime(data, state, focus) {
     .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   const all = months(data).filter((m) => m.key >= from && m.key <= to);
   const own = (p) => all.filter((m) => m.project === p.index);
-  const charted = order.filter((p) => own(p).length);
-  const axis = [...new Set(all.filter((m) => charted.some((p) => p.index === m.project)).map((m) => m.key))].sort();
+  const listed = order.filter((p) => own(p).length);
+  // The charts start in the month in which every project has data, as in Power BI. The table lists every month.
+  const start = monthOf(Math.max(...data.projects.map((p) => p.first)));
+  const startLabel = when.date(Math.max(...data.projects.map((p) => p.first))).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  const shown = (p) => own(p).filter((m) => m.key >= start);
+  const charted = listed.filter((p) => shown(p).length);
+  const axis = [...new Set(all.filter((m) => m.key >= start && charted.some((p) => p.index === m.project)).map((m) => m.key))].sort();
   let count = 0;
-  const notes = charted.flatMap((p) => (data.notes ?? [])
+  const notes = listed.flatMap((p) => (data.notes ?? [])
     .filter((n) => n.project === p.index && n.month >= from && n.month <= to)
     .map((n) => ({ ...n, name: p.name, repository: p.repository, number: ++count })));
   // The scale of the cost fits the months with enough runs, so that a month with few runs cannot squeeze the rest.
-  const values = all.filter((m) => charted.some((p) => p.index === m.project) && measure.count(m) >= ENOUGH)
-    .map(measure.value).filter((v) => v !== null);
+  const inChart = all.filter((m) => m.key >= start && charted.some((p) => p.index === m.project));
+  const values = inChart.filter((m) => measure.count(m) >= ENOUGH).map(measure.value).filter((v) => v !== null);
   const top = measure === MEASURES.cost ? niceTop(Math.max(0, ...values)) : 1;
-  const series = charted.map((p) => ({ p, rows: own(p) }));
-  trendTips = new Map(axis.map((key) => {
-    const entries = series.flatMap(({ p, rows }) => rows.filter((m) => m.key === key).map((m) => ({ p, m })));
-    return [key, trendTip(entries[0]?.m.label ?? key, entries, measure)];
+  const costTop = niceTop(Math.max(0, ...inChart.map(MONTH_COST.value).filter((v) => v !== null)));
+  const series = charted.map((p) => ({ p, rows: shown(p) }));
+  const charts = notes.filter((n) => n.month >= start);
+  const entriesOf = (key) => series.flatMap(({ p, rows }) => rows.filter((m) => m.key === key).map((m) => ({ p, m })));
+  trendTips = new Map(axis.flatMap((key) => {
+    const entries = entriesOf(key);
+    const label = entries[0]?.m.label ?? key;
+    return [[`trend|${key}`, trendTip(label, entries, measure)], [`cost|${key}`, costTip(label, entries)]];
   }));
   const few = (count, text) => (count < ENOUGH ? `<span class="few">${text}<span class="sr"> (under 25 runs)</span></span>` : text);
-  const rows = charted.flatMap((p) => own(p).map((m) => ({
+  const rows = listed.flatMap((p) => own(p).map((m) => ({
     project: p.repository,
     cells: [escape(p.name), m.label, weeksText(m), number(m.failed),
       m.rerunRate === null ? dash : few(m.failed, percent(m.rerunRate)),
@@ -478,11 +519,15 @@ function overTime(data, state, focus) {
 <h2 id="trend-title">Over time</h2>
 <p>How the results of each project change from month to month. A week runs from Monday to Sunday and belongs to the month of its Thursday. The newest month grows every week until it is complete.</p>
 <div class="switch" role="group" aria-label="Measure">${buttons}</div>
-<div class="panel"><h3 class="table-title" id="trend-chart-title">${measure.title}, by month</h3>
-${charted.length ? `${trendLegend(charted, focus)}${trendChart(series, axis, measure, top, notes, focus)}` : '<p class="empty">No months match the filters.</p>'}</div>
+<div class="panel">${charted.length ? `${trendLegend(charted, focus)}
+<div class="trend-charts">
+<figure class="trend-figure"><h3 class="table-title" id="trend-chart-title">${measure.title}, by month</h3>${trendChart("trend", series, axis, measure, top, charts, focus)}</figure>
+<figure class="trend-figure"><h3 class="table-title" id="cost-chart-title">${MONTH_COST.title}</h3>${trendChart("cost", series, axis, MONTH_COST, costTop, charts, focus)}
+<p class="note">A dot at $0: counted, but no GitHub price. A gap: no complete month.</p></figure>
+</div>` : `<p class="empty">The charts start in ${startLabel}, when every project has data. The table below lists the earlier months.</p>`}</div>
 ${list ? `<div class="panel"><h3>What changed in the projects’ CI</h3><ol class="trend-notes">${list}</ol></div>` : ""}
 <div class="panel">${table("Results by month", ["Project", "Month", "Weeks", "Failed runs", "Rerun rate", "Recovery", "95% interval", "Cost", "Per green run"], rows, { numeric: [3, 4, 5, 6, 7, 8], focus, rows: 10 })}</div>
-<p class="note">A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The trend counts the cost of every month, not only of the cost month, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
+<p class="note">The charts start in ${startLabel}, when every project has data, and the table lists every month. A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The cost chart shows complete months only. The charts count the cost of every month, not only of the cost month, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
 </section>`;
 }
 
@@ -757,7 +802,7 @@ async function start() {
       cross.setAttribute("visibility", "hidden");
       return;
     }
-    tip.innerHTML = trendTips.get(hit.dataset.month) ?? "";
+    tip.innerHTML = trendTips.get(hit.dataset.tip) ?? "";
     tip.hidden = false;
     cross.setAttribute("x1", hit.dataset.x);
     cross.setAttribute("x2", hit.dataset.x);

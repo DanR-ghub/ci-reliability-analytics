@@ -280,7 +280,7 @@ def check_months(data_path, expected):
             if value is None or mine is None or isinstance(value, str):
                 same = value == mine
             else:
-                digits = 6 if key in ("rerun_rate", "recovery") else 3
+                digits = 6 if key in ("rerun_rate", "recovery") else 2 if key == "own_hours" else 3
                 same = abs(float(value) - mine) <= 0.5 * 10**-digits + 1e-9
             if not same:
                 raise ValueError(f"{row['repository']} {row['month']} {key}: the page shows {mine}, the SQL gives {value}")

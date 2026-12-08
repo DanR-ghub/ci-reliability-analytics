@@ -73,7 +73,8 @@ select
     round(any_value(case when all_jobs_read then cost_usd end), 3) as cost_usd,
     round(any_value(case when all_jobs_read then cost_usd end) / nullif(count(*) filter (where p.recovered), 0), 3) as cost_per_green_run,
     round(any_value(case when all_jobs_read then priced_hours end), 3) as priced_hours,
-    round(any_value(case when all_jobs_read then own_machine_hours end), 3) as own_machine_hours,
+    -- As the Own Machine Hours measure: a project with a cost and no hours on its own machines has 0, not empty.
+    round(any_value(case when all_jobs_read and cost_usd is not null then coalesce(own_machine_hours, 0) end), 3) as own_machine_hours,
     any_value(f.failures_run_again) as job_failures_run_again,
     any_value(f.random_failures) as random_failures
 from analytics.rerun_workflow_kpis as k

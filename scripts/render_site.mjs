@@ -24,6 +24,7 @@ if (process.argv[3] === "numbers") {
     repository: data.projects[m.project].repository, month: m.key, weeks: m.weeks, weeks_in_month: m.weeksInMonth,
     status: m.status, workflow_runs: m.runs, failed_runs: m.failed, rerun_runs: m.rerun, recovered_runs: m.green,
     rerun_rate: m.rerunRate, recovery: m.recovery, cost_usd: m.usd, cost_per_green_run: m.costPerGreenRun,
+    own_hours: m.ownHours,
   }));
   process.stdout.write(`${JSON.stringify(rows)}\n`);
 } else {

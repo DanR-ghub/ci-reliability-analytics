@@ -41,7 +41,9 @@ costs as (
     select
         r.repository,
         date_trunc('month', date_trunc('week', r.created_at) + interval 3 day)::date as month,
-        sum(c.usd) as cost_usd
+        sum(c.usd) as cost_usd,
+        -- Job time on the projects' own machines, which have no price.
+        sum(c.job_execution_seconds) filter (where c.usd is null) / 3600 as own_hours
     from analytics.rerun_job_costs as c
     join analytics.rerun_run_outcomes as r using (repository, workflow_id, run_id)
     where r.initially_failed
@@ -65,7 +67,8 @@ select
     round(r.rerun_runs / nullif(r.failed_runs, 0), 6) as rerun_rate,
     round(r.recovered_runs / nullif(r.rerun_runs, 0), 6) as recovery,
     round(coalesce(c.cost_usd, 0), 3)::double as cost_usd,
-    round(coalesce(c.cost_usd, 0) / nullif(r.recovered_runs, 0), 3)::double as cost_per_green_run
+    round(coalesce(c.cost_usd, 0) / nullif(r.recovered_runs, 0), 3)::double as cost_per_green_run,
+    round(coalesce(c.own_hours, 0), 2)::double as own_hours
 from months as m
 left join runs as r using (repository, month)
 left join costs as c using (repository, month)
