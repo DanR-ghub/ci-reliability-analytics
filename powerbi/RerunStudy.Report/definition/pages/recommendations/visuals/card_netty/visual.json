@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_netty",
   "position": {
-    "x": 35,
-    "y": 560,
+    "x": 444,
+    "y": 604,
     "z": 3300,
     "width": 392,
-    "height": 128,
+    "height": 84,
     "tabOrder": 3300
   },
   "visual": {

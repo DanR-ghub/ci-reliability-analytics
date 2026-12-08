@@ -18,14 +18,14 @@ table 'Recommendation Lines'
 		summarizeBy: none
 		sourceColumn: Repository
 
-	/// 1 for the first recommendation of the project in alphabetical order, 2 for the second.
-	column Number
+	/// The order of the lines in a card: two lines for each priority of report_recommendations, the advice and then its reason. A recommendation has the same priority in every project, so each text has one place.
+	column Line
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: abd588e6-68f2-5547-909c-511db75d0664
+		lineageTag: ac906356-ea1b-4dac-812f-d0702a99d2d7
 		summarizeBy: none
-		sourceColumn: Number
+		sourceColumn: Line
 
 	/// 1 for the advice, 2 for its reason.
 	column Part
@@ -41,24 +41,22 @@ table 'Recommendation Lines'
 		lineageTag: 9276a544-fbba-5460-9966-3ed39ada3c33
 		summarizeBy: none
 		sourceColumn: Text
-		sortByColumn: Part
+		sortByColumn: Line
 
 	partition 'Recommendation Lines' = m
 		mode: import
 		source =
 				let
 					Source = ReadReportTable("report_recommendations"),
-					Columns = Table.SelectColumns(Source, {"repository", "recommendation", "reason"}),
-					Sorted = Table.Sort(Columns, {{"repository", Order.Ascending}, {"recommendation", Order.Ascending}}),
-					Grouped = Table.Group(Sorted, {"repository"}, {{"Rows", each Table.AddIndexColumn(_, "number", 1, 1, Int64.Type)}}),
-					Numbered = Table.Combine(Grouped[Rows]),
-					Advice = Table.AddColumn(Table.AddColumn(Numbered, "part", each 1), "text", each [recommendation] & "."),
-					Reasons = Table.AddColumn(Table.AddColumn(Numbered, "part", each 2), "text", each [reason]),
+					Columns = Table.TransformColumnTypes(Table.SelectColumns(Source, {"repository", "priority", "recommendation", "reason"}), {{"priority", Int64.Type}}, "en-US"),
+					Advice = Table.AddColumn(Table.AddColumn(Columns, "part", each 1), "text", each [recommendation] & "."),
+					Reasons = Table.AddColumn(Table.AddColumn(Columns, "part", each 2), "text", each [reason]),
 					Projects = Table.SelectColumns(ReadReportTable("report_projects"), {"repository"}),
-					Without = Table.SelectRows(Projects, each not List.Contains(Numbered[repository], [repository])),
-					NotEnough = Table.AddColumn(Table.AddColumn(Table.AddColumn(Without, "number", each 1), "part", each 2), "text", each "The data is not enough for a recommendation."),
-					Lines = Table.Combine(List.Transform({Advice, Reasons, NotEnough}, each Table.SelectColumns(_, {"repository", "number", "part", "text"}))),
-					Typed = Table.TransformColumnTypes(Lines, {{"repository", type text}, {"number", Int64.Type}, {"part", Int64.Type}, {"text", type text}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"number", "Number"}, {"part", "Part"}, {"text", "Text"}})
+					Without = Table.SelectRows(Projects, each not List.Contains(Columns[repository], [repository])),
+					NoAdvice = Table.AddColumn(Table.AddColumn(Table.AddColumn(Without, "priority", each 0), "part", each 2), "text", each "No rule gives a recommendation for this project."),
+					Lines = Table.Combine(List.Transform({Advice, Reasons, NoAdvice}, each Table.SelectColumns(_, {"repository", "priority", "part", "text"}))),
+					Ordered = Table.AddColumn(Lines, "line", each [priority] * 2 + [part] - 2),
+					Typed = Table.TransformColumnTypes(Ordered, {{"repository", type text}, {"line", Int64.Type}, {"part", Int64.Type}, {"text", type text}}, "en-US"),
+					Renamed = Table.RenameColumns(Table.SelectColumns(Typed, {"repository", "line", "part", "text"}), {{"repository", "Repository"}, {"line", "Line"}, {"part", "Part"}, {"text", "Text"}})
 				in
 					Renamed

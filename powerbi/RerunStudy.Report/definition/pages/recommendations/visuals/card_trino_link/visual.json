@@ -3,7 +3,7 @@
   "name": "card_trino_link",
   "position": {
     "x": 710,
-    "y": 574,
+    "y": 490,
     "z": 3460,
     "width": 110,
     "height": 22,
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },

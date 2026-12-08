@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_netty_name",
   "position": {
-    "x": 51,
-    "y": 570,
+    "x": 460,
+    "y": 614,
     "z": 3310,
     "width": 250,
     "height": 28,

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_netty_link",
   "position": {
-    "x": 301,
-    "y": 574,
+    "x": 710,
+    "y": 618,
     "z": 3360,
     "width": 110,
     "height": 22,
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },

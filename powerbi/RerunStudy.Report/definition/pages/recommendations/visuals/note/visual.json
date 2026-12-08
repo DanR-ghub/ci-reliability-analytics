@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices for the last complete month of each project.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data.'"
                 }
               }
             }

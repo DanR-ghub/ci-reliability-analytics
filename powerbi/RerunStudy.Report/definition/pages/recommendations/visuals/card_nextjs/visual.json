@@ -3,10 +3,10 @@
   "name": "card_nextjs",
   "position": {
     "x": 444,
-    "y": 420,
+    "y": 266,
     "z": 3100,
     "width": 392,
-    "height": 128,
+    "height": 198,
     "tabOrder": 3100
   },
   "visual": {

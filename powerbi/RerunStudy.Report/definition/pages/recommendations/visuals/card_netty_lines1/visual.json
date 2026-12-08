@@ -81,7 +81,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "10D"
                 }
               }
             },
@@ -201,7 +201,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3L"
+                  "Value": "2L"
                 }
               }
             },
@@ -238,7 +238,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "364D"
+                  "Value": "352D"
                 }
               }
             }
@@ -321,7 +321,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recommendation 1 for Netty'"
+                  "Value": "'Recommendations for Netty'"
                 }
               }
             }
@@ -421,71 +421,16 @@
         },
         "howCreated": "User",
         "isHiddenInViewMode": true
-      },
-      {
-        "name": "number",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Recommendation Lines"
-              }
-            },
-            "Property": "Number"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Recommendation Lines",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "Number"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "1L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User",
-        "isHiddenInViewMode": true
       }
     ]
   },
   "name": "card_netty_lines1",
   "position": {
-    "x": 47,
-    "y": 578,
+    "x": 456,
+    "y": 622,
     "z": 3301,
     "width": 368,
-    "height": 104,
+    "height": 60,
     "tabOrder": 3301
   }
 }

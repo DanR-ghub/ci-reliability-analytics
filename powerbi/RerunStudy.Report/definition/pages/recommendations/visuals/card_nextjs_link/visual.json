@@ -3,7 +3,7 @@
   "name": "card_nextjs_link",
   "position": {
     "x": 710,
-    "y": 434,
+    "y": 280,
     "z": 3160,
     "width": 110,
     "height": 22,
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
