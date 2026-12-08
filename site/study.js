@@ -25,3 +25,9 @@ addEventListener("scroll", () => {
 }, { passive: true });
 addEventListener("resize", mark);
 mark();
+
+// The switch to the other language keeps the section being read: both versions use the same anchors.
+const switcher = document.querySelector(".lang");
+switcher?.addEventListener("click", () => {
+  switcher.href = switcher.href.split("#")[0] + location.hash;
+});

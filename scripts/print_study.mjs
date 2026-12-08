@@ -11,7 +11,9 @@ import { chromium } from "@playwright/test";
 
 const draft = process.argv.includes("--draft");
 const folder = resolve(draft ? "data/local/site-draft" : "site");
-const pages = [["study.html", "study.pdf"], [join("pl", "study.html"), join("pl", "study.pdf")]]
+// Each page with its PDF and the rights line in the footer of every page, in the language of the page.
+const pages = [["study.html", "study.pdf", "All rights reserved."],
+  [join("pl", "study.html"), join("pl", "study.pdf"), "Wszelkie prawa zastrzeżone."]]
   .filter(([page]) => existsSync(join(folder, page)));
 if (!pages.length) {
   console.log(`No write-up in ${folder}, so there is nothing to print`);
@@ -22,7 +24,7 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   await page.emulateMedia({ media: "print", colorScheme: "light" });
-  for (const [html, pdf] of pages) {
+  for (const [html, pdf, rights] of pages) {
     await page.goto(pathToFileURL(join(folder, html)).href, { waitUntil: "load" });
     if (!draft && await page.locator("[data-pending]").count()) throw new Error(`${html} has a section that waits for data`);
     await page.pdf({
@@ -34,7 +36,7 @@ try {
       displayHeaderFooter: true,
       headerTemplate: "<span></span>",
       footerTemplate: '<div style="width:100%;font:8px sans-serif;color:#555;text-align:center">'
-        + '© 2026 Danylo Rohoza (DanR-ghub). All rights reserved. · '
+        + `© 2026 Danylo Rohoza (DanR-ghub). ${rights} · `
         + '<span class="pageNumber"></span> / <span class="totalPages"></span></div>',
     });
     console.log(`Printed ${html} to ${pdf}`);
