@@ -55,6 +55,23 @@ function dates(data) {
   return { date, months, label };
 }
 
+// data.json stores run IDs and row numbers as differences from the number before, which keeps it small. unpack adds
+// them up again, and gives each failed run its ID, or "" if it was not rerun.
+export function unpack(file) {
+  const sums = (steps) => {
+    let total = 0;
+    return steps.map((step) => (total += step));
+  };
+  const { rerun_ids: rerunIds, ...failed } = file.failed;
+  const ids = sums(rerunIds);
+  let next = 0;
+  failed.run_id = failed.rerun.map((rerun) => (rerun ? String(ids[next++]) : ""));
+  return {
+    ...file, failed, cases: { ...file.cases, run: sums(file.cases.run) }, partialReruns: sums(file.partialReruns),
+    repeatedJobs: { ...file.repeatedJobs, partial: sums(file.repeatedJobs.partial) },
+  };
+}
+
 export const initialState = (data) => ({ project: "", from: 0, to: data.days - 1, focus: "", show: PAGE, metric: "rerun" });
 
 // A share or an average needs at least this many runs behind it, as the 95% intervals elsewhere in the report.
@@ -819,7 +836,7 @@ function balanceCards(report) {
 
 async function start() {
   pages();
-  const data = await (await fetch(`data.json?v=${document.documentElement.dataset.version}`)).json();
+  const data = unpack(await (await fetch(`data.json?v=${document.documentElement.dataset.version}`)).json());
   let state = readState(data);
   const report = document.getElementById("report");
   const form = document.getElementById("filters");

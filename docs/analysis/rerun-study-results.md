@@ -30,8 +30,8 @@ This table and the project pages use all the data and are rebuilt every week ([W
 | [Moby](recommendations/moby.md) | Find the tests that fail at random | In the last four weeks, 46 jobs failed at random 101 times. |
 | [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run. |
 | [Netty](recommendations/netty.md) | Find the tests that fail at random | In the last four weeks, 16 jobs failed at random 32 times. |
-| [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 3938 failures and passed 2982 times on the same commit. |
-| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones. |
+| [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 3,938 failures and passed 2,982 times on the same commit. |
+| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 101 of 286 second reruns succeeded, compared with 1,658 of 2,349 first ones. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Find the tests that fail at random | In the last four weeks, 32 jobs failed at random 68 times. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 265 of 369 reruns that a bot started failed again, and took 594 job hours. |
 | [Trino](recommendations/trino.md) | Find the tests that fail at random | In the last four weeks, 27 jobs failed at random 81 times. |

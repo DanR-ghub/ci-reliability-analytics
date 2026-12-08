@@ -16,5 +16,5 @@ pytorch/pytorch,5,Find the tests that fail at random,"In the last four weeks, 32
 pytorch/pytorch,30,Limit the reruns that bots start,"265 of 369 reruns that a bot started failed again, and took 594 job hours."
 trinodb/trino,5,Find the tests that fail at random,"In the last four weeks, 27 jobs failed at random 81 times."
 trinodb/trino,20,Check the failure before a second rerun,"30 of 48 second reruns succeeded, compared with 527 of 650 first ones."
-vercel/next.js,1,Fix these jobs first: test prod / build; test dev / build; test turbopack dev / build; test turbopack production / build,"Together, their shards ran again after 3938 failures and passed 2982 times on the same commit."
-vercel/next.js,20,Check the failure before a second rerun,"101 of 286 second reruns succeeded, compared with 1658 of 2349 first ones."
+vercel/next.js,1,Fix these jobs first: test prod / build; test dev / build; test turbopack dev / build; test turbopack production / build,"Together, their shards ran again after 3,938 failures and passed 2,982 times on the same commit."
+vercel/next.js,20,Check the failure before a second rerun,"101 of 286 second reruns succeeded, compared with 1,658 of 2,349 first ones."

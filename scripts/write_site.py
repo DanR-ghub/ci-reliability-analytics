@@ -194,6 +194,12 @@ def columns(records, names):
     return {key: [record[key] for record in records] for key in names}
 
 
+def steps(values):
+    """Store each number as its difference from the one before. Run IDs and row numbers in order then become small
+    numbers that repeat, which compress to less than half. unpack() in app.js adds them up again."""
+    return [value - before for before, value in zip([0, *values], values)]
+
+
 def export(db):
     projects = rows(db, PROJECT_ROWS)
     index = {project["repository"]: i for i, project in enumerate(projects)}
@@ -209,7 +215,7 @@ def export(db):
     job_index = {job: i for i, job in enumerate(jobs)}
     flag = lambda value: None if value is None else int(value)
     for run in failed:
-        run.update(project=index[run["repository"]], day=day(run["day"]), run_id=str(run["run_id"]) if run["rerun"] else "",
+        run.update(project=index[run["repository"]], day=day(run["day"]),
                    in_cost_period=int(run["in_cost_period"]), rerun=int(run["rerun"]), recovered=int(run["recovered"]),
                    first=flag(run["first_success"]), second=flag(run["second_success"]), usd=round(run["usd"], 6))
     for case in cases:
@@ -224,12 +230,15 @@ def export(db):
                       "first": day(p["window_start"]), "last": day(p["window_end"]), "allJobsRead": p["all_jobs_read"],
                       "hasCostMonth": p["has_cost_month"], "sample": sample(p)} for p in projects],
         "dailyRuns": [[index[r["repository"]], day(r["day"]), r["runs"]] for r in rows(db, DAILY_RUNS)],
-        "failed": columns(failed, ["project", "day", "in_cost_period", "run_id", "rerun", "recovered", "seconds_to_green",
-                                   "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),
+        "failed": {**columns(failed, ["project", "day", "in_cost_period", "rerun", "recovered", "seconds_to_green",
+                                      "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),
+                   # Only the runs that were rerun need their ID, for the links to GitHub.
+                   "rerun_ids": steps([run["run_id"] for run in failed if run["rerun"]])},
         "jobs": jobs,
-        "cases": columns(cases, ["run", "job", "passed"]),
-        "partialReruns": [position[r["run_id"]] for r in partials],
-        "repeatedJobs": columns(starts, ["partial", "job"]),
+        "cases": {**columns(cases, ["job", "passed"]), "run": steps([case["run"] for case in cases])},
+        "partialReruns": steps([position[r["run_id"]] for r in partials]),
+        "repeatedJobs": {"partial": steps([job_start["partial"] for job_start in starts]),
+                         "job": [job_start["job"] for job_start in starts]},
         "recommendations": rows(db, RECOMMENDATIONS),
         "notes": [{"project": index[n["repository"]], "day": day(n["day"]), "month": f"{n['month']:%Y-%m}", "note": n["note"],
                    "link": n["link"]} for n in rows(db, TREND_NOTES)],

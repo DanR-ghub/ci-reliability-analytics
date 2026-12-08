@@ -8,7 +8,7 @@ CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answ
 
 How often does a rerun turn a failed CI run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google). The Power BI report compares them and links every result to its runs on GitHub.
 
-| 58–90% | 28 min to 4 h | $880 |
+| 58–90% | 28 min to 3.6 h | $885 |
 | --- | --- | --- |
 | of rerun failures turned green in the nine projects where people start most reruns | is the typical time from a failed run to a green one, depending on the project | is the list price of one month of reruns in nine projects, not counting their own machines |
 
@@ -16,12 +16,20 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 
 <table>
 <tr>
-<td width="55%"><img src="docs/images/rerun-report.jpg" alt="Results page of the Power BI report"></td>
-<td width="45%"><img src="docs/images/browser-report.jpg" alt="Results page of the browser report with VS Code highlighted"></td>
+<td width="50%"><img src="docs/images/rerun-report.jpg" alt="Results page of the Power BI report: the runs, failed runs, reruns, and green reruns of ten projects, with charts of recovery, second reruns, and who started the reruns"></td>
+<td width="50%"><img src="docs/images/power-bi-over-time.jpg" alt="Over time page of the Power BI report: the share of failed runs that were rerun and the estimated cost of reruns of each project by month, from June 2026"></td>
 </tr>
 <tr>
-<td>The Power BI report</td>
-<td>The <a href="https://danr-ghub.github.io/ci-reliability-analytics/">browser report</a>, with VS Code highlighted</td>
+<td>Results in the Power BI report</td>
+<td>Results by month in the Power BI report</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/images/browser-report.jpg" alt="Results page of the browser report in the dark theme, with VS Code highlighted in every table and chart"></td>
+<td valign="top"><img src="docs/images/browser-recommendations.jpg" alt="Recommendations page of the browser report: one card for each project, with Microsoft, Meta, and Google at the top of the three columns"></td>
+</tr>
+<tr>
+<td>Results in the <a href="https://danr-ghub.github.io/ci-reliability-analytics/">browser report</a>, with VS Code highlighted</td>
+<td>What each project should do, in the browser report</td>
 </tr>
 </table>
 

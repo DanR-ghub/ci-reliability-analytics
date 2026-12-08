@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "starter_tile",
   "position": {
-    "x": 648,
+    "x": 771,
     "y": 498,
     "z": 3000,
-    "width": 597,
+    "width": 474,
     "height": 194,
     "tabOrder": 3000
   },
