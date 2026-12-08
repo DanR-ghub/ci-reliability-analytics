@@ -24,8 +24,13 @@ table Months
 
 	/// Month Cost of a complete month, for the cost chart. A month with fewer weeks would look cheaper.
 	measure 'Month Cost Chart' = IF(SELECTEDVALUE(Months[Status]) = "Complete", [Month Cost])
-		formatString: \$#,0
+		formatString: \$#,0.00
 		lineageTag: 74b58bdf-4352-4684-9e58-59d759395adc
+
+	/// Job hours of the reruns in the month on the projects' own machines. They have no price, so a month can cost $0 and still have reruns.
+	measure 'Month Own Hours' = SUM(Months[Own Hours])
+		formatString: #,0
+		lineageTag: 24e8c48e-b369-4e22-9327-332d3b966834
 
 	/// Share of the failed runs in the month that were rerun.
 	measure 'Month Rerun Rate' = DIVIDE([Month Rerun Runs], [Month Failed Runs])
@@ -201,6 +206,14 @@ table Months
 		summarizeBy: none
 		sourceColumn: Cost
 
+	column 'Own Hours'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: e317f34d-0ed8-4a05-9cec-0e087c4ad0ff
+		summarizeBy: none
+		sourceColumn: Own Hours
+
 	/// True from the month in which the last project starts, when every project has data. The charts on the Over time page show only these months, and the table every month.
 	column 'All Projects Started' = Months[Month] >= EOMONTH(MAX(Projects[First Day]), -1) + 1
 		dataType: boolean
@@ -213,9 +226,9 @@ table Months
 		source =
 				let
 					Source = ReadReportTable("report_months"),
-					Columns = Table.SelectColumns(Source, {"repository", "month", "weeks", "weeks_in_month", "status", "runs", "failed_runs", "rerun_runs", "recovered_runs", "usd"}),
-					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"month", type date}, {"weeks", Int64.Type}, {"weeks_in_month", Int64.Type}, {"status", type text}, {"runs", Int64.Type}, {"failed_runs", Int64.Type}, {"rerun_runs", Int64.Type}, {"recovered_runs", Int64.Type}, {"usd", Currency.Type}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"month", "Month"}, {"weeks", "Weeks"}, {"weeks_in_month", "Weeks in Month"}, {"status", "Status"}, {"runs", "Runs"}, {"failed_runs", "Failed"}, {"rerun_runs", "Rerun"}, {"recovered_runs", "Green"}, {"usd", "Cost"}}),
+					Columns = Table.SelectColumns(Source, {"repository", "month", "weeks", "weeks_in_month", "status", "runs", "failed_runs", "rerun_runs", "recovered_runs", "usd", "own_hours"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"month", type date}, {"weeks", Int64.Type}, {"weeks_in_month", Int64.Type}, {"status", type text}, {"runs", Int64.Type}, {"failed_runs", Int64.Type}, {"rerun_runs", Int64.Type}, {"recovered_runs", Int64.Type}, {"usd", Currency.Type}, {"own_hours", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"month", "Month"}, {"weeks", "Weeks"}, {"weeks_in_month", "Weeks in Month"}, {"status", "Status"}, {"runs", "Runs"}, {"failed_runs", "Failed"}, {"rerun_runs", "Rerun"}, {"recovered_runs", "Green"}, {"usd", "Cost"}, {"own_hours", "Own Hours"}}),
 					Labeled = Table.AddColumn(Renamed, "Month Label", each Date.ToText([Month], [Format = "MMM yyyy", Culture = "en-US"]), type text)
 				in
 					Labeled

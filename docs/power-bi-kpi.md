@@ -10,7 +10,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | --- | --- |
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
-| Over time | Two charts from the month in which every project has data: one line per project of the rerun rate, the recovery, or the cost per green run by month, and the estimated cost of reruns in each complete month. Below them, a table of every month and notes on the changes in the projects' CI. The slicer next to the project picks the measure of the first chart. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
+| Over time | Two charts from the month in which every project has data: one line per project of the rerun rate, the recovery, or the cost per green run by month, and the estimated cost of reruns in each complete month. On the cost chart, a dot at $0 is a month I counted whose reruns had no GitHub price, such as PyTorch in June 2026, when all of them ran on its own machines. A gap is a month without complete data. The tooltip gives the exact cost and the hours on own machines. Below them, a table of every month and notes on the changes in the projects' CI. The slicer next to the project picks the measure of the first chart. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
 | Random failures | The jobs that most often fail and then pass on the same commit, and how often that happens in each project. |
 | Recommendations | One card per project with what it should do, why, and a link to the [page with its numbers](analysis/recommendations). |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
@@ -26,7 +26,7 @@ To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it i
 | 95% interval | Wilson interval for recovery. It is wide for small samples. |
 | Estimated cost | Covers the last complete month of the data, the same calendar month for every project, so the costs can be compared. A box to the right of the numbers on the Cost page names the month, and moves on by itself when the next month is complete. PyTorch has no costs, because its data ends earlier. Job time in reruns of failed runs, rounded up to full minutes per job, at [GitHub list prices](https://docs.github.com/en/billing/reference/actions-runner-pricing) from December 3, 2026. The projects may pay less or nothing. |
 | Per green run | Estimated cost of all reruns, divided by the failed runs that turned green. It is too low for a project that also uses its own machines, such as VS Code and Airflow. I added it after seeing the results. |
-| Own hours | Job time on machines without a GitHub list price. It is not part of the cost. |
+| Own hours | Job time on machines without a GitHub list price. It is not part of the cost. 0 means a project ran no rerun jobs on its own machines, and an empty cell means it has no data for the month. |
 | Share of partial reruns | How often a job started again in reruns that kept other jobs from the previous attempt. |
 | Jobs that fail at random | Jobs that failed and then passed in a rerun of the same commit. The share is among the failures that ran again. |
 

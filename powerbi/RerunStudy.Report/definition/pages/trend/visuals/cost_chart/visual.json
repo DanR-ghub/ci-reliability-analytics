@@ -6,7 +6,7 @@
     "y": 250,
     "z": 2330,
     "width": 516,
-    "height": 208,
+    "height": 190,
     "tabOrder": 2330
   },
   "visual": {
@@ -107,6 +107,22 @@
               "nativeQueryRef": "Month Rerun Runs",
               "active": true,
               "displayName": "Failed runs rerun"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Months"
+                    }
+                  },
+                  "Property": "Month Own Hours"
+                }
+              },
+              "queryRef": "Months.Month Own Hours",
+              "nativeQueryRef": "Month Own Hours",
+              "active": true,
+              "displayName": "Hours on own machines, no price"
             }
           ]
         }
@@ -239,6 +255,13 @@
                       "Value": "'#D5E0EB'"
                     }
                   }
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
                 }
               }
             }
@@ -684,7 +707,7 @@
             "markerSize": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "6D"
                 }
               }
             }
@@ -764,7 +787,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The estimated cost of reruns at GitHub list prices, by complete month, one line per project. The table below lists every month.'"
+                  "Value": "'The estimated cost of reruns at GitHub list prices, by complete month, one line per project. A dot at $0 is a month whose reruns had no GitHub price. A gap is a month without complete data. The table below lists every month.'"
                 }
               }
             }

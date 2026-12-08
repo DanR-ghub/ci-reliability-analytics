@@ -46,7 +46,8 @@ failed as (
         count(*) as failed_runs,
         count(*) filter (where rerun) as rerun_runs,
         count(*) filter (where recovered) as recovered_runs,
-        sum(usd) as usd
+        sum(usd) as usd,
+        round(sum(own_seconds) / 3600.0, 2) as own_hours
     from {{ ref('report_failed_runs') }}
     group by all
 )
@@ -66,7 +67,8 @@ select
     coalesce(f.failed_runs, 0) as failed_runs,
     coalesce(f.rerun_runs, 0) as rerun_runs,
     coalesce(f.recovered_runs, 0) as recovered_runs,
-    coalesce(f.usd, 0) as usd
+    coalesce(f.usd, 0) as usd,
+    coalesce(f.own_hours, 0) as own_hours
 from months as m
 left join runs as r using (repository, month)
 left join failed as f using (repository, month)

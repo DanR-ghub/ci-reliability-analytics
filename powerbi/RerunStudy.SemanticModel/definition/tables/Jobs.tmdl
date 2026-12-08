@@ -11,8 +11,10 @@ table Jobs
 		formatString: #,0
 		lineageTag: 34864688-9b12-5371-8b55-ecd59ad0a190
 
-	/// Job hours on the projects' own machines.
-	measure 'Own Machine Hours' = CALCULATE(SUM(Jobs[Seconds]), KEEPFILTERS(Projects[All Jobs Read] = TRUE()), KEEPFILTERS(ISBLANK(Jobs[Cost USD]))) / 3600
+	/// Job hours on the projects' own machines. 0 for a project with costs and no own machines, empty for a project without data.
+	measure 'Own Machine Hours' =
+			VAR Hours = CALCULATE(SUM(Jobs[Seconds]), KEEPFILTERS(Projects[All Jobs Read] = TRUE()), KEEPFILTERS(ISBLANK(Jobs[Cost USD]))) / 3600
+			RETURN IF(ISBLANK(Hours) && NOT ISBLANK([Estimated Cost]), 0, Hours)
 		formatString: #,0
 		lineageTag: 31e3b7f8-e1cc-592e-bc00-53b38c1f5d17
 

@@ -277,6 +277,10 @@ models:
         description: Failed runs that a rerun turned green.
       - name: usd
         description: Cost of the jobs of the reruns of these failed runs at GitHub list prices, in US dollars.
+      - name: own_hours
+        description: >
+          Job time of the reruns of these failed runs on the project's own machines, in hours. It has no price, so
+          a month can cost nothing at GitHub prices and still have reruns.
 
   - name: report_trend_notes
     description: Why the trend of a project changed, from the seed trend_notes, with the month in which it shows.
