@@ -539,7 +539,7 @@ function repeated(projects, focus) {
     : projects.filter((p) => p.repeatedJobs.length).map((p) => ({ project: p, job: p.repeatedJobs[0] }))
       .sort((a, b) => b.job.share - a.job.share || a.project.name.localeCompare(b.project.name));
   const hint = single ? "" : " Select a project for its top ten.";
-  return table("Jobs that start again most often", ["Project", "Job", '<span class="small">Partial reruns with the job</span>', "Share"],
+  return table("Jobs that start again most often", ["Project", "Job", '<span class="small two-lines">Partial reruns<br>with the job</span>', "Share"],
     rows.map(({ project, job }) => ({
       project: project.repository,
       cells: [escape(project.name), `<code>${escape(job.name)}</code>`, number(job.count), percent(job.share, 0)],
@@ -569,9 +569,10 @@ const CARD_GAP = 16;
 export const cardColumns = (wide, medium) => (wide ? 3 : medium ? 2 : 1);
 const CARD_QUERIES = ["(min-width: 1200px)", "(min-width: 700px)"];
 
-// Put the cards in columns of about the same height. The projects of Microsoft, Meta, and Google come first, one at
-// the top of each column. The other cards go under them, the taller ones higher, in the columns whose tallest one is
-// as short as possible. Each card is { repository, name, height }.
+// Put the cards in columns of about the same height. The projects of Microsoft, Meta, and Google open the columns.
+// The other cards are shared between the columns so that the tallest column is as short as possible, and then so that
+// the columns end at about the same height. In each column the more important card comes first. Each card is
+// { repository, name, height, importance }, and a lower importance is more important.
 export function arrangeCards(cards, n) {
   const rank = (card) => FIRST_CARDS.indexOf(card.repository);
   const first = cards.filter((card) => rank(card) >= 0).sort((a, b) => rank(a) - rank(b));
@@ -595,7 +596,21 @@ export function arrangeCards(cards, n) {
   } else {
     for (const card of rest) shortest(columns).push(card);
   }
+  const order = (card) => (rank(card) >= 0 ? rank(card) - FIRST_CARDS.length : card.importance);
+  for (const column of columns) column.sort((a, b) => order(a) - order(b));
   return columns;
+}
+
+// The order of importance of the other projects: a job to fix first, then more recommendations, then more failed runs.
+function importance(data) {
+  const failed = data.projects.map(() => 0);
+  for (const i of data.failed.project) failed[i]++;
+  const facts = data.projects.map((p, i) => {
+    const items = data.recommendations.filter((r) => r.repository === p.repository);
+    return { repository: p.repository, fix: items.some((r) => r.recommendation.startsWith("Fix")), count: items.length, failed: failed[i] };
+  });
+  facts.sort((a, b) => b.fix - a.fix || b.count - a.count || b.failed - a.failed || a.repository.localeCompare(b.repository));
+  return new Map(facts.map((f, i) => [f.repository, i]));
 }
 
 // Without a browser the height of a card is a guess from its text. The page measures the cards and arranges them again.
@@ -604,21 +619,22 @@ function guessHeight(items) {
   return 88 + items.reduce((total, r) => total + 14 + 21 * lines(`${r.recommendation}.`, 34) + 20 * lines(r.reason, 40), 0);
 }
 
-function advice(data, projects, focus) {
-  const chosen = focus ? projects.filter((p) => p.repository === focus) : projects;
-  const cards = chosen.map((p) => {
+// The recommendations use all the data, so this page has no filters and always shows every project.
+function advice(data) {
+  const rank = importance(data);
+  const cards = data.projects.map((p) => {
     const items = data.recommendations.filter((r) => r.repository === p.repository);
     const list = items.length
       ? `<ol class="advice">${items.map((r) => `<li><strong>${escape(r.recommendation)}.</strong> <span>${escape(r.reason)}</span></li>`).join("")}</ol>`
       : "<p>No rule gives a recommendation for this project.</p>";
-    const html = `<article class="card" data-repository="${escape(p.repository)}"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
-    return { repository: p.repository, name: p.name, height: guessHeight(items), html };
+    const html = `<article class="card" data-repository="${escape(p.repository)}" data-importance="${rank.get(p.repository)}"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
+    return { repository: p.repository, name: p.name, height: guessHeight(items), importance: rank.get(p.repository), html };
   });
   const columns = arrangeCards(cards, cardColumns(true, true));
   return `
 <section id="recommendations" aria-labelledby="advice-title">
 <h2 id="advice-title">What should each project do?</h2>
-<p>The same rules apply to every project. A recommendation needs at least 25 cases behind it, and it uses all the data, not only the filtered runs.</p>
+<p>The same rules apply to every project. A recommendation needs at least 25 cases behind it, and it uses all the data.</p>
 <div class="cards" style="--columns: ${columns.length}">${columns.map((column) => `<div class="card-column">${column.map((card) => card.html).join("")}</div>`).join("")}</div>
 </section>`;
 }
@@ -663,7 +679,7 @@ export function renderReport(data, state) {
   const projects = compute(data, state);
   const focus = projects.some((p) => p.repository === state.focus) ? state.focus : "";
   if (!projects.length) return `<p class="empty big">No failed runs match the filters. <button type="button" class="more" data-clear data-key="clear">Clear filters</button></p>`;
-  return results(projects, focus) + costs(data, projects, focus) + overTime(data, state, focus) + random(projects, focus) + advice(data, projects, focus) +
+  return results(projects, focus) + costs(data, projects, focus) + overTime(data, state, focus) + random(projects, focus) + advice(data) +
     evidence(data, { ...state, focus }, projects, dates(data));
 }
 
@@ -796,7 +812,8 @@ function balanceCards(report) {
   };
   const nodes = [...box.querySelectorAll(".card")];
   if (box.children.length !== n) place(Array.from({ length: n }, (_, i) => nodes.filter((_, j) => j % n === i)));
-  const cards = nodes.map((node) => ({ node, repository: node.dataset.repository, name: node.querySelector("h3").textContent, height: node.offsetHeight }));
+  const cards = nodes.map((node) => ({ node, repository: node.dataset.repository, name: node.querySelector("h3").textContent,
+    height: node.offsetHeight, importance: Number(node.dataset.importance) }));
   place(arrangeCards(cards, n).map((column) => column.map((card) => card.node)));
 }
 
