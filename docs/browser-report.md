@@ -29,13 +29,13 @@ I needed a free way to publish the results that anyone can open from a link.
 
 - **GitHub Pages** is free for public repositories and serves the files from this repository. Each change goes through the same pull request and check as the rest of the code.
 - **Power BI Publish to web** needs a Power BI work or school account, and an administrator has to allow public embed codes. I do not want the report to depend on a tenant setting.
-- **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The browser can filter 16,092 runs by itself, so static files are enough.
+- **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The browser can filter 40,288 failed runs by itself, so static files are enough.
 
 The page loads no files from other servers. Without JavaScript it still shows the full report for all projects on one long page, only without the filters.
 
 ## How the numbers match the Power BI report
 
-[write_site.py](../scripts/write_site.py) reads the [report tables](data-architecture.md#report-tables) in `data/gold`, the same CSV files as the Power BI report, and writes one row for each failed run to `site/data.json`, about 100 KB after compression. [app.js](../site/app.js) computes every number from these rows, both in the browser and in Node.js, which writes the first view of `index.html`.
+[write_site.py](../scripts/write_site.py) reads the [report tables](data-architecture.md#report-tables) in `data/gold`, the same CSV files as the Power BI report, and writes one row for each failed run to `site/data.json`, about 350 KB after compression. [app.js](../site/app.js) computes every number from these rows, both in the browser and in Node.js, which writes the first view of `index.html`.
 
 Before it writes the page, `write_site.py` asks `app.js` for the numbers of every project and compares them with [rerun-study.sql](../powerbi/validation/rerun-study.sql), the query that [rerun-study.dax](../powerbi/validation/rerun-study.dax) checks against the report. It does the same for every project and month of the Over time page with [rerun-trend.sql](../powerbi/validation/rerun-trend.sql). If any number differs, the script stops. The 95% interval uses the same Wilson formula as the `Recovery Interval` measure, and tests check the filters and the rules for small groups.
 
@@ -68,7 +68,7 @@ The [Site checks workflow](../.github/workflows/site-checks.yml) runs on every p
 | Links | [lychee](https://lychee.cli.rs/) | A link to a file or a heading that does not exist, in the site or in any Markdown file. Links to this repository on GitHub are checked against the files of the pull request. |
 | Size | [`test_site_size.py`](../tests/test_site_size.py) | More than 400 KB for the first view, or more than 100 KB for a project page, compressed as GitHub Pages sends them. |
 
-Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to runs on GitHub, about 4,000 on the project pages, one for each failed run that was rerun, because their IDs come from the data, which the pipeline checks.
+Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to runs on GitHub, about 9,600 on the project pages, one for each failed run that was rerun, because their IDs come from the data, which the pipeline checks.
 
 When I added the checks, axe found no problems on any page. To be sure that the check works at all, I added an image without a description and text with too little contrast to a page, and axe reported both.
 
