@@ -34,6 +34,7 @@ try {
       displayHeaderFooter: true,
       headerTemplate: "<span></span>",
       footerTemplate: '<div style="width:100%;font:8px sans-serif;color:#555;text-align:center">'
+        + '© 2026 Danylo Rohoza (DanR-ghub). All rights reserved. · '
         + '<span class="pageNumber"></span> / <span class="totalPages"></span></div>',
     });
     console.log(`Printed ${html} to ${pdf}`);
