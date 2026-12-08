@@ -124,6 +124,40 @@ test("the trend shows one line per project, the measure that was picked, and the
   await expect(page).toHaveURL(/measure=cost/);
 });
 
+// A laptop at 125% scale has about 1250 px beside the tabs of the browser at 100% zoom, and about 1140 px at 110%.
+test("the cards and the charts over time fit the width of the screen", async ({ page, isMobile }) => {
+  test.skip(isMobile, "A phone has one column.");
+  const columns = async () => page.locator("#recommendations .card-column").evaluateAll((list) =>
+    list.map((column) => ({
+      height: column.getBoundingClientRect().height,
+      projects: [...column.querySelectorAll(".card")].map((card) => card.dataset.repository),
+    })));
+  const sideBySide = async () => {
+    const [first, second] = await page.locator(".trend-figure").evaluateAll((list) => list.map((figure) => figure.getBoundingClientRect().top));
+    return first === second;
+  };
+
+  await page.setViewportSize({ width: 1250, height: 900 });
+  await open(page, "index.html#recommendations");
+  await expect(page.locator("#recommendations .card-column")).toHaveCount(3);
+  const three = await columns();
+  // Microsoft, Meta, and Google open the columns, and the columns end at about the same height.
+  expect(three.map((column) => column.projects[0])).toEqual(["microsoft/vscode", "pytorch/pytorch", "angular/angular"]);
+  const heights = three.map((column) => column.height);
+  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(120);
+  await page.goto("index.html#trend");
+  expect(await sideBySide()).toBe(true);
+  for (const scroll of await page.locator(".trend-scroll").all()) {
+    expect(await scroll.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  }
+
+  await page.setViewportSize({ width: 1140, height: 900 });
+  await expect.poll(sideBySide).toBe(false);
+  await page.goto("index.html#recommendations");
+  await expect(page.locator("#recommendations .card-column")).toHaveCount(2);
+  expect((await columns()).map((column) => column.projects[0])).toEqual(["microsoft/vscode", "pytorch/pytorch"]);
+});
+
 test("a shared address opens the same page, filter, and highlight", async ({ page }) => {
   await open(page, "index.html?project=python%2Fcpython&focus=python%2Fcpython#cost");
   await expect(page.locator("#filter-project")).toHaveValue("python/cpython");
