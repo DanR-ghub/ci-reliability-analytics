@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The same rules apply to every project. A recommendation needs at least 25 cases behind it.'"
+                  "Value": "'The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The same rules apply to every project. A recommendation needs at least 25 cases behind it.'"
+                  "Value": "'The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The same rules apply to every project. A recommendation needs at least 25 cases behind it.'"
+                  "Value": "'The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The same rules apply to every project. A recommendation needs at least 25 cases behind it.'"
+                  "Value": "'The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The same rules apply to every project. A recommendation needs at least 25 cases behind it.'"
+                  "Value": "'The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it.'"
                 }
               }
             }

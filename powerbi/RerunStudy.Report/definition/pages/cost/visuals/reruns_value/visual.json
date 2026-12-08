@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "reruns_value",
   "position": {
-    "x": 998,
+    "x": 866,
     "y": 159,
     "z": 2000,
-    "width": 226,
+    "width": 120,
     "height": 36,
     "tabOrder": 2000
   },

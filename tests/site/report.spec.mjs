@@ -5,10 +5,10 @@ import { accessibilityProblems, expect, test } from "./fixtures.mjs";
 const PAGES = ["results", "cost", "trend", "random", "recommendations", "runs"];
 const PROJECTS = JSON.parse(readFileSync(new URL("../../site/data.json", import.meta.url), "utf-8")).projects;
 
-// The report is ready when data.json has loaded and the filters are shown.
+// The report is ready when data.json has loaded and the filters are on. The Recommendations page does not show them.
 async function open(page, address) {
   await page.goto(address);
-  await expect(page.locator("#filters")).toBeVisible();
+  await expect(page.locator("#filters:not([hidden])")).toBeAttached();
   await expect(page.locator("#report [data-project]").first()).toBeAttached();
 }
 
@@ -30,7 +30,7 @@ test("the filters and the highlight change the report and the address", async ({
 
   await page.locator("#filter-project").selectOption("microsoft/vscode");
   await expect(page).toHaveURL(/project=microsoft%2Fvscode/);
-  // The recommendations use all the data, so the list of runs shows whether the filter works.
+  // The list of runs shows whether the filter works.
   const projects = await report.locator("#runs tbody th[scope=row]").allTextContents();
   expect(projects.length).toBeGreaterThan(0);
   expect(new Set(projects)).toEqual(new Set(["VS Code (Microsoft)"]));
@@ -50,6 +50,16 @@ test("the filters and the highlight change the report and the address", async ({
 
   await page.locator("#filter-clear").click();
   await expect(page).toHaveURL(/index\.html$/);
+});
+
+test("the recommendations show every project and have no filters", async ({ page }) => {
+  await open(page, "index.html?project=netty%2Fnetty&focus=netty%2Fnetty#recommendations");
+  await expect(page.locator("#filters")).toBeHidden();
+  await expect(page.locator("#recommendations .card")).toHaveCount(PROJECTS.length);
+  // The other pages keep the filter.
+  await page.goto("index.html?project=netty%2Fnetty#runs");
+  await expect(page.locator("#filters")).toBeVisible();
+  await expect(page.locator("#filter-project")).toHaveValue("netty/netty");
 });
 
 test("the list of runs shows more on request and links to GitHub", async ({ page }) => {
@@ -74,15 +84,41 @@ test("the pages open from the menu and from the links at the bottom", async ({ p
   await expect(page).toHaveURL(/#trend$/);
 });
 
-test("the trend shows one chart per project, the measure that was picked, and the notes", async ({ page }) => {
+test("the trend shows one line per project, the measure that was picked, and the notes", async ({ page }) => {
   await open(page, "index.html#trend");
   const trend = page.locator("#trend");
-  await expect(trend.locator("svg.trend")).toHaveCount(PROJECTS.length);
+  // Two charts, the measure and the cost of each complete month, start in the month in which every project has data.
+  await expect(trend.locator("svg.trend")).toHaveCount(2);
+  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length * 2);
   await expect(trend.locator("#trend-chart-title")).toHaveText("Share of failed runs that were rerun, by month");
+  await expect(trend.locator("#cost-chart-title")).toHaveText("Estimated cost of reruns, by complete month");
+  for (const chart of await trend.locator("svg.trend").all()) {
+    await expect(chart.locator("text.t-tick[text-anchor='middle']").first()).toHaveText("Jun ’26");
+  }
   // Every month of every project is a row of the table, and every note links to its source.
   const months = await trend.locator("table tbody tr").count();
   expect(months).toBeGreaterThan(PROJECTS.length * 2);
   await expect(trend.locator(".trend-notes a[href^='https://github.com/']")).toHaveCount(await trend.locator(".trend-notes li").count());
+
+  // The table shows about ten rows and scrolls the rest under its header.
+  const table = trend.locator(".scroll.limited");
+  expect(await table.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await table.evaluate((element) => { element.scrollTop = 300; });
+  const offset = await table.evaluate((element) =>
+    element.querySelector("thead th").getBoundingClientRect().top - element.getBoundingClientRect().top);
+  expect(Math.abs(offset)).toBeLessThan(2);
+
+  // A month shows every project in the tooltip, and the legend highlights one line.
+  const [rates, costs] = await trend.locator(".trend-box").all();
+  await rates.locator(".t-hit").nth(3).hover({ force: true });
+  await expect(rates.locator(".trend-tip")).toBeVisible();
+  await expect(rates.locator(".trend-tip li").first()).toBeVisible();
+  await costs.locator(".t-hit").nth(3).hover({ force: true });
+  await expect(costs.locator(".trend-tip")).toBeVisible();
+  await expect(costs.locator(".trend-tip li").first()).toContainText("$");
+  await trend.locator(".trend-projects [data-project='moby/moby']").click();
+  await expect(trend.locator(".t-series.on")).toHaveCount(2);
+  await page.keyboard.press("Escape");
 
   await trend.locator("[data-metric='cost']").click();
   await expect(page).toHaveURL(/measure=cost/);
@@ -90,12 +126,51 @@ test("the trend shows one chart per project, the measure that was picked, and th
   await expect(trend.locator("#trend-chart-title")).toHaveText("Cost of the reruns per failed run that turned green, by month");
 
   await page.locator("#filter-project").selectOption("netty/netty");
-  await expect(trend.locator("svg.trend")).toHaveCount(1);
+  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(2);
   await expect(trend.locator("table tbody th[scope=row]").first()).toHaveText("Netty");
   // Clearing the filters keeps the measure.
   await page.locator("#filter-clear").click();
-  await expect(trend.locator("svg.trend")).toHaveCount(PROJECTS.length);
+  await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length * 2);
   await expect(page).toHaveURL(/measure=cost/);
+});
+
+// A laptop at 125% scale has about 1250 px beside the tabs of the browser at 100% zoom, and about 1140 px at 110%.
+test("the cards and the charts over time fit the width of the screen", async ({ page, isMobile }) => {
+  test.skip(isMobile, "A phone has one column.");
+  const columns = async () => page.locator("#recommendations .card-column").evaluateAll((list) =>
+    list.map((column) => ({
+      height: column.getBoundingClientRect().height,
+      projects: [...column.querySelectorAll(".card")].map((card) => card.dataset.repository),
+      importance: [...column.querySelectorAll(".card")].map((card) => Number(card.dataset.importance)),
+    })));
+  const sideBySide = async () => {
+    const [first, second] = await page.locator(".trend-figure").evaluateAll((list) => list.map((figure) => figure.getBoundingClientRect().top));
+    return first === second;
+  };
+
+  await page.setViewportSize({ width: 1250, height: 900 });
+  await open(page, "index.html#recommendations");
+  await expect(page.locator("#recommendations .card-column")).toHaveCount(3);
+  const three = await columns();
+  // Microsoft, Meta, and Google open the columns, and the columns end at about the same height.
+  expect(three.map((column) => column.projects[0])).toEqual(["microsoft/vscode", "pytorch/pytorch", "angular/angular"]);
+  const heights = three.map((column) => column.height);
+  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(120);
+  // Under them, the more important card is higher, and the least important one ends a column.
+  for (const column of three) expect(column.importance.slice(1)).toEqual([...column.importance.slice(1)].sort((a, b) => a - b));
+  const last = Math.max(...three.flatMap((column) => column.importance));
+  expect(three.some((column) => column.importance.at(-1) === last)).toBe(true);
+  await page.goto("index.html#trend");
+  expect(await sideBySide()).toBe(true);
+  for (const scroll of await page.locator(".trend-scroll").all()) {
+    expect(await scroll.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  }
+
+  await page.setViewportSize({ width: 1140, height: 900 });
+  await expect.poll(sideBySide).toBe(false);
+  await page.goto("index.html#recommendations");
+  await expect(page.locator("#recommendations .card-column")).toHaveCount(2);
+  expect((await columns()).map((column) => column.projects[0])).toEqual(["microsoft/vscode", "pytorch/pytorch"]);
 });
 
 test("a shared address opens the same page, filter, and highlight", async ({ page }) => {

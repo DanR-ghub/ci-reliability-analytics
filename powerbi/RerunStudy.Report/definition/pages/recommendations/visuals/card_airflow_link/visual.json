@@ -3,7 +3,7 @@
   "name": "card_airflow_link",
   "position": {
     "x": 301,
-    "y": 434,
+    "y": 440,
     "z": 3060,
     "width": 110,
     "height": 22,
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },

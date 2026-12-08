@@ -1,5 +1,7 @@
 import sys
 import unittest
+from http.client import IncompleteRead
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -8,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "rerun_study"))
 
-from capture_data import (PatientActions, finished_weeks, last_end, list_runs, read_attempts,
-                          rerun_attempts_after_failure, resume)
+from capture_data import (PatientActions, draw_sample, earlier_window, finished_weeks, first_start, last_end, list_runs,
+                          read_attempts, rerun_attempts_after_failure, resume)
 from check_data import review
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
@@ -73,6 +75,22 @@ class RerunStudyTests(unittest.TestCase):
             write_batch(window("2026-09-28T00:00:00Z", "2026-11-23T00:00:00Z"), root)
             write_batch(window("2026-11-23T00:00:00Z", "2026-11-30T00:00:00Z"), root)
             self.assertEqual(last_end("example/project", root), parse_utc("2026-11-30T00:00:00Z"))
+            self.assertEqual(first_start("example/project", root), parse_utc("2026-09-28T00:00:00Z"))
+
+    def test_collects_one_earlier_window_up_to_the_oldest_folder(self):
+        start = parse_utc("2026-09-28T00:00:00Z")
+        self.assertEqual(earlier_window(start, parse_utc("2026-06-01T00:00:00Z")), [
+            {"start": "2026-06-01T00:00:00Z", "end": "2026-09-28T00:00:00Z",
+             "attempt_start_cutoff": "2026-10-05T00:00:00Z"},
+        ])
+        self.assertEqual(earlier_window(parse_utc("2026-02-09T00:00:00Z"), parse_utc("2026-06-01T00:00:00Z")), [])
+
+    def test_a_sample_keeps_the_same_share_of_runs_every_time(self):
+        runs = range(1, 101)
+        sample = draw_sample(runs, 0.3, "pytorch-2026-06-01")
+        self.assertEqual(30, len(sample))
+        self.assertEqual(sample, draw_sample(reversed(runs), 0.3, "pytorch-2026-06-01"))
+        self.assertEqual(list(runs), draw_sample(runs, None, "next.js-2026-06-01"))
 
     def test_an_empty_week_stops_the_collection_without_saving_anything(self):
         class NoRuns:
@@ -118,6 +136,25 @@ class RerunStudyTests(unittest.TestCase):
         with patch.object(GitHubActions, "get", side_effect=answers):
             self.assertEqual(PatientActions(sleep=waits.append).get("url"), ({}, ""))
         self.assertEqual(waits, [905, 30])
+
+
+    def test_tries_again_when_the_connection_drops(self):
+        class Response(BytesIO):
+            headers = {}
+
+        answers = [IncompleteRead(b"{", 10), ConnectionResetError(), Response(b"{}")]
+
+        class Opener:
+            def open(self, request, timeout):
+                answer = answers.pop(0)
+                if isinstance(answer, Exception):
+                    raise answer
+                return answer
+
+        waits = []
+        actions = GitHubActions(opener=Opener(), sleep=waits.append)
+        self.assertEqual(actions.get("https://api.github.com/repos/o/r/actions/runs"), ({}, ""))
+        self.assertEqual(waits, [1, 2])
 
 
 if __name__ == "__main__":

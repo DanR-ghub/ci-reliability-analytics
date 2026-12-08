@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_moby_name",
   "position": {
-    "x": 869,
-    "y": 430,
-    "z": 3210,
+    "x": 460,
+    "y": 557,
+    "z": 2910,
     "width": 250,
     "height": 28,
-    "tabOrder": 3210
+    "tabOrder": 2910
   },
   "visual": {
     "visualType": "actionButton",

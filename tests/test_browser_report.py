@@ -1,10 +1,16 @@
 import json
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
-APP = (Path(__file__).resolve().parents[1] / "site/app.js").as_uri()
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from write_site import steps
+
+APP = (ROOT / "site/app.js").as_uri()
 NODE = shutil.which("node")
 
 
@@ -103,6 +109,22 @@ class BrowserReportTests(unittest.TestCase):
         self.assertIn("Failed runs that were rerun (1)", html)
         self.assertIn("https://github.com/a/two/actions/runs/2", html)
         self.assertNotIn("https://github.com/a/one/actions/runs/1", html)
+
+    def test_the_page_reads_the_numbers_that_data_json_stores_as_differences(self):
+        # Run IDs above 2**31, a step back between two projects, and only the runs that were rerun have an ID.
+        ids = [24_812_926_109, 24_812_931_577, 21_400_000_001]
+        runs = [failed_run(0, 1, rerun=1), failed_run(0, 2), failed_run(0, 3, rerun=1), failed_run(1, 4, rerun=1)]
+        data = dataset(runs)
+        del data["failed"]["run_id"]
+        data["failed"]["rerun_ids"] = steps(ids)
+        data["cases"] = {"run": steps([3, 0, 2]), "job": [0, 1, 0], "passed": [1, 0, 1]}
+        data["partialReruns"] = steps([2, 2, 0])
+        data["repeatedJobs"] = {"partial": steps([1, 0]), "job": [1, 1]}
+        unpacked = run(f"""
+            const data = app.unpack({json.dumps(data)});
+            console.log(JSON.stringify([data.failed.run_id, data.cases.run, data.partialReruns, data.repeatedJobs.partial]))""")
+
+        self.assertEqual([[str(ids[0]), "", str(ids[1]), str(ids[2])], [3, 0, 2], [2, 2, 0], [1, 0]], unpacked)
 
 
 if __name__ == "__main__":

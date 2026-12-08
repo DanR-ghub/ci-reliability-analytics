@@ -218,6 +218,8 @@ main { min-width: 0; padding: 0 0 48px; }
   [data-page="runs"] #report > #runs { display: block; }
   [data-page]:not([data-page="results"]) .hero { display: none; }
   [data-page]:not([data-page="results"]) .filters { margin-top: 32px; }
+  /* The recommendations use all the data, so the filters would change nothing there. */
+  [data-page="recommendations"] .filters { display: none; }
 }
 .enter { animation: enter 220ms ease-out; }
 @keyframes enter {
@@ -330,15 +332,17 @@ section > .panel, section > .grid { margin-top: 16px; }
    so every panel in the row ends at the same line. */
 .grid > .panel { display: flex; flex-direction: column; }
 .grid > .panel > .chart { flex: 1; display: flex; flex-direction: column; }
-.chart .bars { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+.chart .bars { flex: 1; align-content: space-evenly; }
 .chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-.bars { margin: 0; padding: 0; list-style: none; }
+/* The names take the width of the longest name in the chart, and every row shares the columns of the list. */
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bars > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
 .row {
   display: grid;
-  grid-template-columns: minmax(64px, 6.5em) 1fr;
-  gap: 12px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
   width: 100%;
   padding: 4px 6px;
@@ -367,7 +371,7 @@ section > .panel, section > .grid { margin-top: 16px; }
 .empty { color: var(--muted); font-style: italic; }
 .empty.big { margin-top: 32px; font-size: 1.1rem; }
 
-/* The trend: one small chart per project, all on the same scale. */
+/* The trend: every project on one chart. */
 .switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .switch button {
   padding: 6px 14px;
@@ -380,40 +384,108 @@ section > .panel, section > .grid { margin-top: 16px; }
 }
 .switch button:hover { border-color: var(--s0); }
 .switch button[aria-pressed="true"] { background: var(--soft); border-color: var(--s0); color: var(--link); font-weight: 600; }
+/* The colors of the projects follow the Power BI report. Ten lines are more than colors tell apart for everyone,
+   so the legend, the tooltip, the highlight, and the table give the same information. In the dark theme the black,
+   navy, and gray lines become light enough to see. */
+.p-airflow { --c: #00a35c; }
+.p-angular { --c: #c3002f; }
+.p-containerd { --c: #575757; }
+.p-cpython { --c: #c99700; }
+.p-moby { --c: #0b3d91; }
+.p-netty { --c: #8250df; }
+.p-nextjs { --c: #111111; }
+.p-pytorch { --c: #e8590c; }
+.p-trino { --c: #dd00a1; }
+.p-vscode { --c: #007acc; }
+.p-other, .p-key { --c: var(--muted); }
+@media screen {
+  :root[data-theme="dark"] .p-airflow { --c: #00b86b; }
+  :root[data-theme="dark"] .p-angular { --c: #f0505a; }
+  :root[data-theme="dark"] .p-containerd { --c: #a3a3a3; }
+  :root[data-theme="dark"] .p-cpython { --c: #d9a800; }
+  :root[data-theme="dark"] .p-moby { --c: #9dbbff; }
+  :root[data-theme="dark"] .p-netty { --c: #a57bff; }
+  :root[data-theme="dark"] .p-nextjs { --c: #ededed; }
+  :root[data-theme="dark"] .p-pytorch { --c: #ff7a33; }
+  :root[data-theme="dark"] .p-trino { --c: #ff5cc8; }
+  :root[data-theme="dark"] .p-vscode { --c: #1e90ff; }
+}
+.trend-projects { margin-bottom: 4px; }
+.trend-projects li { display: flex; }
+.trend-projects .pick { display: inline-flex; align-items: center; gap: 6px; }
+.trend-projects .pick[aria-pressed="true"] { font-weight: 700; }
 .trend-legend { margin-bottom: 12px; }
-.trend-legend li { display: flex; align-items: center; gap: 6px; }
-.trend-legend svg { width: 28px; height: 14px; }
-.trend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
-.trend-panel { margin: 0; padding: 10px 12px 6px; box-shadow: none; transition: opacity 0.15s; }
-.trend-panel.dim { opacity: 0.4; }
-.trend-panel.on { border-color: var(--s0); background: var(--soft); }
-.trend-panel figcaption { font-size: 0.92rem; font-weight: 600; }
-.trend { display: block; width: 100%; height: auto; overflow: visible; }
+.trend-legend li, .trend-projects li { align-items: center; gap: 6px; }
+.trend-legend li { display: flex; }
+.trend-legend svg, .trend-projects svg { width: 28px; height: 14px; flex: none; }
+/* The two charts share the legend above them, and stand side by side on a wide screen. */
+.trend-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; }
+.trend-figure { margin: 0; min-width: 0; max-width: 680px; }
+/* Side by side from 1200 px, which a laptop at 100% zoom has beside the tabs of the browser. */
+@media (min-width: 1200px) {
+  .trend-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trend-figure { max-width: none; }
+}
+.trend-figure .note { margin: 4px 0 0; }
+.trend-box { position: relative; }
+/* On a narrow screen the chart keeps a readable size and scrolls sideways. */
+.trend-scroll { overflow-x: auto; }
+.trend { display: block; width: 100%; min-width: 420px; height: auto; overflow: visible; }
 .t-grid { stroke: var(--line); stroke-width: 1; }
-.t-tick { fill: var(--muted); font-size: 10px; }
-.t-line { stroke: var(--s0); stroke-width: 2; }
-.t-line.few { stroke: var(--few); }
+.t-tick { fill: var(--muted); font-size: 11px; }
+.t-line { stroke: var(--c, var(--s0)); stroke-width: 2; }
 .t-line.part { stroke-dasharray: 4 3; }
-.t-dot { fill: var(--s0); stroke: var(--s0); stroke-width: 2; }
-.t-dot.few { fill: var(--few); stroke: var(--few); }
+.t-dot { fill: var(--c, var(--s0)); stroke: var(--c, var(--s0)); stroke-width: 2; }
 .t-dot.part { fill: var(--panel); }
-.t-interval { stroke: var(--s0); stroke-width: 1.5; opacity: 0.6; }
+.t-dot.few { fill: var(--panel); stroke-width: 1.5; }
+.t-series { transition: opacity 0.15s; }
+.t-series.on .t-line { stroke-width: 3.5; }
+.t-series.on .t-dot { stroke-width: 3; }
+.t-series.dim { opacity: 0.15; }
 .t-note { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
-.t-note-number { fill: var(--muted); font-size: 10px; font-weight: 600; }
+.t-note-number { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.t-hit { fill: transparent; }
+.t-cross { stroke: var(--muted); stroke-width: 1; }
+.trend-tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.trend-tip ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.trend-tip li { display: grid; grid-template-columns: 10px 1fr auto; column-gap: 6px; align-items: center; }
+.trend-tip li + li { margin-top: 3px; }
+.trend-tip .swatch { width: 10px; height: 3px; border-radius: 2px; background: var(--c); }
+.trend-tip .tip-value { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.trend-tip .tip-note { grid-column: 2 / 4; color: var(--muted); font-size: 0.72rem; }
+.trend-tip li.few .tip-value { color: var(--muted); font-style: italic; font-weight: 400; }
 .trend-notes { margin: 8px 0 0; padding-left: 24px; }
 .trend-notes li + li { margin-top: 8px; }
 .few { color: var(--muted); font-style: italic; }
 
 /* Tables */
 .scroll { overflow-x: auto; }
+/* A long table shows a fixed number of rows and scrolls the rest under its header, as in Power BI. */
+.scroll.limited { max-height: calc(2.6rem + var(--rows) * 2.35rem); overflow-y: auto; }
+.scroll.limited thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); box-shadow: inset 0 -1px 0 var(--line); }
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
 .table-title { margin-bottom: 12px; }
 /* A note under a table title belongs to it, so it follows without a gap. */
 .table-title:has(+ .note) { margin-bottom: 0; }
 .table-title + .note { margin: 4px 0 12px; }
-/* The jobs table: the header stays on one line and long job names take less room, so the table stays short. */
+/* The jobs table: the headers keep their lines and long job names take less room, so the table stays short. */
 .compact th { white-space: nowrap; }
 .compact .small { font-size: 0.8rem; }
+/* A long header takes two short lines, so the job names have more room. */
+.compact th:has(.two-lines) { line-height: 1.15; }
+.compact .two-lines { display: inline-block; }
 .compact td code { font-size: 0.78rem; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 thead th { background: var(--track); border-bottom: 2px solid var(--muted); vertical-align: bottom; }
@@ -440,14 +512,16 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .more { margin-top: 12px; }
 
 /* Recommendations and links */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-@media (min-width: 1200px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-  .card.tall { grid-row: span 2; }
-}
+.cards { display: grid; grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: 16px; align-items: start; }
+.card-column { display: grid; gap: 16px; min-width: 0; }
 .card { padding: 16px; display: flex; flex-direction: column; }
-.card ul { padding-left: 20px; margin: 8px 0; }
-.card li + li { margin-top: 8px; }
+/* Without JavaScript a phone gets the columns of a wide screen one under another. */
+@media (max-width: 699px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+/* As in the Power BI report: each recommendation in bold on a light band, and its reason under it. */
+.advice { margin: 8px 0; padding: 0; list-style: none; }
+.advice li + li { margin-top: 10px; }
+.advice strong { display: block; padding: 2px 8px; border-radius: 4px; background: var(--track); }
+.advice span { display: block; padding: 2px 8px 0; color: var(--muted); }
 .card .links { margin: auto 0 0; padding-top: 8px; }
 .list-title { margin-top: 24px; }
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 24px; padding-left: 20px; }

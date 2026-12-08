@@ -15,19 +15,25 @@ with (ROOT / "dbt/seeds/projects.csv").open(encoding="utf-8", newline="") as fil
 
 RESULTS = ROOT / "docs/analysis/rerun-study-results.md"
 PAGES = ROOT / "docs/analysis/recommendations"
-SAMPLES = {"pytorch/pytorch": "The numbers cover a random sample of 10,000 of the 31,902 runs. PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
+# Why a project whose data is a sample is not updated every week.
+NOT_UPDATED = {"pytorch/pytorch": "PyTorch is not updated every week, because GitHub lists none of its runs for some weeks."}
 NOTES = {
-    "microsoft/vscode": "Start with the memory of `Compile & Hygiene`. In 11 of the 16 failures that I read, the system "
-                        "killed a process, which usually means that the machine ran out of memory.",
+    "microsoft/vscode": "The job that fails at random most often changes from month to month. From June to November, "
+                        "five different jobs came first. At the end of October the project split its Electron smoke "
+                        "tests into shards, and `Windows / Electron` and `macOS / Electron` last appear in the data "
+                        "on November 3 and 10. In the original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its "
+                        "failures that I read, the system killed a process, which usually means that the machine ran "
+                        "out of memory.",
 }
 UNCLEAR_COST = {"apache/airflow"}
 DETAILS = """
     select
-        k.repository, k.window_start, k.window_end,
+        k.repository, k.window_start, k.window_end, p.cost_month, p.has_cost_month, p.listed_runs, p.runs_on_github,
         s.first_reruns, s.first_successes, s.second_reruns, s.second_successes,
         b.people, b.people_recovered, b.bots, b.bots_recovered,
         t.*, a.*
     from analytics.rerun_workflow_kpis as k
+    join report.report_projects as p using (repository)
     join (
         select repository,
             sum(reruns) filter (where rerun_number = 1) as first_reruns,
@@ -117,12 +123,22 @@ def code(text):
 
 
 def advice(text):
-    """Show the job name in a recommendation as code."""
-    action, colon, job = text.partition(": ")
-    return f"{action}: {code(job)}" if colon else text
+    """Show the job names in a recommendation as code. Several jobs are separated by semicolons."""
+    action, colon, jobs = text.partition(": ")
+    return f"{action}: " + ", ".join(code(job) for job in jobs.split("; ")) if colon else text
 
 
-def page(project, details, recommendations, repeated_jobs, random_jobs):
+def stopped(job):
+    """Say why a job with many random failures gets no recommendation."""
+    last = job["last_random_failure"]
+    recent = job["recent_random_failures"]
+    return (f"{code(job['job_group'])} failed at random {job['random_failures']} times, but "
+            + (f"only {recent} times" if recent else "not once")
+            + f" in the last four weeks of the data, the last time on {last:%B} {last.day}. It may be fixed, renamed, "
+            "or removed, so I give no recommendation for it.")
+
+
+def page(project, details, recommendations, stopped_jobs, repeated_jobs, random_jobs):
     repository = project["repository"]
     failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
     first, last = details["window_start"], details["window_end"] - timedelta(days=1)
@@ -130,10 +146,12 @@ def page(project, details, recommendations, repeated_jobs, random_jobs):
         f"# {PROJECTS[repository]}",
         f"Pull request runs of [{repository}](https://github.com/{repository}) from {first:%B} {first.day} to "
         f"{last:%B} {last.day}, {last.year}.",
-        *([SAMPLES[repository]] if repository in SAMPLES else []),
+        *([f"The numbers cover a random sample of {details['listed_runs']:,} of the {details['runs_on_github']:,} runs. "
+           + NOT_UPDATED.get(repository, "")] if details["runs_on_github"] > details["listed_runs"] else []),
         "## What to do",
         "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)
-        or "The data is not enough for a recommendation.",
+        or "No rule gives a recommendation for this project.",
+        *[stopped(job) for job in stopped_jobs],
         *([NOTES[repository]] if repository in NOTES else []),
         "## Do reruns help?",
         table(["Measure", "Result"], [
@@ -152,14 +170,17 @@ def page(project, details, recommendations, repeated_jobs, random_jobs):
         ]),
         "The ranges are 95% intervals.",
         "## What do reruns cost?",
-        "These are list prices for the last 56 days, and not what the project paid.",
-        table(["Measure", "Result"], [
-            ["Reruns", f"{project['reruns']:,}"],
-            ["Job hours at GitHub prices", f"{project['priced_hours']:,.0f}"],
-            ["Job hours on the project's own machines", f"{project['own_machine_hours'] or 0:,.0f}"],
-            ["Estimated cost", usd(project["cost_usd"])],
-            ["Cost per run that turned green", usd(project["cost_per_green_run"])],
-        ]),
+        *([f"These are list prices for {details['cost_month']:%B %Y}, the last complete month of the data, and not what "
+           "the project paid.",
+           table(["Measure", "Result"], [
+               ["Reruns", f"{project['reruns']:,}"],
+               ["Job hours at GitHub prices", f"{project['priced_hours']:,.0f}"],
+               ["Job hours on the project's own machines", f"{project['own_machine_hours'] or 0:,.0f}"],
+               ["Estimated cost", usd(project["cost_usd"])],
+               ["Cost per run that turned green", usd(project["cost_per_green_run"])],
+           ])] if details["has_cost_month"] else
+          [f"The costs cover {details['cost_month']:%B %Y}, the last complete month of the data, in every project. The "
+           f"data of this project ends on {last:%B} {last.day}, so it has no costs."]),
         "## Which jobs start again most often?",
         table(["Job", "Partial reruns that included it"],
               [[code(job["job_name"]), part(job["repeated_in"], job["partial_reruns"])] for job in repeated_jobs]),
@@ -203,7 +224,9 @@ def main():
         db.execute("set timezone = 'UTC'")
         projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
         details = {row["repository"]: row for row in rows(db, DETAILS)}
-        recommendations = rows(db, "select * from analytics.rerun_recommendations order by all")
+        recommendations = rows(db, "select * from analytics.rerun_recommendations order by repository, priority")
+        stopped_jobs = rows(db, "select * from analytics.rerun_fix_job_candidates where not still_failing "
+                                "order by repository, random_failures desc")
         jobs = {repository: [rows(db, query, [repository]) for query in (REPEATED_JOBS, RANDOM_JOBS)] for repository in details}
 
     PAGES.mkdir(exist_ok=True)
@@ -212,7 +235,9 @@ def main():
         repository = project["repository"]
         own = [item for item in recommendations if item["repository"] == repository]
         name = repository.split("/")[1] + ".md"
-        (PAGES / name).write_text(page(project, details[repository], own, *jobs[repository]), encoding="utf-8", newline="\n")
+        old = [job for job in stopped_jobs if job["repository"] == repository]
+        (PAGES / name).write_text(page(project, details[repository], own, old, *jobs[repository]), encoding="utf-8",
+                                  newline="\n")
         link = f"[{PROJECTS[repository]}](recommendations/{name})"
         summary += [f"| {link} | {advice(item['recommendation'])} | {item['reason']} |" for item in own]
 

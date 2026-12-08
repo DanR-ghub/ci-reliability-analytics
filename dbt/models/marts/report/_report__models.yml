@@ -16,13 +16,22 @@ models:
         description: First day of the window, in UTC.
       - name: last_day
         description: Last day of the window, in UTC.
+      - name: last_complete_month
+        description: First day of the last month that the window covers completely. A week belongs to the month of its Thursday.
+      - name: cost_month
+        description: First day of the cost month, the last complete month of the data. It is the same calendar month for every project, so the costs can be compared.
+        data_tests: [not_null]
+      - name: has_cost_month
+        description: True if the window covers the cost month completely. A project whose data ends earlier has no costs.
       - name: listed_runs
-        description: Runs created in the window.
+        description: Runs created in the window that the data holds.
+      - name: runs_on_github
+        description: Runs that GitHub listed in the window. Larger than listed_runs only for PyTorch, which is a random sample.
       - name: all_jobs_read
         description: True if the jobs of every rerun of a failed run were collected.
 
   - name: report_failed_runs
-    description: One row per failed run. Costs count only in the last 56 days of each project.
+    description: One row per failed run. Costs count only in the cost month, the last complete month of the data.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, run_id)"
@@ -36,7 +45,7 @@ models:
       - name: created_at
         description: When GitHub created the run, in UTC.
       - name: in_cost_period
-        description: True if the run was created in the last 56 days of the window, the period of the costs.
+        description: True if the run was created in a week of the cost month, the period of the costs.
       - name: rerun
         description: True if the run was rerun before the cutoff.
       - name: recovered
@@ -157,13 +166,15 @@ models:
         description: 1 for the job that passed most often after a failure.
 
   - name: report_recommendations
-    description: What each project should do, and the numbers behind it.
+    description: What each project should do, in the order to do it, and the numbers behind it.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, recommendation)"
     columns:
       - name: repository
         description: "{{ doc('repository') }}"
+      - name: priority
+        description: The order to do the recommendations of a project in. Jobs to fix come first.
       - name: recommendation
         description: What the project should do.
       - name: reason
@@ -228,7 +239,7 @@ models:
   - name: report_months
     description: >
       One row per project and month, for the trend over time. A week runs from Monday to Sunday in UTC and belongs to
-      the month of its Monday, so no week is split between two months.
+      the month of its Thursday, so no week is split between two months.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, month)"
@@ -247,7 +258,7 @@ models:
       - name: weeks
         description: Weeks of the month that the data covers.
       - name: weeks_in_month
-        description: Mondays in the calendar month, so the weeks that a complete month has.
+        description: Thursdays in the calendar month, so the weeks that a complete month has.
       - name: status
         description: >
           Complete if the data covers every week of the month. In progress if the newest data of the report ends
@@ -268,6 +279,10 @@ models:
         description: Failed runs that a rerun turned green.
       - name: usd
         description: Cost of the jobs of the reruns of these failed runs at GitHub list prices, in US dollars.
+      - name: own_hours
+        description: >
+          Job time of the reruns of these failed runs on the project's own machines, in hours. It has no price, so
+          a month can cost nothing at GitHub prices and still have reruns.
 
   - name: report_trend_notes
     description: Why the trend of a project changed, from the seed trend_notes, with the month in which it shows.

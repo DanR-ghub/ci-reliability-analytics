@@ -3,10 +3,10 @@
   "name": "card_trino",
   "position": {
     "x": 444,
-    "y": 560,
+    "y": 384,
     "z": 3400,
     "width": 392,
-    "height": 128,
+    "height": 151,
     "tabOrder": 3400
   },
   "visual": {

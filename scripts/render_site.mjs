@@ -3,9 +3,9 @@
 // node scripts/render_site.mjs site/data.json numbers  prints the numbers of each project as JSON, to check them
 // node scripts/render_site.mjs site/data.json months   prints the numbers of each project and month as JSON
 import { readFileSync } from "node:fs";
-import { compute, initialState, months, render } from "../site/app.js";
+import { compute, initialState, months, render, unpack } from "../site/app.js";
 
-const data = JSON.parse(readFileSync(process.argv[2], "utf-8"));
+const data = unpack(JSON.parse(readFileSync(process.argv[2], "utf-8")));
 const state = initialState(data);
 if (process.argv[3] === "numbers") {
   const rows = compute(data, state).map((p) => ({
@@ -24,6 +24,7 @@ if (process.argv[3] === "numbers") {
     repository: data.projects[m.project].repository, month: m.key, weeks: m.weeks, weeks_in_month: m.weeksInMonth,
     status: m.status, workflow_runs: m.runs, failed_runs: m.failed, rerun_runs: m.rerun, recovered_runs: m.green,
     rerun_rate: m.rerunRate, recovery: m.recovery, cost_usd: m.usd, cost_per_green_run: m.costPerGreenRun,
+    own_hours: m.ownHours,
   }));
   process.stdout.write(`${JSON.stringify(rows)}\n`);
 } else {

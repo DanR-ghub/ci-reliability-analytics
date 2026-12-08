@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "hours_value",
   "position": {
-    "x": 530,
+    "x": 446,
     "y": 159,
     "z": 1600,
-    "width": 226,
+    "width": 180,
     "height": 36,
     "tabOrder": 1600
   },

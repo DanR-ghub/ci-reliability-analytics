@@ -9,12 +9,14 @@ All projects go through the same scripts, so they are measured the same way.
 | Step | Script | What it does |
 | --- | --- | --- |
 | 1. Screen | [screen_projects.py](screen_projects.py) | Counts how many failed runs were rerun in a candidate project. |
-| 2. Collect | [capture_data.py](capture_data.py) | Downloads each finished week of runs, attempts, and job times from the GitHub API, from where the newest folder of each project ends. It resumes after an interruption and waits for the rate limit. |
-| 3. Runs without jobs | [capture_unstarted_runs.py](capture_unstarted_runs.py) | Finds the failed runs in which no job ever started. Build the database with `--allow-incomplete` before and after it. |
-| 4. Times | [capture_recovery_times.py](capture_recovery_times.py) | Reads when the failed and the successful attempt ended, for every run that turned green. Run it after building the database. |
-| 5. Failed jobs | [capture_failed_jobs.py](capture_failed_jobs.py) | Reads which jobs failed in the first attempt of every failed run that was rerun, and of a random sample of the others. Run it after building the database. |
-| 6. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
-| 7. Predict | [predict_reruns.py](predict_reruns.py) | Tests whether the failure itself can tell if a rerun will help. |
+| 2. Count weeks | [count_weeks.py](count_weeks.py) | Counts the runs GitHub still lists in each week, without reading any outcomes, so a window can be chosen before its results are known. |
+| 3. Collect | [capture_data.py](capture_data.py) | Downloads each finished week of runs, attempts, and job times from the GitHub API, from where the newest folder of each project ends. With `--since`, it collects one earlier window instead, up to where the oldest folder starts. It resumes after an interruption and waits for the rate limit. |
+| 4. Runs without jobs | [capture_unstarted_runs.py](capture_unstarted_runs.py) | Finds the failed runs in which no job ever started. Build the database with `--allow-incomplete` before and after it. |
+| 5. Times | [capture_recovery_times.py](capture_recovery_times.py) | Reads when the failed and the successful attempt ended, for every run that turned green. Run it after building the database. |
+| 6. Failed jobs | [capture_failed_jobs.py](capture_failed_jobs.py) | Reads which jobs failed in the first attempt of every failed run that was rerun, and of a random sample of the others. Run it after building the database. |
+| 7. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
+| 8. Predict | [predict_reruns.py](predict_reruns.py) | Tests whether the failure itself can tell if a rerun will help. |
+| 9. Compare | [compare_periods.py](compare_periods.py) | Compares the runs from June 1 with the original window, by the rules fixed in [#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927) before reading them. |
 
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
@@ -32,7 +34,9 @@ python rerun_study/check_data.py
 python rerun_study/predict_reruns.py
 ```
 
-The collectors write files only to the folders that do not have them yet. All of these except `run_rerun_kpis.py`, `write_manifest.py`, `check_data.py`, and `predict_reruns.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories. [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the collection steps in this order every week, see [Weekly data refresh](../docs/data-refresh.md).
+To collect an earlier window, I ran `python rerun_study/capture_data.py --since 2026-06-01T00:00:00Z` and then the steps from `write_manifest.py` on. `compare_periods.py` also needs a second database, which `run_rerun_kpis.py` builds from every folder in `data/raw` except the ones that start on June 1.
+
+The collectors write files only to the folders that do not have them yet. All of these except `run_rerun_kpis.py`, `write_manifest.py`, `check_data.py`, `predict_reruns.py`, and `compare_periods.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories. [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the collection steps in this order every week, see [Weekly data refresh](../docs/data-refresh.md).
 
 ## From three projects to ten
 
@@ -41,6 +45,7 @@ The collectors write files only to the folders that do not have them yet. All of
 3. **More reruns per project.** I screened 40 well-known repositories over three days and kept the two with the most rerun failures in each of four language groups.
 4. **Projects people know.** I screened 36 repositories from Google and Meta and added one from each. The counts from both rounds are in [screening.csv](screening.csv).
 5. **More weeks for the smallest samples.** Angular and Netty had too few reruns for a useful rate, so I collected 41 weeks for them instead of 8.
+6. **Every project from June 1.** With three months, the trend over time said little. I counted the runs GitHub still lists in each week before reading any outcomes, and it lists every week from June 1 completely. So the other eight projects now start on June 1, 2026 ([#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78)).
 
 ![Rerun failures that turned green, with 95% intervals, in the first study and in the ten projects](../docs/images/larger-sample.svg)
 
@@ -64,7 +69,7 @@ A shorter line means a more certain rate. In the first study, the Guava rate cou
 | Protocol Buffers, Puppeteer | 55 and 42 | Dropped. Angular has a similar count and more readers know it. |
 | TypeScript, Guava, Docker Compose | 57 in total | Replaced. They remain as the first study. |
 
-PyTorch had 31,902 runs in its window. The count comes from a random sample of 10,000. One VS Code run was later excluded by the eligibility rules, so the [results](../docs/analysis/rerun-study-results.md) count 993.
+PyTorch had 31,902 runs in its window. The count comes from a random sample of 10,000. From June 1 to July 26 it had 19,734 more, and I drew a sample of the same share, 6,186 runs. One VS Code run was later excluded by the eligibility rules, so the [results](../docs/analysis/rerun-study-results.md) count 993.
 
 ## Problems I found in the data
 
@@ -76,5 +81,6 @@ PyTorch had 31,902 runs in its window. The count comes from a random sample of 1
 | Many reruns follow `action_required`, where a maintainer had to approve the run first. | Nothing had failed, so there was nothing to recover from. | Counted only runs whose first attempt concluded with `failure`. |
 | A rerun lists jobs that were carried over from the previous attempt. | Adding them up would count the same machine time twice. | Counted only jobs that started during the rerun. |
 | GitHub returned server errors for long job lists. | Skipping them would drop the largest test suites. | Read the lists in smaller pages and retried. |
+| The connection dropped in the middle of a response while I collected the runs from June 1. | The collection stopped, and an unread response cannot be saved. | Retry a request when the connection drops, as after a server error. |
 | **A quarter of the failed runs never started a job.** GitHub closed most of them after 30 days and reports them as `failure`. I noticed it only after publishing the first results. | Nothing ran in them, so they are not real failures. They made the rerun rates too low. | Checked every failed run and [corrected the results](../docs/analysis/rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). |
 | A GitHub search returns at most 1,000 runs. | Busy projects would be cut off without a warning. | Split the window until each part fits. |

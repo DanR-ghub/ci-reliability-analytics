@@ -3,11 +3,11 @@
   "name": "card_cpython_link",
   "position": {
     "x": 710,
-    "y": 294,
-    "z": 2960,
+    "y": 148,
+    "z": 3260,
     "width": 110,
     "height": 22,
-    "tabOrder": 2960
+    "tabOrder": 3260
   },
   "visual": {
     "visualType": "actionButton",
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See numbers \u2197'"
+                  "Value": "'See numbers ↗'"
                 }
               }
             },

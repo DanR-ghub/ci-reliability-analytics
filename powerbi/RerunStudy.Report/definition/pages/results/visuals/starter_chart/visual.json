@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "starter_chart",
   "position": {
-    "x": 659,
-    "y": 506,
+    "x": 782,
+    "y": 532,
     "z": 3200,
-    "width": 575,
-    "height": 184,
+    "width": 452,
+    "height": 128,
     "tabOrder": 3200
   },
   "visual": {
@@ -101,7 +101,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'TopRight'"
+                  "Value": "'Top'"
                 }
               }
             },

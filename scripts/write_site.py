@@ -12,6 +12,7 @@ import json
 import re
 import shutil
 import subprocess
+from datetime import datetime
 from html import escape
 from pathlib import Path
 
@@ -40,20 +41,20 @@ PAGE_ICONS = {
     "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     "study": '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14M8 7h8M8 11h6"/>',
 }
-SAMPLES = {"pytorch/pytorch": "PyTorch is a random sample of 10,000 of its 31,902 runs from Jul 27 to Sep 20, and is not updated."}
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
         "rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' "
         "fill='white' text-anchor='middle'%3ECI%3C/text%3E%3C/svg%3E")
 
 # The site reads the report tables from data/gold, the same CSV files as the Power BI report.
 PROJECT_ROWS = """
-    select repository, project, first_day as window_start, last_day as window_end, all_jobs_read
+    select repository, project, first_day as window_start, last_day as window_end, cost_month, has_cost_month,
+        all_jobs_read, listed_runs, runs_on_github
     from report_projects
     order by repository
 """
 # All runs by day, for the number of workflow runs.
 DAILY_RUNS = "select repository, day, runs from report_daily_runs order by all"
-# One row for each failed run. Costs, hours, and reruns count only in the last 56 days of each project.
+# One row for each failed run. Costs, hours, and reruns count only in the last complete month of each project.
 FAILED_RUNS = """
     select repository, run_id, created_at::date as day, in_cost_period, rerun, recovered, seconds_to_green,
         case started_by when 'Bot' then 'B' when 'Person' then 'P' else '' end as started_by,
@@ -82,7 +83,7 @@ RUNS = """
     where rerun
     order by repository, created_at desc, run_id
 """
-RECOMMENDATIONS = "select repository, recommendation, reason from report_recommendations order by all"
+RECOMMENDATIONS = "select repository, recommendation, reason from report_recommendations order by repository, priority"
 # Why the trend of a project changed.
 TREND_NOTES = "select repository, day, month, note, link from report_trend_notes order by repository, day"
 
@@ -95,6 +96,15 @@ def read_report_tables(db, folder):
 
 def number(value):
     return f"{value:,}"
+
+
+def sample(project):
+    """Describe a project whose data is a random sample of its runs, or return nothing."""
+    if project["runs_on_github"] <= project["listed_runs"]:
+        return ""
+    first, last = (datetime.fromisoformat(str(project[key])) for key in ("window_start", "window_end"))
+    return (f"{project['project']} is a random sample of {project['listed_runs']:,} of its {project['runs_on_github']:,} runs "
+            f"from {first:%b} {first.day} to {last:%b} {last.day}, and is not updated.")
 
 
 def name(repository):
@@ -200,6 +210,12 @@ def columns(records, names):
     return {key: [record[key] for record in records] for key in names}
 
 
+def steps(values):
+    """Store each number as its difference from the one before. Run IDs and row numbers in order then become small
+    numbers that repeat, which compress to less than half. unpack() in app.js adds them up again."""
+    return [value - before for before, value in zip([0, *values], values)]
+
+
 def export(db):
     projects = rows(db, PROJECT_ROWS)
     index = {project["repository"]: i for i, project in enumerate(projects)}
@@ -215,7 +231,7 @@ def export(db):
     job_index = {job: i for i, job in enumerate(jobs)}
     flag = lambda value: None if value is None else int(value)
     for run in failed:
-        run.update(project=index[run["repository"]], day=day(run["day"]), run_id=str(run["run_id"]) if run["rerun"] else "",
+        run.update(project=index[run["repository"]], day=day(run["day"]),
                    in_cost_period=int(run["in_cost_period"]), rerun=int(run["rerun"]), recovered=int(run["recovered"]),
                    first=flag(run["first_success"]), second=flag(run["second_success"]), usd=round(run["usd"], 6))
     for case in cases:
@@ -225,16 +241,20 @@ def export(db):
     return {
         "start": start.isoformat(),
         "days": day(max(project["window_end"] for project in projects)) + 1,
+        "costMonth": f"{projects[0]['cost_month']:%B %Y}",
         "projects": [{"repository": p["repository"], "name": p["project"], "slug": name(p["repository"]),
                       "first": day(p["window_start"]), "last": day(p["window_end"]), "allJobsRead": p["all_jobs_read"],
-                      "sample": SAMPLES.get(p["repository"], "")} for p in projects],
+                      "hasCostMonth": p["has_cost_month"], "sample": sample(p)} for p in projects],
         "dailyRuns": [[index[r["repository"]], day(r["day"]), r["runs"]] for r in rows(db, DAILY_RUNS)],
-        "failed": columns(failed, ["project", "day", "in_cost_period", "run_id", "rerun", "recovered", "seconds_to_green",
-                                   "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),
+        "failed": {**columns(failed, ["project", "day", "in_cost_period", "rerun", "recovered", "seconds_to_green",
+                                      "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),
+                   # Only the runs that were rerun need their ID, for the links to GitHub.
+                   "rerun_ids": steps([run["run_id"] for run in failed if run["rerun"]])},
         "jobs": jobs,
-        "cases": columns(cases, ["run", "job", "passed"]),
-        "partialReruns": [position[r["run_id"]] for r in partials],
-        "repeatedJobs": columns(starts, ["partial", "job"]),
+        "cases": {**columns(cases, ["job", "passed"]), "run": steps([case["run"] for case in cases])},
+        "partialReruns": steps([position[r["run_id"]] for r in partials]),
+        "repeatedJobs": {"partial": steps([job_start["partial"] for job_start in starts]),
+                         "job": [job_start["job"] for job_start in starts]},
         "recommendations": rows(db, RECOMMENDATIONS),
         "notes": [{"project": index[n["repository"]], "day": day(n["day"]), "month": f"{n['month']:%Y-%m}", "note": n["note"],
                    "link": n["link"]} for n in rows(db, TREND_NOTES)],
@@ -285,7 +305,7 @@ def check_months(data_path, expected):
             if value is None or mine is None or isinstance(value, str):
                 same = value == mine
             else:
-                digits = 6 if key in ("rerun_rate", "recovery") else 3
+                digits = 6 if key in ("rerun_rate", "recovery") else 2 if key == "own_hours" else 3
                 same = abs(float(value) - mine) <= 0.5 * 10**-digits + 1e-9
             if not same:
                 raise ValueError(f"{row['repository']} {row['month']} {key}: the page shows {mine}, the SQL gives {value}")

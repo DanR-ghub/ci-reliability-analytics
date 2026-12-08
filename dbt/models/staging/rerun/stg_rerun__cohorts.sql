@@ -4,5 +4,6 @@ select
     workflow_id,
     window_start,
     window_end,
-    attempt_start_cutoff
+    attempt_start_cutoff,
+    listed_runs
 from {{ source('rerun_input', 'cohorts') }}

@@ -1,12 +1,12 @@
 -- One row per project and month, for the trend over time. A week runs from Monday to Sunday and belongs to the
--- month of its Monday, so no week is split between two months. Like report_projects, it has only the projects in the
+-- month of its Thursday, which holds most of its days, so no week is split between two months. Like report_projects, it has only the projects in the
 -- seed projects.
 with weeks as (
     select
         p.repository,
         p.window_end,
         monday::date as monday,
-        date_trunc('month', monday)::date as month
+        date_trunc('month', monday + interval 3 day)::date as month
     from {{ ref('int_rerun_periods') }} as p,
         generate_series(p.window_start, p.window_end - interval 1 day, interval 7 day) as t(monday)
     where p.repository in (select repository from {{ ref('projects') }})
@@ -17,13 +17,14 @@ months as (
         repository,
         month,
         count(*) as weeks,
-        -- The Mondays of the whole calendar month, whether the data covers them or not.
+        -- The Thursdays of the whole calendar month, whether the data covers them or not.
         (
             select count(*)
             from generate_series(month, month + interval 1 month - interval 1 day, interval 1 day) as d(day)
-            where isodow(day) = 1
+            where isodow(day) = 4
         ) as weeks_in_month,
-        max(monday) + 7 >= (month + interval 1 month)::date as ends_with_month,
+        -- The data ends with the month if the Thursday of the next week falls in the next month.
+        max(monday) + 10 >= (month + interval 1 month)::date as ends_with_month,
         any_value(window_end) as window_end
     from weeks
     group by repository, month
@@ -32,7 +33,7 @@ months as (
 runs as (
     select
         repository,
-        date_trunc('month', date_trunc('week', created_at))::date as month,
+        date_trunc('month', date_trunc('week', created_at) + interval 3 day)::date as month,
         count(*) as runs
     from {{ ref('rerun_run_outcomes') }}
     group by all
@@ -41,11 +42,12 @@ runs as (
 failed as (
     select
         repository,
-        date_trunc('month', date_trunc('week', created_at))::date as month,
+        date_trunc('month', date_trunc('week', created_at) + interval 3 day)::date as month,
         count(*) as failed_runs,
         count(*) filter (where rerun) as rerun_runs,
         count(*) filter (where recovered) as recovered_runs,
-        sum(usd) as usd
+        sum(usd) as usd,
+        round(sum(own_seconds) / 3600.0, 2) as own_hours
     from {{ ref('report_failed_runs') }}
     group by all
 )
@@ -65,7 +67,8 @@ select
     coalesce(f.failed_runs, 0) as failed_runs,
     coalesce(f.rerun_runs, 0) as rerun_runs,
     coalesce(f.recovered_runs, 0) as recovered_runs,
-    coalesce(f.usd, 0) as usd
+    coalesce(f.usd, 0) as usd,
+    coalesce(f.own_hours, 0) as own_hours
 from months as m
 left join runs as r using (repository, month)
 left join failed as f using (repository, month)

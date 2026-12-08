@@ -3,11 +3,11 @@
   "name": "card_cpython",
   "position": {
     "x": 444,
-    "y": 280,
-    "z": 2900,
+    "y": 134,
+    "z": 3200,
     "width": 392,
-    "height": 128,
-    "tabOrder": 2900
+    "height": 238,
+    "tabOrder": 3200
   },
   "visual": {
     "visualType": "shape",
