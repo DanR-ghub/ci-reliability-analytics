@@ -321,15 +321,17 @@ section > .panel, section > .grid { margin-top: 16px; }
    so every panel in the row ends at the same line. */
 .grid > .panel { display: flex; flex-direction: column; }
 .grid > .panel > .chart { flex: 1; display: flex; flex-direction: column; }
-.chart .bars { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+.chart .bars { flex: 1; align-content: space-evenly; }
 .chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-.bars { margin: 0; padding: 0; list-style: none; }
+/* The names take the width of the longest name in the chart, and every row shares the columns of the list. */
+.bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bars > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
 .row {
   display: grid;
-  grid-template-columns: minmax(64px, 6.5em) 1fr;
-  gap: 12px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
   width: 100%;
   padding: 4px 6px;
@@ -487,14 +489,13 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .more { margin-top: 12px; }
 
 /* Recommendations and links */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-@media (min-width: 1200px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-  .card.tall { grid-row: span 2; }
-}
-.card { padding: 16px; display: flex; flex-direction: column; }
-.card ul { padding-left: 20px; margin: 8px 0; }
-.card li + li { margin-top: 8px; }
+.cards { columns: 3 300px; column-gap: 16px; }
+.card { padding: 16px; display: flex; flex-direction: column; break-inside: avoid; margin-bottom: 16px; }
+/* As in the Power BI report: each recommendation in bold on a light band, and its reason under it. */
+.advice { margin: 8px 0; padding: 0; list-style: none; }
+.advice li + li { margin-top: 10px; }
+.advice strong { display: block; padding: 2px 8px; border-radius: 4px; background: var(--track); }
+.advice span { display: block; padding: 2px 8px 0; color: var(--muted); }
 .card .links { margin: auto 0 0; padding-top: 8px; }
 .list-title { margin-top: 24px; }
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 24px; padding-left: 20px; }

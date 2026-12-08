@@ -519,32 +519,20 @@ function random(projects, focus) {
 // The cards start with the projects of Microsoft, Meta, and Google, then CPython, then the rest by name.
 const FIRST_CARDS = ["microsoft/vscode", "pytorch/pytorch", "angular/angular", "python/cpython"];
 
-// On a wide screen the cards fill a grid of three columns, row by row. Each group of five shows two columns
-// of two cards with one recommendation, and next to them one card with more recommendations, as tall as two.
+// The cards fill up to three columns, one column after another, so a card is as tall as its recommendations.
 function cardOrder(cards) {
   const rank = (card) => (FIRST_CARDS.includes(card.repository) ? FIRST_CARDS.indexOf(card.repository) : FIRST_CARDS.length);
-  const sorted = [...cards].sort((a, b) => rank(a) - rank(b) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
-  const short = sorted.filter((card) => !card.tall);
-  const tall = sorted.filter((card) => card.tall);
-  const order = [];
-  while (short.length || tall.length) {
-    const [a, b, c, d] = short.splice(0, 4);
-    order.push(...[a, c, tall.shift(), b, d].filter(Boolean));
-  }
-  return order;
+  return [...cards].sort((a, b) => rank(a) - rank(b) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 }
 
 function advice(data, projects, focus) {
-  const chosen = cardOrder((focus ? projects.filter((p) => p.repository === focus) : projects).map((p) => {
-    const items = data.recommendations.filter((r) => r.repository === p.repository);
-    return { ...p, items, tall: items.length > 1 };
-  }));
+  const chosen = cardOrder(focus ? projects.filter((p) => p.repository === focus) : projects);
   const cards = chosen.map((p) => {
-    const items = p.items;
+    const items = data.recommendations.filter((r) => r.repository === p.repository);
     const list = items.length
-      ? `<ul>${items.map((r) => `<li><strong>${escape(r.recommendation)}.</strong> ${escape(r.reason)}</li>`).join("")}</ul>`
+      ? `<ol class="advice">${items.map((r) => `<li><strong>${escape(r.recommendation)}.</strong> <span>${escape(r.reason)}</span></li>`).join("")}</ol>`
       : "<p>No rule gives a recommendation for this project.</p>";
-    return `<article class="card${p.tall ? " tall" : ""}"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
+    return `<article class="card"><h3>${escape(p.name)}</h3>${list}<p class="links"><a href="${data.numbers}${p.slug}.md">See numbers<span class="sr"> for ${escape(p.name)}</span> ↗</a></p></article>`;
   });
   return `
 <section id="recommendations" aria-labelledby="advice-title">
