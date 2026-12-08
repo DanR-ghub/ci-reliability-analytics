@@ -84,14 +84,6 @@
     "value": 36,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/rerun_study/README.md#from-three-projects-to-ten"
   },
-  "pytorch_sample": {
-    "value": 10000,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/rerun_study/README.md#what-stayed-and-what-i-dropped"
-  },
-  "pytorch_listed": {
-    "value": 31902,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/rerun_study/README.md#what-stayed-and-what-i-dropped"
-  },
   "angular_short_rerun": {
     "value": 41,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#do-reruns-help"
@@ -213,7 +205,7 @@
     "source": "https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a"
   },
   "gate_day": {
-    "value": "2026-12-06",
+    "value": "2026-12-05",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/pull/80"
   },
   "gate_first_rerun": {
@@ -303,10 +295,6 @@
     ],
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#can-the-failure-tell-if-a-rerun-will-help"
   },
-  "cost_days": {
-    "value": 56,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns"
-  },
   "min_runs": {
     "value": 25,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-protocol.md#measures"
@@ -373,5 +361,200 @@
   "auto_airflow_high_hours": {
     "value": 1350,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#do-automatic-reruns-pay-off"
+  },
+  "gate_old_rerun": {
+    "value": 717,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#pytorch-runs-that-asked-for-no-ci"
+  },
+  "gate_old_green": {
+    "value": 57,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#pytorch-runs-that-asked-for-no-ci"
+  },
+  "gate_new_rerun": {
+    "value": 146,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#pytorch-runs-that-asked-for-no-ci"
+  },
+  "gate_new_green": {
+    "value": 44,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#pytorch-runs-that-asked-for-no-ci"
+  },
+  "backfill_day": {
+    "value": "2026-12-07",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "period_original": {
+    "value": [
+      {
+        "repository": "trinodb/trino",
+        "rerun": 142,
+        "green": 125
+      },
+      {
+        "repository": "python/cpython",
+        "rerun": 295,
+        "green": 257
+      },
+      {
+        "repository": "microsoft/vscode",
+        "rerun": 993,
+        "green": 834
+      },
+      {
+        "repository": "containerd/containerd",
+        "rerun": 194,
+        "green": 161
+      },
+      {
+        "repository": "moby/moby",
+        "rerun": 144,
+        "green": 116
+      },
+      {
+        "repository": "vercel/next.js",
+        "rerun": 667,
+        "green": 516
+      },
+      {
+        "repository": "apache/airflow",
+        "rerun": 359,
+        "green": 233
+      },
+      {
+        "repository": "netty/netty",
+        "rerun": 272,
+        "green": 174
+      },
+      {
+        "repository": "angular/angular",
+        "rerun": 194,
+        "green": 112
+      },
+      {
+        "repository": "pytorch/pytorch",
+        "rerun": 146,
+        "green": 44
+      }
+    ],
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#do-reruns-help"
+  },
+  "min_difference": {
+    "value": 0.1,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927"
+  },
+  "period_largest": {
+    "value": [
+      {
+        "project": "containerd",
+        "difference": 0.097,
+        "low": 0.042,
+        "high": 0.161
+      },
+      {
+        "project": "Moby",
+        "difference": 0.082,
+        "low": 0.015,
+        "high": 0.159
+      },
+      {
+        "project": "CPython",
+        "difference": -0.061,
+        "low": -0.107,
+        "high": -0.009
+      }
+    ],
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "summer_rate_largest": {
+    "value": [
+      {
+        "project": "Airflow",
+        "difference": -0.071
+      },
+      {
+        "project": "Netty",
+        "difference": 0.064
+      }
+    ],
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "summer_containerd_green": {
+    "value": 283,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "summer_containerd_rerun": {
+    "value": 303,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "summer_containerd_difference": {
+    "value": 0.104,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "summer_containerd_low": {
+    "value": 0.047,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "summer_containerd_high": {
+    "value": 0.168,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "random_same_first": {
+    "value": [
+      "Angular",
+      "Moby",
+      "Trino"
+    ],
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "vscode_first_jobs": {
+    "value": 5,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "recommendations_changed": {
+    "value": 4,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "new_reported": {
+    "value": 29533,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "new_unstarted": {
+    "value": 4485,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "new_excluded": {
+    "value": 11,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#runs-from-june-1"
+  },
+  "pytorch_new_listed": {
+    "value": 19734,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-protocol.md#window-and-eligibility"
+  },
+  "pytorch_new_sample": {
+    "value": 6186,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-protocol.md#window-and-eligibility"
+  },
+  "trend_projects": {
+    "value": 8,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
+  },
+  "trend_pairs": {
+    "value": 21,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
+  },
+  "trend_day": {
+    "value": "2026-11-22",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
+  },
+  "rules_day": {
+    "value": "2026-12-08",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-protocol.md#recommendations"
+  },
+  "rules_vscode_last": {
+    "value": "2026-11-03",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-results.md#new-recommendation-rules"
+  },
+  "airflow_own_since": {
+    "value": "2026-10-25",
+    "source": "https://github.com/apache/airflow/pull/74889"
   }
 }

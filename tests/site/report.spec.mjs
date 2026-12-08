@@ -190,6 +190,22 @@ for (const project of PROJECTS) {
   });
 }
 
+test("the full study has no accessibility problems in either theme and is linked from the report", async ({ page, isMobile }) => {
+  await open(page, "index.html#results");
+  if (isMobile) await page.locator(".menu").click();
+  await page.locator(".study-link").click();
+  await expect(page).toHaveURL(/study\.html$/);
+  await expect(page.locator("h1")).toHaveText("Do CI reruns help?");
+  // Every section of the contents is on the page.
+  for (const link of await page.locator("nav.toc a[href^='#']").all()) {
+    await expect(page.locator(await link.getAttribute("href"))).toBeAttached();
+  }
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await page.locator(".theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await accessibilityProblems(page)).toEqual([]);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

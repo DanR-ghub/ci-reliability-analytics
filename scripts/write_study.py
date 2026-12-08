@@ -33,9 +33,9 @@ STUDY = Path(__file__).resolve().parent / "study"
 LANGUAGES = ("en",)
 Z = 1.959963984540054
 # The figures and tables in the order of the text. Their numbers follow from it.
-FIGURES = ["recovery", "first_study", "funnel", "rerun_rate", "second", "waiting", "cost", "automatic", "unstarted",
-           "gate"]
-TABLES = ["sample", "random_jobs", "prediction", "unstarted", "recommendations"]
+FIGURES = ["recovery", "first_study", "funnel", "rerun_rate", "second", "waiting", "cost", "automatic", "periods",
+           "unstarted", "gate"]
+TABLES = ["sample", "random_jobs", "prediction", "months", "unstarted", "recommendations"]
 MONTH_NAMES = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
            "November", "December"],
@@ -53,14 +53,17 @@ LABELS = {
         "decision": "Decision", "discovery": "Discovery", "error": "Error in my data", "pending": "Waiting for data",
         "project": "Project", "share": "Share", "of": "of", "recovery": "Recovery among reruns",
         "interval": "95% interval", "rerun": "Rerun", "green": "Turned green", "failed": "Failed runs",
-        "runs": "Workflow runs", "period": "Period", "weeks": "Weeks", "before": "Before", "after": "After",
-        "rerun_rate": "Rerun rate", "rerun_rate_before": "Rerun rate before", "rerun_rate_after": "Rerun rate now",
-        "failed_before": "Failed runs before", "failed_after": "Failed runs now",
+        "runs": "Workflow runs", "period": "Period", "weeks": "Weeks",
+        "rerun_rate": "Rerun rate", "rerun_rate_before": "Rerun rate with them", "rerun_rate_after": "Rerun rate without them",
+        "failed_before": "Failed runs with them", "failed_after": "Failed runs without them",
+        "with_unstarted": "With them", "without_unstarted": "Without them",
         "first_rerun": "First rerun", "second_rerun": "Second rerun", "waited": "Waited more than half",
         "time_to_green": "Typical time to green", "wait": "Typical wait", "cost": "Estimated cost",
         "per_green": "Cost per green run", "hours": "Job hours at GitHub prices", "own_hours": "Hours on own machines",
         "wait_removed": "Typical wait removed", "per_run": "Cost per run green sooner", "unclear": "unclear",
-        "job": "Job", "ran_again": "Failed and ran again", "passed": "Then passed",
+        "job": "Job with the most", "random_failures": "Random failures", "random_jobs": "Jobs",
+        "top_share": "Share of the job", "original": "Original window", "all_data": "All the data",
+        "too_few": "fewer than 25 reruns",
         "test_runs": "Test runs", "simple_rule": "Simple rule", "model": "Model", "difference": "Difference",
         "advice": "Recommendation", "why": "Why", "month": "Month", "with_gate": "With the gate runs",
         "without_gate": "Without them", "first_study": "first study",
@@ -132,12 +135,32 @@ class Formats:
     def month(self, value):
         return f"{SHORT_MONTHS[self.language][value.month - 1]} {value.year}"
 
+    def long_month(self, value):
+        """November 2026, or listopad 2026."""
+        names = {"en": MONTH_NAMES["en"],
+                 "pl": ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień",
+                        "październik", "listopad", "grudzień"]}[self.language]
+        return f"{names[value.month - 1]} {value.year}"
+
     def period(self, first, last):
         """Sep 28 – Nov 22, 2026, or 28 wrz – 22 lis 2026, with the year once when both days fall in it."""
         start = self.short_day(first) if first.year == last.year else self.short_day(first) + (
             f" {first.year}" if self.language == "pl" else f", {first.year}")
         end = f"{self.short_day(last)} {last.year}" if self.language == "pl" else f"{self.short_day(last)}, {last.year}"
         return f'<span class="nowrap">{start}</span> – <span class="nowrap">{end}</span>'
+
+    def points(self, value, digits=1):
+        """A difference of two shares in percentage points, with its sign: +9.7 or −6.1."""
+        sign = "+" if value > 0 else "−" if value < 0 else ""
+        return sign + self.number(abs(value) * 100, digits)
+
+    def listing(self, items):
+        """A, B, and C, or A, B i C."""
+        items = [getattr(item, "name", item) for item in items]
+        last = " and " if self.language == "en" else " i "
+        if len(items) < 3:
+            return last.join(items)
+        return ", ".join(items[:-1]) + ("," if self.language == "en" else "") + last + items[-1]
 
     def of(self, part, whole):
         return f"{self.number(part)} {LABELS[self.language]['of']} {self.number(whole)}"
@@ -214,8 +237,11 @@ def collect(gold, analytics, results):
     automatic = {row["repository"]: row for row in records(analytics, """
         select repository, weeks, sooner_runs, median_seconds_saved, extra_job_hours, extra_usd
         from analytics.rerun_automatic_reruns where assumption = 'never pass'""")}
-    random_jobs = {row["repository"]: row for row in records(
-        gold, "select repository, job, failed_runs, passed_runs from report_random_failures where rank = 1")}
+    # The jobs that failed at random, with the shards of a job counted as one job, as in the recommendations.
+    random_jobs = {row["repository"]: row for row in records(analytics, """
+        select repository, count(*) as jobs, sum(random_failures) as failures,
+            arg_max(job_group, random_failures) as top_job, max(random_failures) as top_failures
+        from analytics.rerun_random_failure_jobs where random_failures > 0 group by repository""")}
     corrections = records(gold, """
         select repository, first_result, sum(runs) as runs, sum(rerun_runs) as rerun_runs,
             sum(recovered_runs) as recovered_runs
@@ -239,7 +265,8 @@ def collect(gold, analytics, results):
         P[key(repository)] = SimpleNamespace(
             repository=repository, name=project["project"], first_day=project["first_day"],
             last_day=project["last_day"], weeks=((project["last_day"] - project["first_day"]).days + 1) // 7,
-            all_jobs_read=project["all_jobs_read"],
+            all_jobs_read=project["all_jobs_read"], listed_runs=project["listed_runs"],
+            runs_on_github=project["runs_on_github"], has_cost=project["has_cost_month"],
             runs=result["workflow_runs"], failed=failed, rerun=rerun, green=green,
             rate=ratio(rerun, failed), recovery=ratio(green, rerun), low=low, high=high,
             person_rerun=person["rerun_runs"], person_green=person["recovered_runs"],
@@ -256,9 +283,9 @@ def collect(gold, analytics, results):
             rerun_minutes=time["rerun_minutes"], waited_most=time["waited_most"],
             cost=float(result["cost_usd"] or 0), cost_per_green=result["cost_per_green_run"],
             priced_hours=result["priced_hours"], own_hours=result["own_machine_hours"],
-            random_job=random_job and random_job["job"],
-            random_failed=random_job and random_job["failed_runs"],
-            random_passed=random_job and random_job["passed_runs"],
+            random_failures=random_job and random_job["failures"], random_jobs=random_job and random_job["jobs"],
+            random_top_job=random_job and random_job["top_job"],
+            random_top_share=random_job and random_job["top_failures"] / random_job["failures"],
             auto_sooner=auto and auto["sooner_runs"] / auto["weeks"],
             auto_wait=auto and auto["median_seconds_saved"] / 60,
             auto_hours=auto and auto["extra_job_hours"] / auto["weeks"],
@@ -283,7 +310,13 @@ def collect(gold, analytics, results):
         total_green=total("green"), total_reported=total("reported"), total_unstarted=total("unstarted"),
         total_gate=total("gate"), total_cost=total("cost"),
         first_day=min(p.first_day for p in P.values()), last_day=max(p.last_day for p in P.values()),
+        cost_month=records(gold, "select max(cost_month) as month from report_projects")[0]["month"],
     )
+    # The months in which every project has data, for the table of the recovery by month.
+    common = max(p.first_day for p in P.values()).replace(day=1)
+    values["months"] = records(gold, f"""
+        select repository, month, status, rerun_runs, recovered_runs
+        from report_months where month >= '{common}' order by month""")
     values["recommendations"] = records(gold, """
         select r.repository, p.project, r.recommendation, r.reason
         from report_recommendations as r join report_projects as p using (repository)
@@ -306,7 +339,7 @@ def without_cost(v, fixed):
     return v
 
 
-def claims(v):
+def claims(v, fixed):
     """The sentences of the text that say more than one number. The build stops if the data no longer shows them."""
     P = v["P"]
     people = [p for p in P.values() if p.bot_share is not None and p.bot_share < 0.5]
@@ -316,17 +349,37 @@ def claims(v):
     ranked = sorted(P.values(), key=lambda p: p.recovery)
     v["lowest"], v["highest"] = ranked[0], ranked[-1]
     by_time = sorted(P.values(), key=lambda p: p.minutes_to_green)
-    slowest = by_time[-4:]
+    slowest = by_time[-3:]
     v["slowest"], v["fastest"] = slowest, by_time[0]
-    v["costliest"] = max(P.values(), key=lambda p: p.cost)
+    priced = [p for p in P.values() if p.has_cost]
+    v["costliest"] = max(priced, key=lambda p: p.cost)
+    v["priced_projects"] = len(priced)
+    v["unpriced"] = sorted(p.name for p in P.values() if not p.has_cost)
+    v["own_machines"] = sorted(p.name for p in priced if p.own_hours)
     rises = sorted(P.values(), key=lambda p: p.rate_started - p.rate_reported)
-    v["fix_projects"] = sorted({r["project"] for r in v["recommendations"] if r["recommendation"].startswith("Fix")})
-    v["auto_projects"] = sorted({r["project"] for r in v["recommendations"] if r["recommendation"].startswith("Rerun")})
-    v["second_projects"] = sorted({r["project"] for r in v["recommendations"] if r["recommendation"].startswith("Check")})
+    projects_with = lambda start: sorted({r["project"] for r in v["recommendations"] if r["recommendation"].startswith(start)})
+    v["fix_projects"] = projects_with("Fix")
+    v["find_projects"] = projects_with("Find")
+    v["auto_projects"] = projects_with("Rerun")
+    v["second_projects"] = projects_with("Check")
+    v["bot_projects"] = projects_with("Limit")
+    # Random failures: the projects in which one job has most of them, and the largest share of one job elsewhere.
+    spread = [p for p in P.values() if p.random_failures]
+    v["one_job"] = [p for p in spread if p.random_top_share > 0.5]
+    v["spread_low"] = min(p.random_top_share for p in spread if p.random_top_share <= 0.5)
+    v["spread_high"] = max(p.random_top_share for p in spread if p.random_top_share <= 0.5)
+    seconds = [p for p in P.values() if p.second_reruns >= 25 and p.name not in v["second_projects"]]
+    weekly = sorted((p for p in P.values() if p.auto_usd is not None), key=lambda p: -p.auto_usd)
+    month = lambda repository, number: next(m for m in v["months"]
+                                            if m["repository"] == repository and m["month"].month == number)
+    summer = [ratio(month("containerd/containerd", n)["recovered_runs"], month("containerd/containerd", n)["rerun_runs"])
+              for n in (6, 7, 8)]
+    autumn = [ratio(month("containerd/containerd", n)["recovered_runs"], month("containerd/containerd", n)["rerun_runs"])
+              for n in (10, 11)]
     checks = [
         (v["lowest"].repository == "pytorch/pytorch", "PyTorch has the lowest recovery"),
         (P["pytorch"].bot_share > 0.5, "bots start most PyTorch reruns"),
-        (all(p.wait_minutes > p.rerun_minutes for p in slowest if p.repository != "pytorch/pytorch"),
+        (all(p.wait_minutes > p.rerun_minutes for p in slowest),
          "in the slowest projects most of the time passes before the successful rerun"),
         (all(p.wait_minutes > 60 for p in slowest), "in the slowest projects a failed run waits more than an hour"),
         (max(P.values(), key=lambda p: p.waited_most).repository == "moby/moby",
@@ -335,12 +388,22 @@ def claims(v):
         ({p.repository for p in rises[-2:]} == {"pytorch/pytorch", "microsoft/vscode"},
          "leaving out the runs that never started raised the rerun rates of PyTorch and VS Code the most"),
         (P["pytorch"].bot_share > 0.5 and P["airflow"].bot_share < 0.5, "bots start most PyTorch reruns, not Airflow's"),
-        ({p.repository for p in sorted((p for p in P.values() if p.auto_wait is not None), key=lambda p: p.auto_wait)[:2]}
-         == {"microsoft/vscode", "vercel/next.js"}, "people in VS Code and Next.js rerun soonest"),
+        ({p.repository for p in weekly[:2]} == {"microsoft/vscode", "vercel/next.js"}
+         and all(p.auto_wait < 30 for p in weekly[:2]),
+         "automatic reruns would cost the most a week in VS Code and Next.js, where people rerun within minutes"),
         (all(p.rate_started > p.rate_reported for p in P.values() if p.unstarted),
          "leaving out the runs that never started raises every rerun rate"),
         (P["pytorch"].bot_recovery < P["pytorch"].person_recovery, "a person's rerun helps more often in PyTorch"),
         (P["airflow"].bot_recovery > P["airflow"].person_recovery, "a bot's rerun helps more often in Airflow"),
+        (all(abs(p.first_success - p.second_success) < 0.1 for p in seconds),
+         "outside the projects with the second-rerun advice, the first and second reruns succeed about as often"),
+        ([p.repository for p in v["one_job"]] == ["angular/angular"], "only in Angular one job has most random failures"),
+        (all(any(r["project"] == p.name for r in v["recommendations"]) for p in P.values()),
+         "every project gets a recommendation"),
+        (min(summer) > max(autumn), "containerd turned more failures green in each summer month than in October and November"),
+        (v["unpriced"] == ["PyTorch (Meta)"], "only PyTorch has no cost month"),
+        (max(weekly, key=lambda p: p.auto_wait).repository == "netty/netty"
+         and P["netty"].auto_per_run > fixed["auto_max_usd"], "Netty waits longest, but its automatic rerun costs too much"),
     ]
     for holds, sentence in checks:
         if not holds:
@@ -486,7 +549,7 @@ class Document:
 
     def _cost(self):
         f, L = self.fmt, self.label
-        rows = sorted(self.values["projects"], key=lambda p: -p.cost)
+        rows = sorted([p for p in self.values["projects"] if p.has_cost], key=lambda p: -p.cost)
         top = max(p.cost for p in rows)
         step = 250 if top <= 1500 else 500
         ticks = [(value, f.usd(value, 0)) for value in range(0, int(top // step + 2) * step, step)]
@@ -513,6 +576,22 @@ class Document:
                                    for p in rows], L["data"])
         return chart, table
 
+    def _periods(self):
+        f, L = self.fmt, self.label
+        original = {row["repository"]: row for row in self.fixed["period_original"]}
+        rows = []
+        for p in sorted(self.values["projects"], key=lambda p: -p.recovery):
+            before = original[p.repository]
+            share = before["green"] / before["rerun"]
+            rows.append((p, share, before))
+        chart = charts.dumbbells([(p.name, share, p.recovery, f"{f.share(share, 0)} → {f.share(p.recovery, 0)}")
+                                  for p, share, before in rows], 1.0, self._percent_ticks(), L["recovery"])
+        table = charts.data_table([L["project"], L["original"], L["all_data"]],
+                                  [[p.name, (f"{f.share(share, 0)} ({f.of(before['green'], before['rerun'])})", share),
+                                    (f"{f.share(p.recovery, 0)} ({f.of(p.green, p.rerun)})", p.recovery)]
+                                   for p, share, before in rows], L["data"])
+        return charts.legend([("key-before", L["original"]), ("key-point", L["all_data"])]) + chart, table
+
     def _unstarted(self):
         f, L = self.fmt, self.label
         rows = sorted([p for p in self.values["projects"] if p.unstarted], key=lambda p: p.rate_reported - p.rate_started)
@@ -522,7 +601,7 @@ class Document:
         table = charts.data_table([L["project"], L["rerun_rate_before"], L["rerun_rate_after"]],
                                   [[p.name, (f.share(p.rate_reported), p.rate_reported),
                                     (f.share(p.rate_started), p.rate_started)] for p in rows], L["data"])
-        return charts.legend([("key-before", L["before"]), ("key-point", L["after"])]) + chart, table
+        return charts.legend([("key-before", L["with_unstarted"]), ("key-point", L["without_unstarted"])]) + chart, table
 
     def _gate(self):
         f, L = self.fmt, self.label
@@ -548,10 +627,30 @@ class Document:
 
     def _table_random_jobs(self):
         f, L = self.fmt, self.label
-        rows = sorted([p for p in self.values["projects"] if p.random_job], key=lambda p: -p.random_passed)
-        body = [[escape(p.name), f"<code>{escape(p.random_job)}</code>", f.number(p.random_failed),
-                 f"{f.number(p.random_passed)} ({f.share(p.random_passed / p.random_failed, 0)})"] for p in rows]
-        return [L["project"], L["job"], L["ran_again"], L["passed"]], body, {2, 3}
+        rows = sorted([p for p in self.values["projects"] if p.random_failures], key=lambda p: -p.random_top_share)
+        body = [[escape(p.name), f.number(p.random_failures), f.number(p.random_jobs),
+                 f"<code>{escape(p.random_top_job)}</code>", f.share(p.random_top_share, 0)] for p in rows]
+        return [L["project"], L["random_failures"], L["random_jobs"], L["job"], L["top_share"]], body, {1, 2, 4}
+
+    def _table_months(self):
+        """The recovery of each project by month. A month with fewer than 25 rerun failures is shown in gray."""
+        f, L = self.fmt, self.label
+        months = sorted({m["month"] for m in self.values["months"]})
+        cells = {(m["repository"], m["month"]): m for m in self.values["months"]}
+        body = []
+        for p in sorted(self.values["projects"], key=lambda p: -p.recovery):
+            row = [escape(p.name)]
+            for month in months:
+                m = cells.get((p.repository, month))
+                if not m or not m["rerun_runs"]:
+                    row.append("–")
+                    continue
+                text = f.share(m["recovered_runs"] / m["rerun_runs"], 0)
+                if m["rerun_runs"] < 25:
+                    text = f'<span class="muted" title="{L["too_few"]}">{text}</span>'
+                row.append(text)
+            body.append(row)
+        return [L["project"]] + [f.month(month) for month in months], body, set(range(1, len(months) + 1))
 
     def _table_prediction(self):
         f, L = self.fmt, self.label
@@ -586,8 +685,11 @@ def environment(language):
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(STUDY), undefined=jinja2.StrictUndefined,
                              autoescape=True, trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters.update(num=fmt.number, pct=fmt.share, usd=fmt.usd, dur=fmt.duration, day=fmt.day,
-                       short_day=fmt.short_day, month=fmt.month)
+                       short_day=fmt.short_day, month=fmt.month,
+                       long_month=fmt.long_month)
     env.filters["words"] = fmt.words
+    env.filters["points"] = fmt.points
+    env.filters["listing"] = fmt.listing
     env.globals.update(of=fmt.of, interval=fmt.interval)
     return env, fmt
 
@@ -664,6 +766,6 @@ def contents(html):
 def build(gold, analytics, results):
     """The body of the write-up in each language, and whether a section still waits for data."""
     fixed = Tracked(read_fixed())
-    data = claims(without_cost(collect(gold, analytics, results), fixed))
+    data = claims(without_cost(collect(gold, analytics, results), fixed), fixed)
     pages = {language: render(language, data, fixed) for language in LANGUAGES}
     return pages, any("data-pending" in html for html in pages.values())

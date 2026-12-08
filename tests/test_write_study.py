@@ -80,11 +80,13 @@ class FieldTests(unittest.TestCase):
 
     def test_numbers_written_as_words_were_read(self):
         # Each of these was read: the design of the study (ten projects, six months, the three projects of the
-        # first study), the two errors, and definitions such as "more than half of the time". A number that the
-        # data can change, such as "three days" or "a third of its runs", belongs in a field instead.
-        self.assertEqual(["half", "half of", "six months", "ten open-source", "ten projects", "ten well-known",
-                          "three projects", "three things", "twice", "twice i", "two apart", "two concrete",
-                          "two errors", "two mistakes", "two parts", "two rates"],
+        # first study, the last four weeks of a rule), the two errors, what I found on a given day (three problems,
+        # three ways to estimate), and definitions such as "more than half of the time". A number that the data can
+        # change, such as "three days" or "a third of its runs", belongs in a field instead.
+        self.assertEqual(["four weeks", "half", "half of", "six months", "ten comparisons", "ten open-source",
+                          "ten projects", "ten well-known", "three problems", "three projects", "three things",
+                          "three ways", "twice", "twice i", "two apart", "two errors", "two had", "two mistakes",
+                          "two months", "two parts", "two rates"],
                          write_study.stray_number_words("en"))
 
     def test_every_fixed_number_names_its_source(self):

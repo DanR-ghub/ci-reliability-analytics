@@ -11,29 +11,27 @@
 <h2 id="summary">Summary</h2>
 <ul class="findings">
 <li><strong>People and bots reran {{ total_rerun|num }} of the {{ total_failed|num }} failed runs ({{ (total_rerun / total_failed)|pct(0) }}), and {{ total_green|num }} of those turned green ({{ (total_green / total_rerun)|pct }}).</strong> The recovery describes only the failures that someone chose to rerun. In the {{ people_projects|words }} projects where people start most reruns, {{ people_low|pct(0) }} to {{ people_high|pct(0) }} of the rerun failures turned green. In {{ lowest.name }}, {{ of(lowest.green, lowest.rerun) }} did ({{ lowest.recovery|pct(0) }}), and bots started {{ lowest.bot_share|pct(0) }} of its reruns. {{ ref("recovery") }} shows every project.</li>
-<li><strong>In the slowest projects, the runs that turned green spent most of the time waiting.</strong> A failed run waited more than an hour before someone started the rerun that succeeded, and the rerun itself took minutes.</li>
-<li><strong>The reruns cost an estimated {{ total_cost|usd(0) }} at GitHub list prices</strong> for the last {{ F.cost_days }} days of all ten projects, at most {{ costliest.cost|usd(0) }} in one project, {{ costliest.name }}. The estimate leaves out the projects' own machines.</li>
+<li><strong>In the slowest projects, the runs that turned green spent most of the time waiting.</strong> In {{ slowest|listing }}, a failed run typically waited more than an hour before someone started the rerun that succeeded, and the rerun itself took less time than the wait.</li>
+<li><strong>The reruns cost an estimated {{ total_cost|usd(0) }} at GitHub list prices in {{ cost_month|long_month }}</strong>, in the {{ priced_projects|words }} projects with data for that month, at most {{ costliest.cost|usd(0) }} in one project, {{ costliest.name }}. The estimate leaves out the projects' own machines.</li>
 <li><strong>In this test, a model did not clearly improve on each project's past recovery.</strong> It knew which jobs failed and how long they ran.</li>
-<li><strong>Each project gets one or two concrete steps.</strong> {{ (fix_projects|length)|words|capitalize }} projects should fix one job that fails at random, {{ auto_projects|join(" and ") }} should rerun the failed jobs once automatically, and {{ second_projects|join(" and ") }} should check the failure before a second rerun (<a href="#recommendations">Recommendations</a>).</li>
+<li><strong>The results held over six months.</strong> By the comparisons I fixed before reading the weeks from {{ F.backfill_start|day }}, the recovery of no project changed against the original window. Only in the summer months did containerd turn more failures green (<a href="#over-time">Over time</a>).</li>
+<li><strong>Every project gets at least one concrete step.</strong> {{ (fix_projects|length)|words|capitalize }} projects should fix the jobs that fail at random most often. In {{ (find_projects|length)|words }} others, the random failures are spread over many jobs, so the first step is to find the tests behind them. {{ auto_projects|listing }} should rerun the failed jobs once automatically, {{ (second_projects|length)|words }} projects should check the failure before a second rerun, and {{ bot_projects|listing }} should limit the reruns that bots start (<a href="#recommendations">Recommendations</a>).</li>
 </ul>
 <aside class="box error summary-errors">
 <p class="box-kind">Two errors in my own data</p>
 <p>I found two mistakes in my data after I had published results, and I corrected both. <strong>{{ total_unstarted|num }} runs that GitHub reports as failed never started a job</strong>, so I had counted runs with nothing to rerun, and every rerun rate was too low. <strong>{{ total_gate|num }} PyTorch runs were stopped on purpose</strong> by a job that skips CI when a pull request asks for it, which made PyTorch look like a project where reruns almost never help. <a href="#errors">What happened and what changed</a></p>
 </aside>
 {% call figure("recovery") %}Share of the rerun failures that turned green, with the 95% interval. A shorter line means a more certain rate.{% endcall %}
-{% call pending() %}
-<p>After the runs from {{ F.backfill_start|day }} are in (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/issues/78">#78</a>): one sentence on whether the results hold over six months.</p>
-{% endcall %}
 </section>
 
 <section aria-labelledby="question">
 <h2 id="question">The question</h2>
-<p>When a CI run fails on a pull request, the quickest reaction is to press <em>Re-run failed jobs</em> and hope it was bad luck. Sometimes it was: a download timed out or a machine ran out of memory. Sometimes the code is broken, and the rerun only adds another red run and more waiting. Bots in some projects rerun every failure by rule.</p>
+<p>When a CI run fails on a pull request, the quickest reaction is to press <em>Re-run failed jobs</em> and hope it was bad luck. Sometimes it was: a download timed out or a machine ran out of memory. Sometimes the code is broken, and the rerun only adds another red run and more waiting. Bots in some projects rerun failures by rule.</p>
 <p>I wanted to know three things for well-known projects:</p>
 <ol>
 <li>How often does a rerun turn a failed run green?</li>
 <li>How long does it take, and what do the reruns cost?</li>
-<li>What should a project do about it: rerun automatically, fix one job, or stop rerunning?</li>
+<li>What should a project do about it: rerun automatically, fix a job, or stop rerunning?</li>
 </ol>
 <h3 id="terms">Words I use</h3>
 <dl class="terms">
@@ -42,6 +40,7 @@
 <dt>Rerun rate</dt><dd>The share of the failed runs that someone reran: rerun failures divided by failed runs.</dd>
 <dt>Recovery</dt><dd>The share of the rerun failures that a rerun turned green: green runs divided by rerun failures. It is the main measure of the study.</dd>
 <dt>Time to green</dt><dd>For a run that turned green, the time from the end of the failed attempt to the end of the first successful one.</dd>
+<dt>Random failure</dt><dd>A job failed at random if it failed and then passed in a rerun of the same commit.</dd>
 <dt>95% interval</dt><dd>The range in which the true rate most likely lies, given how many runs are behind it. I use the Wilson interval and show it only from {{ F.min_runs }} runs.</dd>
 </dl>
 </section>
@@ -67,7 +66,8 @@
 {{ milestone(3) }}
 <li><div><strong>A data platform.</strong> Layers of tables, CSV files for Power BI, and a refresh that adds every finished week.</div></li>
 <li><div><strong>Results over time.</strong> A jump in the PyTorch trend led to the second error. <a class="tag error" href="#gate">Error</a></div></li>
-<li><div><strong>Six months of data.</strong> Collecting every project from {{ F.backfill_start|day }}, with the comparisons fixed before I read the new weeks.</div></li>
+<li><div><strong>Six months of data.</strong> Every project from {{ F.backfill_start|day }}, with the comparisons fixed before I read the new weeks. <a class="tag discovery" href="#over-time">Discovery</a></div></li>
+<li><div><strong>The recommendations checked again.</strong> Against the newest weeks, which changed their rules. <a class="tag decision" href="#new-rules">Decision</a></div></li>
 <li><div><strong>This write-up.</strong> The whole study on one page, built from the same data as the report.</div></li>
 {{ milestone(4, now=true) }}
 <li class="later" aria-label="More to come"><div>…</div></li>
@@ -90,9 +90,9 @@
 <p>I first planned to compare the three projects with a group of Python projects. Nothing had been changed in either group, so there was no effect for a control group to isolate, and the comparison would still have rested on the same few reruns.</p>
 <p class="changed"><strong>What it changed:</strong> I dropped the idea before collecting any data and asked a simpler question across more projects.</p>
 {% endcall %}
-<p>I screened {{ F.screened_repositories }} well-known repositories over {{ F.screened_days }} days and kept the {{ F.screened_kept|words }} with the most rerun failures in each of {{ F.screened_groups|words }} language groups. Then I screened {{ F.screened_big }} repositories of Google and Meta and added one of each, so that the study includes projects most readers know. PyTorch has so many runs that I drew a random sample of {{ F.pytorch_sample|num }} of its {{ F.pytorch_listed|num }} runs.</p>
+<p>I screened {{ F.screened_repositories }} well-known repositories over {{ F.screened_days }} days and kept the {{ F.screened_kept|words }} with the most rerun failures in each of {{ F.screened_groups|words }} language groups. Then I screened {{ F.screened_big }} repositories of Google and Meta and added one of each, so that the study includes projects most readers know. PyTorch has so many runs that I drew a random sample, the same share of each period: {{ P.pytorch.listed_runs|num }} of its {{ P.pytorch.runs_on_github|num }} runs.</p>
 {% call box("decision", "Longer windows for the smallest samples", "longer-windows") %}
-<p>In {{ F.first_study_days }} days, Angular had {{ F.angular_short_rerun }} rerun failures and Netty {{ F.netty_short_rerun }}. I extended both to every full week that GitHub still lists, which gave {{ P.angular.rerun|num }} and {{ P.netty.rerun|num }}. I chose the windows from the run counts, before reading the new results.</p>
+<p>In {{ F.first_study_days }} days, Angular had {{ F.angular_short_rerun }} rerun failures and Netty {{ F.netty_short_rerun }}. I extended both to every full week that GitHub still lists, which gave {{ P.angular.rerun|num }} and {{ P.netty.rerun|num }} today. I chose the windows from the run counts, before reading the new results.</p>
 <p class="changed"><strong>What it changed:</strong> their rates barely moved, from {{ F.angular_short_recovery|pct }} to {{ P.angular.recovery|pct }} and from {{ F.netty_short_recovery|pct }} to {{ P.netty.recovery|pct }}, and their 95% intervals narrowed to {{ interval(P.angular.low, P.angular.high) }} and {{ interval(P.netty.low, P.netty.high) }}.</p>
 {% endcall %}
 </section>
@@ -101,7 +101,7 @@
 <h2 id="data">Data</h2>
 <p>All data comes from the public GitHub Actions API: the runs, their attempts, the jobs of the reruns, and, for the runs that turned green, when each attempt was last updated. Every response is saved as a file in the repository, so anyone can rebuild every number without the API.</p>
 {% call table("sample") %}The projects and their periods. The study counts only pull request runs.{% endcall %}
-<p>Most projects cover {{ P.vscode.weeks }} weeks, from {{ P.vscode.first_day|day }} to {{ P.vscode.last_day|day }}, and the weekly refresh adds a week every Monday. PyTorch stays the sample of {{ P.pytorch.first_day|day }} to {{ P.pytorch.last_day|day }}, because GitHub no longer lists many of its later runs.</p>
+<p>Most projects cover {{ P.vscode.weeks }} weeks, from {{ P.vscode.first_day|day }} to {{ P.vscode.last_day|day }}, and the weekly refresh adds a week every Monday. Angular and Netty start on {{ P.angular.first_day|day }}, because they rerun few failures. PyTorch stays the sample of {{ P.pytorch.first_day|day }} to {{ P.pytorch.last_day|day }}, because GitHub no longer lists many of its later runs.</p>
 <p>Not every run that GitHub calls failed is a failed run in the study. {{ ref("funnel") }} shows how many remain at each step. The runs in which no job started and the runs that a job stopped on purpose are left out, as <a href="#errors">Errors in my own data</a> explains.</p>
 {% call figure("funnel") %}From all workflow runs to the runs that turned green after a rerun, in all ten projects.{% endcall %}
 <h3 id="quality">How I checked the data</h3>
@@ -117,16 +117,17 @@
 <section aria-labelledby="method">
 <h2 id="method">Method</h2>
 <p>The study is observational. Nothing was changed in the projects, so the numbers describe what their developers and bots did, not what would happen if everyone reran every failure.</p>
-<p>I wrote the windows, the eligibility rules, and the measures in the <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">study protocol</a> before reading any rerun results. The measures are the rerun rate and the recovery defined <a href="#terms">above</a>. A share needs at least {{ F.min_runs }} runs behind it and comes with a 95% Wilson interval. I wrote the first eligibility rules in advance and changed the definition of a failed run after finding each of the <a href="#errors">two errors</a> in my data.</p>
-<p>dbt computes the numbers, and a separate SQL query computes them again. The Power BI report, the browser report, and this page must show the same numbers as that query, and the build stops if they do not. This page is built again every week from the same data.</p>
+<p>I wrote the windows, the eligibility rules, and the measures in the <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">study protocol</a> before reading any rerun results. The measures are the rerun rate and the recovery defined <a href="#terms">above</a>. A share needs at least {{ F.min_runs }} runs behind it and comes with a 95% Wilson interval. I wrote the first eligibility rules in advance and changed the definition of a failed run after finding each of the <a href="#errors">two errors</a> in my data. When I added the weeks from {{ F.backfill_start|day }}, I wrote down how I would compare them in <a href="https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927">#78</a> before reading them.</p>
+<p>dbt computes the numbers, and a separate SQL query computes them again. The Power BI report, the browser report, and this page must show the same numbers as that query, and the build stops if they do not. This page is built again every week from the same data, and the build also stops if a sentence that compares projects no longer matches the data.</p>
 <h3 id="after-results">Chosen after seeing the results</h3>
 <p>Some choices came after I had seen the data. They do not change the main measure, but a reader should know them:</p>
 <ul>
 <li>The time to green, which I added after seeing the other results.</li>
-<li>The cost per run that turned green.</li>
+<li>The cost per run that turned green, and the cost of one calendar month instead of the last weeks of each project, so that the reports can name the month.</li>
 <li>Leaving out jobs with a median under one minute from the lists of jobs. They mostly collect the results of other jobs and start again every time.</li>
 <li>Comparing how often a job passed when it ran again across projects.</li>
-<li>The rules of the recommendations, which sum up what the results already showed.</li>
+<li>The rules of the recommendations, which sum up what the results already showed, and how I changed them on {{ F.rules_day|day }} (<a href="#new-rules">why</a>).</li>
+<li>Which month a week belongs to. Moving a week into the next month changes which changes between months pass my test (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/trends-over-time.md#notes-on-larger-changes">Results over time</a>).</li>
 </ul>
 </section>
 
@@ -144,11 +145,11 @@
 <p class="limits">The study measures recovery among the failures that people or bots chose to rerun.</p>
 
 <h3 id="second-rerun">Does a second rerun help?</h3>
-<p class="answer"><strong>In {{ second_projects|join(" and ") }}, much less often than the first.</strong> Elsewhere the two rates are close. {{ ref("second") }} shows the projects with at least {{ F.min_runs }} second reruns.</p>
+<p class="answer"><strong>In {{ second_projects|listing }}, much less often than the first.</strong> Elsewhere the two rates are close. {{ ref("second") }} shows the projects with at least {{ F.min_runs }} second reruns.</p>
 {% call figure("second") %}Share of the first reruns that succeeded, and of the second reruns after a first one that failed again.{% endcall %}
 
 <h3 id="time-to-green">How long until the run is green?</h3>
-<p class="answer"><strong>From {{ fastest.minutes_to_green|dur }} in {{ fastest.name }} to {{ slowest[-1].minutes_to_green|dur }} in {{ slowest[-1].name }}, typically, and most of it is waiting.</strong> In {{ slowest|map(attribute="name")|join(", ") }}, the slowest projects, most of the time passes before anyone starts the rerun that succeeds. In Moby, {{ P.moby.waited_most|pct(0) }} of the green runs spent more than half of the time waiting.</p>
+<p class="answer"><strong>From {{ fastest.minutes_to_green|dur }} in {{ fastest.name }} to {{ slowest[-1].minutes_to_green|dur }} in {{ slowest[-1].name }}, typically, and most of it is waiting.</strong> In {{ slowest|listing }}, the slowest projects, most of the time passes before anyone starts the rerun that succeeds. In Moby, {{ P.moby.waited_most|pct(0) }} of the green runs spent more than half of the time waiting.</p>
 {% call figure("waiting") %}Share of the runs that turned green in which the wait before the successful rerun was more than half of the time to green, with the typical wait and the typical time to green.{% endcall %}
 <p class="limits">The times cover only the runs that turned green. The end of an attempt is estimated from its last update, and the wait includes nights and weekends.</p>
 {% call box("discovery", "The wait matters more than the machine", "waiting-discovery") %}
@@ -157,13 +158,13 @@
 {% endcall %}
 
 <h3 id="cost">What do reruns cost?</h3>
-<p class="answer"><strong>{{ total_cost|usd(0) }} at list prices for {{ F.cost_days }} days in all ten projects.</strong> {{ ref("cost") }} shows each project, with the cost per run that turned green.</p>
-{% call figure("cost") %}Estimated cost of the job time in reruns, for the last {{ F.cost_days }} days of each project, at GitHub list prices from {{ F.price_day|day }}, with the cost per run that turned green.{% endcall %}
-<p class="limits">These are list prices, not what the projects pay. Work on their own machines has no price, so PyTorch, VS Code, and Airflow cost more than shown, and PyTorch is a sample of {{ (F.pytorch_sample / F.pytorch_listed)|pct(0) }} of its runs.</p>
+<p class="answer"><strong>{{ total_cost|usd(0) }} at list prices in {{ cost_month|long_month }}, in the {{ priced_projects|words }} projects with data for that month.</strong> {{ ref("cost") }} shows each project, with the cost per run that turned green.</p>
+{% call figure("cost") %}Estimated cost of the job time in reruns in {{ cost_month|long_month }}, at GitHub list prices from {{ F.price_day|day }}, with the cost per run that turned green.{% endcall %}
+<p class="limits">These are list prices, not what the projects pay. Work on their own machines has no price, so {{ own_machines|listing }} cost more than shown. Airflow has run many of its jobs on its own machines since {{ F.airflow_own_since|day }}, so its cost per green run is too low. {{ unpriced|listing }} has no cost, because its sample ends before {{ cost_month|long_month }}.</p>
 
 <h3 id="which-jobs">Which jobs fail at random?</h3>
-<p class="answer"><strong>In most projects, one job stands out.</strong> A job failed at random if it failed and then passed in a rerun of the same commit. {{ ref("random_jobs") }} lists the job with the most such cases in each project.</p>
-{% call table("random_jobs") %}The job with the most random failures in each project.{% endcall %}
+<p class="answer"><strong>Only in {{ one_job|listing }} does one job stand out.</strong> {% for p in one_job %}There, <code>{{ p.random_top_job }}</code> had {{ p.random_top_share|pct(0) }} of the random failures. {% endfor %}In the other projects, the job with the most random failures had {{ spread_low|pct(0) }} to {{ spread_high|pct(0) }} of them, so they are spread over many jobs, as {{ ref("random_jobs") }} shows.</p>
+{% call table("random_jobs") %}Random failures in each project, the number of jobs they came from, and the job with the most of them. The shards of a job count as one job, and jobs with a median under one minute are left out.{% endcall %}
 {% call box("discovery", "Random does not mean the test is unstable", "memory") %}
 <p>I read the logs of {{ F.logs_read }} random failures of <code>Compile &amp; Hygiene</code> in VS Code. The code was the cause in none of them. In {{ F.logs_memory }}, the system killed a process with exit code <code>{{ F.memory_exit_code }}</code>, which usually means that the machine ran out of memory. In {{ F.logs_download }}, a download or an installation failed.</p>
 <p class="changed"><strong>What it changed:</strong> the recommendation to fix a job means fixing its machine or its downloads as often as its tests.</p>
@@ -176,47 +177,48 @@
 <p class="limits">The weekly refresh does not repeat this analysis. It covers the reruns up to {{ F.prediction_data_day|day }}, with one model and default settings that I did not change after seeing the results.</p>
 
 <h3 id="automatic">Do automatic reruns pay off?</h3>
-<p class="answer"><strong>Most clearly in {{ auto_projects|join(" and ") }}.</strong> There, a failed run typically waits more than an hour before someone reruns it, and one automatic rerun of the failed jobs would remove that wait at an estimated extra cost of less than {{ F.auto_max_usd|usd(0) }} for each run that turns green sooner, even if none of the failures that nobody reran would pass.</p>
+<p class="answer"><strong>Most clearly in {{ auto_projects|listing }}.</strong> There, a failed run typically waits more than an hour before someone reruns it, and one automatic rerun of the failed jobs would remove that wait at an estimated extra cost of less than {{ F.auto_max_usd|usd(0) }} for each run that turns green sooner, even if none of the failures that nobody reran would pass.</p>
 {% call figure("automatic") %}The typical wait that one automatic rerun after every failure would remove, and its cost per run that turns green sooner, if none of the failures that nobody reran would pass.{% endcall %}
-<p>VS Code and Next.js gain little: people there already rerun within minutes, and the extra reruns would cost {{ P.vscode.auto_usd|usd(0) }} and {{ P.nextjs.auto_usd|usd(0) }} a week. Airflow has no cost, because the estimates of its extra job time range from {{ F.auto_airflow_low_hours|num }} to {{ F.auto_airflow_high_hours|num }} hours a week. PyTorch is missing, because bots already rerun almost all of its failures.</p>
+<p>Netty waits longest, {{ P.netty.auto_wait|dur }}, but few of its runs would turn green sooner, so each would cost about {{ P.netty.auto_per_run|usd(0) }}. VS Code and Next.js gain little: people there already rerun within minutes, and the extra reruns would cost {{ P.vscode.auto_usd|usd(0) }} and {{ P.nextjs.auto_usd|usd(0) }} a week, more than in any other project. Airflow has no cost, because in the original window three ways to estimate its extra job time gave from {{ F.auto_airflow_low_hours|num }} to {{ F.auto_airflow_high_hours|num }} hours a week. PyTorch is missing, because bots start most of its reruns, and the rules give no answer then.</p>
 <p class="limits">The extra job time is estimated from a random sample of {{ F.failed_jobs_sample }} failures per project that nobody reran, and the wait includes nights and weekends.</p>
 
-<h3 id="over-time">Over time</h3>
-{% call pending() %}
-<p>After the runs from {{ F.backfill_start|day }} are in, this section answers the questions I fixed in <a href="https://github.com/DanR-ghub/ci-reliability-analytics/issues/78">#78</a> before reading the new weeks:</p>
-<ol>
-<li>Is the recovery stable when the new period is compared with the original window?</li>
-<li>Is there a difference in the summer months I have?</li>
-<li>Do the recommendations change?</li>
-<li>Are the jobs that fail at random the same?</li>
-<li>Do the older weeks show new problems in the data?</li>
-<li>How do the main results change?</li>
-<li>Can PyTorch be extended?</li>
-</ol>
-<p>With one chart of all projects by month and the weeks each month covers.</p>
-{% endcall %}
+<h3 id="over-time">Do the results hold over six months?</h3>
+<p class="answer"><strong>Yes. By the rules I fixed before reading the new weeks, the recovery of no project changed.</strong> On {{ F.backfill_day|day }}, I added the weeks from {{ F.backfill_start|day }} to every project except Angular and Netty, which already started earlier, and compared them with the original window of each project. In these comparisons, Angular and Netty use the same periods as the other projects. A difference counts if both periods have at least {{ F.min_runs }} runs behind it, the 95% interval of the difference excludes zero, and the difference is at least {{ (F.min_difference * 100)|num }} percentage points. {{ ref("periods") }} shows the recovery in the original window and in all the data.</p>
+{% call figure("periods") %}Recovery in the original window of each project and in all the data up to {{ last_day|day }}. For Angular and Netty, the original window already starts on {{ P.angular.first_day|day }}.{% endcall %}
+<p>The figure answers how the main results change. These are the answers to the other questions I fixed in advance:</p>
+<ul>
+<li><strong>Is the recovery stable?</strong> Yes. The largest differences between the new weeks and the original window, with their 95% intervals, were {% for d in F.period_largest %}{{ "and " if loop.last }}{{ d.project }}, {{ d.difference|points }} points ({{ d.low|points }} to {{ d.high|points }}){{ ", " if not loop.last }}{% endfor %}. Their intervals exclude zero, but the differences are smaller than the rule needs.</li>
+<li><strong>Do the summer months differ?</strong> In the rerun rate, in no project: the largest differences were {% for d in F.summer_rate_largest %}{{ d.project }}, {{ d.difference|points }} points{{ ", and " if not loop.last }}{% endfor %}. In the recovery, in containerd: {{ of(F.summer_containerd_green, F.summer_containerd_rerun) }} rerun failures turned green from June to August, against {% set before = F.period_original|selectattr("repository", "equalto", P.containerd.repository)|first %}{{ of(before.green, before.rerun) }} in the original window, {{ F.summer_containerd_difference|points }} points ({{ F.summer_containerd_low|points }} to {{ F.summer_containerd_high|points }}). {{ ref("months", "tab") }} shows that its recovery was higher in every summer month than in October and November, so the original window fell in its weaker months. PyTorch is left out here, because its original window covers most of the summer.</li>
+<li><strong>Are the jobs that fail at random the same?</strong> Mostly not. Only in {{ F.random_same_first|listing }} was the same job first in the new weeks and in the original window. In VS Code, {{ F.vscode_first_jobs|words }} different jobs came first from June to November.</li>
+<li><strong>Do the recommendations change?</strong> By the rules of that time, {{ F.recommendations_changed|words }} of them did. The next day I changed the rules themselves, after checking them against the newest weeks (<a href="#new-rules">why</a>).</li>
+<li><strong>Are there new problems in the data?</strong> No new kind. GitHub listed every new week completely. Of the {{ F.new_reported|num }} new runs that GitHub reports as failed, {{ F.new_unstarted|num }} never started a job, which the rules already leave out. No new run was stopped by the PyTorch gate, which started on {{ F.gate_since|day }}, and {{ F.new_excluded|num }} were left out by the eligibility rules, for example because they had not finished when I read them.</li>
+<li><strong>Can PyTorch be extended?</strong> Back, not forward. GitHub lists its runs from {{ F.backfill_start|day }} completely, so I drew a sample of the same share as before, {{ F.pytorch_new_sample|num }} of {{ F.pytorch_new_listed|num }} runs. It still lists few of its runs from October and November.</li>
+</ul>
+{% call table("months") %}Recovery by month in the months that every project covers. A gray share rests on fewer than {{ F.min_runs }} rerun failures. A week belongs to the month of its Thursday.{% endcall %}
+<p>Between two months in a row, a result sometimes changes more than chance explains: with the runs up to {{ F.trend_day|day }}, {{ F.trend_projects|words }} projects had {{ F.trend_pairs }} such pairs of months. Some go back to a change in the project's CI, such as VS Code skipping the jobs that a change cannot affect. For most I found no cause, and with this many comparisons some of them are chance (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/trends-over-time.md#notes-on-larger-changes">Results over time</a>).</p>
+<p class="limits">Ten projects mean ten comparisons for each question, and I did not adjust the threshold for that.</p>
 </section>
 
 <section aria-labelledby="errors">
 <h2 id="errors">Errors in my data and what I learned</h2>
 <p>Twice I published a number that was wrong, and both times the cause was what counted as a failed run. Each correction has two parts: what I saw when I found it, and what the rule changes in the current data.</p>
 
-{% call box("error", "A quarter of the failed runs never started", "unstarted") %}
+{% call box("error", "Failed runs that never started", "unstarted") %}
 <p><strong>What I missed.</strong> GitHub reports a run as failed even if no job ever started in it. It closed {{ F.unstarted_closed_share|pct(0) }} of these runs {{ F.unstarted_closed_days }} days after they were created. In the list of runs they look the same as a broken build, but there was nothing to fix and nothing to rerun.</p>
 <p id="early-sign"><strong>The sign I had seen.</strong> On {{ F.typescript_day|day }}, in the first {{ F.typescript_days }} days of TypeScript, the API returned an empty list of jobs for {{ F.typescript_empty_failures }} attempts that had failed. I wrote the number down in the <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/typescript-cohort-28d.md#what-github-returned">notes of that cohort</a> and kept the runs as failures. The first study of three projects had {{ F.first_unstarted|num }} such runs.</p>
 <p><strong>How I found it.</strong> To estimate automatic reruns, I read the jobs of a random sample of failures that nobody reran, and many had none. Until then I had read only the jobs of rerun failures, and a rerun failure always has some.</p>
-<p><strong>At the time.</strong> On {{ F.unstarted_day|day }}, I checked all {{ F.unstarted_reported|num }} runs that GitHub reported as failed and took out the {{ F.unstarted_removed|num }} without jobs. In {{ F.unstarted_checked|num }} runs I could compare the check with job lists I already had, and it was right every time. One VS Code run among them was later left out by the eligibility rules, so the same weeks now have one failed run fewer.</p>
+<p><strong>At the time.</strong> On {{ F.unstarted_day|day }}, I checked all {{ F.unstarted_reported|num }} runs that GitHub reported as failed and took out the {{ F.unstarted_removed|num }} without jobs, {{ (F.unstarted_removed / F.unstarted_reported)|pct(0) }} of them. In {{ F.unstarted_checked|num }} runs I could compare the check with job lists I already had, and it was right every time. One VS Code run among them was later left out by the eligibility rules, so the same weeks now have one failed run fewer.</p>
 <p class="changed"><strong>What it changed:</strong> every rerun rate rose, the most in PyTorch and VS Code, and the recovery did not change, because it counts only runs that were rerun. The time to green and the costs did not change either.</p>
 {% endcall %}
-<p><strong>In the current data</strong>, {{ total_unstarted|num }} of the {{ total_reported|num }} runs that GitHub reports as failed never started a job. {{ ref("unstarted") }} and {{ ref("unstarted", "tab") }} show what the rule changes in each project, on the data up to {{ last_day|day }}.</p>
+<p><strong>In the current data</strong>, {{ total_unstarted|num }} of the {{ total_reported|num }} runs that GitHub reports as failed never started a job ({{ (total_unstarted / total_reported)|pct(0) }}). {{ ref("unstarted") }} and {{ ref("unstarted", "tab") }} show what the rule changes in each project, on the data up to {{ last_day|day }}.</p>
 {% call figure("unstarted") %}Rerun rate with the runs that never started counted as failed, and without them, in the current data.{% endcall %}
-{% call table("unstarted") %}Failed runs and rerun rates with and without the runs that never started, in the current data.{% endcall %}
+{% call table("unstarted") %}Failed runs and rerun rates with and without the runs that never started, in the current data. Both columns still count the PyTorch runs that a job stopped on purpose, which <a href="#gate">the second error</a> covers.{% endcall %}
 
 {% call box("error", "PyTorch runs that asked for no CI", "gate") %}
 <p><strong>What I missed.</strong> Since {{ F.gate_since|day }}, a pull request in PyTorch can ask for no CI by starting its title with <code>[no-ci]</code> (<a href="https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a">commit</a>). One job then fails on purpose, so that no other job starts, and GitHub reports the run as failed. A bot reran most of these runs, and they failed again in the same job. I counted them as failed runs that bots reran in vain.</p>
 <p><strong>How I found it.</strong> The PyTorch trend over time jumped in September. I looked for the cause in the history of its workflow, and in almost all of the September reruns only this job had failed.</p>
-<p><strong>At the time.</strong> My first estimate without these runs was {{ of(F.gate_first_green, F.gate_first_rerun) }} green runs. The final rule is stricter: a run counts as failed only if another job failed too, and the job also failed in {{ F.gate_before_change }} runs before the change, which still count. I corrected it on {{ F.gate_day|day }}.</p>
-<p class="changed"><strong>What it changed:</strong> the PyTorch recovery rose from {{ (P.pytorch.started_green / P.pytorch.started_rerun)|pct }} to {{ P.pytorch.recovery|pct }}, and its recommendation to limit the reruns that bots start disappeared.</p>
+<p><strong>At the time.</strong> My first estimate without these runs was {{ of(F.gate_first_green, F.gate_first_rerun) }} green runs. The final rule is stricter: a run counts as failed only if another job failed too, and the job also failed in {{ F.gate_before_change }} runs before the change, which still count. I corrected it on {{ F.gate_day|day }}, and the PyTorch recovery rose from {{ of(F.gate_old_green, F.gate_old_rerun) }} ({{ (F.gate_old_green / F.gate_old_rerun)|pct }}) to {{ of(F.gate_new_green, F.gate_new_rerun) }} ({{ (F.gate_new_green / F.gate_new_rerun)|pct }}).</p>
+<p class="changed"><strong>What it changed:</strong> PyTorch no longer looks like a project where reruns almost never help, and its recommendation to limit the reruns that bots start no longer held under the rule of that time. In the current data, which adds the weeks from {{ F.backfill_start|day }}, leaving these runs out raises its recovery from {{ (P.pytorch.started_green / P.pytorch.started_rerun)|pct }} to {{ P.pytorch.recovery|pct }}. The rules I use since {{ F.rules_day|day }} recommend limiting the bots again, for a different reason (<a href="#new-rules">why</a>).</p>
 {% endcall %}
 {% call figure("gate") %}PyTorch recovery by month with the runs stopped on purpose and without them, in the current data.{% endcall %}
 
@@ -226,6 +228,7 @@
 <li>A dbt test fails if a job that stops CI on purpose matches no failed job, so a typo cannot leave its runs in the results.</li>
 <li>I read a random sample of all the raw runs, including the ones that the analysis leaves out. The first error hid in the runs that nobody reran.</li>
 <li>A jump in a chart is a reason to check the data before explaining it.</li>
+<li>Before I add data, I write down how I will compare it, and I check that each recommendation still names a job that runs and fails.</li>
 </ul>
 
 <h3 id="learned">What I learned</h3>
@@ -234,7 +237,11 @@
 
 <section aria-labelledby="recommendations">
 <h2 id="recommendations">Recommendations</h2>
-<p>The same rules apply to every project, and each recommendation needs at least {{ F.min_runs }} cases behind it. A project gets no advice where its numbers are too small or too close to call. {{ ref("recommendations") }} is rebuilt every week.</p>
+<p>The same rules apply to every project, and each recommendation needs at least {{ F.min_runs }} cases behind it. A project gets no advice where its numbers are too small or too close to call. I wrote the rules after seeing the results, so they sum up the data rather than test it. {{ ref("recommendations") }} is rebuilt every week.</p>
+{% call box("decision", "I checked the advice against the newest weeks", "new-rules") %}
+<p>On {{ F.rules_day|day }}, I checked every recommendation against the newest weeks and found three problems. VS Code had changed its pull request checks, so the job I recommended last ran on {{ F.rules_vscode_last|day }}. Some projects split a job into shards, so its random failures were spread over the shards and no shard reached the threshold. And the rule named only one job, although in CPython the first two had almost the same number of random failures.</p>
+<p class="changed"><strong>What it changed:</strong> the shards of a job now count as one job, and every job with enough random failures gets a recommendation if it still fails at random in the last four weeks. Where the random failures are spread over many jobs, the project is asked to find the tests behind them. The rule for bots now asks whether most reruns that bots start fail again, which gives PyTorch the recommendation again, now from reruns that were not stopped on purpose. These rules too came after seeing the data, and the protocol says so.</p>
+{% endcall %}
 {% call table("recommendations") %}What each project should do, and why.{% endcall %}
 </section>
 
@@ -244,35 +251,41 @@
 <li><strong>People choose what to rerun.</strong> The recovery describes the failures that someone chose to rerun. A study that reran failures at random would answer a different question.</li>
 <li><strong>Ten well-known projects</strong> are not all projects. They were chosen for having many reruns.</li>
 <li><strong>Only pull request runs.</strong> Runs on the main branch or in merge queues may behave differently.</li>
-<li><strong>List prices.</strong> The costs leave out the projects' own machines and any discounts.</li>
+<li><strong>List prices.</strong> The costs cover one month, leave out the projects' own machines, and ignore any discounts.</li>
 <li><strong>Estimated times.</strong> GitHub does not publish when an attempt ended.</li>
 <li><strong>Logs disappear.</strong> GitHub deletes logs after some time, so I could read the causes of only a few failures.</li>
-<li><strong>PyTorch is a sample</strong> of {{ F.pytorch_sample|num }} runs and is not updated.</li>
+<li><strong>PyTorch is a sample</strong> of {{ P.pytorch.listed_runs|num }} runs that ends on {{ P.pytorch.last_day|day }} and is not updated.</li>
+<li><strong>Rules written after the results.</strong> The recommendations and some measures came after I had seen the data (<a href="#after-results">Chosen after seeing the results</a>).</li>
+<li><strong>Many comparisons.</strong> Ten projects and several questions make many comparisons, and I did not adjust the thresholds, so some of the differences are chance.</li>
 </ul>
 </section>
 
 <section aria-labelledby="next">
 <h2 id="next">What comes next</h2>
 <ul>
-<li>Six months of data for every project, with the comparisons fixed in advance.</li>
 <li>A hosted version of the pipeline in Microsoft Fabric, checked against the local results.</li>
 <li>More projects and the other kinds of runs, such as merge queues.</li>
+<li>Keeping the test reports of the jobs that fail at random before GitHub deletes them, so that the advice can name tests and not only jobs.</li>
 </ul>
-{% call pending() %}
-<p>After the runs from {{ F.backfill_start|day }} are in: the questions that the six months leave open.</p>
-{% endcall %}
+<p>The six months leave some questions open:</p>
+<ul>
+<li>Why containerd turned fewer rerun failures green in the autumn than in the summer.</li>
+<li>Whether the PyTorch bots still rerun in vain after {{ P.pytorch.last_day|day }}, which the sample does not cover.</li>
+<li>Why the job that fails at random most often changes from month to month in VS Code, and whether fixing one job helps when the next one takes its place.</li>
+</ul>
 </section>
 
 <section aria-labelledby="appendix">
 <h2 id="appendix">Appendix: rebuild it yourself</h2>
 <p>Every number on this page comes from files in the repository. With Python and Node.js, these commands rebuild the database, the report tables, the browser report, and this page:</p>
-<pre><code>python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+<pre tabindex="0" role="region" aria-label="Commands that rebuild the study"><code>python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python scripts/export_report_data.py data/local/rerun-study.duckdb
 python scripts/write_site.py data/local/rerun-study.duckdb</code></pre>
 <ul>
 <li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">Study protocol</a>: the windows, rules, and measures.</li>
 <li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md">Study results</a>: every table in full.</li>
 <li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/rerun_study/README.md">How I chose and checked the data</a>.</li>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/trends-over-time.md">Results over time</a>, with the changes between months that I checked.</li>
 <li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/data-architecture.md">Data architecture</a> and the <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/data-refresh.md">weekly refresh</a>.</li>
 <li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/tree/main/docs/analysis/recommendations">One page per project</a> with all of its numbers.</li>
 </ul>
