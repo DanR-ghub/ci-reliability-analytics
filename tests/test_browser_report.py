@@ -127,5 +127,17 @@ class BrowserReportTests(unittest.TestCase):
         self.assertEqual([[str(ids[0]), "", str(ids[1]), str(ids[2])], [3, 0, 2], [2, 2, 0], [1, 0]], unpacked)
 
 
+class RightsTests(unittest.TestCase):
+    def test_every_page_names_its_author_and_the_rights(self):
+        import write_site
+
+        for html in (write_site.page("Report", "", "", script=True), write_site.page("Runs", "", "", depth=1)):
+            self.assertIn("© 2026 Danylo Rohoza (DanR-ghub). All rights reserved.", html)
+            self.assertIn("/blob/main/LICENSE", html)
+        # The published pages are built with the same footer.
+        for path in [ROOT / "site/index.html", *sorted((ROOT / "site/runs").glob("*.html"))]:
+            self.assertIn(write_site.RIGHTS, path.read_text(encoding="utf-8"), path.name)
+
+
 if __name__ == "__main__":
     unittest.main()
