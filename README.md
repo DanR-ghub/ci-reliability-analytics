@@ -8,7 +8,7 @@ CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answ
 
 How often does a rerun turn a failed CI run green, and what does it cost? I measured it in ten open-source projects, including VS Code (Microsoft), PyTorch (Meta), and Angular (Google). The Power BI report compares them and links every result to its runs on GitHub.
 
-| 58–90% | 28 min to 3.6 h | $885 |
+| 58–89% | 28 min to 3.6 h | $885 |
 | --- | --- | --- |
 | of rerun failures turned green in the nine projects where people start most reruns | is the typical time from a failed run to a green one, depending on the project | is the list price of one month of reruns in nine projects, not counting their own machines |
 
@@ -45,7 +45,7 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/data-flow-dark.svg">
-  <img src="docs/images/data-flow-light.svg" alt="Data flow: the GitHub Actions REST API, Python, DuckDB, and dbt, then the Power BI report and the browser report">
+  <img src="docs/images/data-flow-light.svg" alt="Data flow: Python collects runs from the GitHub Actions REST API every week into raw JSON Lines files in git. DuckDB and dbt turn them into bronze, silver, and gold layers, exported as CSV files. The Power BI report, the browser report on GitHub Pages, and the full study read the CSV files.">
 </picture>
 
 | Part | Tools |
@@ -53,7 +53,7 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 | Collect the data | Python, GitHub REST API |
 | Store and model it | DuckDB, dbt, SQL |
 | Report | Power BI: DAX, PBIP and TMDL files |
-| Website | JavaScript, HTML, CSS, GitHub Pages |
+| Website and full study | JavaScript, HTML, CSS, Jinja, GitHub Pages |
 | Checks | GitHub Actions, Python tests, Playwright, axe-core, lychee |
 
 The data goes through three layers in dbt: bronze views of the raw tables, silver tables that classify runs and jobs, and gold tables for the reports. The tables the reports read are exported to CSV files in [`data/gold`](data/gold), so the Power BI report and the browser report show the same numbers and a pull request shows each changed row. [Data architecture](docs/data-architecture.md) explains the layers, where each raw file comes from, and why I chose DuckDB.
