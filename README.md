@@ -2,7 +2,7 @@
 
 CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answers which workflows fail, how often a rerun restores a passing build, and whether a targeted change improves CI.
 
-**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html))
+**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html)) · **[Download the Power BI report](https://github.com/DanR-ghub/ci-reliability-analytics/raw/main/powerbi/RerunStudy.pbix)**
 
 ## Rerun study
 
