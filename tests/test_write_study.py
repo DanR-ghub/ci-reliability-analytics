@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from datetime import date
@@ -76,7 +77,8 @@ class FieldTests(unittest.TestCase):
 
     def test_the_text_types_no_number_by_hand(self):
         # Only the issue number and the confidence level of the intervals are written out.
-        self.assertEqual(["#78", "95%"], write_study.stray_digits("en"))
+        for language in write_study.LANGUAGES:
+            self.assertEqual(["#78", "95%"], write_study.stray_digits(language), language)
 
     def test_numbers_written_as_words_were_read(self):
         # Each of these was read: the design of the study (ten projects, six months, the three projects of the
@@ -88,6 +90,32 @@ class FieldTests(unittest.TestCase):
                           "three ways", "twice", "twice i", "two apart", "two errors", "two had", "two mistakes",
                           "two months", "two parts", "two rates"],
                          write_study.stray_number_words("en"))
+        # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
+        self.assertEqual(["czterech tygodniach", "dwa błędy", "dwa pierwsze", "dwa razy", "dwie części",
+                          "dwoma błędami", "dwoma kolejnymi", "dwóch błędów", "dziesięciu projektach",
+                          "dziesięciu projektów", "dziesięć porównań", "dziesięć projektów", "dziesięć znanych",
+                          "kilka otwartych", "kilka pytań", "kilku minutach", "połowy", "połowę", "połowę czasu",
+                          "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
+                          "trzy pytania", "trzy sposoby"],
+                         write_study.stray_number_words("pl"))
+
+    def test_the_recommendations_read_in_polish(self):
+        self.assertEqual(
+            ("Najpierw napraw ten job: Linux / Electron-Smoke (wszystkie shardy)",
+             "Po 457 awariach uruchomiono go ponownie i przeszedł na tym samym commicie 1383 razy, ostatnio 29 listopada."),
+            write_study.translate_recommendation(
+                "pl", "Fix this job first: Linux / Electron-Smoke (all shards)",
+                "It ran again after 457 failures and passed 1,383 times on the same commit, the last time on November 29."))
+        self.assertEqual(
+            ("Raz automatycznie ponów joby, które padły",
+             "Ludzie zwykle czekają z ponowieniem 1,7 h. Usunięcie czekania kosztuje około 1,56 USD na przebieg."),
+            write_study.translate_recommendation(
+                "pl", "Rerun the failed jobs once, automatically",
+                "People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run."))
+
+    def test_a_recommendation_without_a_polish_text_stops_the_build(self):
+        with self.assertRaisesRegex(ValueError, "No Polish text"):
+            write_study.translate_recommendation("pl", "Pin the toolchain", "It changed twice.")
 
     def test_every_fixed_number_names_its_source(self):
         fixed = write_study.read_fixed()
@@ -129,15 +157,26 @@ class WriteUpTests(unittest.TestCase):
             cls.pages, _ = write_study.build(gold, db, projects)
 
     def test_every_figure_is_drawn_once_in_order(self):
-        html = self.pages["en"]
-        self.assertEqual(sorted(write_study.FIGURES), charts.check_figures(html))
-        positions = [html.index(f'id="fig-{name}"') for name in write_study.FIGURES]
-        self.assertEqual(sorted(positions), positions)
+        for language, html in self.pages.items():
+            self.assertEqual(sorted(write_study.FIGURES), charts.check_figures(html), language)
+            positions = [html.index(f'id="fig-{name}"') for name in write_study.FIGURES]
+            self.assertEqual(sorted(positions), positions, language)
 
     def test_contents_list_every_section(self):
-        ids = [anchor for anchor, _ in write_study.contents(self.pages["en"])]
-        self.assertEqual(["summary", "question", "road", "data", "method", "results", "errors", "recommendations",
-                          "limits", "next", "appendix"], ids)
+        for language, html in self.pages.items():
+            ids = [anchor for anchor, _ in write_study.contents(html)]
+            self.assertEqual(["summary", "question", "road", "data", "method", "results", "errors", "recommendations",
+                              "limits", "next", "appendix"], ids, language)
+
+    def test_both_languages_have_the_same_anchors(self):
+        # The language switch keeps the section being read, so every anchor of one version is in the other.
+        anchors = {language: set(re.findall(r'id="([^"]+)"', html)) for language, html in self.pages.items()}
+        self.assertEqual(anchors["en"], anchors["pl"])
+
+    def test_both_languages_show_the_same_numbers_in_the_tables(self):
+        # The Polish page writes 9 570 and 77,6%, the English 9,570 and 77.6%, so only the digits are compared.
+        digits = lambda html: [re.sub(r"\D", "", cell) for cell in re.findall(r"<td[^>]*>([^<]*)</td>", html)]
+        self.assertEqual(digits(self.pages["en"]), digits(self.pages["pl"]))
 
 
 if __name__ == "__main__":

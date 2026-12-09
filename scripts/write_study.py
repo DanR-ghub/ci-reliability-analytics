@@ -30,7 +30,7 @@ from markupsafe import Markup
 import study_figures as charts
 
 STUDY = Path(__file__).resolve().parent / "study"
-LANGUAGES = ("en",)
+LANGUAGES = ("en", "pl")
 Z = 1.959963984540054
 # The figures and tables in the order of the text. Their numbers follow from it.
 FIGURES = ["recovery", "first_study", "funnel", "rerun_rate", "second", "waiting", "cost", "automatic", "periods",
@@ -71,7 +71,58 @@ LABELS = {
         "funnel_runs": "Workflow runs", "funnel_reported": "Reported as failed by GitHub",
         "funnel_failed": "Failed runs in the study", "funnel_rerun": "Rerun", "funnel_green": "Turned green",
     },
+    "pl": {
+        "figure": "Wykres", "table": "Tabela", "data": "Liczby za wykresem",
+        "decision": "Decyzja", "discovery": "Odkrycie", "error": "Błąd w moich danych", "pending": "Czeka na dane",
+        "project": "Projekt", "share": "Odsetek", "of": "z", "recovery": "Skuteczność ponowień",
+        "interval": "Przedział 95%", "rerun": "Ponowione", "green": "Zielone", "failed": "Nieudane przebiegi",
+        "runs": "Przebiegi workflow", "period": "Okres", "weeks": "Tygodnie",
+        "rerun_rate": "Odsetek ponowień", "rerun_rate_before": "Odsetek ponowień z nimi",
+        "rerun_rate_after": "Odsetek ponowień bez nich",
+        "failed_before": "Nieudane przebiegi z nimi", "failed_after": "Nieudane przebiegi bez nich",
+        "with_unstarted": "Z nimi", "without_unstarted": "Bez nich",
+        "first_rerun": "Pierwsze ponowienie", "second_rerun": "Drugie ponowienie", "waited": "Czekanie ponad połowę czasu",
+        "time_to_green": "Typowy czas do zielonego", "wait": "Typowe czekanie", "cost": "Szacowany koszt",
+        "per_green": "Koszt na zielony przebieg", "hours": "Godziny jobów według cennika",
+        "own_hours": "Godziny na własnych maszynach",
+        "wait_removed": "Usunięte typowe czekanie", "per_run": "Koszt na przebieg zielony wcześniej", "unclear": "niepewny",
+        "job": "Job z największą liczbą", "random_failures": "Losowe awarie", "random_jobs": "Joby",
+        "top_share": "Udział joba", "original": "Pierwotne okno", "all_data": "Wszystkie dane",
+        "too_few": "mniej niż 25 ponowień",
+        "test_runs": "Ponowienia testowe", "simple_rule": "Prosta reguła", "model": "Model", "difference": "Różnica",
+        "advice": "Rekomendacja", "why": "Dlaczego", "month": "Miesiąc", "with_gate": "Z przebiegami bramki",
+        "without_gate": "Bez nich", "first_study": "pierwsze badanie",
+        "stage": "Etap", "count": "Przebiegi", "sample": "losowa próba", "all_runs": "wszystkie przebiegi",
+        "funnel_runs": "Przebiegi workflow", "funnel_reported": "Nieudane według GitHuba",
+        "funnel_failed": "Nieudane przebiegi w badaniu", "funnel_rerun": "Ponowione", "funnel_green": "Przeszły na zielono",
+    },
 }
+# The recommendations come from SQL in English. In Polish each one is rewritten from its pattern, with the numbers in
+# Polish style, and a text that matches no pattern stops the build, so a new rule cannot reach the page untranslated.
+COUNT = r"(\d[\d,]*)"
+RECOMMENDATIONS_PL = [
+    (r"Fix this job first: (.+)", "Najpierw napraw ten job: {0}"),
+    (r"Then fix this job: (.+)", "Potem napraw ten job: {0}"),
+    (r"Fix these jobs first: (.+)", "Najpierw napraw te joby: {0}"),
+    (r"Find the tests that fail at random", "Znajdź testy, które padają losowo"),
+    (r"Check the failure before a second rerun", "Sprawdź awarię przed drugim ponowieniem"),
+    (r"Rerun the failed jobs once, automatically", "Raz automatycznie ponów joby, które padły"),
+    (r"Limit the reruns that bots start", "Ogranicz ponowienia uruchamiane przez boty"),
+]
+REASONS_PL = [
+    (rf"It ran again after {COUNT} failures and passed {COUNT} times on the same commit, the last time on (\w+) (\d+)\.",
+     "Po {0} awariach uruchomiono go ponownie i przeszedł na tym samym commicie {1}, ostatnio {2}."),
+    (rf"Together, their shards ran again after {COUNT} failures and passed {COUNT} times on the same commit\.",
+     "Ich shardy uruchomiono ponownie łącznie po {0} awariach i przeszły na tym samym commicie {1}."),
+    (rf"In the last four weeks, {COUNT} jobs failed at random {COUNT} times\.",
+     "W ostatnich czterech tygodniach losowe awarie wystąpiły w {0} jobach (łącznie {1})."),
+    (rf"{COUNT} of {COUNT} second reruns succeeded, compared with {COUNT} of {COUNT} first ones\.",
+     "Udane drugie ponowienia: {0} z {1}, wobec {2} z {3} pierwszych."),
+    (r"People typically wait ([\d.]+) hours to rerun\. Removing the wait costs about \$([\d.]+) per run\.",
+     "Ludzie zwykle czekają z ponowieniem {0} h. Usunięcie czekania kosztuje około {1} na przebieg."),
+    (rf"{COUNT} of {COUNT} reruns that a bot started failed again, and took {COUNT} job hours\.",
+     "Po ponowieniu przez bota awaria wróciła w {0} z {1} przypadków, co zajęło {2} h pracy jobów."),
+]
 
 
 class Formats:
@@ -667,9 +718,43 @@ class Document:
 
     def _table_recommendations(self):
         L = self.label
-        body = [[escape(r["project"]), escape(r["recommendation"]), escape(r["reason"])]
+        body = [[escape(r["project"]), *map(escape, translate_recommendation(self.language, r["recommendation"], r["reason"]))]
                 for r in self.values["recommendations"]]
         return [L["project"], L["advice"], L["why"]], body, set()
+
+
+def translate_recommendation(language, recommendation, reason):
+    """The recommendation and its reason in the language of the page. English is the text of the SQL."""
+    if language == "en":
+        return recommendation, reason
+    fmt = Formats(language)
+    count = lambda text: fmt.number(int(text.replace(",", "")))
+
+    def times(text):
+        n = int(text.replace(",", ""))
+        return "raz" if n == 1 else f"{fmt.number(n)} razy"
+
+    def rewrite(patterns, text, kind):
+        for pattern, template in patterns:
+            match = re.fullmatch(pattern, text)
+            if match:
+                return pattern, template, match.groups()
+        raise ValueError(f"No Polish text for the {kind} {text!r}: add its pattern to write_study.py")
+
+    _, template, groups = rewrite(RECOMMENDATIONS_PL, recommendation, "recommendation")
+    advice = template.format(*(g.replace("(all shards)", "(wszystkie shardy)") for g in groups))
+    pattern, template, groups = rewrite(REASONS_PL, reason, "reason")
+    if pattern.startswith("It ran again"):
+        failures, passed, month, day = groups
+        when = f"{int(day)} {MONTH_NAMES['pl'][MONTH_NAMES['en'].index(month)]}"
+        why = template.format(count(failures), times(passed), when)
+    elif pattern.startswith("Together"):
+        why = template.format(count(groups[0]), times(groups[1]))
+    elif pattern.startswith("People"):
+        why = template.format(fmt.number(float(groups[0]), 1), fmt.usd(float(groups[1])))
+    else:
+        why = template.format(*(count(g) for g in groups))
+    return advice, why
 
 
 def _wilson_any(successes, trials):
@@ -720,6 +805,8 @@ def check_fields(language, env, values, fixed):
 NUMBER_WORDS = {
     "en": r"two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|halves|third|thirds|quarter|quarters|"
           r"twice|double|triple|dozen|hundred|hundreds|thousand|thousands",
+    "pl": r"dwa|dwie|dwóch|dwoma|trzy|trzech|cztery|czterech|pięć|sześć|siedem|osiem|dziewięć|dziesięć|dziesięciu|"
+          r"jedenaście|dwanaście|pół|połowa|połowę|połowy|dwukrotnie|dwa razy|kilka|kilku|sto|tysiąc|tysiące",
 }
 
 
@@ -732,13 +819,13 @@ def _prose(language):
 
 def stray_digits(language):
     """Digits in the text outside the fields. Each one may be a number typed by hand, so they are listed to read."""
-    return sorted(set(re.findall(r"[^\s]*\d[^\s]*", _prose(language))))
+    return sorted(set(word.rstrip(".,;:)") for word in re.findall(r"[^\s]*\d[^\s]*", _prose(language))))
 
 
 def stray_number_words(language):
     """Numbers written as words outside the fields, each with the word after it, so that a test can list them."""
     text = " ".join(_prose(language).split())
-    pattern = rf"\b(?:{NUMBER_WORDS[language]})\b(?:\s+[A-Za-z-]+)?"
+    pattern = rf"\b(?:{NUMBER_WORDS[language]})\b(?:\s+[\w-]+)?"
     return sorted(set(match.lower().strip(".,;:()") for match in re.findall(pattern, text, flags=re.I)))
 
 

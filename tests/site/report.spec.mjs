@@ -206,6 +206,32 @@ test("the full study has no accessibility problems in either theme and is linked
   expect(await accessibilityProblems(page)).toEqual([]);
 });
 
+test("the language switch opens the same section of the study in Polish and back", async ({ page }) => {
+  await page.goto("study.html#over-time");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.locator(".lang").click();
+  await expect(page).toHaveURL(/pl\/study\.html#over-time$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+  await expect(page.locator("h1")).toHaveText("Czy ponowne uruchamianie CI pomaga?");
+  await page.locator(".lang").click();
+  await expect(page).toHaveURL(/\/study\.html#over-time$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("the Polish study has no accessibility problems in either theme and links back to the report", async ({ page, isMobile }) => {
+  await page.goto("pl/study.html");
+  for (const link of await page.locator("nav.toc a[href^='#']").all()) {
+    await expect(page.locator(await link.getAttribute("href"))).toBeAttached();
+  }
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await page.locator(".theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await accessibilityProblems(page)).toEqual([]);
+  if (isMobile) await page.locator(".menu").click();
+  await page.locator("nav.toc a.back").click();
+  await expect(page).toHaveURL(/\/index\.html$/);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

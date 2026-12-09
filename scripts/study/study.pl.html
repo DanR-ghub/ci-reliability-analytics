@@ -1,0 +1,295 @@
+{#- The write-up in Polish. Every number is a field: see the description at the top of scripts/write_study.py.
+    A count that changes with the data stands after a preposition, in brackets, or after a share, so that the Polish
+    noun and verb agree with any number. -#}
+<header class="paper-head">
+<p class="kicker">CI reliability · Pełne badanie</p>
+<h1 id="title">Czy ponowne uruchamianie CI pomaga?</h1>
+<p class="author">Danylo Rohoza</p>
+<p class="lead">Nieudany przebieg CI często uruchamia się ponownie, zanim ktokolwiek przeczyta błąd. Zmierzyłem, jak często to pomaga, ile trwa i ile kosztuje, na {{ total_failed|num }} nieudanych przebiegach pull requestów w dziesięciu projektach open source. Ta strona prowadzi przez badanie od pierwszego pytania do rekomendacji, razem z dwoma błędami w moich własnych danych, które zmieniły wyniki.</p>
+<p class="byline">Przebiegi od {{ first_day|day }} do {{ last_day|day }} · <a href="../index.html">Raport z liczbami (po angielsku)</a> · <a href="https://github.com/DanR-ghub/ci-reliability-analytics">Kod i dane na GitHubie</a><span class="pdf-link"> · <a href="study.pdf">PDF</a></span></p>
+</header>
+
+<section aria-labelledby="summary">
+<h2 id="summary">Podsumowanie</h2>
+<ul class="findings">
+<li><strong>Ludzie i boty ponowili {{ of(total_rerun, total_failed) }} nieudanych przebiegów ({{ (total_rerun / total_failed)|pct(0) }}), a {{ (total_green / total_rerun)|pct }} ponowionych przebiegów przeszło na zielono ({{ of(total_green, total_rerun) }}).</strong> Skuteczność opisuje tylko te awarie, które ktoś postanowił ponowić. W {{ people_projects|num }} projektach, w których większość ponowień uruchamiają ludzie, na zielono przeszło od {{ people_low|pct(0) }} do {{ people_high|pct(0) }} ponowionych awarii. W {{ lowest.name }} było to {{ lowest.recovery|pct(0) }} ({{ of(lowest.green, lowest.rerun) }}), a boty uruchomiły {{ lowest.bot_share|pct(0) }} jego ponowień. {{ ref("recovery") }} pokazuje każdy projekt.</li>
+<li><strong>W najwolniejszych projektach przebiegi, które przeszły na zielono, przez większość czasu czekały.</strong> W {{ slowest|listing }} nieudany przebieg zwykle czekał ponad godzinę, zanim ktoś uruchomił ponowienie, które się udało, a samo ponowienie trwało krócej niż to czekanie.</li>
+<li><strong>Ponowienia kosztowały szacunkowo {{ total_cost|usd(0) }} według cennika GitHuba za {{ cost_month|long_month }}</strong>, w {{ priced_projects|num }} projektach z danymi za ten miesiąc, najwięcej {{ costliest.cost|usd(0) }} w jednym projekcie, {{ costliest.name }}. Szacunek pomija własne maszyny projektów.</li>
+<li><strong>W tym teście model nie przewidywał wyraźnie lepiej niż dotychczasowa skuteczność każdego projektu.</strong> Znał joby, które padły, i czas ich trwania.</li>
+<li><strong>Wyniki utrzymały się przez sześć miesięcy.</strong> Według porównań, które ustaliłem, zanim przeczytałem tygodnie od {{ F.backfill_start|day }}, skuteczność żadnego projektu nie zmieniła się względem pierwotnego okna. Tylko latem containerd częściej przechodził na zielono (<a href="#over-time">Wyniki w czasie</a>).</li>
+<li><strong>Każdy projekt dostaje co najmniej jeden konkretny krok.</strong> W {{ fix_projects|listing }} należy naprawić joby, które najczęściej padają losowo. W {{ find_projects|listing }} losowe awarie rozkładają się na wiele jobów, więc pierwszym krokiem jest znalezienie testów, które za nimi stoją. W {{ auto_projects|listing }} warto raz automatycznie ponawiać joby, które padły, w {{ second_projects|listing }} warto sprawdzić awarię przed drugim ponowieniem, a w {{ bot_projects|listing }} warto ograniczyć ponowienia uruchamiane przez boty (<a href="#recommendations">Rekomendacje</a>).</li>
+</ul>
+<aside class="box error summary-errors">
+<p class="box-kind">Dwa błędy w moich własnych danych</p>
+<p>Znalazłem dwa błędy w swoich danych, gdy wyniki były już opublikowane, i poprawiłem oba. <strong>W {{ total_unstarted|num }} przebiegach, które GitHub oznacza jako nieudane, nie wystartował żaden job</strong>, więc liczyłem przebiegi, w których nie było czego ponawiać, i każdy odsetek ponowień był za niski. <strong>W {{ total_gate|num }} przebiegach PyTorch job celowo zatrzymał CI</strong>, bo pull request o to poprosił, przez co PyTorch wyglądał jak projekt, w którym ponowienia prawie nigdy nie pomagają. <a href="#errors">Co się stało i co się zmieniło</a></p>
+</aside>
+{% call figure("recovery") %}Odsetek ponowionych awarii, które przeszły na zielono, z przedziałem 95%. Krótsza linia oznacza pewniejszy wynik.{% endcall %}
+</section>
+
+<section aria-labelledby="question">
+<h2 id="question">Pytanie</h2>
+<p>Gdy przebieg CI w pull requeście kończy się błędem, najszybsza reakcja to kliknąć <em>Re-run failed jobs</em> i liczyć na pech. Czasem to był pech: pobieranie przekroczyło czas albo maszynie zabrakło pamięci. Czasem kod jest zepsuty, a ponowienie dodaje tylko kolejny czerwony przebieg i więcej czekania. W niektórych projektach boty ponawiają awarie według reguł.</p>
+<p>Chciałem odpowiedzieć na trzy pytania dla znanych projektów:</p>
+<ol>
+<li>Jak często ponowienie zmienia nieudany przebieg w zielony?</li>
+<li>Ile to trwa i ile kosztują ponowienia?</li>
+<li>Co projekt powinien z tym zrobić: ponawiać automatycznie, naprawić job czy przestać ponawiać?</li>
+</ol>
+<h3 id="terms">Pojęcia</h3>
+<dl class="terms">
+<dt>Przebieg, próba, job</dt><dd><em>Przebieg</em> (run) to jedno uruchomienie workflow dla commita. Ponowienie dodaje <em>próbę</em> (attempt) do tego samego przebiegu. Każda próba uruchamia <em>joby</em>, na przykład build albo zestaw testów, a częściowe ponowienie uruchamia tylko joby, które padły.</dd>
+<dt>Nieudany przebieg</dt><dd>Przebieg pull requesta, którego pierwsza próba się nie powiodła i uruchomiła co najmniej jeden job, i to nie tylko job, który celowo zatrzymuje CI.</dd>
+<dt>Odsetek ponowień</dt><dd>Część nieudanych przebiegów, które ktoś ponowił: ponowione awarie podzielone przez nieudane przebiegi.</dd>
+<dt>Skuteczność</dt><dd>Część ponowionych awarii, które ponowienie zmieniło w zielone: zielone przebiegi podzielone przez ponowione awarie. To główna miara badania.</dd>
+<dt>Czas do zielonego</dt><dd>Dla przebiegu, który przeszedł na zielono: czas od końca nieudanej próby do końca pierwszej udanej.</dd>
+<dt>Losowa awaria</dt><dd>Job padł losowo, jeśli padł, a potem przeszedł w ponowieniu tego samego commita.</dd>
+<dt>Przedział 95%</dt><dd>Zakres, w którym najpewniej leży prawdziwy odsetek, biorąc pod uwagę, ile przebiegów za nim stoi. Używam przedziału Wilsona i pokazuję go dopiero od {{ F.min_runs }} przebiegów.</dd>
+</dl>
+</section>
+
+<section aria-labelledby="road">
+<h2 id="road">Jak doszło do tego badania</h2>
+{% macro milestone(n, now=false) -%}
+<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Kamień milowy {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>kończy się tym opracowaniem</span>{% endif %}</li>
+{%- endmacro %}
+<p>Badanie nie zaczęło się od dziesięciu projektów. Zaczęło się od pytania i pilotażu, a każdy krok zmieniał następny. Kroki poniżej prowadzą od pomysłu przez kamienie milowe projektu, z których każdy jest wydaniem na GitHubie. Znaczniki prowadzą do momentów, w których zmieniłem plan, odkryłem coś w danych albo znalazłem własny błąd.</p>
+<ol class="timeline">
+<li class="idea"><div><strong>Pomysł.</strong> Nieudany przebieg CI często uruchamia się ponownie, zanim ktokolwiek przeczyta błąd. Chciałem wiedzieć, czy to pomaga i czy publiczne dane mogą to pokazać.</div></li>
+<li><div><strong>Pilotaż.</strong> Porównałem {{ F.survey_repositories }} publicznych repozytoriów jako źródła danych CI i zbudowałem potok danych: GitHub API, DuckDB, dbt i Power BI, z każdą liczbą sprawdzoną w SQL.</div></li>
+<li><div><strong>Jeden kontrolowany eksperyment.</strong> Najpierw ustaliłem reguły, potem zmierzyłem, że przywrócona pamięć podręczna buildu Go skróciła sekwencję buildu TypeScriptu o {{ F.cache_reduction|pct(1) }} w {{ F.cache_pairs }} parach, z przedziałem 95% {{ interval(F.cache_low, F.cache_high) }}, znacznie powyżej progu {{ F.cache_threshold|pct(0) }} ustalonego z góry. To było inne pytanie, ale wyrobiło nawyk zapisywania reguł przed wynikiem.</div></li>
+{{ milestone(1) }}
+<li><div><strong>Pierwsze liczby ponowień.</strong> {{ F.typescript_days }} dni CI TypeScriptu. <a class="tag error" href="#early-sign">Wczesny sygnał, który przeoczyłem</a></div></li>
+<li><div><strong>Pierwsze badanie trzech projektów.</strong> Za mało ponowień, żeby cokolwiek porównać. <a class="tag decision" href="#too-few">Decyzja</a> <a class="tag discovery" href="#no-end-times">Odkrycie</a></div></li>
+<li><div><strong>Dziesięć projektów.</strong> Wybranych według liczby ponawianych awarii, zanim przeczytałem jakikolwiek wynik. <a class="tag decision" href="#no-control">Decyzja</a></div></li>
+{{ milestone(2) }}
+<li><div><strong>Większe próby.</strong> Dłuższe okna dla Angulara i Netty oraz koszty PyTorch. <a class="tag decision" href="#longer-windows">Decyzja</a></div></li>
+<li><div><strong>Dlaczego ponowienia pomagają.</strong> Joby, które padają losowo, model, który próbuje przewidzieć ponowienie, i automatyczne ponowienia. <a class="tag discovery" href="#memory">Odkrycie</a> <a class="tag error" href="#unstarted">Błąd</a></div></li>
+<li><div><strong>Rekomendacje i raport w przeglądarce.</strong> Co powinien zrobić każdy projekt i raport na GitHub Pages.</div></li>
+{{ milestone(3) }}
+<li><div><strong>Platforma danych.</strong> Warstwy tabel, pliki CSV dla Power BI i odświeżanie, które dodaje każdy zakończony tydzień.</div></li>
+<li><div><strong>Wyniki w czasie.</strong> Skok na wykresie PyTorch doprowadził do drugiego błędu. <a class="tag error" href="#gate">Błąd</a></div></li>
+<li><div><strong>Sześć miesięcy danych.</strong> Każdy projekt od {{ F.backfill_start|day }}, z porównaniami ustalonymi, zanim przeczytałem nowe tygodnie. <a class="tag discovery" href="#over-time">Odkrycie</a></div></li>
+<li><div><strong>Rekomendacje sprawdzone ponownie.</strong> Na najnowszych tygodniach, co zmieniło ich reguły. <a class="tag decision" href="#new-rules">Decyzja</a></div></li>
+<li><div><strong>To opracowanie.</strong> Całe badanie na jednej stronie, zbudowane z tych samych danych co raport.</div></li>
+{{ milestone(4, now=true) }}
+<li class="later" aria-label="Ciąg dalszy nastąpi"><div>…</div></li>
+</ol>
+
+<h3 id="pilot">Pilotaż i pierwsze badanie</h3>
+<p>Pilotaż pokazał, że GitHub API przechowuje wystarczająco dużo historii przebiegu, żeby zobaczyć jego próby i joby, i że potok danych może odtworzyć te same liczby z zapisanych odpowiedzi. Pierwsze liczby ponowień pochodziły z {{ F.typescript_days }} dni CI TypeScriptu, a potem z {{ F.first_study_days }} dni TypeScriptu, Guavy i Docker Compose.</p>
+{% call box("decision", "Trzy projekty to za mało", "too-few") %}
+<p>W pierwszym badaniu ponowiono tylko {{ F.first_typescript_rerun + F.first_guava_rerun + F.first_compose_rerun }} nieudanych przebiegów, w tym {{ F.first_guava_rerun }} w Guavie. Jeden sukces więcej albo mniej zmieniłby wynik Guavy o połowę. {{ ref("first_study") }} pokazuje, jak szerokie były przedziały.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> przestałem rozbudowywać analizę trzech projektów i zacząłem szukać projektów z dużo większą liczbą ponowień.</p>
+{% endcall %}
+{% call figure("first_study") %}Skuteczność w trzech projektach pierwszego badania i w trzech projektach obecnego badania z największą liczbą ponowień, z przedziałami 95%. Przedziały pierwszego badania są pokazane, choć stoi za nimi mniej niż {{ F.min_runs }} przebiegów.{% endcall %}
+{% call box("discovery", "GitHub nie podaje, kiedy próba się skończyła", "no-end-times") %}
+<p>Chciałem znać dokładny czas od awarii do zielonego przebiegu. Sprawdziłem {{ F.end_times_checked }} prób i dla żadnej API nie podało potwierdzonego czasu zakończenia.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> czas do zielonego jest szacunkiem z ostatniej aktualizacji każdej próby. Porównałem ten szacunek z końcem ostatniego joba w {{ F.end_time_runs|num }} zielonych ponowieniach i w {{ F.end_time_off }} z nich różnił się o ponad minutę.</p>
+{% endcall %}
+
+<h3 id="choosing">Wybór dziesięciu projektów</h3>
+{% call box("decision", "Bez grupy kontrolnej", "no-control") %}
+<p>Najpierw planowałem porównać trzy projekty z grupą projektów w Pythonie. W żadnej z grup nic nie zmieniono, więc nie było efektu, który grupa kontrolna mogłaby wyodrębnić, a porównanie i tak opierałoby się na tych samych nielicznych ponowieniach.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> zrezygnowałem z tego pomysłu przed zebraniem danych i zadałem prostsze pytanie na większej liczbie projektów.</p>
+{% endcall %}
+<p>Przez {{ F.screened_days }} dni przejrzałem {{ F.screened_repositories }} znanych repozytoriów i w każdej z {{ F.screened_groups|num }} grup językowych zostawiłem po {{ F.screened_kept|num }} z największą liczbą ponowionych awarii. Potem przejrzałem {{ F.screened_big }} repozytoriów Google i Meta i dodałem po jednym z każdej firmy, żeby w badaniu były projekty, które zna większość czytelników. PyTorch ma tak wiele przebiegów, że wylosowałem próbę, ten sam odsetek z każdego okresu: {{ of(P.pytorch.listed_runs, P.pytorch.runs_on_github) }} przebiegów.</p>
+{% call box("decision", "Dłuższe okna dla najmniejszych prób", "longer-windows") %}
+<p>W ciągu {{ F.first_study_days }} dni Angular miał {{ F.angular_short_rerun }} ponowionych awarii, a Netty {{ F.netty_short_rerun }}. Rozszerzyłem oba projekty na każdy pełny tydzień, który GitHub jeszcze wyświetla, co dziś daje odpowiednio {{ P.angular.rerun|num }} i {{ P.netty.rerun|num }}. Okna wybrałem na podstawie liczby przebiegów, zanim przeczytałem nowe wyniki.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> ich wyniki prawie się nie zmieniły, z {{ F.angular_short_recovery|pct }} na {{ P.angular.recovery|pct }} i z {{ F.netty_short_recovery|pct }} na {{ P.netty.recovery|pct }}, a przedziały 95% zawęziły się do {{ interval(P.angular.low, P.angular.high) }} i {{ interval(P.netty.low, P.netty.high) }}.</p>
+{% endcall %}
+</section>
+
+<section aria-labelledby="data">
+<h2 id="data">Dane</h2>
+<p>Wszystkie dane pochodzą z publicznego GitHub Actions API: przebiegi, ich próby, joby ponowień oraz, dla przebiegów, które przeszły na zielono, czas ostatniej aktualizacji każdej próby. Każda odpowiedź jest zapisana jako plik w repozytorium, więc każdy może odtworzyć każdą liczbę bez API.</p>
+{% call table("sample") %}Projekty i ich okresy. Badanie liczy tylko przebiegi pull requestów.{% endcall %}
+<p>Większość projektów obejmuje okres od {{ P.vscode.first_day|day }} do {{ P.vscode.last_day|day }} ({{ P.vscode.weeks }} tyg.), a cotygodniowe odświeżanie dodaje tydzień w każdy poniedziałek. Angular i Netty zaczynają się {{ P.angular.first_day|day }}, bo ponawiają mało awarii. PyTorch pozostaje próbą z okresu od {{ P.pytorch.first_day|day }} do {{ P.pytorch.last_day|day }}, bo GitHub nie wyświetla już wielu jego późniejszych przebiegów.</p>
+<p>Nie każdy przebieg, który GitHub nazywa nieudanym, jest nieudanym przebiegiem w badaniu. {{ ref("funnel") }} pokazuje, ile zostaje na każdym etapie. Przebiegi, w których nie wystartował żaden job, i przebiegi, które job celowo zatrzymał, są pominięte, co wyjaśnia sekcja <a href="#errors">Błędy w moich danych</a>.</p>
+{% call figure("funnel") %}Od wszystkich przebiegów workflow do przebiegów, które przeszły na zielono po ponowieniu, we wszystkich dziesięciu projektach.{% endcall %}
+<h3 id="quality">Jak sprawdzałem dane</h3>
+<ul>
+<li>Każdy tydzień przebiegów musi zgadzać się z liczbą, którą GitHub dla niego podaje, a wyszukiwanie, które trafia na limit API wynoszący {{ F.search_limit|num }} wyników, dzielę, aż się zmieści.</li>
+<li>Ponowienie wymienia joby, które przeniosło z poprzedniej próby. Liczę tylko joby, które wystartowały w ponowieniu, więc żaden czas maszyny nie liczy się dwa razy.</li>
+<li>Przebiegi, które czekały na zgodę opiekuna (<code>action_required</code>), nie zakończyły się błędem, więc nie są nieudanymi przebiegami.</li>
+<li>Boty uruchamiają {{ P.pytorch.bot_share|pct(0) }} ponowień w PyTorch i {{ P.airflow.bot_share|pct(0) }} w Airflow. Bot ponawia według reguły, a człowiek wtedy, gdy awaria wygląda podejrzanie, więc pokazuję oba przypadki osobno.</li>
+<li>Manifest zapisuje skrót każdego pliku, a baza danych wczytuje tylko pliki z tej listy.</li>
+</ul>
+</section>
+
+<section aria-labelledby="method">
+<h2 id="method">Metoda</h2>
+<p>Badanie jest obserwacyjne. W projektach niczego nie zmieniano, więc liczby opisują to, co robili ich programiści i boty, a nie to, co by się stało, gdyby wszyscy ponawiali każdą awarię.</p>
+<p>Okna, reguły kwalifikacji i miary zapisałem w <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">protokole badania</a>, zanim przeczytałem jakikolwiek wynik ponowień. Miary to odsetek ponowień i skuteczność zdefiniowane <a href="#terms">wyżej</a>. Za każdym odsetkiem musi stać co najmniej {{ F.min_runs }} przebiegów i towarzyszy mu przedział Wilsona 95%. Pierwsze reguły kwalifikacji zapisałem z góry, a definicję nieudanego przebiegu zmieniłem po znalezieniu każdego z <a href="#errors">dwóch błędów</a> w danych. Gdy dodawałem tygodnie od {{ F.backfill_start|day }}, zapisałem w <a href="https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927">#78</a>, jak je porównam, zanim je przeczytałem.</p>
+<p>dbt oblicza liczby, a osobne zapytanie SQL oblicza je jeszcze raz. Raport Power BI, raport w przeglądarce i ta strona muszą pokazywać te same liczby co to zapytanie, a jeśli tak nie jest, build się zatrzymuje. Ta strona jest budowana co tydzień z tych samych danych, a build zatrzymuje się także wtedy, gdy zdanie porównujące projekty przestaje zgadzać się z danymi.</p>
+<h3 id="after-results">Wybrane po zobaczeniu wyników</h3>
+<p>Niektóre wybory zapadły po tym, jak zobaczyłem dane. Nie zmieniają głównej miary, ale czytelnik powinien o nich wiedzieć:</p>
+<ul>
+<li>Czas do zielonego, który dodałem po zobaczeniu pozostałych wyników.</li>
+<li>Koszt na przebieg, który przeszedł na zielono, oraz koszt jednego miesiąca kalendarzowego zamiast ostatnich tygodni każdego projektu, żeby raporty mogły podać nazwę miesiąca.</li>
+<li>Pominięcie na listach jobów tych, których mediana trwania jest krótsza niż minuta. Zwykle zbierają tylko wyniki innych jobów i startują za każdym razem od nowa.</li>
+<li>Porównanie między projektami, jak często job przechodził, gdy uruchomiono go ponownie.</li>
+<li>Reguły rekomendacji, które podsumowują to, co wyniki już pokazały, i to, jak zmieniłem je {{ F.rules_day|day }} (<a href="#new-rules">dlaczego</a>).</li>
+<li>Do którego miesiąca należy tydzień. Przesunięcie tygodnia do następnego miesiąca zmienia to, które zmiany między miesiącami przechodzą mój test (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/trends-over-time.md#notes-on-larger-changes">Wyniki w czasie</a>).</li>
+</ul>
+</section>
+
+<section aria-labelledby="results">
+<h2 id="results">Wyniki</h2>
+<p class="answer">Ponowiono {{ of(total_rerun, total_failed) }} nieudanych przebiegów ({{ (total_rerun / total_failed)|pct(0) }}), a {{ (total_green / total_rerun)|pct }} z nich przeszło na zielono ({{ of(total_green, total_rerun) }}).</p>
+
+<h3 id="how-often-rerun">Jak często nieudane przebiegi są ponawiane?</h3>
+<p class="answer"><strong>Od {{ (projects|map(attribute="rate")|min)|pct(0) }} do {{ (projects|map(attribute="rate")|max)|pct(0) }} nieudanych przebiegów, zależnie od projektu.</strong> {{ ref("rerun_rate") }} pokazuje każdy projekt.</p>
+{% call figure("rerun_rate") %}Odsetek nieudanych przebiegów, które ktoś ponowił.{% endcall %}
+
+<h3 id="do-reruns-help">Czy ponowienia pomagają?</h3>
+<p class="answer"><strong>Zwykle tak, a projekty bardzo się różnią.</strong> W {{ highest.name }} na zielono przeszło {{ highest.recovery|pct(0) }} ponowionych awarii ({{ of(highest.green, highest.rerun) }}), a w {{ lowest.name }} {{ lowest.recovery|pct(0) }} ({{ of(lowest.green, lowest.rerun) }}). Ich przedziały 95%, {{ interval(highest.low, highest.high) }} i {{ interval(lowest.low, lowest.high) }}, się nie nakładają. {{ ref("recovery") }} pokazuje każdy projekt.</p>
+<p>Ma znaczenie, kto uruchamia ponowienie. W PyTorch boty uruchomiły {{ P.pytorch.bot_share|pct(0) }} ponowień, a na zielono przeszło {{ of(P.pytorch.bot_green, P.pytorch.bot_rerun) }} ich ponowień, wobec {{ of(P.pytorch.person_green, P.pytorch.person_rerun) }} po ponowieniu przez człowieka. W Airflow było odwrotnie: {{ P.airflow.bot_recovery|pct(0) }} po ponowieniu przez bota i {{ P.airflow.person_recovery|pct(0) }} po ponowieniu przez człowieka.</p>
+<p class="limits">Badanie mierzy skuteczność wśród awarii, które ludzie albo boty postanowili ponowić.</p>
+
+<h3 id="second-rerun">Czy drugie ponowienie pomaga?</h3>
+<p class="answer"><strong>W {{ second_projects|listing }} dużo rzadziej niż pierwsze.</strong> W pozostałych projektach oba odsetki są zbliżone. {{ ref("second") }} pokazuje projekty, w których było co najmniej {{ F.min_runs }} drugich ponowień.</p>
+{% call figure("second") %}Odsetek pierwszych ponowień, które się udały, i drugich ponowień po pierwszym, które znowu się nie powiodło.{% endcall %}
+
+<h3 id="time-to-green">Ile trwa, zanim przebieg jest zielony?</h3>
+<p class="answer"><strong>Zwykle od {{ fastest.minutes_to_green|dur }} w {{ fastest.name }} do {{ slowest[-1].minutes_to_green|dur }} w {{ slowest[-1].name }}, a większość tego czasu to czekanie.</strong> W {{ slowest|listing }}, najwolniejszych projektach, większość czasu mija, zanim ktoś uruchomi ponowienie, które się uda. W Moby {{ P.moby.waited_most|pct(0) }} zielonych przebiegów spędziło na czekaniu ponad połowę czasu.</p>
+{% call figure("waiting") %}Odsetek przebiegów, które przeszły na zielono, w których czekanie przed udanym ponowieniem zajęło ponad połowę czasu do zielonego, z typowym czekaniem i typowym czasem do zielonego.{% endcall %}
+<p class="limits">Czasy obejmują tylko przebiegi, które przeszły na zielono. Koniec próby jest szacowany z jej ostatniej aktualizacji, a czekanie obejmuje noce i weekendy.</p>
+{% call box("discovery", "Czekanie ma większe znaczenie niż maszyna", "waiting-discovery") %}
+<p>Spodziewałem się, że najwięcej czasu zajmie samo ponowienie. W Moby typowe udane ponowienie trwało {{ P.moby.rerun_minutes|dur }}, po czekaniu trwającym {{ P.moby.wait_minutes|dur }}.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> warto było sprawdzić automatyczne ponowienia, bo usuwają czekanie, a nie samo ponowienie.</p>
+{% endcall %}
+
+<h3 id="cost">Ile kosztują ponowienia?</h3>
+<p class="answer"><strong>{{ total_cost|usd(0) }} według cennika za {{ cost_month|long_month }}, w {{ priced_projects|num }} projektach z danymi za ten miesiąc.</strong> {{ ref("cost") }} pokazuje każdy projekt, z kosztem na przebieg, który przeszedł na zielono.</p>
+{% call figure("cost") %}Szacowany koszt czasu jobów w ponowieniach za {{ cost_month|long_month }}, według cennika GitHuba z {{ F.price_day|day }}, z kosztem na przebieg, który przeszedł na zielono.{% endcall %}
+<p class="limits">To ceny z cennika, a nie to, co projekty płacą. Praca na ich własnych maszynach nie ma ceny, więc w {{ own_machines|listing }} koszty są wyższe, niż widać. Airflow od {{ F.airflow_own_since|day }} uruchamia wiele jobów na własnych maszynach, więc jego koszt na zielony przebieg jest zaniżony. {{ unpriced|listing }} nie ma kosztu, bo jego próba kończy się przed miesiącem, za który liczę koszty ({{ cost_month|long_month }}).</p>
+
+<h3 id="which-jobs">Które joby padają losowo?</h3>
+<p class="answer"><strong>Tylko w {{ one_job|listing }} wyróżnia się jeden job.</strong> {% for p in one_job %}Tam na <code>{{ p.random_top_job }}</code> przypada {{ p.random_top_share|pct(0) }} losowych awarii. {% endfor %}W pozostałych projektach na job z największą liczbą losowych awarii przypada od {{ spread_low|pct(0) }} do {{ spread_high|pct(0) }} z nich, więc rozkładają się na wiele jobów, co pokazuje {{ ref("random_jobs")|lower }}.</p>
+{% call table("random_jobs") %}Losowe awarie w każdym projekcie, liczba jobów, z których pochodzą, i job, w którym było ich najwięcej. Shardy jednego joba liczą się jako jeden job, a joby z medianą trwania poniżej minuty są pominięte.{% endcall %}
+{% call box("discovery", "Losowa awaria nie oznacza niestabilnego testu", "memory") %}
+<p>Przeczytałem logi {{ F.logs_read }} losowych awarii joba <code>Compile &amp; Hygiene</code> w VS Code. W żadnej przyczyną nie był kod. W {{ F.logs_memory }} przypadkach system zabił proces z kodem wyjścia <code>{{ F.memory_exit_code }}</code>, co zwykle oznacza, że maszynie zabrakło pamięci. W {{ F.logs_download }} przypadkach nie powiodło się pobieranie albo instalacja.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> rekomendacja naprawy joba oznacza naprawę jego maszyny albo pobierania równie często jak jego testów.</p>
+{% endcall %}
+
+<h3 id="prediction">Czy awaria mówi, czy ponowienie pomoże?</h3>
+<p class="answer"><strong>Nie na tyle dobrze, żeby na tej podstawie decydować.</strong> Model uczył się na pierwszych {{ F.prediction_train_share|pct(0) }} ponowień każdego projektu, wiedząc, które joby padły, ile ich było i jak długo trwały. Na pozostałych {{ F.prediction_runs|num }} ponowieniach jego średni błąd wyniósł {{ F.prediction_model|num(3) }}, wobec {{ F.prediction_rule|num(3) }} dla prostej reguły, która każdemu przebiegowi daje wcześniejszą skuteczność jego projektu. Różnica, {{ F.prediction_gain|num(3) }}, ma przedział 95% od {{ F.prediction_gain_low|num(3) }} do {{ F.prediction_gain_high|num(3) }}, więc może wynosić zero.</p>
+{% call table("prediction") %}Średni błąd przewidywanych szans (wynik Briera) na ostatnich {{ (1 - F.prediction_train_share)|pct(0) }} ponowień. Niższy jest lepszy, a dodatnia różnica oznacza, że model był lepszy.{% endcall %}
+<p>Model pomaga trochę w Angularze: dla {{ F.prediction_angular_low }} z {{ F.prediction_angular_test }} ponowień podał szansę poniżej połowy, a {{ F.prediction_angular_right }} z nich nie przeszło na zielono. Poza PyTorch model pominąłby {{ F.prediction_skipped }} ponowień. Z nich {{ F.prediction_skipped_green }} przeszło na zielono.</p>
+<p class="limits">Cotygodniowe odświeżanie nie powtarza tej analizy. Obejmuje ona ponowienia do {{ F.prediction_data_day|day }}, z jednym modelem i domyślnymi ustawieniami, których nie zmieniałem po zobaczeniu wyników.</p>
+
+<h3 id="automatic">Czy automatyczne ponowienia się opłacają?</h3>
+<p class="answer"><strong>Najwyraźniej w {{ auto_projects|listing }}.</strong> Tam nieudany przebieg zwykle czeka ponad godzinę, zanim ktoś go ponowi, a jedno automatyczne ponowienie jobów, które padły, usunęłoby to czekanie za szacunkowy dodatkowy koszt poniżej {{ F.auto_max_usd|usd(0) }} na każdy przebieg, który wcześniej przejdzie na zielono, nawet jeśli żadna z awarii, których nikt nie ponowił, by nie przeszła.</p>
+{% call figure("automatic") %}Typowe czekanie, które usunęłoby jedno automatyczne ponowienie po każdej awarii, i jego koszt na przebieg, który wcześniej przejdzie na zielono, jeśli żadna z awarii, których nikt nie ponowił, by nie przeszła.{% endcall %}
+<p>Netty czeka najdłużej, {{ P.netty.auto_wait|dur }}, ale niewiele jego przebiegów przeszłoby wcześniej na zielono, więc każdy kosztowałby około {{ P.netty.auto_per_run|usd(0) }}. VS Code i Next.js zyskują niewiele: ludzie ponawiają tam już po kilku minutach, a dodatkowe ponowienia kosztowałyby {{ P.vscode.auto_usd|usd(0) }} i {{ P.nextjs.auto_usd|usd(0) }} tygodniowo, więcej niż w jakimkolwiek innym projekcie. Airflow nie ma kosztu, bo w pierwotnym oknie trzy sposoby szacowania dodatkowego czasu jobów dały od {{ F.auto_airflow_low_hours|num }} do {{ F.auto_airflow_high_hours|num }} godzin tygodniowo. PyTorch nie ma tu wyniku, bo większość jego ponowień uruchamiają boty, a wtedy reguły nie dają odpowiedzi.</p>
+<p class="limits">Dodatkowy czas jobów jest szacowany z losowej próby {{ F.failed_jobs_sample }} awarii na projekt, których nikt nie ponowił, a czekanie obejmuje noce i weekendy.</p>
+
+<h3 id="over-time">Czy wyniki utrzymują się przez sześć miesięcy?</h3>
+<p class="answer"><strong>Tak. Według reguł, które ustaliłem, zanim przeczytałem nowe tygodnie, skuteczność żadnego projektu się nie zmieniła.</strong> {{ F.backfill_day|day }} dodałem tygodnie od {{ F.backfill_start|day }} do każdego projektu oprócz Angulara i Netty, które zaczynały się już wcześniej, i porównałem je z pierwotnym oknem każdego projektu. W tych porównaniach Angular i Netty mają te same okresy co pozostałe projekty. Różnica się liczy, jeśli za każdym z okresów stoi co najmniej {{ F.min_runs }} przebiegów, przedział 95% różnicy nie obejmuje zera, a różnica wynosi co najmniej {{ (F.min_difference * 100)|num }} punktów procentowych. {{ ref("periods") }} pokazuje skuteczność w pierwotnym oknie i we wszystkich danych.</p>
+{% call figure("periods") %}Skuteczność w pierwotnym oknie każdego projektu i we wszystkich danych do {{ last_day|day }}. Dla Angulara i Netty pierwotne okno zaczyna się już {{ P.angular.first_day|day }}.{% endcall %}
+<p>Wykres odpowiada na pytanie, jak zmieniają się główne wyniki. Oto odpowiedzi na pozostałe pytania, które ustaliłem z góry:</p>
+<ul>
+<li><strong>Czy skuteczność jest stabilna?</strong> Tak. Największe różnice między nowymi tygodniami a pierwotnym oknem, z przedziałami 95%, miały {% for d in F.period_largest %}{{ "i " if loop.last }}{{ d.project }}, {{ d.difference|points }} punktu procentowego ({{ d.low|points }} do {{ d.high|points }}){{ ", " if not loop.last }}{% endfor %}. Ich przedziały nie obejmują zera, ale różnice są mniejsze, niż wymaga reguła.</li>
+<li><strong>Czy miesiące letnie się różnią?</strong> W odsetku ponowień w żadnym projekcie: największe różnice miały {% for d in F.summer_rate_largest %}{{ d.project }}, {{ d.difference|points }} punktu procentowego{{ ", i " if not loop.last }}{% endfor %}. W skuteczności tak, w containerd: od czerwca do sierpnia na zielono przeszło {{ of(F.summer_containerd_green, F.summer_containerd_rerun) }} ponowionych awarii, wobec {% set before = F.period_original|selectattr("repository", "equalto", P.containerd.repository)|first %}{{ of(before.green, before.rerun) }} w pierwotnym oknie, {{ F.summer_containerd_difference|points }} punktu procentowego ({{ F.summer_containerd_low|points }} do {{ F.summer_containerd_high|points }}). {{ ref("months", "tab") }} pokazuje, że w każdym letnim miesiącu jego skuteczność była wyższa niż w październiku i listopadzie, więc pierwotne okno trafiło na jego słabsze miesiące. PyTorch jest tu pominięty, bo jego pierwotne okno obejmuje większość lata.</li>
+<li><strong>Czy losowo padają te same joby?</strong> Przeważnie nie. Tylko w {{ F.random_same_first|listing }} ten sam job był pierwszy w nowych tygodniach i w pierwotnym oknie. W VS Code od czerwca do listopada na pierwszym miejscu było {{ F.vscode_first_jobs|num }} różnych jobów.</li>
+<li><strong>Czy rekomendacje się zmieniają?</strong> Według ówczesnych reguł zmieniły się {{ F.recommendations_changed|num }} z nich. Następnego dnia zmieniłem same reguły, po sprawdzeniu ich na najnowszych tygodniach (<a href="#new-rules">dlaczego</a>).</li>
+<li><strong>Czy w danych są nowe problemy?</strong> Żadnego nowego rodzaju. GitHub wyświetlił każdy nowy tydzień w całości. Z {{ F.new_reported|num }} nowych przebiegów, które GitHub oznacza jako nieudane, w {{ F.new_unstarted|num }} nie wystartował żaden job, a takie przebiegi reguły już pomijają. Bramka PyTorch, działająca od {{ F.gate_since|day }}, nie zatrzymała żadnego nowego przebiegu, a reguły kwalifikacji pominęły {{ F.new_excluded|num }}, na przykład dlatego, że nie były jeszcze zakończone, gdy je czytałem.</li>
+<li><strong>Czy PyTorch można rozszerzyć?</strong> Wstecz tak, do przodu nie. GitHub wyświetla jego przebiegi od {{ F.backfill_start|day }} w całości, więc wylosowałem próbę o tym samym odsetku co wcześniej, {{ of(F.pytorch_new_sample, F.pytorch_new_listed) }} przebiegów. Z października i listopada nadal wyświetla niewiele jego przebiegów.</li>
+</ul>
+{% call table("months") %}Skuteczność według miesięcy, w miesiącach, które obejmuje każdy projekt. Szary odsetek opiera się na mniej niż {{ F.min_runs }} ponowionych awariach. Tydzień należy do miesiąca, w którym wypada jego czwartek.{% endcall %}
+<p>Między dwoma kolejnymi miesiącami wynik czasem zmienia się bardziej, niż tłumaczy to przypadek: w przebiegach do {{ F.trend_day|day }} w {{ F.trend_projects|num }} projektach znalazło się {{ F.trend_pairs }} takich par miesięcy. Część z nich wynika ze zmiany w CI projektu, na przykład z tego, że VS Code pomija joby, na które zmiana nie może wpłynąć. Dla większości nie znalazłem przyczyny, a przy tak wielu porównaniach część z nich to przypadek (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/trends-over-time.md#notes-on-larger-changes">Wyniki w czasie</a>).</p>
+<p class="limits">Dziesięć projektów oznacza dziesięć porównań dla każdego pytania, a ja nie korygowałem progu z tego powodu.</p>
+</section>
+
+<section aria-labelledby="errors">
+<h2 id="errors">Błędy w moich danych i czego się nauczyłem</h2>
+<p>Dwa razy opublikowałem błędną liczbę i za każdym razem przyczyną było to, co uznałem za nieudany przebieg. Każda poprawka ma dwie części: co zobaczyłem, gdy znalazłem błąd, i co reguła zmienia w obecnych danych.</p>
+
+{% call box("error", "Nieudane przebiegi, które nigdy nie wystartowały", "unstarted") %}
+<p><strong>Co przeoczyłem.</strong> GitHub oznacza przebieg jako nieudany, nawet jeśli nie wystartował w nim żaden job. GitHub zamknął {{ F.unstarted_closed_share|pct(0) }} takich przebiegów {{ F.unstarted_closed_days }} dni po ich utworzeniu. Na liście przebiegów wyglądają tak samo jak zepsuty build, ale nie było w nich nic do naprawienia ani do ponowienia.</p>
+<p id="early-sign"><strong>Sygnał, który widziałem.</strong> {{ F.typescript_day|day }}, w pierwszych {{ F.typescript_days }} dniach TypeScriptu, API zwróciło pustą listę jobów dla {{ F.typescript_empty_failures }} nieudanych prób. Zapisałem tę liczbę w <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/typescript-cohort-28d.md#what-github-returned">notatkach tej kohorty</a> i zostawiłem te przebiegi jako awarie. W pierwszym badaniu trzech projektów było {{ F.first_unstarted|num }} takich przebiegów.</p>
+<p><strong>Jak to znalazłem.</strong> Żeby oszacować automatyczne ponowienia, przeczytałem joby losowej próby awarii, których nikt nie ponowił, i wiele z nich nie miało żadnych. Wcześniej czytałem tylko joby ponowionych awarii, a ponowiona awaria zawsze jakieś ma.</p>
+<p><strong>W tamtym momencie.</strong> {{ F.unstarted_day|day }} sprawdziłem wszystkie {{ F.unstarted_reported|num }} przebiegi, które GitHub oznaczył jako nieudane, i usunąłem {{ F.unstarted_removed|num }} bez jobów, czyli {{ (F.unstarted_removed / F.unstarted_reported)|pct(0) }}. W {{ F.unstarted_checked|num }} przebiegach mogłem porównać to sprawdzenie z listami jobów, które już miałem, i za każdym razem było trafne. Reguły kwalifikacji pominęły później jeden przebieg VS Code spośród nich, więc w tych samych tygodniach jest teraz o jeden nieudany przebieg mniej.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> wzrósł każdy odsetek ponowień, najbardziej w PyTorch i VS Code, a skuteczność się nie zmieniła, bo liczy tylko przebiegi, które ponowiono. Nie zmieniły się też czas do zielonego ani koszty.</p>
+{% endcall %}
+<p><strong>W obecnych danych</strong> GitHub oznacza jako nieudane {{ total_reported|num }} przebiegów, a w {{ (total_unstarted / total_reported)|pct(0) }} z nich nie wystartował żaden job ({{ total_unstarted|num }}). {{ ref("unstarted") }} i {{ ref("unstarted", "tab")|lower }} pokazują, co reguła zmienia w każdym projekcie, na danych do {{ last_day|day }}.</p>
+{% call figure("unstarted") %}Odsetek ponowień, gdy przebiegi, które nigdy nie wystartowały, liczą się jako nieudane, i bez nich, w obecnych danych.{% endcall %}
+{% call table("unstarted") %}Nieudane przebiegi i odsetki ponowień z przebiegami, które nigdy nie wystartowały, i bez nich, w obecnych danych. Obie kolumny nadal liczą przebiegi PyTorch, które job celowo zatrzymał, czego dotyczy <a href="#gate">drugi błąd</a>.{% endcall %}
+
+{% call box("error", "Przebiegi PyTorch, które prosiły o brak CI", "gate") %}
+<p><strong>Co przeoczyłem.</strong> Od {{ F.gate_since|day }} pull request w PyTorch może poprosić o brak CI, zaczynając tytuł od <code>[no-ci]</code> (<a href="https://github.com/pytorch/pytorch/commit/85970e853dc44c5e24d787c4486540f196c5093a">commit</a>). Jeden job celowo kończy się wtedy błędem, żeby nie wystartował żaden inny, a GitHub oznacza przebieg jako nieudany. Bot ponowił większość takich przebiegów, a one znowu padły na tym samym jobie. Liczyłem je jako nieudane przebiegi, które boty ponowiły na próżno.</p>
+<p><strong>Jak to znalazłem.</strong> Wykres PyTorch w czasie skoczył we wrześniu. Szukałem przyczyny w historii jego workflow i w prawie wszystkich wrześniowych ponowieniach padł tylko ten job.</p>
+<p><strong>W tamtym momencie.</strong> W moim pierwszym szacunku bez tych przebiegów na zielono przeszło {{ of(F.gate_first_green, F.gate_first_rerun) }} ponowionych przebiegów. Ostateczna reguła jest ostrzejsza: przebieg liczy się jako nieudany tylko wtedy, gdy padł też inny job, a ten job padł także w {{ F.gate_before_change }} przebiegach przed zmianą, które nadal się liczą. Poprawiłem to {{ F.gate_day|day }} i skuteczność PyTorch wzrosła z {{ (F.gate_old_green / F.gate_old_rerun)|pct }} ({{ of(F.gate_old_green, F.gate_old_rerun) }}) do {{ (F.gate_new_green / F.gate_new_rerun)|pct }} ({{ of(F.gate_new_green, F.gate_new_rerun) }}).</p>
+<p class="changed"><strong>Co to zmieniło:</strong> PyTorch nie wygląda już jak projekt, w którym ponowienia prawie nigdy nie pomagają, a jego rekomendacja ograniczenia ponowień uruchamianych przez boty przestała obowiązywać według ówczesnej reguły. W obecnych danych, które dodają tygodnie od {{ F.backfill_start|day }}, pominięcie tych przebiegów podnosi jego skuteczność z {{ (P.pytorch.started_green / P.pytorch.started_rerun)|pct }} do {{ P.pytorch.recovery|pct }}. Reguły, których używam od {{ F.rules_day|day }}, znowu zalecają ograniczenie botów, z innego powodu (<a href="#new-rules">dlaczego</a>).</p>
+{% endcall %}
+{% call figure("gate") %}Skuteczność PyTorch według miesięcy z przebiegami zatrzymanymi celowo i bez nich, w obecnych danych.{% endcall %}
+
+<h3 id="lessons-errors">Co robię teraz, żeby to się nie powtórzyło</h3>
+<ul>
+<li>Cotygodniowe odświeżanie sprawdza, czy każdy nowy nieudany przebieg ma joby, zanim go policzy.</li>
+<li>Test dbt kończy się błędem, jeśli job, który celowo zatrzymuje CI, nie pasuje do żadnego joba, który padł, więc literówka nie zostawi jego przebiegów w wynikach.</li>
+<li>Czytam losową próbę wszystkich surowych przebiegów, także tych, które analiza pomija. Pierwszy błąd ukrywał się w przebiegach, których nikt nie ponowił.</li>
+<li>Skok na wykresie to powód, żeby sprawdzić dane, zanim zacznę go wyjaśniać.</li>
+<li>Zanim dodam dane, zapisuję, jak je porównam, i sprawdzam, czy każda rekomendacja wciąż wskazuje job, który się uruchamia i pada.</li>
+</ul>
+
+<h3 id="learned">Czego się nauczyłem</h3>
+<p>W obu przypadkach wziąłem etykietę błędu z GitHuba za dobrą monetę. Gdybym zaczynał od nowa, pierwszy tydzień poświęciłbym na czytanie list jobów z próby przebiegów z ponowieniami i bez nich, także przypadków, które zamierzałem pominąć, i z tego, co znajdę, napisałbym reguły kwalifikacji, zanim policzę pierwszy odsetek.</p>
+</section>
+
+<section aria-labelledby="recommendations">
+<h2 id="recommendations">Rekomendacje</h2>
+<p>Te same reguły obowiązują każdy projekt, a za każdą rekomendacją musi stać co najmniej {{ F.min_runs }} przypadków. Projekt nie dostaje rady tam, gdzie jego liczby są za małe albo zbyt wyrównane, żeby rozstrzygnąć. Reguły napisałem po zobaczeniu wyników, więc podsumowują dane, a nie je testują. {{ ref("recommendations") }} jest przebudowywana co tydzień.</p>
+{% call box("decision", "Sprawdziłem rady na najnowszych tygodniach", "new-rules") %}
+<p>{{ F.rules_day|day }} sprawdziłem każdą rekomendację na najnowszych tygodniach i znalazłem trzy problemy. VS Code zmienił sprawdzenia pull requestów, więc job, który polecałem, ostatnio uruchomił się {{ F.rules_vscode_last|day }}. Niektóre projekty dzielą job na shardy, więc jego losowe awarie rozkładały się na shardy i żaden nie osiągał progu. Reguła wskazywała też tylko jeden job, choć w CPython dwa pierwsze miały prawie tyle samo losowych awarii.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> shardy joba liczą się teraz jako jeden job, a każdy job z wystarczającą liczbą losowych awarii dostaje rekomendację, jeśli w ostatnich czterech tygodniach nadal padał losowo. Tam, gdzie losowe awarie rozkładają się na wiele jobów, projekt dostaje zadanie znalezienia testów, które za nimi stoją. Reguła dla botów pyta teraz, czy większość ponowień uruchamianych przez boty znowu pada, co znowu daje PyTorch tę rekomendację, tym razem na podstawie ponowień, których nikt celowo nie zatrzymał. Te reguły również powstały po zobaczeniu danych i protokół to zaznacza.</p>
+{% endcall %}
+{% call table("recommendations") %}Co powinien zrobić każdy projekt i dlaczego.{% endcall %}
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Ograniczenia</h2>
+<ul>
+<li><strong>Ludzie wybierają, co ponowić.</strong> Skuteczność opisuje awarie, które ktoś postanowił ponowić. Badanie, które ponawiałoby awarie losowo, odpowiadałoby na inne pytanie.</li>
+<li><strong>Dziesięć znanych projektów</strong> to nie wszystkie projekty. Wybrałem je, bo mają wiele ponowień.</li>
+<li><strong>Tylko przebiegi pull requestów.</strong> Przebiegi na gałęzi głównej albo w kolejkach scalania mogą zachowywać się inaczej.</li>
+<li><strong>Ceny z cennika.</strong> Koszty obejmują jeden miesiąc, pomijają własne maszyny projektów i nie uwzględniają żadnych rabatów.</li>
+<li><strong>Szacowane czasy.</strong> GitHub nie publikuje, kiedy próba się skończyła.</li>
+<li><strong>Logi znikają.</strong> GitHub po pewnym czasie usuwa logi, więc mogłem przeczytać przyczyny tylko niektórych awarii.</li>
+<li><strong>PyTorch to próba</strong> ({{ P.pytorch.listed_runs|num }} przebiegów), która kończy się {{ P.pytorch.last_day|day }} i nie jest aktualizowana.</li>
+<li><strong>Reguły napisane po wynikach.</strong> Rekomendacje i niektóre miary powstały po tym, jak zobaczyłem dane (<a href="#after-results">Wybrane po zobaczeniu wyników</a>).</li>
+<li><strong>Wiele porównań.</strong> Dziesięć projektów i kilka pytań to wiele porównań, a ja nie korygowałem progów, więc część różnic to przypadek.</li>
+</ul>
+</section>
+
+<section aria-labelledby="next">
+<h2 id="next">Co dalej</h2>
+<ul>
+<li>Wersja potoku danych w chmurze, w Microsoft Fabric, sprawdzona względem wyników lokalnych.</li>
+<li>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania.</li>
+<li>Zachowywanie raportów testów z jobów, które padają losowo, zanim GitHub je usunie, żeby rady mogły wskazywać testy, a nie tylko joby.</li>
+</ul>
+<p>Sześć miesięcy zostawia kilka otwartych pytań:</p>
+<ul>
+<li>Dlaczego jesienią w containerd na zielono przechodziło mniej ponowionych awarii niż latem.</li>
+<li>Czy boty PyTorch po {{ P.pytorch.last_day|day }} nadal ponawiają na próżno, czego próba nie obejmuje.</li>
+<li>Dlaczego w VS Code job, który najczęściej pada losowo, zmienia się z miesiąca na miesiąc i czy naprawa jednego joba pomaga, gdy jego miejsce zajmuje następny.</li>
+</ul>
+</section>
+
+<section aria-labelledby="appendix">
+<h2 id="appendix">Aneks: odtwórz to sam</h2>
+<p>Każda liczba na tej stronie pochodzi z plików w repozytorium. Z Pythonem i Node.js te polecenia odtwarzają bazę danych, tabele raportu, raport w przeglądarce i tę stronę:</p>
+<pre tabindex="0" role="region" aria-label="Polecenia, które odtwarzają badanie"><code>python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
+python scripts/export_report_data.py data/local/rerun-study.duckdb
+python scripts/write_site.py data/local/rerun-study.duckdb</code></pre>
+<p>Dokumenty poniżej są po angielsku:</p>
+<ul>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md">Protokół badania</a>: okna, reguły i miary.</li>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md">Wyniki badania</a>: każda tabela w całości.</li>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/rerun_study/README.md">Jak wybrałem i sprawdziłem dane</a>.</li>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/trends-over-time.md">Wyniki w czasie</a>, ze zmianami między miesiącami, które sprawdziłem.</li>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/data-architecture.md">Architektura danych</a> i <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/data-refresh.md">cotygodniowe odświeżanie</a>.</li>
+<li><a href="https://github.com/DanR-ghub/ci-reliability-analytics/tree/main/docs/analysis/recommendations">Jedna strona na projekt</a> ze wszystkimi jego liczbami.</li>
+</ul>
+</section>

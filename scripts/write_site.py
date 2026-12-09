@@ -30,6 +30,30 @@ REPOSITORY = "https://github.com/DanR-ghub/ci-reliability-analytics"
 ADDRESS = "https://danr-ghub.github.io/ci-reliability-analytics/"
 # The same holder as in LICENSE, on every page, so that a copy of a page still names its author.
 RIGHTS = "© 2026 Danylo Rohoza (DanR-ghub). All rights reserved."
+# The words of the page around the content. The report is in English, and the write-up also in Polish.
+UI = {
+    "en": {"skip": "Skip to the content", "contents": "Contents", "pages": "Pages", "theme": "Dark theme",
+           "data": "Data from the GitHub Actions API.", "code": "Source code and method on GitHub",
+           "pbix": "Power BI report", "rights": RIGHTS, "reuse": "Reuse needs my written permission",
+           "notice": "rights notice"},
+    "pl": {"skip": "Przejdź do treści", "contents": "Spis treści", "pages": "Menu", "theme": "Ciemny motyw",
+           "data": "Dane z GitHub Actions API.", "code": "Kod źródłowy i metoda na GitHubie",
+           "pbix": "Raport Power BI", "rights": "© 2026 Danylo Rohoza (DanR-ghub). Wszelkie prawa zastrzeżone.",
+           "reuse": "Ponowne użycie wymaga mojej pisemnej zgody", "notice": "informacja o prawach"},
+}
+# The write-up in each language: where it is, the link back to the report, and the switch to the other language.
+STUDY_PAGES = {
+    "en": {"path": "study.html", "depth": 0, "back": "← The report",
+           "title": "Do CI reruns help? The full study · CI reliability",
+           "description": "How often a rerun turns a failed CI run green in ten open-source projects, how I found out, "
+                          "and the errors I found in my own data.",
+           "switch": ("pl", "PL", "Przeczytaj po polsku")},
+    "pl": {"path": "pl/study.html", "depth": 1, "back": "← Raport (po angielsku)",
+           "title": "Czy ponowne uruchamianie CI pomaga? Pełne badanie · CI reliability",
+           "description": "Jak często ponowienie zmienia nieudany przebieg CI w zielony w dziesięciu projektach open "
+                          "source, jak to sprawdziłem i jakie błędy znalazłem we własnych danych.",
+           "switch": ("en", "EN", "Read it in English")},
+}
 NUMBERS = REPOSITORY + "/blob/main/docs/analysis/recommendations/"
 SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("trend", "Over time"), ("random", "Random failures"),
             ("recommendations", "Recommendations"), ("runs", "Run evidence")]
@@ -133,13 +157,15 @@ MENU_BUTTON = ('<button class="menu" type="button" aria-expanded="false" aria-co
                '</button>')
 
 
-def page(title, description, body, depth=0, script=False, current="", nav=None, path="", study=False):
+def page(title, description, body, depth=0, script=False, current="", nav=None, path="", study=False, language="en"):
     """A page of the site. nav replaces the menu of report pages, and path is the address of the page in the site.
 
     study adds a link to the write-up below the menu. It is set only when the write-up is written, so the published
-    site never links to a page that is not there.
+    site never links to a page that is not there. language sets the words around the content, and on the write-up
+    it adds the switch to the same page in the other language.
     """
     up = "../" * depth
+    ui = UI[language]
     mark = lambda anchor: ' aria-current="page"' if anchor == current else ""
     # On the report itself the links only change the page, so they keep the address of the page it was opened at.
     links = nav or "".join(f'<a href="{up + "index.html" if depth else ""}#{anchor}" data-page="{anchor}"{mark(anchor)}>'
@@ -149,11 +175,19 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
         links += (f'<a class="study-link" href="{up}study.html"><svg viewBox="0 0 24 24" aria-hidden="true">'
                   f'{PAGE_ICONS["study"]}</svg>The full study</a>')
     url = ADDRESS + (path or ("" if not depth else "runs/"))
+    alternates = switch = ""
+    if nav:
+        alternates = "".join(f'<link rel="alternate" hreflang="{code}" href="{ADDRESS}{other["path"]}">\n'
+                             for code, other in STUDY_PAGES.items())
+        alternates += f'<link rel="alternate" hreflang="x-default" href="{ADDRESS}{STUDY_PAGES["en"]["path"]}">\n'
+        code, short, label = STUDY_PAGES[language]["switch"]
+        switch = (f'<a class="lang" href="{up}{STUDY_PAGES[code]["path"]}" hreflang="{code}" lang="{code}" '
+                  f'title="{label}"><span aria-hidden="true">{short}</span><span class="sr">{label}</span></a>\n')
     # The report runs app.js, and the write-up runs study.js, which marks the section being read in its contents.
     scripts = (f'<script type="module" src="app.js?v={version(SITE / "app.js")}"></script>' if script else
                f'<script src="{up}study.js?v={version(SITE / "study.js")}" defer></script>' if nav else "")
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-version="{version(SITE / 'data.json')}">
+<html lang="{language}" data-theme="dark" data-version="{version(SITE / 'data.json')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -163,28 +197,28 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<link rel="icon" href="{ICON}">
+{alternates}<link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{up}style.css?v={version(SITE / 'style.css')}">
 <script src="{up}header.js?v={version(SITE / 'header.js')}"></script>
 {scripts}
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<a class="skip" href="#main">{ui["skip"]}</a>
 <header class="top">
 <a class="brand" href="{up}index.html"><span class="mark" aria-hidden="true">CI</span> CI reliability</a>
-{THEME_BUTTON}
-{MENU_BUTTON}
+{switch}{THEME_BUTTON.replace("Dark theme", ui["theme"])}
+{MENU_BUTTON.replace(">Pages<", ">" + ui["pages"] + "<")}
 </header>
 <div class="layout{' study' if nav else ''}">
-<nav class="side{' toc' if nav else ''}" id="pages" aria-label="{'Contents' if nav else 'Pages'}">{links}</nav>
+<nav class="side{' toc' if nav else ''}" id="pages" aria-label="{ui['contents'] if nav else ui['pages']}">{links}</nav>
 <main id="main">
 {body}
 </main>
 </div>
 <footer>
-<p>Data from the GitHub Actions API. <a href="{REPOSITORY}">Source code and method on GitHub</a> ·
-<a href="{REPOSITORY}/raw/main/powerbi/RerunStudy.pbix">Power BI report</a></p>
-<p class="rights">{RIGHTS} Reuse needs my written permission (<a href="{REPOSITORY}/blob/main/LICENSE">rights notice</a>).</p>
+<p>{ui["data"]} <a href="{REPOSITORY}">{ui["code"]}</a> ·
+<a href="{REPOSITORY}/raw/main/powerbi/RerunStudy.pbix">{ui["pbix"]}</a></p>
+<p class="rights">{ui["rights"]} {ui["reuse"]} (<a href="{REPOSITORY}/blob/main/LICENSE">{ui["notice"]}</a>).</p>
 </footer>
 </body>
 </html>
@@ -340,13 +374,14 @@ def runs_page(project, title, runs, recovered, minutes_to_green, study=False):
                 study=study)
 
 
-def study_page(body):
+def study_page(body, language="en"):
     """The write-up, with its sections in the menu instead of the pages of the report."""
-    toc = '<a href="index.html" class="back">← The report</a>' + "".join(
+    info = STUDY_PAGES[language]
+    up = "../" * info["depth"]
+    toc = f'<a href="{up}index.html" class="back">{info["back"]}</a>' + "".join(
         f'<a href="#{anchor}">{label}</a>' for anchor, label in write_study.contents(body))
-    return page("Do CI reruns help? The full study · CI reliability",
-                "How often a rerun turns a failed CI run green in ten open-source projects, how I found out, and the "
-                "errors I found in my own data.", f'<article class="paper">{body}</article>', nav=toc, path="study.html")
+    return page(info["title"], info["description"], f'<article class="paper">{body}</article>', depth=info["depth"],
+                nav=toc, path=info["path"], language=language)
 
 
 def main():
@@ -399,7 +434,10 @@ def main():
                                   project["minutes_to_green"], study=write_up),
                         encoding="utf-8", newline="\n")
     if write_up:
-        (out / "study.html").write_text(study_page(study["en"]), encoding="utf-8", newline="\n")
+        for language, info in STUDY_PAGES.items():
+            target = out / info["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(study_page(study[language], language), encoding="utf-8", newline="\n")
     else:
         print("Left out the write-up, because a section of it waits for data. See it with --draft.")
     print(f"Wrote the browser report with {len(data['failed']['day']):,} failed runs in {len(projects)} projects"
