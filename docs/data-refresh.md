@@ -106,7 +106,7 @@ python scripts/refresh_data.py --now 2026-12-14T00:00:00Z
 
 ## What it does not update
 
-- **PyTorch.** GitHub lists none of its pull request runs for whole weeks, for example 0 runs from October 5 to 11, 2026. The collection stops at an empty week, so PyTorch stays the sample of July 27 to September 20, 2026.
+- **PyTorch.** GitHub lists none of its pull request runs for whole weeks, for example 0 runs from October 5 to 11, 2026. The collection stops at an empty week, so PyTorch stays the sample of June 1 to September 20, 2026.
 - **The texts I wrote by hand.** The text of the [study results](analysis/rerun-study-results.md) and the [study protocol](analysis/rerun-study-protocol.md) describe the data up to November 22, 2026, and the numbers at the top of the README the data up to November 29. So do the notes on the trend over time, until I add new ones. The recommendation table in the study results, the project pages, the browser report, and the Power BI report are rebuilt every week.
 
 ## Size
