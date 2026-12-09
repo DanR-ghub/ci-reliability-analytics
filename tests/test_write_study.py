@@ -83,19 +83,20 @@ class FieldTests(unittest.TestCase):
     def test_numbers_written_as_words_were_read(self):
         # Each of these was read: the design of the study (ten projects, six months, the three projects of the
         # first study, the last four weeks of a rule), the two errors, what I found on a given day (three problems,
-        # three ways to estimate), and definitions such as "more than half of the time". A number that the data can
-        # change, such as "three days" or "a third of its runs", belongs in a field instead.
+        # three ways to estimate), a number checked twice (by dbt and by SQL), and definitions such as "more than
+        # half of the time". A number that the data can change, such as "three days" or "a third of its runs",
+        # belongs in a field instead.
         self.assertEqual(["four weeks", "half", "half of", "six months", "ten comparisons", "ten open-source",
                           "ten projects", "ten well-known", "three problems", "three projects", "three things",
-                          "three ways", "twice", "twice i", "two apart", "two errors", "two had", "two mistakes",
-                          "two months", "two parts", "two rates"],
+                          "three ways", "twice", "twice can", "twice i", "two apart", "two errors", "two had",
+                          "two mistakes", "two months", "two parts", "two rates"],
                          write_study.stray_number_words("en"))
         # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
         self.assertEqual(["czterech tygodniach", "dwa błędy", "dwa pierwsze", "dwa razy", "dwie części",
                           "dwoma błędami", "dwoma kolejnymi", "dwóch błędów", "dziesięciu projektach",
                           "dziesięciu projektów", "dziesięć porównań", "dziesięć projektów", "dziesięć znanych",
-                          "kilka otwartych", "kilka pytań", "kilku minutach", "połowy", "połowę", "połowę czasu",
-                          "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
+                          "kilka otwartych", "kilka pytań", "kilku innych", "kilku minutach", "połowy", "połowę",
+                          "połowę czasu", "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
                           "trzy pytania", "trzy sposoby"],
                          write_study.stray_number_words("pl"))
 
@@ -165,8 +166,8 @@ class WriteUpTests(unittest.TestCase):
     def test_contents_list_every_section(self):
         for language, html in self.pages.items():
             ids = [anchor for anchor, _ in write_study.contents(html)]
-            self.assertEqual(["summary", "question", "road", "data", "method", "results", "errors", "recommendations",
-                              "limits", "next", "appendix"], ids, language)
+            self.assertEqual(["summary", "question", "road", "data", "method", "results", "errors", "learned",
+                              "recommendations", "limits", "next", "appendix"], ids, language)
 
     def test_both_languages_have_the_same_anchors(self):
         # The language switch keeps the section being read, so every anchor of one version is in the other.

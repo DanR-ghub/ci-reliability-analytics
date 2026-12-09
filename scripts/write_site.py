@@ -83,6 +83,8 @@ STUDY_SECTIONS = {
     "method": ('<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/>', "Method", "Metoda"),
     "results": (PAGE_ICONS["results"], "Results", "Wyniki"),
     "errors": ('<path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/>', "Errors in my data", "Błędy w danych"),
+    "learned": ('<path d="M22 9 12 4 2 9l10 5 10-5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/>', "What I learned",
+                "Czego się nauczyłem"),
     "recommendations": (PAGE_ICONS["recommendations"], "Recommendations", "Rekomendacje"),
     "limits": ('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', "Limits", "Ograniczenia"),
     "next": ('<circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/>', "What comes next", "Co dalej"),

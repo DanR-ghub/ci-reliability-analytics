@@ -202,7 +202,7 @@
 </section>
 
 <section aria-labelledby="errors">
-<h2 id="errors">Błędy w moich danych i czego się nauczyłem</h2>
+<h2 id="errors">Błędy w moich danych</h2>
 <p>Dwa razy opublikowałem błędną liczbę i za każdym razem przyczyną było to, co uznałem za nieudany przebieg. Każda poprawka ma dwie części: co zobaczyłem, gdy znalazłem błąd, i co reguła zmienia w obecnych danych.</p>
 
 {% call box("error", "Nieudane przebiegi, które nigdy nie wystartowały", "unstarted") %}
@@ -233,8 +233,20 @@
 <li>Zanim dodam dane, zapisuję, jak je porównam, i sprawdzam, czy każda rekomendacja wciąż wskazuje job, który się uruchamia i pada.</li>
 </ul>
 
-<h3 id="learned">Czego się nauczyłem</h3>
-<p>W obu przypadkach wziąłem etykietę błędu z GitHuba za dobrą monetę. Gdybym zaczynał od nowa, pierwszy tydzień poświęciłbym na czytanie list jobów z próby przebiegów z ponowieniami i bez nich, także przypadków, które zamierzałem pominąć, i z tego, co znajdę, napisałbym reguły kwalifikacji, zanim policzę pierwszy odsetek.</p>
+</section>
+
+<section aria-labelledby="learned">
+<h2 id="learned">Czego się nauczyłem</h2>
+<p>Oba błędy wzięły się z tego samego nawyku: wziąłem etykietę błędu z GitHuba za dobrą monetę. Gdybym zaczynał od nowa, pierwszy tydzień poświęciłbym na czytanie list jobów z próby przebiegów z ponowieniami i bez nich, także przypadków, które zamierzałem pominąć, i z tego, co znajdę, napisałbym reguły kwalifikacji, zanim policzę pierwszy odsetek. To najważniejsza lekcja, ale badanie nauczyło mnie też kilku innych rzeczy.</p>
+<ul>
+<li><strong>Surowe dane pokazują błąd wcześniej niż wynik.</strong> Pierwszy błąd był w moich własnych notatkach z pierwszych dni TypeScriptu, jako pusta lista jobów, długo zanim zmienił jakikolwiek odsetek (<a href="#early-sign">sygnał, który widziałem</a>). Drugi pokazał się jako skok na wykresie. Teraz czytam próbę surowych przebiegów i sprawdzam dane, zanim zacznę wyjaśniać skok.</li>
+<li><strong>Błąd chowa się tam, gdzie analiza nie zagląda.</strong> Czytałem tylko joby awarii, które ktoś ponowił, a te zawsze mają joby. Przebiegi bez jobów były wyłącznie wśród awarii, których nikt nie ruszył.</li>
+<li><strong>Najpierw policz przypadki, potem zadaj pytanie.</strong> Pierwsze badanie miało za mało ponowień, żeby cokolwiek porównać (<a href="#too-few">Decyzja</a>). Teraz wybieram projekty i okresy według tego, ile dają przypadków, zanim przeczytam wynik.</li>
+<li><strong>Reguł zapisanych z góry trudno nagiąć.</strong> Przy eksperymencie z cache i przy sześciu miesiącach nowych danych zapisałem, jak zdecyduję, zanim zobaczyłem liczby. Gdzie coś wybrałem po obejrzeniu danych, piszę o tym (<a href="#after-results">Wybrane po obejrzeniu wyników</a>).</li>
+<li><strong>Liczbę sprawdzaną podwójnie można poprawić w jednym miejscu.</strong> dbt liczy wyniki, osobne zapytanie SQL liczy je jeszcze raz, a oba raporty i ta strona muszą się z nim zgadzać. Po każdej poprawce żadna strona nie mogła zostawić starej liczby bez zatrzymania budowania.</li>
+<li><strong>Wolni byli ludzie i maszyny, nie testy.</strong> Spodziewałem się, że najdłużej trwa samo ponowienie, a w najwolniejszych projektach większość czasu zajmowało czekanie (<a href="#waiting-discovery">Odkrycie</a>). Losowe awarie, których logi przeczytałem, wzięły się z maszyny, której zabrakło pamięci, albo z nieudanego pobierania, a żadna z kodu (<a href="#memory">Odkrycie</a>).</li>
+<li><strong>Prosta reguła to uczciwy przeciwnik.</strong> Model, który wiedział, które joby padły, nie pokonał wyraźnie wcześniejszej skuteczności każdego projektu (<a href="#prediction">Wyniki</a>). Teraz porównuję model z najprostszą regułą, zanim mu zaufam.</li>
+</ul>
 </section>
 
 <section aria-labelledby="recommendations">
