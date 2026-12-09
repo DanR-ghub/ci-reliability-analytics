@@ -55,6 +55,8 @@ STUDY_PAGES = {
                           "source, jak to sprawdziłem i jakie błędy znalazłem we własnych danych.",
            "switch": ("en", "EN", "Read it in English")},
 }
+# The picture a shared link shows. scripts/print_study.mjs draws it from the first figure of the write-up.
+PREVIEW_ALT = "Share of the failed CI runs that turned green after a rerun, in each of ten open-source projects"
 NUMBERS = REPOSITORY + "/blob/main/docs/analysis/recommendations/"
 SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("trend", "Over time"), ("random", "Random failures"),
             ("recommendations", "Recommendations"), ("runs", "Run evidence")]
@@ -199,6 +201,11 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{ADDRESS}preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{PREVIEW_ALT}">
+<meta name="twitter:card" content="summary_large_image">
 {alternates}<link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{up}style.css?v={version(SITE / 'style.css')}">
 <script src="{up}header.js?v={version(SITE / 'header.js')}"></script>
@@ -409,7 +416,7 @@ def main():
         trend = rows(db, (ROOT / "powerbi/validation/rerun-trend.sql").read_text(encoding="utf-8"))
         gold.execute("set timezone = 'UTC'")
         read_report_tables(gold, args.data)
-        study, pending = write_study.build(gold, db, projects)
+        study, pending, fields = write_study.build(gold, db, projects)
     # The published site gets the write-up only when no section waits for data. Until then the build leaves it out,
     # so the weekly refresh and the check in CI keep working, and --draft shows the whole text outside site/.
     write_up = args.draft or not pending
@@ -422,7 +429,11 @@ def main():
     data_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     check(data_path, projects, repeated)
     check_months(data_path, trend)
+    # The main findings stand under the title of the report, above the box about Power BI.
     body = node(data_path)
+    if body.count('<aside class="about">') != 1:
+        raise ValueError("The report has no single box about Power BI to put the main findings above")
+    body = body.replace('<aside class="about">', write_study.summary(fields, write_up) + '<aside class="about">')
     (out / "index.html").write_text(page(
         "Do CI reruns help? · CI reliability",
         "How often a rerun turns a failed CI run green in ten open-source projects, and what it costs.",

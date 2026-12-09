@@ -273,6 +273,12 @@ h3 { font-size: 1.1rem; margin: 0; }
 .note { font-size: 0.9rem; }
 .crumb { margin: 24px 0 0; }
 .hero { margin-top: 0; }
+/* The main findings of the study, under the title of the report. */
+.key-findings { max-width: 62rem; margin: 20px 0; }
+.key-findings h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.key-findings ul { margin: 0 0 8px; padding-left: 20px; }
+.key-findings li + li { margin-top: 6px; }
+.key-findings .note { margin: 0; font-size: 0.9rem; }
 
 .about {
   margin: 16px 0;

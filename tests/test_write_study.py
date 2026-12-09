@@ -154,7 +154,7 @@ class WriteUpTests(unittest.TestCase):
             gold.execute("set timezone = 'UTC'")
             projects = write_site.rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
             write_site.read_report_tables(gold, write_site.GOLD)
-            cls.pages, _ = write_study.build(gold, db, projects)
+            cls.pages, _, cls.data = write_study.build(gold, db, projects)
 
     def test_every_figure_is_drawn_once_in_order(self):
         for language, html in self.pages.items():
@@ -172,6 +172,17 @@ class WriteUpTests(unittest.TestCase):
         # The language switch keeps the section being read, so every anchor of one version is in the other.
         anchors = {language: set(re.findall(r'id="([^"]+)"', html)) for language, html in self.pages.items()}
         self.assertEqual(anchors["en"], anchors["pl"])
+
+    def test_the_summary_of_the_report_says_what_the_study_says(self):
+        # Every number in the main findings of the report is in the summary of the English write-up.
+        summary = write_study.summary(self.data, study=True)
+        study = self.pages["en"].split('<h2 id="question">')[0]
+        numbers = re.findall(r"\$?\d[\d,.]*%?", re.sub(r"<[^>]+>", " ", summary))
+        self.assertGreaterEqual(len(numbers), 10)
+        for number in numbers:
+            self.assertIn(number.rstrip(".,"), study)
+        self.assertIn('href="study.html"', summary)
+        self.assertNotIn('href="study.html"', write_study.summary(self.data, study=False))
 
     def test_both_languages_show_the_same_numbers_in_the_tables(self):
         # The Polish page writes 9 570 and 77,6%, the English 9,570 and 77.6%, so only the digits are compared.

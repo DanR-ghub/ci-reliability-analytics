@@ -2,7 +2,7 @@
 
 CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answers which workflows fail, how often a rerun restores a passing build, and whether a targeted change improves CI.
 
-**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)**
+**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html))
 
 ## Rerun study
 
@@ -33,6 +33,7 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 </tr>
 </table>
 
+- [The full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html): the question, the data, the method, the results, and the errors I found in my own data, also [in Polish](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html) and as a PDF
 - [What each project should do](docs/analysis/rerun-study-results.md#what-should-each-project-do)
 - [Study results](docs/analysis/rerun-study-results.md)
 - [How I chose, collected, and checked the data](rerun_study/README.md)

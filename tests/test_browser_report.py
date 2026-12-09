@@ -142,5 +142,20 @@ class RightsTests(unittest.TestCase):
             self.assertIn(write_site.UI["pl"]["rights"], path.read_text(encoding="utf-8"))
 
 
+class SharedLinkTests(unittest.TestCase):
+    def test_every_page_shows_the_picture_of_the_study_in_a_shared_link(self):
+        import write_site
+
+        for path in [ROOT / "site/index.html", *ROOT.glob("site/*study.html"), *ROOT.glob("site/pl/study.html")]:
+            html = path.read_text(encoding="utf-8")
+            self.assertIn(f'<meta property="og:image" content="{write_site.ADDRESS}preview.png">', html, path.name)
+            self.assertIn('<meta name="twitter:card" content="summary_large_image">', html, path.name)
+
+    def test_the_report_starts_with_the_main_findings(self):
+        html = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        self.assertLess(html.index('<h1 id="title">'), html.index('class="key-findings"'))
+        self.assertLess(html.index('class="key-findings"'), html.index('<aside class="about">'))
+
+
 if __name__ == "__main__":
     unittest.main()

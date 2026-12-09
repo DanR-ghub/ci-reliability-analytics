@@ -51,6 +51,8 @@ python scripts/write_site.py data/local/rerun-study.duckdb
 
 `write_site.py` reads the data from `data/gold` and needs the database only for the check against `rerun-study.sql`. Use `--data` to read the CSV files from another folder. The script writes `site/data.json`, `site/index.html`, and one page for each project in `site/runs`. I edit `site/app.js`, `site/header.js`, and `site/style.css` by hand. Pull requests that change the data, the models, or the site rebuild it and fail if the files differ from the ones in the repository. After a merge to `main`, the [Browser report workflow](../.github/workflows/pages.yml) publishes the `site` folder.
 
+Under its title, the report shows the main findings of the study. [summary.en.html](../scripts/study/summary.en.html) writes them from the same fields as the summary of the [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html), so both say the same, and the filters do not change them. Before it publishes the site, the workflow runs [print_study.mjs](../scripts/print_study.mjs), which prints the study to PDF and draws `preview.png`, the picture a shared link shows, from the first figure of the study.
+
 To try the page locally, serve the folder, because browsers do not load `data.json` from a file:
 
 ```console
