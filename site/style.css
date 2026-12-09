@@ -550,6 +550,19 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .toc .back { margin-bottom: 8px; border: 1px solid var(--s0); color: var(--link); font-weight: 600; }
 .toc .back:hover { background: var(--soft); }
 .paper .nowrap { white-space: nowrap; }
+/* The name of the write-up stands next to the brand in the header, so the title starts at the height of the title of
+   the report. The PDF has no header and keeps the name above the title. */
+.top .section { margin: 0 auto 0 -8px; color: var(--head-ink); font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+.brand:has(+ .section) { margin-right: 0; }
+@media screen { .paper-head .kicker { display: none; } }
+/* The header and the contents stay where the header and the menu of the report are, so nothing moves between the
+   pages. The text stands in the middle of the space next to the contents, with the same gap on each side. */
+.layout.study .paper { margin-inline: auto; }
+@media (max-width: 900px) {
+  .top:has(.section) { grid-template-columns: auto 1fr; }
+  .top .section { margin-right: 0; font-size: 1.1rem; }
+}
+@media (max-width: 640px) { .top .section { display: none; } }
 .paper { max-width: 46rem; padding: 0 0 24px; font: 1.06rem/1.65 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
 .paper h1, .paper h2, .paper h3, .paper h4, .paper figure, .paper .box-kind, .paper .author, .paper .byline, .paper .kicker,
 .paper .timeline time, .paper .tag, .paper dt, .paper table { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }

@@ -41,14 +41,15 @@ UI = {
            "pbix": "Raport Power BI", "rights": "© 2026 Danylo Rohoza (DanR-ghub). Wszelkie prawa zastrzeżone.",
            "reuse": "Ponowne użycie wymaga mojej pisemnej zgody", "notice": "informacja o prawach"},
 }
-# The write-up in each language: where it is, the link back to the report, and the switch to the other language.
+# The write-up in each language: where it is, its name next to the brand in the header, the link back to the report,
+# and the switch to the other language.
 STUDY_PAGES = {
-    "en": {"path": "study.html", "depth": 0, "back": "← The report",
+    "en": {"path": "study.html", "depth": 0, "name": "Full study", "back": "← The report",
            "title": "Do CI reruns help? The full study · CI reliability",
            "description": "How often a rerun turns a failed CI run green in ten open-source projects, how I found out, "
                           "and the errors I found in my own data.",
            "switch": ("pl", "PL", "Przeczytaj po polsku")},
-    "pl": {"path": "pl/study.html", "depth": 1, "back": "← Raport (po angielsku)",
+    "pl": {"path": "pl/study.html", "depth": 1, "name": "Pełne badanie", "back": "← Raport (po angielsku)",
            "title": "Czy ponowne uruchamianie CI pomaga? Pełne badanie · CI reliability",
            "description": "Jak często ponowienie zmienia nieudany przebieg CI w zielony w dziesięciu projektach open "
                           "source, jak to sprawdziłem i jakie błędy znalazłem we własnych danych.",
@@ -175,8 +176,9 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
         links += (f'<a class="study-link" href="{up}study.html"><svg viewBox="0 0 24 24" aria-hidden="true">'
                   f'{PAGE_ICONS["study"]}</svg>The full study</a>')
     url = ADDRESS + (path or ("" if not depth else "runs/"))
-    alternates = switch = ""
+    alternates = switch = name = ""
     if nav:
+        name = f'<span class="section"><span aria-hidden="true">·</span> {STUDY_PAGES[language]["name"]}</span>\n'
         alternates = "".join(f'<link rel="alternate" hreflang="{code}" href="{ADDRESS}{other["path"]}">\n'
                              for code, other in STUDY_PAGES.items())
         alternates += f'<link rel="alternate" hreflang="x-default" href="{ADDRESS}{STUDY_PAGES["en"]["path"]}">\n'
@@ -206,7 +208,7 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
 <a class="skip" href="#main">{ui["skip"]}</a>
 <header class="top">
 <a class="brand" href="{up}index.html"><span class="mark" aria-hidden="true">CI</span> CI reliability</a>
-{switch}{THEME_BUTTON.replace("Dark theme", ui["theme"])}
+{name}{switch}{THEME_BUTTON.replace("Dark theme", ui["theme"])}
 {MENU_BUTTON.replace(">Pages<", ">" + ui["pages"] + "<")}
 </header>
 <div class="layout{' study' if nav else ''}">
