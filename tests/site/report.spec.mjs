@@ -228,7 +228,9 @@ test("the Polish study has no accessibility problems in either theme and links b
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(await accessibilityProblems(page)).toEqual([]);
   if (isMobile) await page.locator(".menu").click();
-  await page.locator("nav.toc a.back").click();
+  // The way back to the report is the last link of the contents, where the report has the link to the study.
+  await expect(page.locator("nav.toc a").last()).toHaveClass(/study-link/);
+  await page.locator("nav.toc a.study-link").click();
   await expect(page).toHaveURL(/\/index\.html$/);
 });
 

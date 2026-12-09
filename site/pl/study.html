@@ -9,11 +9,16 @@
 <meta property="og:description" content="Jak często ponowienie zmienia nieudany przebieg CI w zielony w dziesięciu projektach open source, jak to sprawdziłem i jakie błędy znalazłem we własnych danych.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html">
+<meta property="og:image" content="https://danr-ghub.github.io/ci-reliability-analytics/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share of the failed CI runs that turned green after a rerun, in each of ten open-source projects">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://danr-ghub.github.io/ci-reliability-analytics/study.html">
 <link rel="alternate" hreflang="pl" href="https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html">
 <link rel="alternate" hreflang="x-default" href="https://danr-ghub.github.io/ci-reliability-analytics/study.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' fill='white' text-anchor='middle'%3ECI%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../style.css?v=f0460c0064">
+<link rel="stylesheet" href="../style.css?v=ccb0cec667">
 <script src="../header.js?v=e297083fba"></script>
 <script src="../study.js?v=7b6b92bceb" defer></script>
 </head>
@@ -27,7 +32,7 @@
 <button class="menu" type="button" aria-expanded="false" aria-controls="pages" hidden><span class="sr">Menu</span><svg class="bars-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </header>
 <div class="layout study">
-<nav class="side toc" id="pages" aria-label="Spis treści"><a href="../index.html" class="back">← Raport (po angielsku)</a><a href="#summary">Podsumowanie</a><a href="#question">Pytanie</a><a href="#road">Jak doszło do tego badania</a><a href="#data">Dane</a><a href="#method">Metoda</a><a href="#results">Wyniki</a><a href="#errors">Błędy w moich danych i czego się nauczyłem</a><a href="#recommendations">Rekomendacje</a><a href="#limits">Ograniczenia</a><a href="#next">Co dalej</a><a href="#appendix">Aneks: odtwórz to sam</a></nav>
+<nav class="side toc" id="pages" aria-label="Spis treści"><a href="#summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Podsumowanie</a><a href="#question"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Pytanie</a><a href="#road"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Geneza</a><a href="#data"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dane</a><a href="#method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/></svg>Metoda</a><a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Wyniki</a><a href="#errors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></svg>Błędy w danych</a><a href="#learned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg>Czego się nauczyłem</a><a href="#recommendations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Rekomendacje</a><a href="#limits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Ograniczenia</a><a href="#next"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>Co dalej</a><a href="#appendix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>Dodatek</a><a class="study-link" href="../index.html" hreflang="en" title="Raport z liczbami (po angielsku)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Raport</a></nav>
 <main id="main">
 <article class="paper"><header class="paper-head">
 <p class="kicker">CI reliability · Pełne badanie</p>
@@ -202,7 +207,7 @@
 </section>
 
 <section aria-labelledby="errors">
-<h2 id="errors">Błędy w moich danych i czego się nauczyłem</h2>
+<h2 id="errors">Błędy w moich danych</h2>
 <p>Dwa razy opublikowałem błędną liczbę i za każdym razem przyczyną było to, co uznałem za nieudany przebieg. Każda poprawka ma dwie części: co zobaczyłem, gdy znalazłem błąd, i co reguła zmienia w obecnych danych.</p>
 
 <aside class="box error" id="unstarted"><p class="box-kind">Błąd w moich danych</p><h4>Nieudane przebiegi, które nigdy nie wystartowały</h4><p><strong>Co przeoczyłem.</strong> GitHub oznacza przebieg jako nieudany, nawet jeśli nie wystartował w nim żaden job. GitHub zamknął 73% takich przebiegów 30 dni po ich utworzeniu. Na liście przebiegów wyglądają tak samo jak zepsuty build, ale nie było w nich nic do naprawienia ani do ponowienia.</p>
@@ -226,8 +231,20 @@
 <li>Zanim dodam dane, zapisuję, jak je porównam, i sprawdzam, czy każda rekomendacja wciąż wskazuje job, który się uruchamia i pada.</li>
 </ul>
 
-<h3 id="learned">Czego się nauczyłem</h3>
-<p>W obu przypadkach wziąłem etykietę błędu z GitHuba za dobrą monetę. Gdybym zaczynał od nowa, pierwszy tydzień poświęciłbym na czytanie list jobów z próby przebiegów z ponowieniami i bez nich, także przypadków, które zamierzałem pominąć, i z tego, co znajdę, napisałbym reguły kwalifikacji, zanim policzę pierwszy odsetek.</p>
+</section>
+
+<section aria-labelledby="learned">
+<h2 id="learned">Czego się nauczyłem</h2>
+<p>Oba błędy wzięły się z tego samego nawyku: wziąłem etykietę błędu z GitHuba za dobrą monetę. Gdybym zaczynał od nowa, pierwszy tydzień poświęciłbym na czytanie list jobów z próby przebiegów z ponowieniami i bez nich, także przypadków, które zamierzałem pominąć, i z tego, co znajdę, napisałbym reguły kwalifikacji, zanim policzę pierwszy odsetek. To najważniejsza lekcja, ale badanie nauczyło mnie też kilku innych rzeczy.</p>
+<ul>
+<li><strong>Surowe dane pokazują błąd wcześniej niż wynik.</strong> Pierwszy błąd był w moich własnych notatkach z pierwszych dni TypeScriptu, jako pusta lista jobów, długo zanim zmienił jakikolwiek odsetek (<a href="#early-sign">sygnał, który widziałem</a>). Drugi pokazał się jako skok na wykresie. Teraz czytam próbę surowych przebiegów i sprawdzam dane, zanim zacznę wyjaśniać skok.</li>
+<li><strong>Błąd chowa się tam, gdzie analiza nie zagląda.</strong> Czytałem tylko joby awarii, które ktoś ponowił, a te zawsze mają joby. Przebiegi bez jobów były wyłącznie wśród awarii, których nikt nie ruszył.</li>
+<li><strong>Najpierw policz przypadki, potem zadaj pytanie.</strong> Pierwsze badanie miało za mało ponowień, żeby cokolwiek porównać (<a href="#too-few">Decyzja</a>). Teraz wybieram projekty i okresy według tego, ile dają przypadków, zanim przeczytam wynik.</li>
+<li><strong>Reguł zapisanych z góry trudno nagiąć.</strong> Przy eksperymencie z cache i przy sześciu miesiącach nowych danych zapisałem, jak zdecyduję, zanim zobaczyłem liczby. Gdzie coś wybrałem po obejrzeniu danych, piszę o tym (<a href="#after-results">Wybrane po obejrzeniu wyników</a>).</li>
+<li><strong>Liczbę sprawdzaną podwójnie można poprawić w jednym miejscu.</strong> dbt liczy wyniki, osobne zapytanie SQL liczy je jeszcze raz, a oba raporty i ta strona muszą się z nim zgadzać. Po każdej poprawce żadna strona nie mogła zostawić starej liczby bez zatrzymania budowania.</li>
+<li><strong>Wolni byli ludzie i maszyny, nie testy.</strong> Spodziewałem się, że najdłużej trwa samo ponowienie, a w najwolniejszych projektach większość czasu zajmowało czekanie (<a href="#waiting-discovery">Odkrycie</a>). Losowe awarie, których logi przeczytałem, wzięły się z maszyny, której zabrakło pamięci, albo z nieudanego pobierania, a żadna z kodu (<a href="#memory">Odkrycie</a>).</li>
+<li><strong>Prosta reguła to uczciwy przeciwnik.</strong> Model, który wiedział, które joby padły, nie pokonał wyraźnie wcześniejszej skuteczności każdego projektu (<a href="#prediction">Wyniki</a>). Teraz porównuję model z najprostszą regułą, zanim mu zaufam.</li>
+</ul>
 </section>
 
 <section aria-labelledby="recommendations">

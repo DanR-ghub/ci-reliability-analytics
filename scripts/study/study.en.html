@@ -200,7 +200,7 @@
 </section>
 
 <section aria-labelledby="errors">
-<h2 id="errors">Errors in my data and what I learned</h2>
+<h2 id="errors">Errors in my data</h2>
 <p>Twice I published a number that was wrong, and both times the cause was what counted as a failed run. Each correction has two parts: what I saw when I found it, and what the rule changes in the current data.</p>
 
 {% call box("error", "Failed runs that never started", "unstarted") %}
@@ -231,8 +231,20 @@
 <li>Before I add data, I write down how I will compare it, and I check that each recommendation still names a job that runs and fails.</li>
 </ul>
 
-<h3 id="learned">What I learned</h3>
-<p>In both cases I had taken GitHub's failure label at face value. If I started again, I would spend the first week reading the job lists of a sample of runs with and without reruns, including the cases I expected to leave out, and write the eligibility rules from what I found before calculating the first rate.</p>
+</section>
+
+<section aria-labelledby="learned">
+<h2 id="learned">What I learned</h2>
+<p>Both errors came from the same habit: I took GitHub's failure label at face value. If I started again, I would spend the first week reading the job lists of a sample of runs with and without reruns, including the cases I expected to leave out, and write the eligibility rules from what I found before calculating the first rate. That is the main lesson, and the study taught me a few more.</p>
+<ul>
+<li><strong>The raw data shows an error before a result does.</strong> The first error was in my own notes from the first days of TypeScript, as an empty list of jobs, long before it changed a rate (<a href="#early-sign">the sign I had seen</a>). The second showed up as a jump in a chart. Now I read a sample of the raw runs, and I check the data before I explain a jump.</li>
+<li><strong>An error hides where the analysis does not look.</strong> I read only the jobs of the failures that someone reran, and those always have jobs. The runs without jobs were all among the failures that nobody touched.</li>
+<li><strong>Count the cases before asking the question.</strong> The first study had too few reruns to compare anything (<a href="#too-few">Decision</a>). Now I choose the projects and the periods by how many cases they give, before I read a result.</li>
+<li><strong>Rules written in advance are hard to bend.</strong> For the cache experiment and for the six months of new data, I wrote down how I would decide before I saw the numbers. Where I chose something after seeing the data, I say so (<a href="#after-results">Chosen after seeing the results</a>).</li>
+<li><strong>A number checked twice can be corrected in one place.</strong> dbt computes the numbers, a separate SQL query computes them again, and both reports and this page must match it. After each correction, no page could keep an old number without stopping the build.</li>
+<li><strong>The slow part was people and machines, not tests.</strong> I expected the rerun itself to take most of the time, but in the slowest projects most of the time was waiting (<a href="#waiting-discovery">Discovery</a>). The random failures whose logs I read came from a machine that ran out of memory or from a failed download, and none from the code (<a href="#memory">Discovery</a>).</li>
+<li><strong>A simple rule is a fair opponent.</strong> A model that knew which jobs failed did not clearly beat the past recovery of each project (<a href="#prediction">Results</a>). Now I compare a model with the simplest rule before I trust it.</li>
+</ul>
 </section>
 
 <section aria-labelledby="recommendations">

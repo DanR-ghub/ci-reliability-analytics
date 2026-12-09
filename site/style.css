@@ -273,6 +273,12 @@ h3 { font-size: 1.1rem; margin: 0; }
 .note { font-size: 0.9rem; }
 .crumb { margin: 24px 0 0; }
 .hero { margin-top: 0; }
+/* The main findings of the study, under the title of the report. */
+.key-findings { max-width: 62rem; margin: 20px 0; }
+.key-findings h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.key-findings ul { margin: 0 0 8px; padding-left: 20px; }
+.key-findings li + li { margin-top: 6px; }
+.key-findings .note { margin: 0; font-size: 0.9rem; }
 
 .about {
   margin: 16px 0;
@@ -544,11 +550,12 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 24px; padding-left: 20px; }
 
 /* The write-up: a page of text with numbered figures and tables, like a paper. */
-.study .side { gap: 0; }
-.toc a { padding: 6px 12px; font-size: 0.9rem; font-weight: 400; white-space: normal; line-height: 1.35; }
-/* The way back to the report is a button, like the link to the study on the report. */
-.toc .back { margin-bottom: 8px; border: 1px solid var(--s0); color: var(--link); font-weight: 600; }
-.toc .back:hover { background: var(--soft); }
+/* The contents of the write-up look like the menu of the report, with the same text and icons. They have twice as
+   many links, so the links stand closer together, and on a low screen the contents scroll on their own. */
+@media (min-width: 901px) {
+  .toc { gap: 2px; max-height: 100vh; overflow-y: auto; }
+  .toc a { padding-block: 7px; }
+}
 .paper .nowrap { white-space: nowrap; }
 /* The name of the write-up stands next to the brand in the header, so the title starts at the height of the title of
    the report. The PDF has no header and keeps the name above the title. */

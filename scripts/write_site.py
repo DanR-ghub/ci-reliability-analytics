@@ -44,17 +44,20 @@ UI = {
 # The write-up in each language: where it is, its name next to the brand in the header, the link back to the report,
 # and the switch to the other language.
 STUDY_PAGES = {
-    "en": {"path": "study.html", "depth": 0, "name": "Full study", "back": "← The report",
+    "en": {"path": "study.html", "depth": 0, "name": "Full study", "back": "The report",
            "title": "Do CI reruns help? The full study · CI reliability",
            "description": "How often a rerun turns a failed CI run green in ten open-source projects, how I found out, "
                           "and the errors I found in my own data.",
            "switch": ("pl", "PL", "Przeczytaj po polsku")},
-    "pl": {"path": "pl/study.html", "depth": 1, "name": "Pełne badanie", "back": "← Raport (po angielsku)",
+    "pl": {"path": "pl/study.html", "depth": 1, "name": "Pełne badanie", "back": "Raport",
+           "back_title": "Raport z liczbami (po angielsku)",
            "title": "Czy ponowne uruchamianie CI pomaga? Pełne badanie · CI reliability",
            "description": "Jak często ponowienie zmienia nieudany przebieg CI w zielony w dziesięciu projektach open "
                           "source, jak to sprawdziłem i jakie błędy znalazłem we własnych danych.",
            "switch": ("en", "EN", "Read it in English")},
 }
+# The picture a shared link shows. scripts/print_study.mjs draws it from the first figure of the write-up.
+PREVIEW_ALT = "Share of the failed CI runs that turned green after a rerun, in each of ten open-source projects"
 NUMBERS = REPOSITORY + "/blob/main/docs/analysis/recommendations/"
 SECTIONS = [("results", "Results"), ("cost", "Cost of reruns"), ("trend", "Over time"), ("random", "Random failures"),
             ("recommendations", "Recommendations"), ("runs", "Run evidence")]
@@ -68,6 +71,28 @@ PAGE_ICONS = {
     "runs": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     "study": '<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14M8 7h8M8 11h6"/>',
 }
+# The sections of the write-up in its contents, each with an icon and a name short enough for one line, like the
+# pages of the report. The headings keep their full names.
+STUDY_SECTIONS = {
+    "summary": ('<path d="M4 6h16M4 12h10M4 18h13"/>', "Summary", "Podsumowanie"),
+    "question": ('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+                 "The question", "Pytanie"),
+    "road": ('<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>', "Background", "Geneza"),
+    "data": ('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+             "Data", "Dane"),
+    "method": ('<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/>', "Method", "Metoda"),
+    "results": (PAGE_ICONS["results"], "Results", "Wyniki"),
+    "errors": ('<path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/>', "Errors in my data", "Błędy w danych"),
+    "learned": ('<path d="M22 9 12 4 2 9l10 5 10-5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/>', "What I learned",
+                "Czego się nauczyłem"),
+    "recommendations": (PAGE_ICONS["recommendations"], "Recommendations", "Rekomendacje"),
+    "limits": ('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', "Limits", "Ograniczenia"),
+    "next": ('<circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/>', "What comes next", "Co dalej"),
+    "appendix": ('<path d="M4 17l6-5-6-5M12 19h8"/>', "Appendix", "Dodatek"),
+}
+# The way back from the write-up to the report.
+REPORT_ICON = ('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>'
+               '<rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>')
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
         "rx='6' fill='%23205063'/%3E%3Ctext x='16' y='21' font-family='Segoe UI,sans-serif' font-size='13' font-weight='600' "
         "fill='white' text-anchor='middle'%3ECI%3C/text%3E%3C/svg%3E")
@@ -199,6 +224,11 @@ def page(title, description, body, depth=0, script=False, current="", nav=None, 
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{ADDRESS}preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{PREVIEW_ALT}">
+<meta name="twitter:card" content="summary_large_image">
 {alternates}<link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="{up}style.css?v={version(SITE / 'style.css')}">
 <script src="{up}header.js?v={version(SITE / 'header.js')}"></script>
@@ -380,8 +410,18 @@ def study_page(body, language="en"):
     """The write-up, with its sections in the menu instead of the pages of the report."""
     info = STUDY_PAGES[language]
     up = "../" * info["depth"]
-    toc = f'<a href="{up}index.html" class="back">{info["back"]}</a>' + "".join(
-        f'<a href="#{anchor}">{label}</a>' for anchor, label in write_study.contents(body))
+    # The contents look like the menu of the report, and the way back to the report stands where the report has the
+    # link to the write-up: at the bottom.
+    toc = ""
+    for anchor, _ in write_study.contents(body):
+        if anchor not in STUDY_SECTIONS:
+            raise ValueError(f"The section {anchor} of the write-up has no icon and short name in STUDY_SECTIONS")
+        icon, *names = STUDY_SECTIONS[anchor]
+        toc += (f'<a href="#{anchor}"><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>'
+                f'{names[write_study.LANGUAGES.index(language)]}</a>')
+    title = f' hreflang="en" title="{info["back_title"]}"' if "back_title" in info else ""
+    toc += (f'<a class="study-link" href="{up}index.html"{title}><svg viewBox="0 0 24 24" aria-hidden="true">'
+            f'{REPORT_ICON}</svg>{info["back"]}</a>')
     return page(info["title"], info["description"], f'<article class="paper">{body}</article>', depth=info["depth"],
                 nav=toc, path=info["path"], language=language)
 
@@ -409,7 +449,7 @@ def main():
         trend = rows(db, (ROOT / "powerbi/validation/rerun-trend.sql").read_text(encoding="utf-8"))
         gold.execute("set timezone = 'UTC'")
         read_report_tables(gold, args.data)
-        study, pending = write_study.build(gold, db, projects)
+        study, pending, fields = write_study.build(gold, db, projects)
     # The published site gets the write-up only when no section waits for data. Until then the build leaves it out,
     # so the weekly refresh and the check in CI keep working, and --draft shows the whole text outside site/.
     write_up = args.draft or not pending
@@ -422,7 +462,11 @@ def main():
     data_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     check(data_path, projects, repeated)
     check_months(data_path, trend)
+    # The main findings stand under the title of the report, above the box about Power BI.
     body = node(data_path)
+    if body.count('<aside class="about">') != 1:
+        raise ValueError("The report has no single box about Power BI to put the main findings above")
+    body = body.replace('<aside class="about">', write_study.summary(fields, write_up) + '<aside class="about">')
     (out / "index.html").write_text(page(
         "Do CI reruns help? · CI reliability",
         "How often a rerun turns a failed CI run green in ten open-source projects, and what it costs.",

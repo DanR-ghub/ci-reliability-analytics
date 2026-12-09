@@ -1,0 +1,9 @@
+<section class="key-findings" aria-labelledby="findings-title">
+<h2 id="findings-title">Main findings</h2>
+<ul>
+<li><strong>{{ total_green|num }} of the {{ total_rerun|num }} failed runs that were rerun turned green ({{ (total_green / total_rerun)|pct }}).</strong> People and bots reran {{ (total_rerun / total_failed)|pct(0) }} of the {{ total_failed|num }} failed runs. In {{ lowest.name }}, where bots started {{ lowest.bot_share|pct(0) }} of the reruns, {{ lowest.recovery|pct(0) }} turned green.</li>
+<li><strong>In the slowest projects, a failed run waited longer for its rerun than the rerun took.</strong> In {{ slowest|listing }}, the wait before the rerun that succeeded was typically more than an hour.</li>
+<li><strong>The reruns cost an estimated {{ total_cost|usd(0) }} at GitHub list prices in {{ cost_month|long_month }}</strong>, at most {{ costliest.cost|usd(0) }} in one project, {{ costliest.name }}.</li>
+</ul>
+<p class="note">These findings cover all projects and all runs, so the filters do not change them.{% if study %} <a href="study.html">Read the full study →</a>{% endif %}</p>
+</section>

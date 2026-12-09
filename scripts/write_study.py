@@ -811,8 +811,9 @@ NUMBER_WORDS = {
 
 
 def _prose(language):
-    """The text of the template without its fields, tags, and code."""
-    source = (STUDY / f"study.{language}.html").read_text(encoding="utf-8")
+    """The text of the templates in the language, the write-up and the summary of the report, without fields, tags, and
+    code."""
+    source = "\n".join(path.read_text(encoding="utf-8") for path in sorted(STUDY.glob(f"*.{language}.html")))
     text = re.sub(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", " ", source, flags=re.S)
     return re.sub(r"<code>.*?</code>|<pre>.*?</pre>|<[^>]+>|&#?\w+;", " ", text, flags=re.S)
 
@@ -850,9 +851,17 @@ def contents(html):
     return re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
 
 
+def summary(data, study):
+    """The main findings at the top of the report, in English like the report. They come from the same fields as the
+    summary of the write-up, so both say the same, and study adds the link to the write-up."""
+    env, _ = environment("en")
+    return env.get_template("summary.en.html").render(study=study, **data)
+
+
 def build(gold, analytics, results):
-    """The body of the write-up in each language, and whether a section still waits for data."""
+    """The body of the write-up in each language, whether a section still waits for data, and the fields, from which
+    summary() writes the main findings of the report."""
     fixed = Tracked(read_fixed())
     data = claims(without_cost(collect(gold, analytics, results), fixed), fixed)
     pages = {language: render(language, data, fixed) for language in LANGUAGES}
-    return pages, any("data-pending" in html for html in pages.values())
+    return pages, any("data-pending" in html for html in pages.values()), data
