@@ -20,6 +20,17 @@ DuckDB  rerun_input  ──►  staging  ──►  intermediate  ──►  ana
 
 The project pages and the analysis documents read the `analytics` tables directly.
 
+## Which script does what
+
+Every Monday, [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the steps below in order. Every pull request rebuilds steps 3 to 5, except the PDF and the Power BI file, and fails if any file changes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/code-map-dark.svg">
+  <img src="images/code-map-light.svg" alt="Map of the code in five steps. 1, collect: capture_data.py, capture_unstarted_runs.py, capture_recovery_times.py, and capture_failed_jobs.py in rerun_study, which share github_actions_api.py, ingest_github.py, and raw_files.py. 2, record: write_manifest.py records the SHA-256 digest of each file in data/raw. 3, build: run_rerun_kpis.py checks the digests and runs dbt, which builds the bronze, silver, and gold layers in DuckDB. 4, export: export_report_data.py writes data/gold. 5, publish: the Power BI report reads data/gold and is refreshed by hand, write_site.py writes the browser report and calls write_study.py for the full study, print_study.mjs prints its PDF when the site is published, and write_project_pages.py reads the analytics tables and writes a page for each project.">
+</picture>
+
+The scripts in `rerun_study/` that are not on the map read the database once, outside the weekly refresh. They choose the projects, count the weeks, check the data, compare periods, and test the prediction model. The pilot and the TypeScript experiment have their own pages: [local pipeline](local-pipeline.md) and [cache experiment](experiments/typescript-go-build-cache-results.md).
+
 ## Layers
 
 | Layer | dbt folder | Schema | Stored as | What it does |
