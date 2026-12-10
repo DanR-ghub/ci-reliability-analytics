@@ -24,7 +24,7 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 <td>Results by month in the Power BI report</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/images/browser-report.jpg" alt="Results page of the browser report in the dark theme, with VS Code highlighted in every table and chart"></td>
+<td valign="top"><img src="docs/images/browser-report.jpg" alt="Results page of the browser report in the dark theme: the main findings at the top, then the results of ten projects, with VS Code highlighted in every table and chart"></td>
 <td valign="top"><img src="docs/images/browser-recommendations.jpg" alt="Recommendations page of the browser report: one card for each project, with Microsoft, Meta, and Google at the top of the three columns"></td>
 </tr>
 <tr>
@@ -33,7 +33,7 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 </tr>
 </table>
 
-- [The full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html): the question, the data, the method, the results, and the errors I found in my own data, also [in Polish](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html) and as a PDF
+- [The full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html): the question, the data, the method, the results, and the errors I found in my own data, also [in Polish](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html) and as a PDF in [English](https://danr-ghub.github.io/ci-reliability-analytics/study.pdf) and [Polish](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.pdf)
 - [What each project should do](docs/analysis/rerun-study-results.md#what-should-each-project-do)
 - [Study results](docs/analysis/rerun-study-results.md)
 - [How I chose, collected, and checked the data](rerun_study/README.md)
