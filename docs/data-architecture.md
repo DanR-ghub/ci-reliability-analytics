@@ -148,7 +148,7 @@ DuckDB is a database in a single file that runs inside the Python process. It st
 | --- | --- |
 | SQLite | Also a single file, but built for many small row updates. It has no median and is slower for queries over whole columns. |
 | PostgreSQL | Needs a server, in CI too. That is a lot of setup for one person and a few hundred thousand rows. |
-| BigQuery, Snowflake, Microsoft Fabric | Need an account, a key in CI, and money. Nobody could rebuild the numbers from a clone. |
+| BigQuery, Snowflake, Microsoft Fabric | Need an account, a key in CI, and money. Nobody could rebuild the numbers from a clone. [What Fabric would cost](fabric-cost.md) has the prices. |
 | pandas | No SQL models, no dbt tests, and no lineage between tables. |
 | Spark | Built for data spread over many machines. Here all of it fits in memory. |
 

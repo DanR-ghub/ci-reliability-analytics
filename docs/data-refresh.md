@@ -11,7 +11,7 @@ GitHub API  ──►  one new folder per project and week in data/raw
         ▼
 branch data-refresh  ──►  pull request to main  ──►  I review and merge
                                                           │
-                     the browser report is published, Power BI reads the new CSV files
+                     the browser report is published, the Power BI template loads the new CSV files
 ```
 
 ## Which weeks it collects
@@ -85,7 +85,7 @@ The description of the pull request lists the new weeks and, for each project, t
 2. The new folders in `data/raw` must be the weeks the description lists, one per project, and `data/manifest.csv` must add one row per new file.
 3. The changes in the rates should be small. One week adds about 4% to the runs of a project that started on June 1. A large jump means I should read the runs of that week before I merge. If the project's CI changed, I add a note to [`trend_notes.csv`](../dbt/seeds/trend_notes.csv), as [Results over time](analysis/trends-over-time.md#notes-on-larger-changes) describes.
 
-After the merge, the [Browser report workflow](../.github/workflows/pages.yml) publishes the site, and the Power BI report shows the new data at its next refresh, because it reads the CSV files from `main`. The copy of [`RerunStudy.pbix`](../powerbi/RerunStudy.pbix) in the repository is refreshed by hand with each release.
+After the merge, the [Browser report workflow](../.github/workflows/pages.yml) publishes the site, and the Power BI report shows the new data at its next refresh, because it reads the CSV files from `main`. The template [`RerunStudy.pbit`](../powerbi/RerunStudy.pbit) holds no data and loads the files each time someone opens it, so it needs no refresh. [`RerunStudy.pbix`](../powerbi/RerunStudy.pbix) keeps its own copy of the data, which I refresh by hand with each release.
 
 ## Run it by hand
 
