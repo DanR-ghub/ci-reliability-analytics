@@ -251,6 +251,15 @@ def read_fixed():
     return fixed
 
 
+# The job with the most random failures. Jobs with the same number are sorted by name, as in rerun_recommendations.sql,
+# so the same data always gives the same job.
+RANDOM_JOBS = """
+    select repository, count(*) as jobs, sum(random_failures) as failures,
+        first(job_group order by random_failures desc, job_group) as top_job, max(random_failures) as top_failures
+    from analytics.rerun_random_failure_jobs where random_failures > 0 group by repository
+"""
+
+
 def records(db, query):
     cursor = db.execute(query)
     names = [column[0] for column in cursor.description]
@@ -289,10 +298,7 @@ def collect(gold, analytics, results):
         select repository, weeks, sooner_runs, median_seconds_saved, extra_job_hours, extra_usd
         from analytics.rerun_automatic_reruns where assumption = 'never pass'""")}
     # The jobs that failed at random, with the shards of a job counted as one job, as in the recommendations.
-    random_jobs = {row["repository"]: row for row in records(analytics, """
-        select repository, count(*) as jobs, sum(random_failures) as failures,
-            arg_max(job_group, random_failures) as top_job, max(random_failures) as top_failures
-        from analytics.rerun_random_failure_jobs where random_failures > 0 group by repository""")}
+    random_jobs = {row["repository"]: row for row in records(analytics, RANDOM_JOBS)}
     corrections = records(gold, """
         select repository, first_result, sum(runs) as runs, sum(rerun_runs) as rerun_runs,
             sum(recovered_runs) as recovered_runs
