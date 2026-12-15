@@ -1,5 +1,5 @@
 /// Folder or web address of the report tables, the CSV files that scripts/export_report_data.py writes to data/gold. It must end with / or \.
-expression DataFolder = "https://raw.githubusercontent.com/DanR-ghub/ci-reliability-analytics/main/data/gold/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+expression DataFolder = "https://raw.githubusercontent.com/DanR-ghub/ci-reliability-analytics/main/data/gold/" meta [IsParameterQuery = true, List = {"https://raw.githubusercontent.com/DanR-ghub/ci-reliability-analytics/main/data/gold/"}, DefaultValue = "https://raw.githubusercontent.com/DanR-ghub/ci-reliability-analytics/main/data/gold/", Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: f283d787-4862-44ab-b5b1-f7e6f0c93707
 
 	annotation PBI_ResultType = Text

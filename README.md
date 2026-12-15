@@ -2,7 +2,7 @@
 
 CI Reliability Analytics tracks failures and recovery in GitHub Actions. It answers which workflows fail, how often a rerun restores a passing build, and whether a targeted change improves CI.
 
-**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html)) · **[Download the Power BI report](https://github.com/DanR-ghub/ci-reliability-analytics/raw/main/powerbi/RerunStudy.pbix)**
+**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html)) · **[Download the Power BI report](https://github.com/DanR-ghub/ci-reliability-analytics/raw/main/powerbi/RerunStudy.pbix)** ([template with the latest data](powerbi/RerunStudy.pbit))
 
 ## Rerun study
 
@@ -38,7 +38,7 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 - [Study results](docs/analysis/rerun-study-results.md)
 - [How I chose, collected, and checked the data](rerun_study/README.md)
 - [Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/) and [how it is built](docs/browser-report.md)
-- [Download the Power BI report](powerbi/RerunStudy.pbix)
+- [Download the Power BI report](powerbi/RerunStudy.pbix), which also works offline, or the [template](powerbi/RerunStudy.pbit), which loads the latest data from GitHub when you open it
 - [Report pages and methodology](docs/power-bi-kpi.md)
 
 ## How it is built
@@ -59,6 +59,10 @@ These numbers cover the runs from June 1 to November 29, 2026, and from February
 The data goes through three layers in dbt: bronze views of the raw tables, silver tables that classify runs and jobs, and gold tables for the reports. The tables the reports read are exported to CSV files in [`data/gold`](data/gold), so the Power BI report and the browser report show the same numbers and a pull request shows each changed row. [Data architecture](docs/data-architecture.md) explains the layers, where each raw file comes from, and why I chose DuckDB.
 
 Every Monday, a workflow collects the weeks that have finished and opens a pull request with the new data ([Weekly data refresh](docs/data-refresh.md)). Every pull request rebuilds the models, the data of the Power BI report, and the website from the data in this repository. The check fails if any file changes or if a number on the website differs from the [SQL check](powerbi/validation/rerun-study.sql). A [DAX query](powerbi/validation/rerun-study.dax) checks the Power BI report against the same SQL.
+
+### Why not Microsoft Fabric
+
+I planned to host this pipeline in Microsoft Fabric, so I worked out the cost first. The smallest fixed capacity costs about $321 a month if it runs all the time, while one build of all the dbt models takes 8 seconds. I kept the bronze, silver, and gold layers, which are also the usual design of a Fabric lakehouse, and run everything for $0: GitHub Actions collects the data every week, DuckDB and dbt build the layers, and the Power BI template loads the latest data when it is opened. [What I compared and what it costs](docs/fabric-cost.md) has the details.
 
 ## Pilot
 

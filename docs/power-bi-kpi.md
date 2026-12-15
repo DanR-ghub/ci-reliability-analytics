@@ -2,7 +2,17 @@
 
 The report answers three questions about ten open-source projects: how often does a rerun turn a failed pull request run green, what do the reruns cost, and what should each project do?
 
-To view it, download [RerunStudy.pbix](../powerbi/RerunStudy.pbix) and open it in Power BI Desktop. It keeps a copy of the data, so it works offline. The [browser report](browser-report.md) shows the main results without Power BI. To edit it, open [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it.
+## Open the report
+
+| File | Use it to | Data |
+| --- | --- | --- |
+| [RerunStudy.pbit](../powerbi/RerunStudy.pbit), a template | See the latest results | Holds no data. Loads the CSV files from GitHub each time you open it, so it shows the last weekly refresh I merged. |
+| [RerunStudy.pbix](../powerbi/RerunStudy.pbix) | View the report offline | Keeps a copy of the data, refreshed with each release. |
+| [RerunStudy.pbip](../powerbi/RerunStudy.pbip) with the folders next to it | Edit the report | Text files with no data. Select **Refresh now** after you open it. |
+
+All three need Power BI Desktop. The [browser report](browser-report.md) shows the main results without it.
+
+When you open the template, keep the address in `DataFolder` and select **Load**. The first time, Power BI may ask how to sign in to GitHub: choose **Anonymous**, because the files are public.
 
 ## Pages
 
@@ -56,7 +66,7 @@ python scripts/write_project_pages.py data/local/rerun-study.duckdb
 python scripts/write_site.py data/local/rerun-study.duckdb
 ```
 
-Then refresh the report in Power BI Desktop and save the PBIX again. Pull requests that change the data, the models, or the report repeat these commands. They fail if the report tables, the project pages, or the browser report differ from the files in the pull request.
+Then refresh the report in Power BI Desktop and save the PBIX again. After a change to the report or its model, also export the template again from the PBIP with **File → Export → Power BI template**. New data alone does not change the template. Pull requests that change the data, the models, or the report repeat these commands. They fail if the report tables, the project pages, or the browser report differ from the files in the pull request.
 
 ## Where the data comes from
 
@@ -76,7 +86,7 @@ A refresh replaces each table with the rows in its file. More rows, such as thos
 
 ### Point the report at another folder
 
-`DataFolder` is a parameter. By default, it is the address of `data/gold` on the `main` branch on GitHub:
+`DataFolder` is a parameter. Its default value, which the template also suggests, is the address of `data/gold` on the `main` branch on GitHub:
 
 ```text
 https://raw.githubusercontent.com/DanR-ghub/ci-reliability-analytics/main/data/gold/
