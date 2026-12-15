@@ -226,7 +226,7 @@ def main():
         details = {row["repository"]: row for row in rows(db, DETAILS)}
         recommendations = rows(db, "select * from analytics.rerun_recommendations order by repository, priority")
         stopped_jobs = rows(db, "select * from analytics.rerun_fix_job_candidates where not still_failing "
-                                "order by repository, random_failures desc")
+                                "order by repository, random_failures desc, job_group")
         jobs = {repository: [rows(db, query, [repository]) for query in (REPEATED_JOBS, RANDOM_JOBS)] for repository in details}
 
     PAGES.mkdir(exist_ok=True)

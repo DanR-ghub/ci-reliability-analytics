@@ -37,6 +37,22 @@ class NumberTests(unittest.TestCase):
                          [pl.number(15521), pl.number(5611), pl.share(0.0834), pl.day(day), pl.words(3)])
 
 
+class RandomJobTests(unittest.TestCase):
+    def test_jobs_with_the_same_number_of_random_failures_are_sorted_by_name(self):
+        import duckdb
+
+        jobs = [("Windows / test", 133), ("Linux / test", 133), ("Build", 20)]
+        for rows in (jobs, jobs[::-1]):
+            with duckdb.connect() as db:
+                db.execute("create schema analytics")
+                db.execute("create table analytics.rerun_random_failure_jobs "
+                           "(repository varchar, job_group varchar, random_failures bigint)")
+                db.executemany("insert into analytics.rerun_random_failure_jobs values ('python/cpython', ?, ?)", rows)
+                self.assertEqual([{"repository": "python/cpython", "jobs": 3, "failures": 286,
+                                   "top_job": "Linux / test", "top_failures": 133}],
+                                 write_study.records(db, write_study.RANDOM_JOBS))
+
+
 class FigureTests(unittest.TestCase):
     def test_a_chart_that_matches_its_table_passes(self):
         chart = charts.dots([("One", 0.5, 0.4, 0.6, "50%")], 1.0, [(0, "0%"), (1, "100%")], "Recovery")
