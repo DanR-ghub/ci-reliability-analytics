@@ -5,6 +5,7 @@ on:
     paths:
       - '.gitattributes'
       - '.github/workflows/local-pipeline.yml'
+      - 'README.md'
       - 'data/cohorts/**'
       - 'data/gold/**'
       - 'data/raw/**'
@@ -29,7 +30,10 @@ on:
       - 'scripts/write_manifest.py'
       - 'scripts/write_project_pages.py'
       - 'scripts/render_site.mjs'
+      - 'scripts/study/**'
+      - 'scripts/study_figures.py'
       - 'scripts/write_site.py'
+      - 'scripts/write_study.py'
       - 'site/**'
       - 'tests/**'
 
@@ -62,11 +66,11 @@ jobs:
         run: python scripts/run_pilot.py
       - name: Run Python and dbt regression tests
         run: python -m unittest discover -s tests -v
-      - name: Verify the report tables, the project pages, and the browser report can be reproduced
+      - name: Verify the report tables, the project pages, the browser report, and the README numbers can be reproduced
         run: |
           python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
           python scripts/export_report_data.py data/local/rerun-study.duckdb
           python scripts/write_project_pages.py data/local/rerun-study.duckdb
           python scripts/write_site.py data/local/rerun-study.duckdb
-          git diff --exit-code -- data/gold docs/analysis site
-          test -z "$(git status --porcelain -- data/gold site docs/analysis)"
+          git diff --exit-code -- data/gold docs/analysis site README.md
+          test -z "$(git status --porcelain -- data/gold site docs/analysis README.md)"
