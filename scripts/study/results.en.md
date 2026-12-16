@@ -1,0 +1,3 @@
+**In the {{ people_projects|words }} projects where people start most reruns, {{ interval(people_low, people_high, 0) }} of rerun failures turned green.** The typical time from a failed run to a green one is {{ fastest.minutes_to_green|dur }} to {{ slowest[-1].minutes_to_green|dur }}, depending on the project. One month of reruns in {{ priced_projects|words }} projects cost an estimated {{ total_cost|usd(0) }} at GitHub list prices, not counting the projects' own machines. People choose which failures to rerun, so these rates do not apply to every failure.
+
+These are the numbers up to {{ last_day|day }}, and they are rebuilt every week. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) shows all the current results.

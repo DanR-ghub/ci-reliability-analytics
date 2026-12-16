@@ -62,7 +62,7 @@ jobs:
           git config user.name "DanR-ghub"
           git config user.email "danylo.rohoza@gmail.com"
           git switch --create data-refresh
-          git add data/raw data/manifest.csv data/gold docs/analysis site
+          git add data/raw data/manifest.csv data/gold docs/analysis site README.md
           git commit --quiet --message "$title"
           gh auth setup-git
           # The branch holds only the output of this workflow, and each run rebuilds it from main.

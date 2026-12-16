@@ -3,7 +3,8 @@
 The script reads the report tables from data/gold, the same CSV files as the Power BI report, and writes
 one row for each failed run to site/data.json. site/app.js turns these rows into the report,
 both in the browser, where the filters work, and here, through Node.js, for the first view of index.html.
-It also writes one page of runs for each project.
+It also writes one page of runs for each project, the full write-up, and the numbers in the README and in the study
+results, which come from the same fields as the write-up.
 """
 
 import argparse
@@ -486,6 +487,8 @@ def main():
             target.write_text(study_page(study[language], language), encoding="utf-8", newline="\n")
     else:
         print("Left out the write-up, because a section of it waits for data. See it with --draft.")
+    if not args.draft:
+        write_study.write_documents(fields, ROOT)
     print(f"Wrote the browser report with {len(data['failed']['day']):,} failed runs in {len(projects)} projects"
           + (f" to {out}" if args.draft else ""))
 

@@ -140,6 +140,26 @@ class FieldTests(unittest.TestCase):
         self.assertIsInstance(fixed["gate_day"], date)
 
 
+class GeneratedPartTests(unittest.TestCase):
+    start, end = write_study.GENERATED.format("readme.en.md"), write_study.GENERATED_END
+
+    def test_only_the_text_between_the_comments_changes(self):
+        text = f"# Title\n\n{self.start}\nOld 58%\n\n{self.end}\nBy hand\n"
+        new = write_study.replace_generated(text, "readme.en.md", "New 60%\n")
+        self.assertEqual(text.replace("Old 58%", "New 60%"), new)
+        self.assertEqual(new, write_study.replace_generated(new, "readme.en.md", "New 60%\n"))
+
+    def test_a_document_without_its_comments_stops_the_build(self):
+        for text in ("58%", self.start + "58%", "58%" + self.end, self.end + self.start, (self.start + self.end) * 2):
+            with self.assertRaisesRegex(ValueError, "one generated part from readme.en.md"):
+                write_study.replace_generated(text, "readme.en.md", "60%")
+
+    def test_the_period_names_each_year_once(self):
+        days = write_study.Formats("en").days
+        self.assertEqual("June 1 to December 6, 2026", days(date(2026, 6, 1), date(2026, 12, 6)))
+        self.assertEqual("June 1, 2026 to January 3, 2027", days(date(2026, 6, 1), date(2027, 1, 3)))
+
+
 class StudyLinkTests(unittest.TestCase):
     def test_the_report_links_to_the_study_only_when_it_is_written(self):
         import write_site
@@ -200,6 +220,13 @@ class WriteUpTests(unittest.TestCase):
             self.assertIn(number.rstrip(".,"), study)
         self.assertIn('href="study.html"', summary)
         self.assertNotIn('href="study.html"', write_study.summary(self.data, study=False))
+
+    def test_the_documents_hold_the_numbers_of_the_current_data(self):
+        env, _ = write_study.environment("en")
+        for name, template in write_study.DOCUMENTS.items():
+            text = (ROOT / name).read_text(encoding="utf-8")
+            generated = env.get_template(template).render(**self.data)
+            self.assertEqual(text, write_study.replace_generated(text, template, generated), name)
 
     def test_both_languages_show_the_same_numbers_in_the_tables(self):
         # The Polish page writes 9 570 and 77,6%, the English 9,570 and 77.6%, so only the digits are compared.

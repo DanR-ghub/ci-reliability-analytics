@@ -44,7 +44,7 @@ I considered downloading the last month every week and appending only the rows n
 4. The database is built again with that correction.
 5. [`capture_recovery_times.py`](../rerun_study/capture_recovery_times.py) and [`capture_failed_jobs.py`](../rerun_study/capture_failed_jobs.py) read the runs that turned green and the jobs that failed. The random sample of 150 unrepeated failures is drawn in each week, so a new week never changes the sample of an earlier one.
 6. The database is built once more, from complete folders only.
-7. The report tables in `data/gold`, the project pages, and the browser report are written again, and the tests run.
+7. The report tables in `data/gold`, the project pages, the browser report, the full study, and the numbers at the top of the README are written again, and the tests run.
 
 The database loads only files recorded in `data/manifest.csv`, so [`write_manifest.py`](../scripts/write_manifest.py) runs after each step that adds files.
 
@@ -107,7 +107,7 @@ python scripts/refresh_data.py --now 2026-12-14T00:00:00Z
 ## What it does not update
 
 - **PyTorch.** GitHub lists none of its pull request runs for whole weeks, for example 0 runs from October 5 to 11, 2026. The collection stops at an empty week, so PyTorch stays the sample of June 1 to September 20, 2026.
-- **The texts I wrote by hand.** The text of the [study results](analysis/rerun-study-results.md) and the [study protocol](analysis/rerun-study-protocol.md) describe the data up to November 22, 2026, and the numbers at the top of the README the data up to November 29. So do the notes on the trend over time, until I add new ones. The recommendation table in the study results, the project pages, the browser report, and the Power BI report are rebuilt every week.
+- **The record of the original study.** The [study protocol](analysis/rerun-study-protocol.md) and the [study results](analysis/rerun-study-results.md#do-reruns-help) after the recommendation table describe the data up to November 22, 2026, on purpose. The notes on the trend over time stay as they are until I add new ones.
 
 ## Size
 
