@@ -27,6 +27,8 @@ HELPER_SOURCES = {
     "unstarted_runs": "GitHub GraphQL API: check runs of each failed run",
     "recovery_times": "GitHub REST API: /actions/runs/{id}/attempts/{n}, when each attempt ended",
     "failed_jobs": "GitHub REST API: /actions/runs/{id}/attempts/1/jobs of failed runs",
+    "failure_causes": "GitHub REST API: /actions/jobs/{id}/logs of jobs that failed at random, read by "
+                      "rerun_study/failure_causes.py",
 }
 
 

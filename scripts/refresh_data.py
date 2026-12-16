@@ -7,8 +7,10 @@ The steps run in this order, because each one needs the result of the one before
 3. rerun_study/capture_unstarted_runs.py finds the failed runs in which no job started.
 4. The database is built again, because those runs do not count as failures.
 5. rerun_study/capture_recovery_times.py and capture_failed_jobs.py read the runs that need them.
-6. The database is built from complete folders only.
-7. The report tables, the project pages, the browser report, and the numbers in the README are written again.
+6. The database is built again, because the failed jobs show which jobs failed at random.
+7. rerun_study/capture_failure_causes.py reads the logs of those jobs before GitHub deletes them.
+8. The database is built from complete folders only.
+9. The report tables, the project pages, the browser report, and the numbers in the README are written again.
 
 The database loads only files recorded in data/manifest.csv, so scripts/write_manifest.py runs after each step
 that adds files.
@@ -110,6 +112,9 @@ def main():
         build("--allow-incomplete")
         run("rerun_study/capture_recovery_times.py", str(DATABASE))
         run("rerun_study/capture_failed_jobs.py", str(DATABASE))
+        run("scripts/write_manifest.py")
+        build("--allow-incomplete")
+        run("rerun_study/capture_failure_causes.py", str(DATABASE))
         run("scripts/write_manifest.py")
         build()
         run("scripts/export_report_data.py", str(DATABASE))

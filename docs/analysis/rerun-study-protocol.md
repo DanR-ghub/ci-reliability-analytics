@@ -111,6 +111,8 @@ A test that fails because a server does not answer counts as a test, because the
 
 **When I name a test.** A test is named if it failed in at least 5 runs of at least 3 pull requests in the last four weeks. Without the second condition, a test that is broken in one pull request could look random. I added the four weeks on December 16, 2026, after the first count, because two of the tests that had failed most often had not failed since the beginning of November.
 
+On the same day, after I had seen the list of tests, I changed how two kinds of containerd tests are named. `TestCRISuite` only starts the Kubernetes tests and fails with any of them, so I count the tests inside it instead. I also remove the labels at the end of their names, such as `[NodeConformance]`. No cause and no recommendation changed.
+
 **How I check the rules.** I read 11 random logs of each project that are not in the first sample, decide the cause myself, and only then compare it with the rules. If fewer than 90% agree, I correct the rules and check them on another new sample.
 
 The first check, on December 16, 2026, read 88 logs, and 74 agreed (84%). In 12 of the other 14 cases the rules said "unknown" where I could see the cause, and in two they took a failed preparation step for a test. I corrected the rules with these logs before drawing the second sample. In the second check, on the same day, 82 of 88 new logs agreed (93%), so I kept the rules as they were. Five of the six differences were again "unknown" where I could see the cause. I checked only the cause this way, not every test name. Angular had no logs outside the first sample, so its rules are not checked on new logs.

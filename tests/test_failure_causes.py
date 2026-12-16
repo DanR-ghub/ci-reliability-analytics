@@ -23,6 +23,8 @@ class FailureCauseTests(unittest.TestCase):
             ([" FAIL  src/Filter.test.tsx > Filter > shows all rows"], "src/Filter.test.tsx › Filter › shows all rows"),
             (["  1 failing", "", "  1) Copilot SDK", "       keeps the canvas open:", "     AssertionError: no"],
              "Copilot SDK › keeps the canvas open"),
+            (["  [FAIL] [k8s.io] Streaming [It] runtime should support exec [Conformance]",
+              "--- FAIL: TestCRISuite (271.30s)"], "[k8s.io] Streaming runtime should support exec"),
         ]
         for lines, name in cases:
             with self.subTest(name):

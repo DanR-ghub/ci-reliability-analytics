@@ -3,7 +3,7 @@
 Each collection of one workflow gets its own folder, data/raw/<owner>-<name>/<start>--<end>/, with one JSON Lines
 file per table. A new collection adds a folder and never changes an earlier one.
 
-capture_data.py writes the first four files of a folder. The scripts in rerun_study add the other three after the
+capture_data.py writes the first four files of a folder. The scripts in rerun_study add the other four after the
 database is built from the folder, because they need to know which runs failed or turned green.
 """
 
@@ -49,6 +49,8 @@ HELPERS = {
     },
     "failed_jobs": {"repository": "VARCHAR", "run_id": "BIGINT", "job_id": "BIGINT", "name": "VARCHAR",
                     "seconds": "BIGINT"},
+    "failure_causes": {"repository": "VARCHAR", "run_id": "BIGINT", "job_id": "BIGINT", "cause": "VARCHAR",
+                       "pull_request": "BIGINT", "failed_tests": "INTEGER", "tests": "VARCHAR[]"},
 }
 COLUMNS.update(HELPERS)
 FILES = tuple(COLUMNS)

@@ -99,7 +99,7 @@ class RawFileTests(unittest.TestCase):
             db.execute("create schema rerun_input")
             db.execute("create table rerun_input.raw_files (path varchar, source varchar, collected_at timestamptz, "
                        "sha256 varchar)")
-            with self.assertRaisesRegex(ValueError, "has no unstarted_runs, recovery_times, failed_jobs"):
+            with self.assertRaisesRegex(ValueError, "has no unstarted_runs, recovery_times, failed_jobs, failure_causes"):
                 collect_inputs(db, [folder], Path(directory), {})
             files = collect_inputs(db, [folder], Path(directory), {}, allow_incomplete=True)
             self.assertEqual(files["runs"], [folder / "runs.jsonl.gz"])

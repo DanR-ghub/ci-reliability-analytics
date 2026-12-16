@@ -52,8 +52,9 @@ def _go(text):
 
 
 def _ginkgo(text):
-    return {" ".join(name.split()) for name in
-            re.findall(r"^\s*\[(?:FAIL|Fail)\] (.*\[(?:It|BeforeEach|AfterEach)\].*)$", text, re.M)}
+    names = re.findall(r"^\s*\[(?:FAIL|Fail)\] (.*\[(?:It|BeforeEach|AfterEach)\].*)$", text, re.M)
+    # The labels at the end, such as [NodeConformance], are not part of the name.
+    return {re.sub(r"(?: \[[^][]*\])+$", "", " ".join(name.replace("[It] ", "").split())) for name in names}
 
 
 def _maven(text):
@@ -141,7 +142,11 @@ def _mocha(text):
 def failed_tests(text):
     """The names of the tests that failed in the end, sorted."""
     readers = (_go, _ginkgo, _maven, _pytest, _unittest, _trino_product, _bazel, _jest, _vitest, _nextest, _mocha)
-    return sorted(set().union(*(reader(text) for reader in readers)))
+    names = set().union(*(reader(text) for reader in readers))
+    if _ginkgo(text):
+        # Ginkgo runs inside one Go test, such as TestCRISuite, which fails with any of its tests.
+        names = {name for name in names if not re.fullmatch(r"Test\w*Suite", name)}
+    return sorted(names)
 
 
 def cause(text, tests):
