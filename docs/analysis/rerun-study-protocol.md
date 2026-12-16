@@ -113,6 +113,8 @@ A test that fails because a server does not answer counts as a test, because the
 
 **How I check the rules.** I read 11 random logs of each project that are not in the first sample, decide the cause myself, and only then compare it with the rules. If fewer than 90% agree, I correct the rules and check them on another new sample.
 
+The first check, on December 16, 2026, read 88 logs, and 74 agreed (84%). In 12 of the other 14 cases the rules said "unknown" where I could see the cause, and in two they took a failed preparation step for a test. I corrected the rules with these logs before drawing the second sample.
+
 **What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. Without such a cause, or without logs, the advice stays the same as before.
 
 ## Predicting whether a rerun helps

@@ -30,9 +30,13 @@ DOWNLOAD = re.compile(
     r"|failed to solve: [\w./:-]+: not found|unresolved dependency|PluginResolutionException|DependencyResolutionException"
     r"|no installation candidate|DO NOT MATCH THE HASHES|corrupt and has been removed|is not valid JSON"
     r"|Failed to get JSON|RPC failed|npm error network|Network is unreachable|Temporary failure"
+    r"|429: Too Many Requests|writing layer blob|failed to reserve cache|there is no version of|Internet unreachable"
+    r"|> Could not find \S+:\S+:\S+|FileNotFoundException: https?://|process \"/bin/sh -c curl|from daemon: (?:Head|Get) "
+    r"|['\"]gh['\"], ['\"]api['\"]|\(EPERM\): pnpm install"
     r"|EXECUTOR_LIFECYCLE_SCRIPT_FAILED|cypress postinstall|install: `node install\.js` exited")
 TIMEOUT = re.compile(r"has timed out after \d+|exceeded the maximum execution time|^Timeout reached|^\| TimeoutError"
-                     r"|was not published within|timed out after \d+ retries", re.M)
+                     r"|was not published within|timed out after \d+ retries"
+                     r"|^Some tasks were terminated on timeout", re.M)
 
 
 def clean(log):
@@ -66,15 +70,29 @@ def _pytest(text):
 
 def _unittest(text):
     """CPython runs failed tests again. Its last list names the files that failed in the end."""
-    lists = re.findall(r"^\d+ tests? failed(?: again)?:\n((?: {4}\S.*\n)+)", text, re.M)
-    if not lists:
+    lists = (r"^\d+ tests? (?:failed|failed again|altered the execution environment \(env changed\)):\n"
+             r"((?: {4}\S.*\n(?: {6,}\S.*\n)*)+)")
+    # If the last part lists nothing, the second run was stopped, and the first result stands.
+    found = re.findall(lists, text.rpartition("== Tests result:")[2], re.M) or re.findall(lists, text, re.M)[-1:]
+    if not found:
         return set()
-    files = {name.removeprefix("test.") for name in lists[-1].split()}
+    files = {name.rstrip(":").removeprefix("test.") for part in found
+             for line in re.findall(r"^ {4}(\S.*)$", part, re.M) for name in line.split()}
     found = {owner if owner.endswith("." + test) else f"{owner}.{test}"
              for test, owner in re.findall(r"^(?:FAIL|ERROR): (test\w+) \(([\w.]+)\)", text, re.M)}
     found = {name.removeprefix("test.") for name in found}
     named = {name for name in found if any(name.startswith(file + ".") for file in files)}
     return named | {file for file in files if not any(name.startswith(file + ".") for name in named)}
+
+
+def _trino_product(text):
+    """Trino's product tests print the stack trace of each failure. Its last test line names the test."""
+    names = set()
+    for block in re.split(r"^\[FAILURE\] ", text, flags=re.M)[1:]:
+        lines = re.findall(r"^\s+at io\.trino\.tests\.product\.[\w.]*?(Test\w+\.test\w+)\(", block[:20_000], re.M)
+        if lines:
+            names.add(lines[-1])
+    return names
 
 
 def _bazel(text):
@@ -90,7 +108,8 @@ def _jest(text):
 
 
 def _vitest(text):
-    return {" › ".join(name.split(" > ")) for name in re.findall(r"^\s*FAIL +(\S+\.test\.\w+ > .+)$", text, re.M)}
+    return {" › ".join(name.split(" > ")) for name in re.findall(r"^\s*FAIL +(\S+\.test\.\w+ > .+)$", text, re.M)} | set(
+        re.findall(r"^\s*FAIL +(\S+\.test\.\w+) \[ \S+ \]$", text, re.M))
 
 
 def _nextest(text):
@@ -113,14 +132,15 @@ def _mocha(text):
                     break
                 parts.append(part.strip())
             # Without a colon at the end, the lines are not the name of a test.
-            if parts[-1].endswith(":"):
+            # A hook of the root suite prepares all the tests, so it is not a test.
+            if parts[-1].endswith(":") and not parts[0].endswith('hook in "{root}":'):
                 names.add(" › ".join(parts).rstrip(":"))
     return names
 
 
 def failed_tests(text):
     """The names of the tests that failed in the end, sorted."""
-    readers = (_go, _ginkgo, _maven, _pytest, _unittest, _bazel, _jest, _vitest, _nextest, _mocha)
+    readers = (_go, _ginkgo, _maven, _pytest, _unittest, _trino_product, _bazel, _jest, _vitest, _nextest, _mocha)
     return sorted(set().union(*(reader(text) for reader in readers)))
 
 
