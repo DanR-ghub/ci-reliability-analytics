@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_angular_lines1",
   "position": {
     "x": 47,
-    "y": 603,
+    "y": 601,
     "z": 2601,
     "width": 368,
-    "height": 89,
+    "height": 93,
     "tabOrder": 2601
   }
 }

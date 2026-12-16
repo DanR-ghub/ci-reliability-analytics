@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_nextjs_lines1",
   "position": {
     "x": 865,
-    "y": 405,
+    "y": 390,
     "z": 3101,
     "width": 368,
-    "height": 183,
+    "height": 178,
     "tabOrder": 3101
   }
 }

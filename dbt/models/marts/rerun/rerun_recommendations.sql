@@ -94,7 +94,7 @@ union all
 
 -- No job fails at random often enough to fix it first, so the advice follows the main cause of the random failures.
 -- Without one, the tests that fail at random have to be found across jobs. Only Airflow loses machines this often, and
--- its logs name AWS Spot machines, so the advice names them too.
+-- its logs name AWS Spot machines, so the advice names them too. The numbers cover the last four weeks.
 select
     s.repository,
     5,
@@ -106,12 +106,12 @@ select
     end,
     case
         when c.cause = 'machine' then format(
-            'In the last four weeks, the machine was lost in {:,} of {:,} random failures.', c.failures, c.with_log)
+            'The machine was lost in {:,} of {:,} random failures.', c.failures, c.with_log)
         when c.cause = 'download' then format(
-            'In the last four weeks, {:,} of {:,} random failures came from a download or another server, not from a '
-            || 'test.', c.failures, c.with_log)
+            '{:,} of {:,} random failures came from a download or another server, not from a test.',
+            c.failures, c.with_log)
         when c.cause = 'test' and t.test is not null then format(
-            'In the last four weeks, it failed in {:,} runs of {:,} pull requests.', t.failed_runs, t.pull_requests)
+            'It failed in {:,} runs of {:,} pull requests.', t.failed_runs, t.pull_requests)
         else format(
             'In the last four weeks, {:,} jobs failed at random {:,} times.', s.jobs, s.recent_random_failures)
     end

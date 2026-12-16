@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -586,11 +586,11 @@
   },
   "name": "card_trino_lines1",
   "position": {
-    "x": 456,
-    "y": 399,
+    "x": 47,
+    "y": 428,
     "z": 3401,
     "width": 368,
-    "height": 130,
+    "height": 143,
     "tabOrder": 3401
   }
 }

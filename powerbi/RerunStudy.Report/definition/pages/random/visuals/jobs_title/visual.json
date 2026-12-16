@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "jobs_title",
   "position": {
-    "x": 464,
-    "y": 222,
+    "x": 48,
+    "y": 482,
     "z": 2600,
-    "width": 768,
-    "height": 30,
+    "width": 564,
+    "height": 28,
     "tabOrder": 2600
   },
   "visual": {

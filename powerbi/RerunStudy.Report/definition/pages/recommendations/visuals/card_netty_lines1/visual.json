@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_netty_lines1",
   "position": {
     "x": 865,
-    "y": 621,
+    "y": 599,
     "z": 3301,
     "width": 368,
-    "height": 71,
+    "height": 94,
     "tabOrder": 3301
   }
 }

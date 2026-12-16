@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_containerd_lines1",
   "position": {
     "x": 865,
-    "y": 149,
+    "y": 148,
     "z": 2701,
     "width": 368,
-    "height": 223,
+    "height": 211,
     "tabOrder": 2701
   }
 }

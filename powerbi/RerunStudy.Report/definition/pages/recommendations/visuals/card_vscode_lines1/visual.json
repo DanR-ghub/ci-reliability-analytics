@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_vscode_lines1",
   "position": {
     "x": 47,
-    "y": 149,
+    "y": 148,
     "z": 2501,
     "width": 368,
-    "height": 95,
+    "height": 93,
     "tabOrder": 2501
   }
 }

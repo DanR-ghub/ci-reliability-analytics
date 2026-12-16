@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "jobs_tile",
   "position": {
-    "x": 451,
-    "y": 214,
+    "x": 35,
+    "y": 482,
     "z": 2500,
-    "width": 794,
-    "height": 478,
+    "width": 590,
+    "height": 210,
     "tabOrder": 2500
   },
   "visual": {

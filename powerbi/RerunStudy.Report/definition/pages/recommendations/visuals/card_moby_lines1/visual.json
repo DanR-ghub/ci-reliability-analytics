@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_moby_lines1",
   "position": {
     "x": 456,
-    "y": 562,
+    "y": 549,
     "z": 2901,
     "width": 368,
-    "height": 130,
+    "height": 144,
     "tabOrder": 2901
   }
 }

@@ -3,10 +3,10 @@
   "name": "share_chart",
   "position": {
     "x": 46,
-    "y": 254,
+    "y": 240,
     "z": 2300,
     "width": 378,
-    "height": 430,
+    "height": 234,
     "tabOrder": 2300
   },
   "visual": {
@@ -174,7 +174,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.6D"
                 }
               }
             },
@@ -193,6 +193,13 @@
               "expr": {
                 "Literal": {
                   "Value": "45L"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "15L"
                 }
               }
             }
@@ -326,28 +333,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
-                }
-              }
-            },
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
+                  "Value": "0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "0D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "0D"
                 }
               }
             }

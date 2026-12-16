@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -587,10 +587,10 @@
   "name": "card_pytorch_lines1",
   "position": {
     "x": 47,
-    "y": 277,
+    "y": 271,
     "z": 2801,
     "width": 368,
-    "height": 131,
+    "height": 127,
     "tabOrder": 2801
   }
 }

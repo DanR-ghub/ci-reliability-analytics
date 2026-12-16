@@ -1,0 +1,15 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Projects[Repository],
+    "tests", CALCULATE ( [Cause Failures], 'Failure Causes'[Cause] = "Test" ),
+    "downloads", CALCULATE ( [Cause Failures], 'Failure Causes'[Cause] = "Download or other server" ),
+    "lost_machines", CALCULATE ( [Cause Failures], 'Failure Causes'[Cause] = "Lost machine" ),
+    "time_limits", CALCULATE ( [Cause Failures], 'Failure Causes'[Cause] = "Time limit" ),
+    "unknown", CALCULATE ( [Cause Failures], 'Failure Causes'[Cause] = "Unknown" ),
+    "no_log", CALCULATE ( [Cause Failures], 'Failure Causes'[Cause] = "No log" ),
+    "named_tests", COUNTROWS ( 'Failing Tests' ),
+    "top_test", CALCULATE ( SELECTEDVALUE ( 'Failing Tests'[Test] ), 'Failing Tests'[Rank] = 1 ),
+    "top_test_runs", CALCULATE ( [Test Failed Runs], 'Failing Tests'[Rank] = 1 ),
+    "top_test_pull_requests", CALCULATE ( [Test Pull Requests], 'Failing Tests'[Rank] = 1 )
+)
+ORDER BY Projects[Repository]

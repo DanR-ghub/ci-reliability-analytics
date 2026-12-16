@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_airflow_name",
   "position": {
-    "x": 51,
-    "y": 436,
+    "x": 460,
+    "y": 385,
     "z": 3010,
     "width": 250,
     "height": 28,

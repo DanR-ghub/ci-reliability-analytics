@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -586,11 +586,11 @@
   },
   "name": "card_airflow_lines1",
   "position": {
-    "x": 47,
-    "y": 441,
+    "x": 456,
+    "y": 390,
     "z": 3001,
     "width": 368,
-    "height": 129,
+    "height": 128,
     "tabOrder": 3001
   }
 }
