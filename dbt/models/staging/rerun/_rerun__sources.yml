@@ -21,6 +21,10 @@ sources:
         description: >
           Failed jobs of the first attempt of every failed run that was rerun, and of a fixed random sample
           of 150 failed runs in each window of a project that nobody reran.
+      - name: failure_causes
+        description: >
+          Why each job that failed at random had failed, read from its log by rerun_study/failure_causes.py. GitHub
+          keeps logs for 90 days, so older failures have no row.
       - name: unstarted_runs
         description: Runs that GitHub reports as failed although no job started in them.
       - name: raw_files

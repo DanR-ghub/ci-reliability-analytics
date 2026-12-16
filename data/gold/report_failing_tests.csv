@@ -1,0 +1,45 @@
+repository,test,failed_runs,pull_requests,last_day,rank
+containerd/containerd,TestCRIImagePullTimeout/HoldingContentOpenWriterWithLocalPull,6,6,2026-12-03,9
+containerd/containerd,TestCRIImagePullTimeout/SlowCommitWriterWithLocalPull,5,5,2026-11-30,13
+containerd/containerd,TestCheckpointRestore,6,6,2026-12-03,4
+containerd/containerd,TestCheckpointRestoreNewContainer,6,6,2026-12-03,5
+containerd/containerd,TestCheckpointRestorePTY,6,6,2026-12-03,6
+containerd/containerd,TestCheckpointRestoreWithImagePath,6,6,2026-12-03,7
+containerd/containerd,TestContainerList,6,6,2026-12-03,8
+containerd/containerd,TestContainerPTY,5,5,2026-12-03,12
+containerd/containerd,TestContentClient/CommitErrorState,11,10,2026-12-01,3
+containerd/containerd,TestInfo,6,6,2026-12-01,10
+containerd/containerd,[k8s.io] Streaming runtime should support streaming interfaces runtime should support exec with tty=true and stdin=true,18,18,2026-12-05,1
+containerd/containerd,[sig-node] CRIContainerMetrics [LinuxOnly] [FeatureGate:PodAndContainerStatsFromCRI] when querying /metrics/cadvisor should report container metrics from CRI,6,5,2026-11-30,11
+containerd/containerd,[sig-node] Summary API when querying /stats/summary should report resource usage through the stats api,18,18,2026-12-03,2
+microsoft/vscode,Markdown editor bridge › does not isolate adjacent typing when a short paste is queued behind an in-flight write,33,31,2026-11-29,1
+microsoft/vscode,Markdown editor bridge › groups contiguous typing into word-level undo steps,31,29,2026-11-29,2
+microsoft/vscode,Markdown editor bridge › preserves word-level undo boundaries during burst typing without awaiting each write,31,29,2026-11-29,3
+microsoft/vscode,Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open,9,9,2026-11-30,11
+microsoft/vscode,VSCode Smoke Tests (Electron) › Agents Window (Dev Container AgentHost) › Starts a session in a Dev Container,26,23,2026-12-04,6
+microsoft/vscode,VSCode Smoke Tests (Electron) › Agents Window (Dev Container handoff) › Continues a task in a new Dev Container session,11,9,2026-11-28,10
+microsoft/vscode,VSCode Smoke Tests (Electron) › Agents Window (SSH Dev Container AgentHost) › Starts and reopens a Dev Container session over SSH,30,30,2026-11-29,5
+microsoft/vscode,VSCode Smoke Tests (Electron) › Agents Window (WSL Dev Container AgentHost) › Starts and reopens a Dev Container session over WSL,14,14,2026-11-12,8
+microsoft/vscode,VSCode Smoke Tests (Electron) › Chat Sessions › Test Local session,20,19,2026-11-24,7
+microsoft/vscode,"chat - browser tools › click and typing tools can handle dialogs in main, opaque, and nested frames",30,30,2026-11-30,4
+microsoft/vscode,git.artifactProvider.worktrees › notifies about a change in the repository when a worktree is removed outside of the repository,12,12,2026-11-25,9
+moby/moby,TestRemoveDeadContainersOnDaemonRestart,6,6,2026-11-24,1
+python/cpython,test_asyncio.test_free_threading,10,10,2026-12-01,2
+python/cpython,test_shutil.TestArchives.test_tarfile_vs_tar,19,19,2026-12-02,1
+trinodb/trino,TestMemoryConnectorTest.testJoinLargeBuildSideDynamicFiltering,5,5,2026-11-12,2
+trinodb/trino,TestMemoryConnectorTest.testSemiJoinLargeBuildSideDynamicFiltering,5,5,2026-11-12,3
+trinodb/trino,TestWorkerRestart.testRestartDuringQuery,5,4,2026-11-10,4
+trinodb/trino,TestWorkerRestart.testStartDuringQuery,18,17,2026-11-25,1
+vercel/next.js,test/development/app-dir/create-next-app-default/create-next-app-default.test.ts,6,6,2026-11-23,11
+vercel/next.js,test/development/app-dir/dev-indicator/hide-button.test.ts,30,29,2026-12-01,2
+vercel/next.js,test/development/experimental-https-server/https-server.generated-key.test.ts,6,6,2026-12-01,8
+vercel/next.js,test/e2e/app-dir/cache-components-dynamic-imports/cache-components-dynamic-imports.test.ts,26,19,2026-11-25,3
+vercel/next.js,test/e2e/app-dir/external-browser-runtime/external-browser-runtime.test.ts,8,8,2026-11-19,7
+vercel/next.js,test/e2e/app-dir/next-dynamic-css/next-dynamic-css.test.ts,59,46,2026-11-23,1
+vercel/next.js,test/e2e/app-dir/segment-cache/prefetch-fallback-retry/prefetch-fallback-retry.test.ts,5,5,2026-12-04,12
+vercel/next.js,test/e2e/css-client-nav/css-client-nav.test.ts,10,10,2026-11-21,4
+vercel/next.js,test/e2e/url-imports/url-imports.test.ts,10,9,2026-11-27,5
+vercel/next.js,test/production/create-next-app/examples.test.ts,6,6,2026-11-27,10
+vercel/next.js,turbo-tasks-backend::aggregation_churn aggregation_churn,6,6,2026-11-30,9
+vercel/next.js,turbopack-go::live selected_declarations_follow_package_file_selection,9,9,2026-12-04,6
+vercel/next.js,turbopack-go::live versioned_dependencies_use_the_module_cache_without_downloads,5,5,2026-12-02,13

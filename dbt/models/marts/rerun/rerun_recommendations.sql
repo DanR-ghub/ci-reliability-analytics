@@ -20,6 +20,19 @@ spread as (
     group by repository
 ),
 
+-- The cause of at least half of their random failures of the last four weeks that have a log, if it has 25 cases.
+main_causes as (
+    select
+        repository,
+        cause,
+        count(*) as failures,
+        sum(count(*)) over (partition by repository) as with_log
+    from {{ ref('rerun_random_failure_causes') }}
+    where recent and cause <> 'no log'
+    group by repository, cause
+    qualify failures >= 25 and failures >= 0.5 * with_log
+),
+
 -- 95% Wilson intervals for the first and the second rerun.
 success as (
     select
@@ -79,14 +92,33 @@ group by repository
 
 union all
 
--- No job fails at random often enough to fix it first, so the tests that fail at random have to be found across jobs.
+-- No job fails at random often enough to fix it first, so the advice follows the main cause of the random failures.
+-- Without one, the tests that fail at random have to be found across jobs.
 select
-    repository,
+    s.repository,
     5,
-    'Find the tests that fail at random',
-    format('In the last four weeks, {:,} jobs failed at random {:,} times.', jobs, recent_random_failures)
-from spread
-where recent_random_failures >= 25
+    case
+        when c.cause = 'machine' then 'Move long jobs off Spot machines'
+        when c.cause = 'download' then 'Make downloads more reliable'
+        when c.cause = 'test' and t.test is not null then 'Fix this test first: ' || t.test
+        else 'Find the tests that fail at random'
+    end,
+    case
+        when c.cause = 'machine' then format(
+            'In the last four weeks, the machine was taken away in {:,} of {:,} random failures.', c.failures, c.with_log)
+        when c.cause = 'download' then format(
+            'In the last four weeks, {:,} of {:,} random failures came from a download or another server, not from a '
+            || 'test.', c.failures, c.with_log)
+        when c.cause = 'test' and t.test is not null then format(
+            'In the last four weeks, it failed in {:,} runs of {:,} pull requests. Tests caused {:,} of {:,} random '
+            || 'failures.', t.failed_runs, t.pull_requests, c.failures, c.with_log)
+        else format(
+            'In the last four weeks, {:,} jobs failed at random {:,} times.', s.jobs, s.recent_random_failures)
+    end
+from spread as s
+left join main_causes as c using (repository)
+left join {{ ref('rerun_random_failure_tests') }} as t on t.repository = s.repository and t.rank = 1
+where s.recent_random_failures >= 25
 
 union all
 
