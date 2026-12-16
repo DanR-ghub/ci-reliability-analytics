@@ -101,7 +101,7 @@ GitHub keeps logs for 90 days. I saved the logs of the jobs that failed at rando
 | --- | --- |
 | Lost machine | The log says that the machine was taken away, shut down, or never started. |
 | Test | The log names at least one test that failed. |
-| Download | The end of the log, just before the first error, shows that a package, an image, or an answer from another server did not arrive. |
+| Download or other server | The end of the log, just before the first error, shows that a package or an image did not arrive, or that another server failed or refused the request. |
 | Time limit | The end of the log shows that a step ran out of time, and no test is named. |
 | Unknown | None of these. If the system killed the job with exit code 137 and nothing else fits, it counts as a lost machine. |
 
@@ -109,7 +109,7 @@ A test that fails because a server does not answer counts as a test, because the
 
 **Which tests count.** CPython and Next.js run failed tests again in the same job, so only the tests that failed in the end count. Next.js names them by file. If more than 10 tests fail in one log, one problem broke them together. The case still counts as a test failure, but I do not count its tests one by one.
 
-**When I name a test.** A test is named if it failed in at least 5 runs of at least 3 pull requests. Without the second condition, a test that is broken in one pull request could look random.
+**When I name a test.** A test is named if it failed in at least 5 runs of at least 3 pull requests in the last four weeks. Without the second condition, a test that is broken in one pull request could look random. I added the four weeks on December 16, 2026, after the first count, because two of the tests that had failed most often had not failed since the beginning of November.
 
 **How I check the rules.** I read 11 random logs of each project that are not in the first sample, decide the cause myself, and only then compare it with the rules. If fewer than 90% agree, I correct the rules and check them on another new sample.
 
