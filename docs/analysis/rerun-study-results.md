@@ -18,25 +18,25 @@ This table and the project pages use all the data and are rebuilt every week ([W
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
-| [Airflow](recommendations/airflow.md) | Find the tests that fail at random | In the last four weeks, 78 jobs failed at random 186 times. |
-| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 16 of 70 second reruns succeeded, compared with 502 of 801 first ones. |
+| [Airflow](recommendations/airflow.md) | Find the tests that fail at random | In the last four weeks, 125 jobs failed at random 247 times. |
+| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 16 of 70 second reruns succeeded, compared with 536 of 853 first ones. |
 | [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 130 failures and passed 78 times on the same commit, the last time on November 25. |
-| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 133 failures and passed 121 times on the same commit, the last time on November 27. |
-| [containerd](recommendations/containerd.md) | Then fix this job: `Windows Integration (windows-2022, cgroupfs)` | It ran again after 124 failures and passed 112 times on the same commit, the last time on November 28. |
-| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.80 per run. |
-| [CPython](recommendations/cpython.md) | Fix this job first: `macOS / build and test (macos-26-intel)` | It ran again after 139 failures and passed 132 times on the same commit, the last time on November 26. |
-| [CPython](recommendations/cpython.md) | Then fix this job: `Sanitizers / TSan (free-threading)` | It ran again after 157 failures and passed 131 times on the same commit, the last time on November 24. |
-| [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 40 of 96 second reruns succeeded, compared with 740 of 966 first ones. |
-| [Moby](recommendations/moby.md) | Find the tests that fail at random | In the last four weeks, 46 jobs failed at random 101 times. |
-| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run. |
-| [Netty](recommendations/netty.md) | Find the tests that fail at random | In the last four weeks, 16 jobs failed at random 32 times. |
-| [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 3,938 failures and passed 2,982 times on the same commit. |
-| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 101 of 286 second reruns succeeded, compared with 1,658 of 2,349 first ones. |
+| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 138 failures and passed 126 times on the same commit, the last time on December 3. |
+| [containerd](recommendations/containerd.md) | Then fix this job: `Windows Integration (windows-2022, cgroupfs)` | It ran again after 129 failures and passed 116 times on the same commit, the last time on December 3. |
+| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.84 per run. |
+| [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / TSan (free-threading)` | It ran again after 159 failures and passed 133 times on the same commit, the last time on December 1. |
+| [CPython](recommendations/cpython.md) | Then fix this job: `macOS / build and test (macos-26-intel)` | It ran again after 140 failures and passed 133 times on the same commit, the last time on December 1. |
+| [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 42 of 98 second reruns succeeded, compared with 771 of 1,002 first ones. |
+| [Moby](recommendations/moby.md) | Find the tests that fail at random | In the last four weeks, 37 jobs failed at random 55 times. |
+| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.8 hours to rerun. Removing the wait costs about $1.55 per run. |
+| [Netty](recommendations/netty.md) | Find the tests that fail at random | In the last four weeks, 17 jobs failed at random 43 times. |
+| [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 4,136 failures and passed 3,164 times on the same commit. |
+| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 114 of 304 second reruns succeeded, compared with 1,805 of 2,542 first ones. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Find the tests that fail at random | In the last four weeks, 32 jobs failed at random 68 times. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 265 of 369 reruns that a bot started failed again, and took 594 job hours. |
-| [Trino](recommendations/trino.md) | Find the tests that fail at random | In the last four weeks, 27 jobs failed at random 81 times. |
-| [Trino](recommendations/trino.md) | Check the failure before a second rerun | 30 of 48 second reruns succeeded, compared with 527 of 650 first ones. |
-| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 457 failures and passed 383 times on the same commit, the last time on November 29. |
+| [Trino](recommendations/trino.md) | Find the tests that fail at random | In the last four weeks, 30 jobs failed at random 81 times. |
+| [Trino](recommendations/trino.md) | Check the failure before a second rerun | 30 of 49 second reruns succeeded, compared with 540 of 665 first ones. |
+| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 482 failures and passed 390 times on the same commit, the last time on December 4. |
 
 Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each recommendation needs at least 25 cases behind it.
 
