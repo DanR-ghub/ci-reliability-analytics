@@ -3,14 +3,14 @@
   "name": "cost_chart",
   "position": {
     "x": 46,
-    "y": 238,
+    "y": 258,
     "z": 2300,
     "width": 538,
-    "height": 232,
+    "height": 222,
     "tabOrder": 2300
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -145,7 +145,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.6D"
                 }
               }
             },
@@ -237,7 +237,7 @@
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'right'"
+                  "Value": "'center'"
                 }
               }
             },
@@ -355,7 +355,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "18L"
+                  "Value": "12L"
                 }
               }
             },
@@ -369,7 +369,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.6D"
                 }
               }
             },
@@ -387,7 +387,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "45L"
+                  "Value": "40L"
                 }
               }
             },
@@ -401,7 +401,7 @@
             "outerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "20L"
+                  "Value": "4L"
                 }
               }
             }
@@ -578,28 +578,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "right": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "0L"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "0L"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "0L"
                 }
               }
             }

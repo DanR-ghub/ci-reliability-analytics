@@ -3,7 +3,7 @@
   "name": "causes_chart",
   "position": {
     "x": 452,
-    "y": 232,
+    "y": 239,
     "z": 2420,
     "width": 784,
     "height": 233,
@@ -185,7 +185,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "'BottomCenter'"
                 }
               }
             },
@@ -565,7 +565,7 @@
             "outerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "20L"
+                  "Value": "22L"
                 }
               }
             }

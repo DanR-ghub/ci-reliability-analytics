@@ -3,10 +3,10 @@
   "name": "share_chart",
   "position": {
     "x": 44,
-    "y": 231,
+    "y": 239,
     "z": 2300,
     "width": 384,
-    "height": 234,
+    "height": 233,
     "tabOrder": 2300
   },
   "visual": {
@@ -401,7 +401,7 @@
             "outerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "20L"
+                  "Value": "12L"
                 }
               }
             }
