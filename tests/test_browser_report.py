@@ -121,13 +121,16 @@ class BrowserReportTests(unittest.TestCase):
             const data = {json.dumps(data)};
             const all = app.renderReport(data, app.initialState(data));
             const one = app.renderReport(data, {{ ...app.initialState(data), project: "a/one" }});
-            console.log(JSON.stringify([all, one]))""")
+            data.failingTests = data.failingTests.filter(([project]) => project === 0);
+            const none = app.renderReport(data, {{ ...app.initialState(data), focus: "a/two" }});
+            console.log(JSON.stringify([all, one, none]))""")
 
         self.assertIn(">first<", html[0])
         self.assertIn(">other<", html[0])
         self.assertNotIn(">second<", html[0])
         self.assertIn(">second<", html[1])
         self.assertNotIn(">other<", html[1])
+        self.assertIn("No test failed at random in 5 runs of 3 pull requests", html[2])
 
     def test_a_click_highlights_the_project_and_filters_the_runs(self):
         runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),

@@ -485,6 +485,8 @@ def claims(v, fixed):
     started = {p.repository for p in P.values() if p.first_day != P["vscode"].first_day}
     ended = {p.repository for p in P.values() if p.last_day != v["last_day"]}
     checks = [
+        (sorted(CAUSES, key=lambda cause: -v["cause_shares"][cause])[:2] == ["Test", "Download or other server"],
+         "a test and a download are the two most common causes of random failures"),
         (all(p.main_cause in ("Test", "Download or other server", "Lost machine") for p in logged),
          "the most common cause of each project is a test, a download, or a lost machine"),
         (v["lowest"].repository == "pytorch/pytorch", "PyTorch has the lowest recovery"),

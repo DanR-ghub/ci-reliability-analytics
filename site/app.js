@@ -245,7 +245,7 @@ function slug(text) {
 }
 
 // A table in a region that scrolls sideways on small screens. Clicking a project highlights it everywhere.
-function table(caption, head, body, { numeric, focus = "", note = "", compact = false, rows = 0 } = {}) {
+function table(caption, head, body, { numeric, focus = "", note = "", compact = false, rows = 0, empty: none = "No runs match the filters." } = {}) {
   const key = slug(caption);
   const align = (i) => (numeric.includes(i) ? ' class="num"' : "");
   const cells = head.map((h, i) => `<th scope="col"${align(i)}>${h}</th>`).join("");
@@ -256,7 +256,7 @@ function table(caption, head, body, { numeric, focus = "", note = "", compact = 
       : first;
     return `<tr${state}><th scope="row">${label}</th>${rest.map((cell, i) => `<td${align(i + 1)}>${cell}</td>`).join("")}</tr>`;
   });
-  const empty = body.length ? "" : `<p class="empty">No runs match the filters.</p>`;
+  const empty = body.length ? "" : `<p class="empty">${none}</p>`;
   return `<h3 class="table-title" id="${key}">${caption}</h3>${note}` +
     `<div class="scroll${rows ? " limited" : ""}"${rows ? ` style="--rows: ${rows}"` : ""} role="region" aria-labelledby="${key}" tabindex="0"><table aria-labelledby="${key}"${compact ? ' class="compact"' : ""}>` +
     `<thead><tr>${cells}</tr></thead><tbody>${lines.join("")}</tbody></table></div>${empty}`;
@@ -608,6 +608,7 @@ function failingTests(data, state, focus) {
   return table("Tests that failed at random most often in the last four weeks", ["Project", "Test", "Failed runs", "Pull requests"],
     shown.map(({ p, test, failed, pulls }) => ({ project: p.repository, cells: [escape(p.name), `<code class="wrap">${escape(test)}</code>`, number(failed), number(pulls)] })),
     { numeric: [2, 3], focus: state.project ? "" : focus,
+      empty: "No test failed at random in 5 runs of 3 pull requests in the last four weeks.",
       note: `<p class="note">Runs in which the test failed and the job later passed on the same commit. A test is listed after 5 runs of 3 pull requests. Next.js names the file of the test.${hint}</p>` });
 }
 

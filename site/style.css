@@ -391,8 +391,8 @@ section > .panel, section > .grid { margin-top: 16px; }
 .s0 { background: var(--s0); }
 .s1 { background: var(--s1); }
 .s2 { background: var(--s2); }
-/* The causes of random failures. The colours follow the Power BI report and pass a colour-blindness check next to each
-   other. The share in a segment is black, or white on the dark purple of a lost machine, at least 4.5:1 in both themes. */
+/* The causes of random failures. The light colours are those of the Power BI report, and the dark theme lightens the
+   green, purple, and pink. Next to each other they pass a colour-blindness check; Unknown is gray on purpose. The share in a segment is black, or white on the dark purple of a lost machine, at least 4.5:1 in both themes. */
 .c0 { --cause: #00876e; --cause-ink: #000000; }
 .c1 { --cause: #e3a53a; --cause-ink: #000000; }
 .c2 { --cause: #6a4fd0; --cause-ink: #ffffff; }
