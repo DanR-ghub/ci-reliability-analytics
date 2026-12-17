@@ -409,6 +409,16 @@ section > .panel, section > .grid { margin-top: 16px; }
 .segment { display: flex; align-items: center; justify-content: center; min-width: 2px; flex-basis: 0; background: var(--cause);
   color: var(--cause-ink); font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 .chart .bars + .legend { margin-top: 12px; }
+/* The legend of the causes is centred under the bars. Each cause is a button that shows it alone; the others then
+   keep their names but dim their colour. */
+.cause-legend { justify-content: center; }
+.cause-legend .pick { display: inline-flex; align-items: center; }
+.cause-legend .pick[aria-pressed="true"] { font-weight: 700; }
+.cause-legend .pick.off .key { opacity: 0.3; }
+.cause-hint { margin: 6px 0 0; text-align: center; }
+/* Shown alone, a cause keeps the scale of 100%: the rest of the bar is an empty track and may hold the share. */
+.rest { display: flex; align-items: center; flex-basis: 0; padding-left: 4px; background: var(--track); color: var(--ink); font-size: 0.75rem;
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
 code.wrap { overflow-wrap: anywhere; }
 .empty { color: var(--muted); font-style: italic; }
 .empty.big { margin-top: 32px; font-size: 1.1rem; }

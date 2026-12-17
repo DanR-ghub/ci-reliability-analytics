@@ -72,7 +72,7 @@ export function unpack(file) {
   };
 }
 
-export const initialState = (data) => ({ project: "", from: 0, to: data.days - 1, focus: "", show: PAGE, metric: "rerun" });
+export const initialState = (data) => ({ project: "", from: 0, to: data.days - 1, focus: "", show: PAGE, metric: "rerun", cause: "" });
 
 // A share or an average needs at least this many runs behind it, as the 95% intervals elsewhere in the report.
 const ENOUGH = 25;
@@ -563,30 +563,44 @@ function repeated(projects, focus) {
 // The causes of random failures, in the order of report_failure_causes. "No log" comes last and is left out of the
 // shares, as in Power BI, because GitHub had deleted the log before it was read.
 const CAUSES = ["Test", "Download or other server", "Lost machine", "Time limit", "Unknown"];
+// The names of the causes in the address, so a link keeps the cause that is shown alone.
+const CAUSE_KEYS = ["test", "download", "lost-machine", "time-limit", "unknown"];
 // A share is written in its part of the bar only when the part is wide enough for the text.
 const CAUSE_LABEL = 0.08;
 
 // One bar for each project with its causes side by side, so each bar ends at 100%. The causes and the tests cover
 // the last four weeks of each project, so the date filter does not change them, but the project filter does.
+// A cause selected in the legend is shown alone, still on the scale of 100%, so its shares can be compared.
 function causes(data, state, focus) {
+  const only = CAUSE_KEYS.indexOf(state.cause);
   const items = data.projects.filter((p) => !state.project || p.repository === state.project).map((p) => {
     const index = data.projects.indexOf(p);
     const counts = CAUSES.map((_, cause) => (data.causes ?? []).find(([project, c]) => project === index && c === cause)?.[2] ?? 0);
     return { p, counts, total: counts.reduce((a, b) => a + b, 0) };
   }).filter((item) => item.total > 0).sort((a, b) => a.p.name.localeCompare(b.p.name));
   const key = "why-jobs-failed-at-random";
-  const legend = `<ul class="legend">${CAUSES.map((label, i) => `<li><span class="key c${i}" aria-hidden="true"></span>${label}</li>`).join("")}</ul>`;
+  const legend = `<ul class="legend cause-legend">${CAUSES.map((label, i) =>
+    `<li><button type="button" class="pick${only >= 0 && only !== i ? " off" : ""}" data-cause="${CAUSE_KEYS[i]}" data-key="cause:${CAUSE_KEYS[i]}" ` +
+    `aria-pressed="${only === i}"><span class="key c${i}" aria-hidden="true"></span>${label}</button></li>`).join("")}</ul>` +
+    `<p class="note cause-hint">${only >= 0 ? `Only ${CAUSES[only].toLowerCase()} is shown. Select it again to show every cause.` : "Select a cause to show it alone."}</p>`;
   const name = (label) => {
     const [, short, owner] = /^(.*) \((.*)\)$/.exec(label) ?? [null, label, ""];
     return escape(short) + (owner ? `<span class="owner"> (${escape(owner)})</span>` : "");
   };
   const rows = items.map(({ p, counts, total }) => {
     const parts = counts.map((count, i) => {
-      if (!count) return "";
+      if (only >= 0 ? i !== only : !count) return "";
       const share = count / total;
-      const text = `${CAUSES[i]}: ${percent(share, 0)} (${number(count)})`;
-      return `<span class="segment c${i}" style="flex-grow:${count}" title="${text}"><span class="sr">${text}. </span>` +
-        `${share >= CAUSE_LABEL ? `<span aria-hidden="true">${percent(share, 0)}</span>` : ""}</span>`;
+      // One failure in a few hundred would round to 0%, which reads as none.
+      const shown = count && share < 0.005 ? "<1%" : percent(share, 0);
+      const text = `${CAUSES[i]}: ${shown} (${number(count)})`;
+      const inside = share >= CAUSE_LABEL;
+      const segment = !count ? "" : `<span class="segment c${i}" style="flex-grow:${count}" title="${escape(text)}">` +
+        `${inside ? `<span aria-hidden="true">${escape(shown)}</span>` : ""}</span>`;
+      // Shown alone, the rest of the bar stays empty and holds the share when the part is too narrow for it.
+      const rest = only < 0 ? "" : `<span class="rest" style="flex-grow:${total - count}">` +
+        `${inside ? "" : `<span aria-hidden="true">${escape(shown)}</span>`}</span>`;
+      return `<span class="sr">${escape(text)}. </span>${segment}${rest}`;
     }).join("");
     const mark = !focus ? "" : p.repository === focus ? " on" : " dim";
     return `<li><button type="button" class="row${mark}" data-project="${escape(p.repository)}" data-key="${key}:${escape(p.repository)}" ` +
@@ -808,6 +822,7 @@ function readState(data) {
   state.from = day(query.get("from"), state.from);
   state.to = day(query.get("to"), state.to);
   if (query.get("measure") in MEASURES) state.metric = query.get("measure");
+  if (CAUSE_KEYS.includes(query.get("cause"))) state.cause = query.get("cause");
   return state;
 }
 
@@ -818,6 +833,7 @@ function writeState(data, state) {
   if (state.from !== 0) query.set("from", state.from);
   if (state.to !== data.days - 1) query.set("to", state.to);
   if (state.metric !== "rerun") query.set("measure", state.metric);
+  if (state.cause) query.set("cause", state.cause);
   const search = query.toString();
   history.replaceState(null, "", `${location.pathname}${search ? `?${search}` : ""}${location.hash}`);
 }
@@ -933,10 +949,11 @@ async function start() {
   };
   control("filter-clear").addEventListener("click", clear);
   report.addEventListener("click", (event) => {
-    const target = event.target.closest("[data-project], [data-more], [data-clear], [data-metric]");
+    const target = event.target.closest("[data-project], [data-more], [data-clear], [data-metric], [data-cause]");
     if (!target) return;
     if (target.hasAttribute("data-clear")) return clear();
     if (target.hasAttribute("data-metric")) state = { ...state, metric: target.dataset.metric };
+    else if (target.hasAttribute("data-cause")) state = { ...state, cause: state.cause === target.dataset.cause ? "" : target.dataset.cause };
     else if (target.hasAttribute("data-more")) state = { ...state, show: state.show + PAGE };
     else state = { ...state, focus: state.focus === target.dataset.project ? "" : target.dataset.project, show: PAGE };
     update();
