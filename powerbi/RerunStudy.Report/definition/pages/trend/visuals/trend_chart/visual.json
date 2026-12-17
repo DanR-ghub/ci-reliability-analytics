@@ -776,7 +776,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The measure picked in the slicer, by month from the month in which every project has data, one line per project. The table below lists every month.'"
+                  "Value": "'The measure picked in the slicer, by complete month from the month in which every project has data, one line per project. The table below lists the same months.'"
                 }
               }
             }

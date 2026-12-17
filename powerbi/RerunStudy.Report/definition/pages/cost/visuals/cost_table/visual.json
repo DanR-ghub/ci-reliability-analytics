@@ -575,7 +575,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cost table'"
+                  "Value": "'Reruns, estimated cost, cost per green run and hours, by project'"
                 }
               }
             }

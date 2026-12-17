@@ -3,10 +3,10 @@
   "name": "share_chart",
   "position": {
     "x": 44,
-    "y": 237,
+    "y": 231,
     "z": 2300,
     "width": 384,
-    "height": 238,
+    "height": 234,
     "tabOrder": 2300
   },
   "visual": {

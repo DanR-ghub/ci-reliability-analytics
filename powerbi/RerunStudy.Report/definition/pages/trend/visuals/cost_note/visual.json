@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A dot at $0: counted, but no GitHub price. A gap: no complete month.'"
+                  "Value": "'A dot at $0: counted, but no GitHub price.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A dot at $0: counted, but no GitHub price. A gap: no complete month.'"
+                  "Value": "'A dot at $0: counted, but no GitHub price.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A dot at $0: counted, but no GitHub price. A gap: no complete month.'"
+                  "Value": "'A dot at $0: counted, but no GitHub price.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A dot at $0: counted, but no GitHub price. A gap: no complete month.'"
+                  "Value": "'A dot at $0: counted, but no GitHub price.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'A dot at $0: counted, but no GitHub price. A gap: no complete month.'"
+                  "Value": "'A dot at $0: counted, but no GitHub price.'"
                 }
               }
             }

@@ -3,10 +3,10 @@
   "name": "random_failures",
   "position": {
     "x": 46,
-    "y": 509,
+    "y": 506,
     "z": 2700,
     "width": 570,
-    "height": 184,
+    "height": 187,
     "tabOrder": 2700
   },
   "visual": {
@@ -529,7 +529,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs that fail at random'"
+                  "Value": "'Jobs with the most random failures'"
                 }
               }
             }
