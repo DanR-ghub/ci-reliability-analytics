@@ -97,6 +97,38 @@ class BrowserReportTests(unittest.TestCase):
 
         self.assertEqual([[{"name": "build", "count": 60, "share": 0.6}, {"name": "test", "count": 10, "share": 0.1}], []], jobs)
 
+    def test_the_causes_leave_out_failures_without_a_log(self):
+        runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
+        data = dataset(runs)
+        # [project, cause, failures]: 3 tests, 1 download, and 10 failures without a log in the first project. The
+        # second project has only failures without a log, as PyTorch, so it gets no bar.
+        data["causes"] = [[0, 0, 3], [0, 1, 1], [0, 5, 10], [1, 5, 4]]
+        html = run(f"""
+            const data = {json.dumps(data)};
+            console.log(JSON.stringify(app.renderReport(data, app.initialState(data))))""")
+
+        self.assertIn("Test: 75% (3)", html)
+        self.assertIn("Download or other server: 25% (1)", html)
+        self.assertIn('data-key="why-jobs-failed-at-random:a/one"', html)
+        self.assertNotIn('data-key="why-jobs-failed-at-random:a/two"', html)
+        self.assertIn("two has no logs left", html)
+
+    def test_failing_tests_show_the_top_test_of_each_project_or_ten_of_one(self):
+        runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
+        data = dataset(runs)
+        data["failingTests"] = [[0, "first", 9, 4], [0, "second", 7, 3], [1, "other", 8, 5]]
+        html = run(f"""
+            const data = {json.dumps(data)};
+            const all = app.renderReport(data, app.initialState(data));
+            const one = app.renderReport(data, {{ ...app.initialState(data), project: "a/one" }});
+            console.log(JSON.stringify([all, one]))""")
+
+        self.assertIn(">first<", html[0])
+        self.assertIn(">other<", html[0])
+        self.assertNotIn(">second<", html[0])
+        self.assertIn(">second<", html[1])
+        self.assertNotIn(">other<", html[1])
+
     def test_a_click_highlights_the_project_and_filters_the_runs(self):
         runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),
                 failed_run(1, 2, rerun=1, recovered=0, started_by="P")]

@@ -1,6 +1,6 @@
 # Results over time
 
-The weekly refresh adds a week to each project every Monday, so the reports can show whether reruns help more or less over time. The Over time page of the [browser report](../browser-report.md) and of the [Power BI report](../power-bi-kpi.md) shows the rerun rate, the recovery, and the cost per green run of each project by month, and a second chart of the estimated cost of reruns in each complete month. Both charts start in June 2026, the month in which every project has data, and the table lists every month.
+The weekly refresh adds a week to each project every Monday, so the reports can show whether reruns help more or less over time. The Over time page of the [browser report](../browser-report.md) and of the [Power BI report](../power-bi-kpi.md) shows the rerun rate, the recovery, and the cost per green run of each project by month, and a second chart of the estimated cost of reruns in each complete month. Both reports show only the complete months. The charts start in June 2026, the month in which every project has data, and the table also lists the complete months before it.
 
 ## Months, not weeks
 
@@ -8,13 +8,13 @@ A week has too few runs. Angular and Netty rerun a median of 4 to 5 failed runs 
 
 A week runs from Monday to Sunday in UTC and belongs to the month of its Thursday, which holds most of its days, as the weeks of ISO 8601 do. So no week is split between two months. Until December 7, 2026, a week belonged to the month of its Monday. I changed it so that a month is complete as soon as its last week has been collected: November 2026 ends on Sunday, November 29, and not with the week to December 6 ([protocol](rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns)). The model [`report_months`](../../dbt/models/marts/report/report_months.sql) counts the weeks that the data covers in each month and gives each month a status:
 
-| Status | Meaning | In the browser report |
-| --- | --- | --- |
-| Complete | The data covers every week of the month. | A filled dot |
-| In progress | The newest data ends inside the month, so the next weeks add to it. | An open circle and a dashed line |
-| Partial | The data of the project starts or ends inside the month, so it will never be complete. February has three weeks for Angular and Netty, because their data starts on February 9, and September has three of four for PyTorch, because its sample ends on September 20. | The same as In progress |
+| Status | Meaning |
+| --- | --- |
+| Complete | The data covers every week of the month. |
+| In progress | The newest data ends inside the month, so the next weeks add to it. |
+| Partial | The data of the project starts or ends inside the month, so it will never be complete. February has three weeks for Angular and Netty, because their data starts on February 9, and September has three of four for PyTorch, because its sample ends on September 20. |
 
-The table of months in both reports shows how many weeks each month covers, such as `3 of 5 so far`.
+Both reports show only the complete months. Until December 17, 2026, they also showed the other months, the browser report as an open circle with a dashed line. But a month with fewer weeks has fewer runs and a lower cost, so it invited comparisons with months that are not alike. The newest month now appears on the Monday after its last week has been collected.
 
 ## Months with too few runs
 
@@ -28,7 +28,7 @@ Both reports draw all projects on one chart, so they can be compared on one scal
 
 In the browser report, a click on a project in the legend highlights its line, and the tooltip of a month lists every project, the highest value first, with the runs behind it. The table of months shows about ten rows and scrolls the rest under its header, as in Power BI.
 
-Power BI cannot mark single months on a line, so its chart leaves a gap in the line for a month with fewer than 25 runs and does not mark the months that are not complete. The table below the chart lists every month, with the small ones in gray. The scale starts at zero and ends one step above the highest month: at most 100% for a share, and rounded to 50 cents for the cost.
+Power BI cannot mark single months on a line, so its chart leaves a gap in the line for a month with fewer than 25 runs. The table below the chart lists every complete month, with the small ones in gray. The scale starts at zero and ends one step above the highest month: at most 100% for a share, and rounded to 50 cents for the cost.
 
 ## Notes on larger changes
 

@@ -391,6 +391,25 @@ section > .panel, section > .grid { margin-top: 16px; }
 .s0 { background: var(--s0); }
 .s1 { background: var(--s1); }
 .s2 { background: var(--s2); }
+/* The causes of random failures. The colours follow the Power BI report and pass a colour-blindness check next to each
+   other. The share in a segment is black, or white on the dark purple of a lost machine, at least 4.5:1 in both themes. */
+.c0 { --cause: #00876e; --cause-ink: #000000; }
+.c1 { --cause: #e3a53a; --cause-ink: #000000; }
+.c2 { --cause: #6a4fd0; --cause-ink: #ffffff; }
+.c3 { --cause: #d0568c; --cause-ink: #000000; }
+.c4 { --cause: #b4bfca; --cause-ink: #000000; }
+@media screen {
+  :root[data-theme="dark"] .c0 { --cause: #2bb3a0; }
+  :root[data-theme="dark"] .c2 { --cause: #8f7cf0; --cause-ink: #000000; }
+  :root[data-theme="dark"] .c3 { --cause: #e0608f; }
+}
+.key.c0, .key.c1, .key.c2, .key.c3, .key.c4 { background: var(--cause); border-radius: 2px; }
+/* The segments of a bar are kept apart by a 2px gap in the colour of the panel. */
+.stack { display: flex; gap: 2px; height: 20px; border-radius: 0 4px 4px 0; overflow: hidden; }
+.segment { display: flex; align-items: center; justify-content: center; min-width: 2px; flex-basis: 0; background: var(--cause);
+  color: var(--cause-ink); font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.chart .bars + .legend { margin-top: 12px; }
+code.wrap { overflow-wrap: anywhere; }
 .empty { color: var(--muted); font-style: italic; }
 .empty.big { margin-top: 32px; font-size: 1.1rem; }
 
@@ -457,9 +476,7 @@ section > .panel, section > .grid { margin-top: 16px; }
 .t-grid { stroke: var(--line); stroke-width: 1; }
 .t-tick { fill: var(--muted); font-size: 11px; }
 .t-line { stroke: var(--c, var(--s0)); stroke-width: 2; }
-.t-line.part { stroke-dasharray: 4 3; }
 .t-dot { fill: var(--c, var(--s0)); stroke: var(--c, var(--s0)); stroke-width: 2; }
-.t-dot.part { fill: var(--panel); }
 .t-dot.few { fill: var(--panel); stroke-width: 1.5; }
 .t-series { transition: opacity 0.15s; }
 .t-series.on .t-line { stroke-width: 3.5; }
@@ -536,7 +553,9 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
 
 /* Recommendations and links */
 .cards { display: grid; grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: 16px; align-items: start; }
-.card-column { display: grid; gap: 16px; min-width: 0; }
+/* A long test name in a recommendation breaks inside the card instead of making the card wider than its column. */
+.card-column { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.card .advice strong { overflow-wrap: anywhere; }
 .card { padding: 16px; display: flex; flex-direction: column; }
 /* Without JavaScript a phone gets the columns of a wide screen one under another. */
 @media (max-width: 699px) { .cards { grid-template-columns: minmax(0, 1fr); } }

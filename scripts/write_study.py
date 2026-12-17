@@ -42,7 +42,9 @@ Z = 1.959963984540054
 # The figures and tables in the order of the text. Their numbers follow from it.
 FIGURES = ["recovery", "first_study", "funnel", "rerun_rate", "second", "waiting", "cost", "automatic", "periods",
            "unstarted", "gate"]
-TABLES = ["sample", "random_jobs", "prediction", "months", "unstarted", "recommendations"]
+TABLES = ["sample", "random_jobs", "causes", "prediction", "months", "unstarted", "recommendations"]
+# The causes of random failures, in the order of report_failure_causes. "No log" is left out of the shares.
+CAUSES = ["Test", "Download or other server", "Lost machine", "Time limit", "Unknown"]
 MONTH_NAMES = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
            "November", "December"],
@@ -70,6 +72,7 @@ LABELS = {
         "wait_removed": "Typical wait removed", "per_run": "Cost per run green sooner", "unclear": "unclear",
         "job": "Job with the most", "random_failures": "Random failures", "random_jobs": "Jobs",
         "top_share": "Share of the job", "original": "Original window", "all_data": "All the data",
+        "with_log": "With a log", "causes": CAUSES,
         "too_few": "fewer than 25 reruns",
         "test_runs": "Test runs", "simple_rule": "Simple rule", "model": "Model", "difference": "Difference",
         "advice": "Recommendation", "why": "Why", "month": "Month", "with_gate": "With the gate runs",
@@ -95,6 +98,8 @@ LABELS = {
         "wait_removed": "Usunięte typowe czekanie", "per_run": "Koszt na przebieg zielony wcześniej", "unclear": "niepewny",
         "job": "Job z największą liczbą", "random_failures": "Losowe awarie", "random_jobs": "Joby",
         "top_share": "Udział joba", "original": "Pierwotne okno", "all_data": "Wszystkie dane",
+        "with_log": "Z logiem", "causes": ["Test", "Pobieranie lub inny serwer", "Utracona maszyna", "Limit czasu",
+                                           "Nieznana"],
         "too_few": "mniej niż 25 ponowień",
         "test_runs": "Ponowienia testowe", "simple_rule": "Prosta reguła", "model": "Model", "difference": "Różnica",
         "advice": "Rekomendacja", "why": "Dlaczego", "month": "Miesiąc", "with_gate": "Z przebiegami bramki",
@@ -111,7 +116,10 @@ RECOMMENDATIONS_PL = [
     (r"Fix this job first: (.+)", "Najpierw napraw ten job: {0}"),
     (r"Then fix this job: (.+)", "Potem napraw ten job: {0}"),
     (r"Fix these jobs first: (.+)", "Najpierw napraw te joby: {0}"),
+    (r"Fix this test first: (.+)", "Najpierw napraw ten test: {0}"),
     (r"Find the tests that fail at random", "Znajdź testy, które padają losowo"),
+    (r"Move long jobs off Spot machines", "Przenieś długie joby z maszyn Spot"),
+    (r"Make downloads more reliable", "Zadbaj o niezawodność pobierania"),
     (r"Check the failure before a second rerun", "Sprawdź awarię przed drugim ponowieniem"),
     (r"Rerun the failed jobs once, automatically", "Raz automatycznie ponów joby, które padły"),
     (r"Limit the reruns that bots start", "Ogranicz ponowienia uruchamiane przez boty"),
@@ -121,6 +129,12 @@ REASONS_PL = [
      "Po {0} awariach uruchomiono go ponownie i przeszedł na tym samym commicie {1}, ostatnio {2}."),
     (rf"Together, their shards ran again after {COUNT} failures and passed {COUNT} times on the same commit\.",
      "Ich shardy uruchomiono ponownie łącznie po {0} awariach i przeszły na tym samym commicie {1}."),
+    (rf"It failed in {COUNT} runs of {COUNT} pull requests\.",
+     "Padł w {0} przebiegach z {1} pull requestów."),
+    (rf"The machine was lost in {COUNT} of {COUNT} random failures\.",
+     "Utracono maszynę w {0} z {1} losowych awarii."),
+    (rf"{COUNT} of {COUNT} random failures came from a download or another server, not from a test\.",
+     "{0} z {1} losowych awarii pochodziło z pobierania lub innego serwera, a nie z testu."),
     (rf"In the last four weeks, {COUNT} jobs failed at random {COUNT} times\.",
      "W ostatnich czterech tygodniach losowe awarie wystąpiły w {0} jobach (łącznie {1})."),
     (rf"{COUNT} of {COUNT} second reruns succeeded, compared with {COUNT} of {COUNT} first ones\.",
@@ -392,6 +406,16 @@ def collect(gold, analytics, results):
         select r.repository, p.project, r.recommendation, r.reason
         from report_recommendations as r join report_projects as p using (repository)
         order by p.project, r.recommendation""")
+    # Why jobs failed at random in the last four weeks of each project, from their logs.
+    causes = {}
+    for row in records(gold, "select repository, cause, failures from report_failure_causes"):
+        causes.setdefault(row["repository"], {})[row["cause"]] = row["failures"]
+    for p in P.values():
+        own = causes.get(p.repository, {})
+        p.cause_logs = sum(own.get(cause, 0) for cause in CAUSES)
+        p.cause_missing = own.get("No log", 0)
+        p.cause_counts = [own.get(cause, 0) for cause in CAUSES]
+        p.main_cause = max(CAUSES, key=lambda cause: own.get(cause, 0)) if p.cause_logs else None
     values["gate_months"] = records(gold, """
         select month,
             sum(rerun_runs) filter (where first_result = 'failure') as rerun,
@@ -428,8 +452,11 @@ def claims(v, fixed):
     v["unpriced"] = sorted(p.name for p in P.values() if not p.has_cost)
     v["own_machines"] = sorted(p.name for p in priced if p.own_hours)
     rises = sorted(P.values(), key=lambda p: p.rate_started - p.rate_reported)
-    projects_with = lambda start: sorted({r["project"] for r in v["recommendations"] if r["recommendation"].startswith(start)})
-    v["fix_projects"] = projects_with("Fix")
+    projects_with = lambda *start: sorted({r["project"] for r in v["recommendations"] if r["recommendation"].startswith(start)})
+    v["job_projects"] = projects_with("Fix this job", "Then fix this job", "Fix these jobs")
+    v["test_projects"] = projects_with("Fix this test")
+    v["spot_projects"] = projects_with("Move long jobs")
+    v["download_projects"] = projects_with("Make downloads")
     v["find_projects"] = projects_with("Find")
     v["auto_projects"] = projects_with("Rerun")
     v["second_projects"] = projects_with("Check")
@@ -439,6 +466,13 @@ def claims(v, fixed):
     v["one_job"] = [p for p in spread if p.random_top_share > 0.5]
     v["spread_low"] = min(p.random_top_share for p in spread if p.random_top_share <= 0.5)
     v["spread_high"] = max(p.random_top_share for p in spread if p.random_top_share <= 0.5)
+    # The causes of the random failures whose log could still be read.
+    logged = [p for p in v["projects"] if p.cause_logs]
+    v["cause_logs"] = sum(p.cause_logs for p in logged)
+    v["cause_shares"] = dict(zip(CAUSES, (sum(p.cause_counts[i] for p in logged) / v["cause_logs"] for i in range(len(CAUSES)))))
+    v["cause_main"] = {cause: [p.name for p in logged if p.main_cause == cause] for cause in CAUSES}
+    v["no_logs"] = [p.name for p in v["projects"] if p.cause_missing and not p.cause_logs]
+    v["few_causes"] = [p.name for p in logged if p.cause_logs < 25]
     seconds = [p for p in P.values() if p.second_reruns >= 25 and p.name not in v["second_projects"]]
     weekly = sorted((p for p in P.values() if p.auto_usd is not None), key=lambda p: -p.auto_usd)
     month = lambda repository, number: next(m for m in v["months"]
@@ -451,6 +485,8 @@ def claims(v, fixed):
     started = {p.repository for p in P.values() if p.first_day != P["vscode"].first_day}
     ended = {p.repository for p in P.values() if p.last_day != v["last_day"]}
     checks = [
+        (all(p.main_cause in ("Test", "Download or other server", "Lost machine") for p in logged),
+         "the most common cause of each project is a test, a download, or a lost machine"),
         (v["lowest"].repository == "pytorch/pytorch", "PyTorch has the lowest recovery"),
         (P["pytorch"].bot_share > 0.5, "bots start most PyTorch reruns"),
         (all(p.wait_minutes > p.rerun_minutes for p in slowest),
@@ -708,6 +744,12 @@ class Document:
         body = [[escape(p.name), f.number(p.random_failures), f.number(p.random_jobs),
                  f"<code>{escape(p.random_top_job)}</code>", f.share(p.random_top_share, 0)] for p in rows]
         return [L["project"], L["random_failures"], L["random_jobs"], L["job"], L["top_share"]], body, {1, 2, 4}
+
+    def _table_causes(self):
+        f, L = self.fmt, self.label
+        rows = [p for p in self.values["projects"] if p.cause_logs]
+        body = [[escape(p.name), f.number(p.cause_logs), *(f.share(n / p.cause_logs, 0) for n in p.cause_counts)] for p in rows]
+        return [L["project"], L["with_log"], *L["causes"]], body, {1, 2, 3, 4, 5, 6}
 
     def _table_months(self):
         """The recovery of each project by month. A month with fewer than 25 rerun failures is shown in gray."""

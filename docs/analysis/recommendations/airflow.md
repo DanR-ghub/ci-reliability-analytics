@@ -4,7 +4,7 @@ Pull request runs of [apache/airflow](https://github.com/apache/airflow) from Ju
 
 ## What to do
 
-- **Find the tests that fail at random.** In the last four weeks, 125 jobs failed at random 247 times.
+- **Move long jobs off Spot machines.** The machine was lost in 174 of 246 random failures.
 - **Check the failure before a second rerun.** 16 of 70 second reruns succeeded, compared with 536 of 853 first ones.
 
 ## Do reruns help?
