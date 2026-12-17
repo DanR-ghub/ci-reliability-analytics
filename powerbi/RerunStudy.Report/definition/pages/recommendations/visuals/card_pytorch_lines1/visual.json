@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -362,7 +362,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "352D"
+                  "Value": "368D"
                 }
               }
             }
@@ -587,10 +587,10 @@
   "name": "card_pytorch_lines1",
   "position": {
     "x": 47,
-    "y": 271,
+    "y": 272,
     "z": 2801,
-    "width": 368,
-    "height": 127,
+    "width": 378,
+    "height": 131,
     "tabOrder": 2801
   }
 }

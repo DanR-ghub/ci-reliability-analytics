@@ -3,10 +3,10 @@
   "name": "jobs_tile",
   "position": {
     "x": 35,
-    "y": 482,
+    "y": 483,
     "z": 2500,
     "width": 590,
-    "height": 210,
+    "height": 211,
     "tabOrder": 2500
   },
   "visual": {

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_moby_link",
   "position": {
-    "x": 710,
-    "y": 548,
+    "x": 714,
+    "y": 547,
     "z": 2960,
     "width": 110,
     "height": 22,

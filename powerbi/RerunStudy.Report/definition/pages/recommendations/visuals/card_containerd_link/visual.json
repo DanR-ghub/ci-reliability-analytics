@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_containerd_link",
   "position": {
-    "x": 1119,
-    "y": 147,
+    "x": 1123,
+    "y": 143,
     "z": 2760,
     "width": 110,
     "height": 22,

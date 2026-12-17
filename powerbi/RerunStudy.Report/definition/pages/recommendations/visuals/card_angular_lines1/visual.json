@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -362,7 +362,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "352D"
+                  "Value": "368D"
                 }
               }
             }
@@ -587,10 +587,10 @@
   "name": "card_angular_lines1",
   "position": {
     "x": 47,
-    "y": 601,
+    "y": 605,
     "z": 2601,
-    "width": 368,
-    "height": 93,
+    "width": 378,
+    "height": 92,
     "tabOrder": 2601
   }
 }

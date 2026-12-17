@@ -3,10 +3,10 @@
   "name": "chart_tile",
   "position": {
     "x": 35,
-    "y": 214,
+    "y": 211,
     "z": 2100,
     "width": 400,
-    "height": 260,
+    "height": 266,
     "tabOrder": 2100
   },
   "visual": {

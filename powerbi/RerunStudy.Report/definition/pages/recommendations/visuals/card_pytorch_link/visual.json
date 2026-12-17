@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_pytorch_link",
   "position": {
-    "x": 301,
+    "x": 305,
     "y": 270,
     "z": 2860,
     "width": 110,

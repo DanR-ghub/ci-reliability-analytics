@@ -3,10 +3,10 @@
   "name": "card_airflow",
   "position": {
     "x": 444,
-    "y": 375,
+    "y": 372,
     "z": 3000,
     "width": 392,
-    "height": 147,
+    "height": 144,
     "tabOrder": 3000
   },
   "visual": {

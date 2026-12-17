@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_trino_name",
   "position": {
-    "x": 51,
-    "y": 423,
+    "x": 47,
+    "y": 434,
     "z": 3410,
     "width": 250,
-    "height": 28,
+    "height": 26,
     "tabOrder": 3410
   },
   "visual": {

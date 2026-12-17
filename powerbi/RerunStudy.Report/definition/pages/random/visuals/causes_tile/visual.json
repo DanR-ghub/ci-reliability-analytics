@@ -3,10 +3,10 @@
   "name": "causes_tile",
   "position": {
     "x": 443,
-    "y": 214,
+    "y": 211,
     "z": 2400,
     "width": 802,
-    "height": 260,
+    "height": 266,
     "tabOrder": 2400
   },
   "visual": {

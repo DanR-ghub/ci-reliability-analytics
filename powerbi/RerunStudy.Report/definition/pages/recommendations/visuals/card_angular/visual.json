@@ -3,10 +3,10 @@
   "name": "card_angular",
   "position": {
     "x": 35,
-    "y": 586,
+    "y": 593,
     "z": 2600,
     "width": 392,
-    "height": 112,
+    "height": 105,
     "tabOrder": 2600
   },
   "visual": {

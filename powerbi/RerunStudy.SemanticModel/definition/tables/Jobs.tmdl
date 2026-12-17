@@ -31,6 +31,12 @@ table Jobs
 		formatString: \$#,0.00
 		lineageTag: 45941477-ae7d-5ae4-9b8b-025e8aa71929
 
+	/// The start of the scale of the cost chart, below zero to leave room for the names of the projects.
+	measure 'Cost Axis Start' =
+			VAR Highest = MAXX(ALLSELECTED(Projects[Project]), [Estimated Cost])
+			RETURN -0.19 * IF(Highest > 0, Highest, 1)
+		lineageTag: f5bf728d-e973-5006-a748-88059ea573f6
+
 	column 'Rerun Key'
 		dataType: string
 		isHidden

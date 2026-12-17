@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_moby_name",
   "position": {
-    "x": 460,
+    "x": 456,
     "y": 544,
     "z": 2910,
     "width": 250,
-    "height": 28,
+    "height": 26,
     "tabOrder": 2910
   },
   "visual": {

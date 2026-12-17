@@ -12,6 +12,44 @@ table 'Failure Causes'
 		formatString: 0%
 		lineageTag: f7faf581-b37b-541d-88fa-690004cebc51
 
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Test Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Test")
+		formatString: 0%
+		lineageTag: 4321b1d2-866c-5547-b3d1-47a695fbe152
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Download Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Download or other server")
+		formatString: 0%
+		lineageTag: 3fe92897-c9d0-5c94-896a-402428c2b907
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Lost Machine Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Lost machine")
+		formatString: 0%
+		lineageTag: f6c68593-6768-51cf-a6de-e410cf939ca5
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Time Limit Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Time limit")
+		formatString: 0%
+		lineageTag: c0aeff26-51fb-562c-a462-5eb7032c8755
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Unknown Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Unknown")
+		formatString: 0%
+		lineageTag: 0157b79f-19d7-57d4-9981-1872129f2d3d
+
+	/// The number of random failures by cause, for the tooltip of the chart.
+	measure 'Cause Counts' =
+			CONCATENATEX(
+				FILTER(VALUES('Failure Causes'[Cause]), 'Failure Causes'[Cause] <> "No log"),
+				'Failure Causes'[Cause] & ": " & FORMAT([Cause Failures], "#,0"),
+				", ", CALCULATE(MIN('Failure Causes'[Position])))
+		lineageTag: 760619fa-5a21-57c9-9b74-6229fbb16087
+
+	/// The place of the project name in the chart of the causes. See Name Label in Projects.
+	measure 'Cause Name Label' = IF(HASONEVALUE(Projects[Project]) && [Cause Counts] <> "", -0.105)
+		lineageTag: 45804b3b-754e-5f9e-988c-20114d1ce34e
+		formatStringDefinition = """" & SELECTEDVALUE(Projects[Project]) & """"
+
 	column Repository
 		dataType: string
 		isHidden

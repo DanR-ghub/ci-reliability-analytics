@@ -3,10 +3,10 @@
   "name": "card_pytorch",
   "position": {
     "x": 35,
-    "y": 256,
+    "y": 260,
     "z": 2800,
     "width": 392,
-    "height": 146,
+    "height": 144,
     "tabOrder": 2800
   },
   "visual": {

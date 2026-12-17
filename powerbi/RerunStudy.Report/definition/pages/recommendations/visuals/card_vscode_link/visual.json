@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_vscode_link",
   "position": {
-    "x": 301,
-    "y": 147,
+    "x": 305,
+    "y": 143,
     "z": 2560,
     "width": 110,
     "height": 22,
