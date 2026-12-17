@@ -113,6 +113,25 @@ class BrowserReportTests(unittest.TestCase):
         self.assertNotIn('data-key="why-jobs-failed-at-random:a/two"', html)
         self.assertIn("two has no logs left", html)
 
+    def test_a_cause_selected_in_the_legend_is_shown_alone_on_the_scale_of_100_percent(self):
+        runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
+        data = dataset(runs)
+        # 19 tests and 1 download in the first project, 4 downloads in the second.
+        data["causes"] = [[0, 0, 19], [0, 1, 1], [1, 1, 4]]
+        html = run(f"""
+            const data = {json.dumps(data)};
+            console.log(JSON.stringify(app.renderReport(data, {{ ...app.initialState(data), cause: "download" }})))""")
+
+        self.assertNotIn('class="segment c0"', html)
+        # The rest of each bar keeps the scale: 1 of 20 failures, then 4 of 4 with nothing left over.
+        self.assertIn('<span class="segment c1" style="flex-grow:1"', html)
+        self.assertIn('<span class="rest" style="flex-grow:19"><span aria-hidden="true">5%</span></span>', html)
+        self.assertIn('<span class="rest" style="flex-grow:0"></span>', html)
+        self.assertIn("Download or other server: 100% (4)", html)
+        self.assertIn('data-cause="download" data-key="cause:download" aria-pressed="true"', html)
+        self.assertIn('class="pick off" data-cause="test"', html)
+        self.assertIn("Only download or other server is shown.", html)
+
     def test_failing_tests_show_the_top_test_of_each_project_or_ten_of_one(self):
         runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
         data = dataset(runs)
