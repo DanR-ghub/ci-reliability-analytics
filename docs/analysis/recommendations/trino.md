@@ -4,7 +4,7 @@ Pull request runs of [trinodb/trino](https://github.com/trinodb/trino) from June
 
 ## What to do
 
-- **Find the tests that fail at random.** In the last four weeks, 30 jobs failed at random 81 times.
+- **Fix this test first: `TestWorkerRestart.testStartDuringQuery`.** It failed in 18 runs of 17 pull requests.
 - **Check the failure before a second rerun.** 30 of 49 second reruns succeeded, compared with 540 of 665 first ones.
 
 ## Do reruns help?

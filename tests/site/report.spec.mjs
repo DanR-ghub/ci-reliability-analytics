@@ -91,7 +91,7 @@ test("the trend shows one line per project, the measure that was picked, and the
   await expect(trend.locator("svg.trend")).toHaveCount(2);
   await expect(trend.locator(".t-series:not(.p-key)")).toHaveCount(PROJECTS.length * 2);
   await expect(trend.locator("#trend-chart-title")).toHaveText("Share of failed runs that were rerun, by month");
-  await expect(trend.locator("#cost-chart-title")).toHaveText("Estimated cost of reruns, by complete month");
+  await expect(trend.locator("#cost-chart-title")).toHaveText("Estimated cost of reruns, by month");
   for (const chart of await trend.locator("svg.trend").all()) {
     await expect(chart.locator("text.t-tick[text-anchor='middle']").first()).toHaveText("Jun ’26");
   }

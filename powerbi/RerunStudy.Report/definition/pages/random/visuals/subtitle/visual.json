@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A job failed at random if it later passed in a rerun of the same commit.'"
+                  "Value": "'A job failed at random if it later passed in a rerun of the same commit. Jobs with a median time under a minute are left out. Select a project to see its top ten jobs and tests.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A job failed at random if it later passed in a rerun of the same commit.'"
+                  "Value": "'A job failed at random if it later passed in a rerun of the same commit. Jobs with a median time under a minute are left out. Select a project to see its top ten jobs and tests.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A job failed at random if it later passed in a rerun of the same commit.'"
+                  "Value": "'A job failed at random if it later passed in a rerun of the same commit. Jobs with a median time under a minute are left out. Select a project to see its top ten jobs and tests.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'A job failed at random if it later passed in a rerun of the same commit.'"
+                  "Value": "'A job failed at random if it later passed in a rerun of the same commit. Jobs with a median time under a minute are left out. Select a project to see its top ten jobs and tests.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'A job failed at random if it later passed in a rerun of the same commit.'"
+                  "Value": "'A job failed at random if it later passed in a rerun of the same commit. Jobs with a median time under a minute are left out. Select a project to see its top ten jobs and tests.'"
                 }
               }
             }

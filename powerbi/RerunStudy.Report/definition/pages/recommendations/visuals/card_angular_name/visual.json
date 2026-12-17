@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_angular_name",
   "position": {
-    "x": 51,
-    "y": 598,
+    "x": 47,
+    "y": 600,
     "z": 2610,
     "width": 250,
-    "height": 28,
-    "tabOrder": 2610
+    "height": 26,
+    "tabOrder": 2801
   },
   "visual": {
     "visualType": "actionButton",

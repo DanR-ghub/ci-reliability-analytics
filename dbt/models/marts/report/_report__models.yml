@@ -165,6 +165,51 @@ models:
       - name: rank
         description: 1 for the job that passed most often after a failure.
 
+  - name: report_failure_causes
+    description: >
+      Why jobs failed at random in the last four weeks of each project, from their logs. Jobs under a minute are left
+      out. A cause without failures has no row.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, cause)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: cause
+        description: Why the job failed. No log means that GitHub had deleted the log before it was read.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Test, Download or other server, Lost machine, Time limit, Unknown, No log]
+      - name: position
+        description: The order of the causes in the reports.
+      - name: failures
+        description: Random failures with this cause. A job counts once per run.
+
+  - name: report_failing_tests
+    description: >
+      Tests that failed at random in at least 5 runs of at least 3 pull requests in the last four weeks of each project.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, rank)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: test
+        description: Name of the test in the log.
+        data_tests: [not_null]
+      - name: failed_runs
+        description: Runs in which the test failed and the job later passed on the same commit.
+      - name: pull_requests
+        description: Pull requests of these runs.
+      - name: last_day
+        description: Day of the last of these runs, in UTC.
+      - name: rank
+        description: 1 for the test that failed in the most runs.
+
   - name: report_recommendations
     description: What each project should do, in the order to do it, and the numbers behind it.
     data_tests:

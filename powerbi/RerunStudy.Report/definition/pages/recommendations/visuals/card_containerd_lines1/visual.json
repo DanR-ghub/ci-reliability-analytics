@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -362,7 +362,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "352D"
+                  "Value": "368D"
                 }
               }
             }
@@ -587,10 +587,10 @@
   "name": "card_containerd_lines1",
   "position": {
     "x": 865,
-    "y": 149,
+    "y": 145,
     "z": 2701,
-    "width": 368,
-    "height": 223,
-    "tabOrder": 2701
+    "width": 378,
+    "height": 221,
+    "tabOrder": 3203
   }
 }

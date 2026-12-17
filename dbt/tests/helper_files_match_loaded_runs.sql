@@ -11,6 +11,8 @@ helper_runs as (
     union all
     select 'failed_jobs', repository, run_id from {{ ref('stg_rerun__failed_jobs') }}
     union all
+    select 'failure_causes', repository, run_id from {{ ref('stg_rerun__failure_causes') }}
+    union all
     select 'unstarted_runs', repository, run_id from {{ ref('stg_rerun__unstarted_runs') }}
 )
 

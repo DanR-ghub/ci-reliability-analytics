@@ -3,10 +3,10 @@
   "name": "chart_title",
   "position": {
     "x": 48,
-    "y": 222,
+    "y": 213,
     "z": 2200,
     "width": 374,
-    "height": 30,
+    "height": 26,
     "tabOrder": 2200
   },
   "visual": {

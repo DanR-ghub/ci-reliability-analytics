@@ -4,7 +4,7 @@ Pull request runs of [netty/netty](https://github.com/netty/netty) from February
 
 ## What to do
 
-- **Find the tests that fail at random.** In the last four weeks, 17 jobs failed at random 43 times.
+- **Make downloads more reliable.** 36 of 43 random failures came from a download or another server, not from a test.
 
 `windows-x86_64-java11-boringssl` failed at random 40 times, but not once in the last four weeks of the data, the last time on October 31. It may be fixed, renamed, or removed, so I give no recommendation for it.
 

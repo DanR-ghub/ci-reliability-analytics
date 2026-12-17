@@ -133,10 +133,34 @@ class RerunStudyTests(unittest.TestCase):
         waits = []
         answers = [RuntimeError("failed (HTTP 403; server wait is 900 seconds)"),
                    RuntimeError("failed (HTTP 502)"), ({}, "")]
-        with patch.object(GitHubActions, "get", side_effect=answers):
-            self.assertEqual(PatientActions(sleep=waits.append).get("url"), ({}, ""))
+        with patch.object(GitHubActions, "read", side_effect=answers):
+            self.assertEqual(PatientActions(sleep=waits.append).get("https://api.github.com/repos/o/r"), ({}, ""))
         self.assertEqual(waits, [905, 30])
 
+
+    def test_reads_a_log_without_sending_the_token_to_the_storage(self):
+        class Response(BytesIO):
+            def __init__(self, body=b"", **headers):
+                super().__init__(body)
+                self.headers = headers
+
+        answers = [Response(Location="https://storage.example/log"), Response(b"the log")]
+        requests = []
+
+        class Opener:
+            def open(self, request, timeout):
+                requests.append(request)
+                return answers.pop(0)
+
+        actions = GitHubActions("secret", file_opener=Opener())
+        self.assertEqual(actions.log("https://api.github.com/repos/o/r/actions", 7), b"the log")
+        self.assertEqual([request.full_url for request in requests],
+                         ["https://api.github.com/repos/o/r/actions/jobs/7/logs", "https://storage.example/log"])
+        self.assertEqual([request.has_header("Authorization") for request in requests], [True, False])
+
+        answers[:] = [Response(Location="http://storage.example/log")]
+        with self.assertRaisesRegex(ValueError, "Expected a redirect to the log"):
+            actions.log("https://api.github.com/repos/o/r/actions", 7)
 
     def test_tries_again_when_the_connection_drops(self):
         class Response(BytesIO):

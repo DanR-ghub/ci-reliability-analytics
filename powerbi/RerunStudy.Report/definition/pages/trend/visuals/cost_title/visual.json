@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimated cost of reruns, by complete month'"
+                  "Value": "'Estimated cost of reruns, by month'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimated cost of reruns, by complete month'"
+                  "Value": "'Estimated cost of reruns, by month'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimated cost of reruns, by complete month'"
+                  "Value": "'Estimated cost of reruns, by month'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimated cost of reruns, by complete month'"
+                  "Value": "'Estimated cost of reruns, by month'"
                 }
               }
             },

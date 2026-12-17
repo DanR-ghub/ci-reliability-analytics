@@ -787,7 +787,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The estimated cost of reruns at GitHub list prices, by complete month, one line per project. A dot at $0 is a month whose reruns had no GitHub price. A gap is a month without complete data. The table below lists every month.'"
+                  "Value": "'The estimated cost of reruns at GitHub list prices, by complete month, one line per project. A dot at $0 is a month whose reruns had no GitHub price. The table below lists the same months.'"
                 }
               }
             }

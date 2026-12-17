@@ -1,0 +1,36 @@
+repository,cause,position,failures
+angular/angular,Download or other server,2,3
+angular/angular,Test,1,8
+apache/airflow,Download or other server,2,45
+apache/airflow,Lost machine,3,174
+apache/airflow,No log,6,1
+apache/airflow,Test,1,19
+apache/airflow,Time limit,4,2
+apache/airflow,Unknown,5,6
+containerd/containerd,Download or other server,2,102
+containerd/containerd,Lost machine,3,1
+containerd/containerd,No log,6,1
+containerd/containerd,Test,1,126
+containerd/containerd,Unknown,5,7
+microsoft/vscode,Download or other server,2,38
+microsoft/vscode,Lost machine,3,1
+microsoft/vscode,Test,1,193
+microsoft/vscode,Time limit,4,2
+microsoft/vscode,Unknown,5,67
+moby/moby,Download or other server,2,17
+moby/moby,Test,1,38
+netty/netty,Download or other server,2,36
+netty/netty,Test,1,5
+netty/netty,Unknown,5,2
+python/cpython,Download or other server,2,95
+python/cpython,No log,6,5
+python/cpython,Test,1,74
+python/cpython,Unknown,5,12
+pytorch/pytorch,No log,6,68
+trinodb/trino,Download or other server,2,21
+trinodb/trino,Test,1,56
+trinodb/trino,Time limit,4,4
+vercel/next.js,Download or other server,2,465
+vercel/next.js,Test,1,420
+vercel/next.js,Time limit,4,33
+vercel/next.js,Unknown,5,51

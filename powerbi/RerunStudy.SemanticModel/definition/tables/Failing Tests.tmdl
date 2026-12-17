@@ -1,0 +1,71 @@
+/// Tests that failed at random in at least 5 runs of at least 3 pull requests in the last four weeks of each project.
+table 'Failing Tests'
+	lineageTag: 5f72daba-e927-5670-81de-e3cbf25d5bc4
+
+	/// Runs in which the test failed and the job later passed on the same commit.
+	measure 'Test Failed Runs' = SUM('Failing Tests'[Failed Runs])
+		formatString: #,0
+		lineageTag: 01ab3855-1202-5a4c-9be7-bb89686f11b6
+
+	/// Pull requests of these runs.
+	measure 'Test Pull Requests' = SUM('Failing Tests'[Pull Requests])
+		formatString: #,0
+		lineageTag: 09ce2891-22ee-584d-a8a9-1d2c689842c9
+
+	/// Shows the top test of each project, or the top ten of a selected project.
+	measure 'Show Failing Test' =
+			VAR Limit = IF(COUNTROWS(ALLSELECTED(Projects[Project])) = 1, 10, 1)
+			VAR Position = MIN('Failing Tests'[Rank])
+			RETURN IF(Position > 0 && Position <= Limit, 1)
+		formatString: #,0
+		lineageTag: b8dd8fa1-06bf-5135-9c48-db0044271712
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: 42d68d04-6529-5194-9efa-b5aa61f177c7
+		summarizeBy: none
+		sourceColumn: Repository
+
+	/// Name of the test in the log. Next.js names the file.
+	column Test
+		dataType: string
+		lineageTag: 0e2467a0-af16-5f28-b97a-f12b009213a8
+		summarizeBy: none
+		sourceColumn: Test
+
+	column 'Failed Runs'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 7e302317-0dc5-51fe-8775-f4319a331d86
+		summarizeBy: none
+		sourceColumn: Failed Runs
+
+	column 'Pull Requests'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e93db5ea-9c74-5061-8cf3-ac2c5a33607e
+		summarizeBy: none
+		sourceColumn: Pull Requests
+
+	column Rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55b7f1cd-8cdf-5ea8-bb57-e87989d9c650
+		summarizeBy: none
+		sourceColumn: Rank
+
+	partition 'Failing Tests' = m
+		mode: import
+		source =
+				let
+					Source = ReadReportTable("report_failing_tests"),
+					Columns = Table.SelectColumns(Source, {"repository", "test", "failed_runs", "pull_requests", "rank"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"test", type text}, {"failed_runs", Int64.Type}, {"pull_requests", Int64.Type}, {"rank", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"test", "Test"}, {"failed_runs", "Failed Runs"}, {"pull_requests", "Pull Requests"}, {"rank", "Rank"}})
+				in
+					Renamed
+

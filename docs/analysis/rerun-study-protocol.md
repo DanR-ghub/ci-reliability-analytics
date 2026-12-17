@@ -89,6 +89,36 @@ The definition can be wrong in both directions:
 - **Missed:** random failures that nobody reran, that failed again in every rerun, or that GitHub reports as `cancelled`.
 - **Counted by mistake:** failures with a cause outside the code that was fixed before the rerun, such as an outage, a broken dependency, or a missing label on the pull request.
 
+## Why jobs fail at random
+
+I wrote these rules on December 16, 2026. Before that, I had read a first sample of 743 logs, most of them from the last four weeks, to learn how each project writes its failures. That sample already showed that many random failures are not caused by tests, so I do not call these rules blind. I fixed them before reading the other logs.
+
+GitHub keeps logs for 90 days. I saved the logs of the jobs that failed at random from September 18 to December 6, 2026, and the causes cover only that time. A case is one job in one run, and its cause comes from the log of its first failed attempt. Cases without a log are counted as such. All the PyTorch logs were already gone.
+
+[`failure_causes.py`](../../rerun_study/failure_causes.py) gives each case the first cause that fits:
+
+| Cause | When |
+| --- | --- |
+| Lost machine | The log says that the machine was taken away, shut down, or never started. |
+| Test | The log names at least one test that failed. |
+| Download or other server | The end of the log, just before the first error, shows that a package or an image did not arrive, or that another server failed or refused the request. |
+| Time limit | The end of the log shows that a step ran out of time, and no test is named. |
+| Unknown | None of these. If the system killed the job with exit code 137 and nothing else fits, it counts as a lost machine. |
+
+A test that fails because a server does not answer counts as a test, because the test depends on that server.
+
+**Which tests count.** CPython and Next.js run failed tests again in the same job, so only the tests that failed in the end count. Next.js names them by file. If more than 10 tests fail in one log, one problem broke them together. The case still counts as a test failure, but I do not count its tests one by one.
+
+**When I name a test.** A test is named if it failed in at least 5 runs of at least 3 pull requests in the last four weeks. Without the second condition, a test that is broken in one pull request could look random. I added the four weeks on December 16, 2026, after the first count, because two of the tests that had failed most often had not failed since the beginning of November.
+
+On the same day, after I had seen the list of tests, I changed how two kinds of containerd tests are named. `TestCRISuite` only starts the Kubernetes tests and fails with any of them, so I count the tests inside it instead. I also remove the labels at the end of their names, such as `[NodeConformance]`. No cause and no recommendation changed.
+
+**How I check the rules.** I read 11 random logs of each project that are not in the first sample, decide the cause myself, and only then compare it with the rules. If fewer than 90% agree, I correct the rules and check them on another new sample.
+
+The first check, on December 16, 2026, read 88 logs, and 74 agreed (84%). In 12 of the other 14 cases the rules said "unknown" where I could see the cause, and in two they took a failed preparation step for a test. I corrected the rules with these logs before drawing the second sample. In the second check, on the same day, 82 of 88 new logs agreed (93%), so I kept the rules as they were. Five of the six differences were again "unknown" where I could see the cause. I checked only the cause this way, not every test name. Angular had no logs outside the first sample, so its rules are not checked on new logs.
+
+**What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. Without such a cause, or without logs, the advice stays the same as before.
+
 ## Predicting whether a rerun helps
 
 I wrote this section on December 4, 2026, before training any model. I had already seen the recovery rates of the projects and their jobs over the whole period, including the part used for testing here.

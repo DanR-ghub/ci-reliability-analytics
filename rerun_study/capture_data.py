@@ -54,11 +54,11 @@ TEMPORARY = re.compile(r"HTTP (429|5\d\d)|connection error")
 class PatientActions(GitHubActions):
     """Wait out the hourly rate limit and temporary server errors."""
 
-    def get(self, url):
+    def read(self, opener, request, parse):
         failures = 0
         while True:
             try:
-                return super().get(url)
+                return super().read(opener, request, parse)
             except RuntimeError as error:
                 wait = SERVER_WAIT.search(str(error))
                 if wait is not None:

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "jobs_note",
+  "name": "month_label",
   "position": {
-    "x": 464,
-    "y": 656,
-    "z": 2800,
-    "width": 768,
-    "height": 20,
-    "tabOrder": 2800
+    "x": 1010,
+    "y": 144,
+    "z": 1270,
+    "width": 215,
+    "height": 21,
+    "tabOrder": 1270
   },
   "visual": {
     "visualType": "actionButton",
@@ -45,14 +45,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a project to see its top ten jobs. Jobs with a median time under a minute are left out.'"
+                  "Value": "'Last complete month'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.2D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#536A83'"
+                      "Value": "'#415A76'"
                     }
                   }
                 }
@@ -98,14 +98,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a project to see its top ten jobs. Jobs with a median time under a minute are left out.'"
+                  "Value": "'Last complete month'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.2D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -114,7 +114,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#536A83'"
+                      "Value": "'#415A76'"
                     }
                   }
                 }
@@ -151,14 +151,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a project to see its top ten jobs. Jobs with a median time under a minute are left out.'"
+                  "Value": "'Last complete month'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.2D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -167,7 +167,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#536A83'"
+                      "Value": "'#415A76'"
                     }
                   }
                 }
@@ -204,14 +204,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a project to see its top ten jobs. Jobs with a median time under a minute are left out.'"
+                  "Value": "'Last complete month'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.2D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -220,7 +220,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#536A83'"
+                      "Value": "'#415A76'"
                     }
                   }
                 }
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select a project to see its top ten jobs. Jobs with a median time under a minute are left out.'"
+                  "Value": "'Last complete month'"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_netty_name",
   "position": {
-    "x": 869,
-    "y": 616,
+    "x": 865,
+    "y": 600,
     "z": 3310,
     "width": 250,
-    "height": 28,
-    "tabOrder": 3310
+    "height": 26,
+    "tabOrder": 3401
   },
   "visual": {
     "visualType": "actionButton",

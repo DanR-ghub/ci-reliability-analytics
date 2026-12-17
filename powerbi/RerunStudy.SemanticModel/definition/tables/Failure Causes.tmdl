@@ -1,0 +1,94 @@
+/// Why jobs failed at random in the last four weeks of each project, read from their logs.
+table 'Failure Causes'
+	lineageTag: fc050b51-f062-5cb7-a223-8f17334d4fa2
+
+	/// Random failures of the last four weeks. A job counts once per run.
+	measure 'Cause Failures' = SUM('Failure Causes'[Failures])
+		formatString: #,0
+		lineageTag: 75684c0f-2f8e-52ae-8a96-9a63ed342418
+
+	/// Share of the random failures whose log was read.
+	measure 'Cause Share' = DIVIDE([Cause Failures], CALCULATE([Cause Failures], REMOVEFILTERS('Failure Causes'[Cause], 'Failure Causes'[Position]), 'Failure Causes'[Cause] <> "No log"))
+		formatString: 0%
+		lineageTag: f7faf581-b37b-541d-88fa-690004cebc51
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Test Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Test")
+		formatString: 0%
+		lineageTag: 4321b1d2-866c-5547-b3d1-47a695fbe152
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Download Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Download or other server")
+		formatString: 0%
+		lineageTag: 3fe92897-c9d0-5c94-896a-402428c2b907
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Lost Machine Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Lost machine")
+		formatString: 0%
+		lineageTag: f6c68593-6768-51cf-a6de-e410cf939ca5
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Time Limit Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Time limit")
+		formatString: 0%
+		lineageTag: c0aeff26-51fb-562c-a462-5eb7032c8755
+
+	/// Share of the random failures with a read log that had this cause.
+	measure 'Unknown Share' = CALCULATE([Cause Share], 'Failure Causes'[Cause] = "Unknown")
+		formatString: 0%
+		lineageTag: 0157b79f-19d7-57d4-9981-1872129f2d3d
+
+	/// The number of random failures by cause, for the tooltip of the chart.
+	measure 'Cause Counts' =
+			CONCATENATEX(
+				FILTER(VALUES('Failure Causes'[Cause]), 'Failure Causes'[Cause] <> "No log"),
+				'Failure Causes'[Cause] & ": " & FORMAT([Cause Failures], "#,0"),
+				", ", CALCULATE(MIN('Failure Causes'[Position])))
+		lineageTag: 760619fa-5a21-57c9-9b74-6229fbb16087
+
+	/// The place of the project name in the chart of the causes. See Name Label in Projects.
+	measure 'Cause Name Label' = IF(HASONEVALUE(Projects[Project]) && [Cause Counts] <> "", -0.105)
+		lineageTag: 45804b3b-754e-5f9e-988c-20114d1ce34e
+		formatStringDefinition = """" & SELECTEDVALUE(Projects[Project]) & """"
+
+	column Repository
+		dataType: string
+		isHidden
+		lineageTag: d7e5573f-6012-5c84-a6cd-43d2c62d0371
+		summarizeBy: none
+		sourceColumn: Repository
+
+	/// Why the job failed. No log means that GitHub had deleted the log before it was read.
+	column Cause
+		dataType: string
+		lineageTag: be615a3e-9040-5796-b48b-b54af1f6f15b
+		summarizeBy: none
+		sourceColumn: Cause
+		sortByColumn: Position
+
+	column Position
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fe87798-b5f2-5195-ba17-c49bbb0430fc
+		summarizeBy: none
+		sourceColumn: Position
+
+	column Failures
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 6963a225-1ca4-5ffc-b800-adb83d24fd2f
+		summarizeBy: none
+		sourceColumn: Failures
+
+	partition 'Failure Causes' = m
+		mode: import
+		source =
+				let
+					Source = ReadReportTable("report_failure_causes"),
+					Columns = Table.SelectColumns(Source, {"repository", "cause", "position", "failures"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"cause", type text}, {"position", Int64.Type}, {"failures", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"cause", "Cause"}, {"position", "Position"}, {"failures", "Failures"}})
+				in
+					Renamed
+

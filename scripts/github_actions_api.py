@@ -28,6 +28,15 @@ class ApiRedirects(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+class NoRedirects(HTTPRedirectHandler):
+    """Return a redirect to the caller as it is, because the token must not go to another host."""
+
+    def http_error_302(self, req, fp, code, msg, headers):
+        return fp
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+
 class CappedRunWindow(Exception):
     pass
 
@@ -58,8 +67,10 @@ def retry_delay(error, attempt, now):
 
 
 class GitHubActions:
-    def __init__(self, token=None, *, opener=None, sleep=time.sleep, clock=time.time):
+    def __init__(self, token=None, *, opener=None, file_opener=None, sleep=time.sleep, clock=time.time):
         self.opener = opener if opener is not None else build_opener(ApiRedirects())
+        # Files, such as job logs, are stored on another host. GitHub answers with a redirect to them.
+        self.file_opener = file_opener if file_opener is not None else build_opener(NoRedirects())
         self.sleep = sleep
         self.clock = clock
         self.headers = {
@@ -72,11 +83,32 @@ class GitHubActions:
 
     def get(self, url):
         check_api_url(url)
-        request = Request(url, headers=self.headers)
+        return self.read(self.opener, Request(url, headers=self.headers),
+                         lambda response: (json.load(response), response.headers.get("Link", "")))
+
+    def log(self, source_url, job_id):
+        """Return the log of a job as bytes. GitHub redirects to a link that needs no token and works for a minute."""
+        url = f"{source_url}/jobs/{job_id}/logs"
+        check_api_url(url)
+        for last in (False, True):
+            link = self.read(self.file_opener, Request(url, headers=self.headers),
+                             lambda response: response.headers.get("Location"))
+            if urlsplit(link or "").scheme != "https":
+                raise ValueError("Expected a redirect to the log")
+            try:
+                return self.read(self.file_opener, Request(link, headers={"User-Agent": self.headers["User-Agent"]}),
+                                 lambda response: response.read())
+            except RuntimeError as error:
+                # The link expired while the download was tried again, so ask for a new one.
+                if last or "HTTP 403" not in str(error):
+                    raise
+
+    def read(self, opener, request, parse):
+        """Open a request and return what parse makes of the response. Try again after temporary errors."""
         for attempt in range(4):
             try:
-                with self.opener.open(request, timeout=20) as response:
-                    return json.load(response), response.headers.get("Link", "")
+                with opener.open(request, timeout=20) as response:
+                    return parse(response)
             except HTTPError as error:
                 with error:
                     delay = retry_delay(error, attempt, self.clock())
@@ -87,7 +119,7 @@ class GitHubActions:
                 reason = "connection error"
             if delay is None or delay > 120 or attempt == 3:
                 wait = f"; server wait is {delay} seconds" if delay is not None and delay > 120 else ""
-                raise RuntimeError(f"GitHub API request failed ({reason}{wait}): {urlsplit(url).path}")
+                raise RuntimeError(f"GitHub API request failed ({reason}{wait}): {urlsplit(request.full_url).path}")
             self.sleep(delay)
 
     def collect(self, url, item_key, *, limit=None):

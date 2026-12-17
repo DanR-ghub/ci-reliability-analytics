@@ -14,7 +14,7 @@ class ManifestTests(unittest.TestCase):
     def test_every_raw_file_is_recorded_with_its_digest(self):
         manifest = read_manifest()
         raw = sorted((ROOT / "data/raw").glob("*/*/*.jsonl.gz"))
-        self.assertEqual(len(raw), 7 * len(batch_folders()))
+        self.assertEqual(len(raw), 8 * len(batch_folders()))
         for path in sorted((ROOT / "data/cohorts").glob("*.json.gz")) + raw:
             with self.subTest(path=path.name):
                 self.assertEqual(verify(path, manifest)["sha256"], digest(path))

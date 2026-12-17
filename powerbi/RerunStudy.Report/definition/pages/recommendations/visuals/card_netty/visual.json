@@ -3,11 +3,11 @@
   "name": "card_netty",
   "position": {
     "x": 853,
-    "y": 606,
+    "y": 593,
     "z": 3300,
     "width": 392,
-    "height": 92,
-    "tabOrder": 3300
+    "height": 105,
+    "tabOrder": 3400
   },
   "visual": {
     "visualType": "shape",

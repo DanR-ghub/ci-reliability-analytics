@@ -3,10 +3,10 @@
   "name": "card_vscode",
   "position": {
     "x": 35,
-    "y": 134,
+    "y": 133,
     "z": 2500,
     "width": 392,
-    "height": 116,
+    "height": 105,
     "tabOrder": 2500
   },
   "visual": {

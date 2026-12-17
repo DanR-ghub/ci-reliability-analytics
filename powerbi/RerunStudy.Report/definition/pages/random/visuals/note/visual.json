@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20 and is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20, is a sample of about a third of its runs, and has no logs left. A test is listed after 5 runs of 3 pull requests.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20 and is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20, is a sample of about a third of its runs, and has no logs left. A test is listed after 5 runs of 3 pull requests.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20 and is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20, is a sample of about a third of its runs, and has no logs left. A test is listed after 5 runs of 3 pull requests.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20 and is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20, is a sample of about a third of its runs, and has no logs left. A test is listed after 5 runs of 3 pull requests.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20 and is a sample of about a third of its runs.'"
+                  "Value": "'Angular and Netty start on Feb 9, the other projects on Jun 1. PyTorch ends on Sep 20, is a sample of about a third of its runs, and has no logs left. A test is listed after 5 runs of 3 pull requests.'"
                 }
               }
             }

@@ -77,6 +77,16 @@ create table rerun_input.failed_jobs (
     seconds bigint,
     primary key (repository, job_id)
 );
+create table rerun_input.failure_causes (
+    repository varchar,
+    run_id bigint,
+    job_id bigint,
+    cause varchar not null,
+    pull_request bigint,
+    failed_tests integer not null,
+    tests varchar[] not null,
+    primary key (repository, job_id)
+);
 create table rerun_input.raw_files (
     path varchar primary key,
     source varchar not null,

@@ -33,3 +33,11 @@ relationship bc88bd1b-7767-5300-bf81-79cb14c2b927
 relationship 817253c7-90a6-5eee-8c6a-103e9d97749e
 	fromColumn: 'Recommendation Lines'.Repository
 	toColumn: Projects.Repository
+
+relationship cbd1b6a7-7afe-538a-93d2-f56df06a2039
+	fromColumn: 'Failure Causes'.Repository
+	toColumn: Projects.Repository
+
+relationship a7b25833-3d8f-5d15-a5fa-e4e698f91305
+	fromColumn: 'Failing Tests'.Repository
+	toColumn: Projects.Repository

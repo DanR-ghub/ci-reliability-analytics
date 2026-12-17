@@ -30,6 +30,22 @@ table Projects
 							& " no data for " & [Cost Month Label] & ".")
 		lineageTag: 6e1361f7-5587-402a-ab8d-280ca28c9cab
 
+	/// The place of the project name in the bar charts: a bar too thin to see, whose data label holds the name and, on a second line, the company.
+	/// The axis of a bar chart cannot break a line.
+	measure 'Name Label' = IF(HASONEVALUE(Projects[Project]), -0.0001)
+		lineageTag: 82aefde4-51bf-5b7c-895d-4bff7bda1e75
+		formatStringDefinition = """" & SELECTEDVALUE(Projects[Project]) & """"
+
+	/// The first line of the name in the bar charts, such as Angular.
+	measure 'Name Line' = SELECTEDVALUE(Projects[Short Name])
+		lineageTag: b6257616-1c78-5633-8d23-ec682378baa3
+
+	/// The second line of the name in the bar charts, such as (Google). Empty for a project without a company.
+	measure 'Company Line' =
+			VAR Company = MID(SELECTEDVALUE(Projects[Project]), LEN([Name Line]) + 2, 100)
+			RETURN IF(Company <> "", Company)
+		lineageTag: e9741035-9285-5e19-819e-663b76bc2fb4
+
 	column Repository
 		dataType: string
 		lineageTag: b244ec45-2fbf-55a7-94e0-b3a9f66f6610
@@ -42,7 +58,7 @@ table Projects
 		summarizeBy: none
 		sourceColumn: Project
 
-	/// The name without the company, such as Angular, for the legends of the narrow charts on the Over time page.
+	/// The name without the company, such as Angular, for the charts.
 	column 'Short Name' = IF(CONTAINSSTRING(Projects[Project], " ("), LEFT(Projects[Project], SEARCH(" (", Projects[Project]) - 1), Projects[Project])
 		dataType: string
 		isHidden

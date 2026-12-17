@@ -109,6 +109,30 @@ models:
       - name: name
         data_tests: [not_null]
 
+  - name: stg_rerun__failure_causes
+    description: Why each job that failed at random had failed, read from its log.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, job_id)"
+    columns:
+      - name: run_id
+        data_tests: [not_null]
+      - name: job_id
+        data_tests: [not_null]
+      - name: cause
+        description: The first cause that fits, by the rules in the protocol.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [test, download, machine, timeout, unknown]
+      - name: pull_request
+        description: Number of the pull request whose code the job ran. Empty if the log does not show it.
+      - name: failed_tests
+        description: Tests that failed in the end. 0 if the cause is not a test.
+      - name: tests
+        description: Their names. Empty if more than 10 tests failed, because then one problem broke them together.
+
   - name: stg_rerun__unstarted_runs
     description: Runs that GitHub reports as failed although no job started in them.
     data_tests:

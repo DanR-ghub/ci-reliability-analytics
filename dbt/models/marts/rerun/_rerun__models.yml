@@ -430,6 +430,9 @@ models:
         data_tests: [not_null]
       - name: job_name
         description: "{{ doc('job_name') }}"
+      - name: failed_job_id
+        description: GitHub's ID of the first failure of the job in the run. Its log shows why the job failed.
+        data_tests: [not_null]
       - name: passed
         description: True if the job passed in a later attempt.
         data_tests: [not_null]
@@ -519,6 +522,64 @@ models:
         description: When the last run with a random failure of the job was created.
       - name: weeks
         description: Weeks of data of the project.
+
+  - name: rerun_random_failure_causes
+    description: >
+      One row for each job that failed at random and took at least a minute, with the cause from the log of its first
+      failure. The rules are in docs/analysis/rerun-study-protocol.md.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, job_id)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: run_id
+        description: "{{ doc('run_id') }}"
+        data_tests: [not_null]
+      - name: job_name
+        description: "{{ doc('job_name') }}"
+      - name: job_id
+        description: GitHub's ID of the first failure of the job in the run.
+        data_tests: [not_null]
+      - name: created_at
+        description: When GitHub created the run, in UTC.
+      - name: recent
+        description: True if the run was created in the last four weeks of the data.
+        data_tests: [not_null]
+      - name: cause
+        description: Test, download, machine, timeout, or unknown. "no log" if GitHub had already deleted the log.
+        data_tests: [not_null]
+      - name: pull_request
+        description: Number of the pull request whose code the job ran.
+      - name: failed_tests
+        description: Tests that failed in the end. 0 if the cause is not a test.
+      - name: tests
+        description: Their names. Empty if more than 10 tests failed, because then one problem broke them together.
+
+  - name: rerun_random_failure_tests
+    description: >
+      Tests that failed at random in at least 5 runs of at least 3 pull requests in the last four weeks of the data.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, rank)"
+      - unique:
+          column_name: "concat_ws('|', repository, test)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: test
+        description: Name of the test in the log. Next.js and Angular name the file or the target.
+        data_tests: [not_null]
+      - name: failed_runs
+        description: Runs in which the test failed and the job later passed on the same commit.
+      - name: pull_requests
+        description: Pull requests of these runs.
+      - name: last_failure
+        description: When the last of these runs was created, in UTC.
+      - name: rank
+        description: 1 for the test that failed in the most runs.
 
   - name: rerun_fix_job_candidates
     description: >

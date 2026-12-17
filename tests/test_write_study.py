@@ -108,11 +108,11 @@ class FieldTests(unittest.TestCase):
                           "two mistakes", "two months", "two parts", "two rates"],
                          write_study.stray_number_words("en"))
         # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
-        self.assertEqual(["czterech tygodniach", "dwa błędy", "dwa pierwsze", "dwa razy", "dwie części",
+        self.assertEqual(["czterech tygodni", "czterech tygodniach", "dwa błędy", "dwa pierwsze", "dwa razy", "dwie części",
                           "dwoma błędami", "dwoma kolejnymi", "dwóch błędów", "dziesięciu projektach",
                           "dziesięciu projektów", "dziesięć porównań", "dziesięć projektów", "dziesięć znanych",
                           "kilka otwartych", "kilka pytań", "kilku innych", "kilku minutach", "połowy", "połowę",
-                          "połowę czasu", "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
+                          "połowę czasu", "połowę tych", "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
                           "trzy pytania", "trzy sposoby"],
                          write_study.stray_number_words("pl"))
 

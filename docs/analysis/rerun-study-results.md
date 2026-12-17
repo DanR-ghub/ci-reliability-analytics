@@ -24,7 +24,7 @@ This table and the project pages use all the data and are rebuilt every week ([W
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
-| [Airflow](recommendations/airflow.md) | Find the tests that fail at random | In the last four weeks, 125 jobs failed at random 247 times. |
+| [Airflow](recommendations/airflow.md) | Move long jobs off Spot machines | The machine was lost in 174 of 246 random failures. |
 | [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 16 of 70 second reruns succeeded, compared with 536 of 853 first ones. |
 | [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 130 failures and passed 78 times on the same commit, the last time on November 25. |
 | [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 138 failures and passed 126 times on the same commit, the last time on December 3. |
@@ -33,14 +33,14 @@ This table and the project pages use all the data and are rebuilt every week ([W
 | [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / TSan (free-threading)` | It ran again after 159 failures and passed 133 times on the same commit, the last time on December 1. |
 | [CPython](recommendations/cpython.md) | Then fix this job: `macOS / build and test (macos-26-intel)` | It ran again after 140 failures and passed 133 times on the same commit, the last time on December 1. |
 | [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 42 of 98 second reruns succeeded, compared with 771 of 1,002 first ones. |
-| [Moby](recommendations/moby.md) | Find the tests that fail at random | In the last four weeks, 37 jobs failed at random 55 times. |
+| [Moby](recommendations/moby.md) | Fix this test first: `TestRemoveDeadContainersOnDaemonRestart` | It failed in 6 runs of 6 pull requests. |
 | [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.8 hours to rerun. Removing the wait costs about $1.55 per run. |
-| [Netty](recommendations/netty.md) | Find the tests that fail at random | In the last four weeks, 17 jobs failed at random 43 times. |
+| [Netty](recommendations/netty.md) | Make downloads more reliable | 36 of 43 random failures came from a download or another server, not from a test. |
 | [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 4,136 failures and passed 3,164 times on the same commit. |
 | [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 114 of 304 second reruns succeeded, compared with 1,805 of 2,542 first ones. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Find the tests that fail at random | In the last four weeks, 32 jobs failed at random 68 times. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 265 of 369 reruns that a bot started failed again, and took 594 job hours. |
-| [Trino](recommendations/trino.md) | Find the tests that fail at random | In the last four weeks, 30 jobs failed at random 81 times. |
+| [Trino](recommendations/trino.md) | Fix this test first: `TestWorkerRestart.testStartDuringQuery` | It failed in 18 runs of 17 pull requests. |
 | [Trino](recommendations/trino.md) | Check the failure before a second rerun | 30 of 49 second reruns succeeded, compared with 540 of 665 first ones. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 482 failures and passed 390 times on the same commit, the last time on December 4. |
 

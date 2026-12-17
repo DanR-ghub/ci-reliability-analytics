@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "random_failures",
   "position": {
-    "x": 464,
-    "y": 256,
+    "x": 46,
+    "y": 510,
     "z": 2700,
-    "width": 768,
-    "height": 394,
+    "width": 570,
+    "height": 183,
     "tabOrder": 2700
   },
   "visual": {
@@ -135,7 +135,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.4D"
+                  "Value": "8.6D"
                 }
               }
             },
@@ -184,7 +184,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.4D"
+                  "Value": "8.6D"
                 }
               }
             },
@@ -269,7 +269,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "0L"
                 }
               }
             }
@@ -403,7 +403,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "145D"
+                  "Value": "112D"
                 }
               }
             }
@@ -417,7 +417,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "345D"
+                  "Value": "200D"
                 }
               }
             }
@@ -431,7 +431,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "125D"
+                  "Value": "124D"
                 }
               }
             }
@@ -445,7 +445,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "84D"
                 }
               }
             }
@@ -459,7 +459,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "55D"
+                  "Value": "44D"
                 }
               }
             }
@@ -529,7 +529,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jobs that fail at random'"
+                  "Value": "'Jobs with the most random failures'"
                 }
               }
             }

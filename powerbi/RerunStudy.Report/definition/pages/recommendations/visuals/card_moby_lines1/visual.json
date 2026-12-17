@@ -96,7 +96,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -173,7 +173,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.7D"
                 }
               }
             },
@@ -362,7 +362,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "352D"
+                  "Value": "368D"
                 }
               }
             }
@@ -587,10 +587,10 @@
   "name": "card_moby_lines1",
   "position": {
     "x": 456,
-    "y": 562,
+    "y": 549,
     "z": 2901,
-    "width": 368,
-    "height": 130,
-    "tabOrder": 2901
+    "width": 378,
+    "height": 148,
+    "tabOrder": 3103
   }
 }
