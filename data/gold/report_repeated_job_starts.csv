@@ -285,13 +285,13 @@ angular/angular,45398809616,2,lint
 angular/angular,45711332000,2,test
 angular/angular,46746160041,2,devtools
 angular/angular,46896459211,2,vscode-ng-language-service
+angular/angular,47943977366,2,test
 apache/airflow,26747774397,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,26747774397,3,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,26756076040,2,Low dep tests: providers / All-prov:LowestDeps:14:3.10:fab...microsoft.win
 apache/airflow,26765795820,2,Build PROD images / Build PROD Regular image 3.10
 apache/airflow,26765795820,2,Integration and System Tests / Integration core kerberos
 apache/airflow,26765795820,2,Low dep tests: providers / All-prov:LowestDeps:14:3.10:fab...microsoft.win
-apache/airflow,26765795820,2,Summarize warnings
 apache/airflow,26765795820,3,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,26765795820,3,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,26765795820,3,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -324,7 +324,6 @@ apache/airflow,26798511309,2,Integration and System Tests / Integration: provide
 apache/airflow,26817170298,2,CI image checks / Static checks
 apache/airflow,26826961627,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,26829449318,2,Low dep tests:core / All-core:LowestDeps:14:3.10:Core...Serialization
-apache/airflow,26829449318,2,Summarize warnings
 apache/airflow,26830222388,2,Helm tests / Unit tests Helm: statsd (K8S 1.30.13)
 apache/airflow,26838161822,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,26838161822,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -490,7 +489,6 @@ apache/airflow,26849648414,2,Special tests / Latest SQLAlchemy test: core / DB-c
 apache/airflow,26858010209,2,Additional PROD image tests / Remote logging tests with PROD image / Remote logging e2e test
 apache/airflow,26858010209,2,MyPy providers checks
 apache/airflow,26858010209,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
-apache/airflow,26858010209,2,Summarize warnings
 apache/airflow,26862501782,2,Integration and System Tests / Integration: providers qdrant
 apache/airflow,26862501782,2,Low dep tests: providers / All-prov:LowestDeps:14:3.10:asana...exasol
 apache/airflow,26863675762,2,Basic tests / Breeze integration tests
@@ -498,7 +496,6 @@ apache/airflow,26875838834,2,CI image checks / Static checks
 apache/airflow,26875838834,2,Integration and System Tests / Integration: providers mongo
 apache/airflow,26899707593,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
 apache/airflow,26911784007,2,Low dep tests:core / All-core:LowestDeps:14:3.10:API...CLI
-apache/airflow,26911784007,2,Summarize warnings
 apache/airflow,26918320327,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,26918320327,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,26918320327,2,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test
@@ -523,10 +520,8 @@ apache/airflow,26970866859,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,26970866859,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,26970866859,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,26970866859,2,Non-DB tests: core / Non-DB-core::3.10:API...CLI
-apache/airflow,26970866859,2,Summarize warnings
 apache/airflow,26971238853,2,CI image checks / Static checks
 apache/airflow,26977244089,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,26977244089,2,Summarize warnings
 apache/airflow,26978128958,2,Basic tests / React UI tests
 apache/airflow,27019494904,2,"Special tests / Latest Boto test: providers / All-prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
 apache/airflow,27028345866,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
@@ -576,7 +571,6 @@ apache/airflow,27060289276,2,Low dep tests:core / All-core:LowestDeps:14:3.11:AP
 apache/airflow,27060289276,2,Postgres tests: core / DB-core:Postgres:14:3.10:API...CLI
 apache/airflow,27060289276,2,"Postgres tests: providers / DB-prov:Postgres:14:3.10:-amazon,celer...standard"
 apache/airflow,27060289276,2,"Special tests / Latest Boto test: providers / All-prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,27060289276,2,Summarize warnings
 apache/airflow,27067419144,2,CI image checks / Static checks
 apache/airflow,27067419144,3,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
 apache/airflow,27067532282,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
@@ -585,7 +579,6 @@ apache/airflow,27068687252,2,CI image checks / Publish documentation and validat
 apache/airflow,27068687252,2,Integration and System Tests / Integration: providers celery
 apache/airflow,27073157946,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,27073157946,2,"MySQL tests: providers / DB-prov:MySQL:8.0:3.10:-amazon,celer...standard"
-apache/airflow,27073157946,2,Summarize warnings
 apache/airflow,27073160558,3,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,27073160558,3,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,27073160558,3,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test
@@ -636,7 +629,6 @@ apache/airflow,27073160558,3,Kubernetes tests / K8S System:LocalExecutor-3.14-v1
 apache/airflow,27073160558,3,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.0-true
 apache/airflow,27073160558,3,Low dep tests: providers / All-prov:LowestDeps:14:3.12:airbyte...arangodb
 apache/airflow,27073160558,3,Non-DB tests: core / Non-DB-core::3.14:Core...Serialization
-apache/airflow,27073160558,3,Summarize warnings
 apache/airflow,27079469259,2,Low dep tests: providers / All-prov:LowestDeps:14:3.10:segment...zendesk
 apache/airflow,27081289392,2,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test
 apache/airflow,27088465837,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
@@ -648,12 +640,10 @@ apache/airflow,27090657156,2,CI image checks / Static checks
 apache/airflow,27090657156,2,Helm tests / Unit tests Helm: apiserver (K8S 1.35.0)
 apache/airflow,27090657156,2,Integration and System Tests / Integration: providers cassandra
 apache/airflow,27090657156,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
-apache/airflow,27090657156,2,Summarize warnings
 apache/airflow,27093287733,2,Basic tests / Breeze integration tests
 apache/airflow,27093716127,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,27094739397,2,Low dep tests:core / All-core:LowestDeps:14:3.10:Core...Serialization
 apache/airflow,27094739397,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,27094739397,2,Summarize warnings
 apache/airflow,27096715184,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,27096715184,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,27096715184,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -673,7 +663,6 @@ apache/airflow,27118346756,2,Kubernetes tests / K8S System:CeleryExecutor-3.10-v
 apache/airflow,27118346756,2,Kubernetes tests / K8S System:KubernetesExecutor-3.10-v1.30.13-false
 apache/airflow,27118346756,2,Kubernetes tests / K8S System:KubernetesExecutor-3.10-v1.30.13-true
 apache/airflow,27118346756,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
-apache/airflow,27118346756,2,Summarize warnings
 apache/airflow,27120488737,2,CI image checks / Static checks
 apache/airflow,27122278165,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,27122278165,2,CI image checks / Static checks
@@ -681,7 +670,6 @@ apache/airflow,27122278165,2,Java SDK tests
 apache/airflow,27122278165,3,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,27123222147,2,CI image checks / Static checks
 apache/airflow,27123222147,2,"Special tests / Latest Boto test: providers / All-prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,27123222147,2,Summarize warnings
 apache/airflow,27124057786,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,27124057786,2,Finalize tests / Deps 3.10:constraints-no-providers
 apache/airflow,27124057786,2,Finalize tests / Deps 3.10:constraints-source-providers
@@ -699,7 +687,6 @@ apache/airflow,27124057786,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,27124057786,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,27124057786,2,Kubernetes tests / K8S System:CeleryExecutor-3.14-v1.34.0-true
 apache/airflow,27124057786,2,"Non-DB tests: providers / Non-DB-prov::3.14:-amazon,celer...standard"
-apache/airflow,27124057786,2,Summarize warnings
 apache/airflow,27124057786,3,Finalize tests / Deps 3.10:constraints
 apache/airflow,27124057786,3,Finalize tests / Deps 3.10:constraints-no-providers
 apache/airflow,27124057786,3,Finalize tests / Deps 3.10:constraints-source-providers
@@ -808,7 +795,6 @@ apache/airflow,27145739825,3,Special tests / System test: / System-core:SystemTe
 apache/airflow,27145739825,3,Sqlite tests: core / DB-core:Sqlite:3.10:API...CLI
 apache/airflow,27145739825,3,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
 apache/airflow,27145739825,3,"Sqlite tests: providers / DB-prov:Sqlite:3.10:-amazon,celer...standard"
-apache/airflow,27145739825,3,Summarize warnings
 apache/airflow,27145739825,3,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,27145739825,3,provider distributions tests / Compat 2.11.1:P3.10:
 apache/airflow,27145739825,3,provider distributions tests / Compat 3.0.6:P3.10:
@@ -845,13 +831,11 @@ apache/airflow,27247867517,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,27247867517,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,27247867517,2,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.0-true
 apache/airflow,27247867517,2,Postgres tests: core / DB-core:Postgres:15:3.11:API...CLI
-apache/airflow,27247867517,2,Summarize warnings
 apache/airflow,27247867517,2,provider distributions tests / Compat 2.11.1:P3.10:
 apache/airflow,27249271964,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,27252602896,2,provider distributions tests / Providers wheel tests
 apache/airflow,27252602896,3,Low dep tests: providers / All-prov:LowestDeps:14:3.10:asana...exasol
 apache/airflow,27252602896,3,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
-apache/airflow,27252602896,3,Summarize warnings
 apache/airflow,27260307240,2,Build PROD images / Build PROD Regular image 3.10
 apache/airflow,27263592532,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,27263592532,2,Build CI images / Build CI linux/amd64 image 3.10
@@ -1009,7 +993,6 @@ apache/airflow,27263592532,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-ama
 apache/airflow,27263592532,2,"Sqlite tests: providers / DB-prov:Sqlite:3.12:-amazon,celer...standard"
 apache/airflow,27263592532,2,"Sqlite tests: providers / DB-prov:Sqlite:3.13:-amazon,celer...standard"
 apache/airflow,27263592532,2,"Sqlite tests: providers / DB-prov:Sqlite:3.14:-amazon,celer...standard"
-apache/airflow,27263592532,2,Summarize warnings
 apache/airflow,27263592532,2,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,27263592532,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,27263592532,2,Task SDK tests / task-sdk:P3.12 tests
@@ -1072,7 +1055,6 @@ apache/airflow,27282894728,2,MyPy providers checks
 apache/airflow,27282894728,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
 apache/airflow,27282894728,2,Postgres tests: core / DB-core:Postgres:14:3.10:API...CLI
 apache/airflow,27282894728,2,Sqlite tests: core / DB-core:Sqlite:3.10:API...CLI
-apache/airflow,27282894728,2,Summarize warnings
 apache/airflow,27282894728,2,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,27291762188,2,provider distributions tests / Compat 3.0.6:P3.10:
 apache/airflow,27291997818,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
@@ -1172,12 +1154,10 @@ apache/airflow,27325968836,2,Kubernetes tests / K8S System:LocalExecutor-3.14-v1
 apache/airflow,27325968836,2,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.0-true
 apache/airflow,27325968836,2,MySQL tests: core / DB-core:MySQL:8.0:3.12:Core...Serialization
 apache/airflow,27325968836,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.10:API...CLI
-apache/airflow,27325968836,2,Summarize warnings
 apache/airflow,27325980291,2,Additional PROD image tests / Task SDK integration tests with PROD image
 apache/airflow,27327066236,2,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,27327066236,3,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,27327603553,2,"Non-DB tests: providers / Non-DB-prov::3.10:-amazon,celer...standard"
-apache/airflow,27327603553,2,Summarize warnings
 apache/airflow,27327603553,2,provider distributions tests / Compat 2.11.1:P3.10:
 apache/airflow,27327603553,2,provider distributions tests / Compat 3.2.2:P3.10:
 apache/airflow,27327603553,2,provider distributions tests / Providers sdist tests
@@ -1215,7 +1195,6 @@ apache/airflow,27582510063,2,Low dep tests:core / All-core:LowestDeps:14:3.10:Co
 apache/airflow,27582510063,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
 apache/airflow,27582510063,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
 apache/airflow,27582510063,2,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
-apache/airflow,27582510063,2,Summarize warnings
 apache/airflow,27672498339,2,provider distributions tests / Compat 3.1.8:P3.10:
 apache/airflow,27687604319,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,27687604319,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -1269,7 +1248,6 @@ apache/airflow,28028601096,2,CI image checks / Static checks
 apache/airflow,28068356328,2,CI image checks / Static checks
 apache/airflow,28142644750,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,28181902215,2,"Special tests / Latest Boto test: providers / All-prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,28181902215,2,Summarize warnings
 apache/airflow,28233576531,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
 apache/airflow,28289533489,2,Low dep tests: providers / prov:LowestDeps:14:3.10:fab...microsoft.win
 apache/airflow,28387088244,2,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
@@ -1318,7 +1296,6 @@ apache/airflow,28708889051,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,28708889051,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,28708889051,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,28708889051,2,Low dep tests: providers / prov:LowestDeps:14:3.14:segment...zendesk
-apache/airflow,28708889051,2,Summarize warnings
 apache/airflow,28713094203,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,28713094203,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,28713094203,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -1358,7 +1335,6 @@ apache/airflow,28750509812,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,28750509812,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,28750509812,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,28750509812,2,Low dep tests: providers / prov:LowestDeps:14:3.12:segment...zendesk
-apache/airflow,28750509812,2,Summarize warnings
 apache/airflow,28758199927,2,CI image checks / Static checks
 apache/airflow,28776813817,2,CI image checks / Build documentation (--docs-only)
 apache/airflow,28776813817,2,CI image checks / Build documentation (--spellcheck-only)
@@ -1383,7 +1359,6 @@ apache/airflow,28804860689,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,28804860689,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,28804860689,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,28804860689,2,Sqlite tests: core / DB-core:Sqlite:3.14:Core...Serialization
-apache/airflow,28804860689,2,Summarize warnings
 apache/airflow,28823550399,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,28823550399,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,28823550399,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
@@ -1448,7 +1423,6 @@ apache/airflow,28994584478,2,Kubernetes tests / K8S System:LocalExecutor-3.10-v1
 apache/airflow,28994584478,2,Kubernetes tests / K8S System:LocalExecutor-3.10-v1.30.13-true
 apache/airflow,28994584478,2,Kustomize overlays smoke tests / Overlay smoke test: kerberos
 apache/airflow,29002330534,2,CI image checks / Static checks
-apache/airflow,29014832703,2,Summarize warnings
 apache/airflow,29069408037,2,Additional PROD image tests / Provider E2E tests openlineage / Provider E2E tests OpenLineage
 apache/airflow,29069408037,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,29069408037,2,Finalize tests / Deps 3.10:constraints-no-providers
@@ -1546,7 +1520,6 @@ apache/airflow,29181951636,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,29181951636,2,Finalize tests / Deps 3.10:constraints-no-providers
 apache/airflow,29181951636,2,Finalize tests / Deps 3.10:constraints-source-providers
 apache/airflow,29181951636,2,"Non-DB tests: providers / Non-DB-prov::3.10:-amazon,celer...standard"
-apache/airflow,29181951636,2,Summarize warnings
 apache/airflow,29199715585,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,29199715585,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,29199715585,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
@@ -1598,7 +1571,6 @@ apache/airflow,29227495819,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,29227495819,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,29227495819,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,29227495819,2,Low dep tests: providers / prov:LowestDeps:14:3.10:segment...zendesk
-apache/airflow,29227495819,2,Summarize warnings
 apache/airflow,29236346042,2,Provider distributions tests / Providers sdist tests
 apache/airflow,29250673321,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard"
 apache/airflow,29251041637,2,CI image checks / Publish documentation and validate versions
@@ -1641,8 +1613,6 @@ apache/airflow,30015221211,2,Postgres tests: providers / DB-prov:Postgres:14:3.1
 apache/airflow,30015221211,2,Provider distributions tests / Providers sdist tests
 apache/airflow,30015221211,3,Provider distributions tests / Providers sdist tests
 apache/airflow,30023177622,2,Low dep tests: providers / prov:LowestDeps:14:3.10:arangodb...edge3
-apache/airflow,30023177622,2,Summarize warnings
-apache/airflow,30023177622,3,Summarize warnings
 apache/airflow,30031739278,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,30031739278,2,Build CI images / Build CI linux/amd64 image 3.10
 apache/airflow,30031739278,2,CI image checks / Build documentation (--docs-only)
@@ -1690,17 +1660,14 @@ apache/airflow,30086813287,2,Additional CI image checks / Check that image build
 apache/airflow,30104289783,2,Kubernetes tests / K8S System:KubernetesExecutor-3.10-v1.30.13-true
 apache/airflow,30104289783,2,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.psr
 apache/airflow,30104289783,2,"Sqlite tests: providers / DB-prov:Sqlite:3.10:-amazon,celer...standard"
-apache/airflow,30104289783,2,Summarize warnings
 apache/airflow,30138855448,2,CI image checks / Static checks
 apache/airflow,30190105178,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.3.0, true) / OpenLineage e2e compat 3.3.0"
 apache/airflow,30190105178,2,"Non-DB tests: providers / Non-DB-prov::3.10:-amazon,celer...standard"
-apache/airflow,30190105178,2,Summarize warnings
 apache/airflow,30193578130,2,CI image checks / Static checks
 apache/airflow,30193578130,2,CI image checks / Test Python API client
 apache/airflow,30193578130,2,Provider distributions tests / Compat 2.11.1:P3.10:
 apache/airflow,30193578130,2,Provider distributions tests / Compat 3.0.6:P3.10:
 apache/airflow,30193578130,2,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,30193578130,2,Summarize warnings
 apache/airflow,30199953346,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,30238691443,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,30238691443,2,Low dep tests: providers / prov:LowestDeps:14:3.10:segment...zendesk
@@ -2014,7 +1981,6 @@ apache/airflow,30682010093,2,CI image checks / Static checks
 apache/airflow,30700052566,2,Integration and System Tests / Integration core redis
 apache/airflow,30742405298,2,CI image checks / Static checks
 apache/airflow,30774970731,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:API...CLI
-apache/airflow,30774970731,2,Summarize warnings
 apache/airflow,30782709929,2,Additional PROD image tests / Go SDK e2e tests with PROD image / Go SDK e2e test
 apache/airflow,30782709929,2,CI image checks / Build documentation (--spellcheck-only)
 apache/airflow,30782709929,2,CI image checks / Publish documentation and validate versions
@@ -2072,7 +2038,6 @@ apache/airflow,31075570260,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,31075570260,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,31079286542,2,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.psr
 apache/airflow,31079286542,2,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,31079286542,2,Summarize warnings
 apache/airflow,31103770898,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,31103770898,2,Finalize tests / Deps 3.10:constraints-no-providers
 apache/airflow,31103770898,2,Finalize tests / Deps 3.10:constraints-source-providers
@@ -2098,11 +2063,9 @@ apache/airflow,31157433632,2,CI image checks / Static checks
 apache/airflow,31157433632,2,Helm tests / Release Helm
 apache/airflow,31157433632,2,MySQL tests: core / DB-core:MySQL:8.0:3.14:Core...Serialization
 apache/airflow,31157433632,2,Sqlite tests: core / DB-core:Sqlite:3.10:API...CLI
-apache/airflow,31157433632,2,Summarize warnings
 apache/airflow,31386675809,2,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,31405487554,2,Low dep tests: providers / prov:LowestDeps:14:3.10:airbyte...apprise
 apache/airflow,31405487554,2,"Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,31405487554,2,Summarize warnings
 apache/airflow,31512471480,2,Provider distributions tests / Compat 3.3.0:P3.10:
 apache/airflow,31540411411,2,Provider distributions tests / Providers sdist tests
 apache/airflow,31558399871,2,"Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:14:3.10:-amazon,celer...standard"
@@ -2214,7 +2177,6 @@ apache/airflow,31583222358,2,Special tests / System test: / System-core:SystemTe
 apache/airflow,31583222358,2,Sqlite tests: core / DB-core:Sqlite:3.10:API...CLI
 apache/airflow,31583222358,2,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
 apache/airflow,31583222358,2,"Sqlite tests: providers / DB-prov:Sqlite:3.10:-amazon,celer...standard"
-apache/airflow,31583222358,2,Summarize warnings
 apache/airflow,31583222358,2,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,31584245975,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,31584245975,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -2510,7 +2472,6 @@ apache/airflow,31628690037,4,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-ama
 apache/airflow,31628690037,4,"Sqlite tests: providers / DB-prov:Sqlite:3.12:-amazon,celer...standard"
 apache/airflow,31628690037,4,"Sqlite tests: providers / DB-prov:Sqlite:3.13:-amazon,celer...standard"
 apache/airflow,31628690037,4,"Sqlite tests: providers / DB-prov:Sqlite:3.14:-amazon,celer...standard"
-apache/airflow,31628690037,4,Summarize warnings
 apache/airflow,31628690037,4,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,31628690037,4,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,31628690037,4,Task SDK tests / task-sdk:P3.12 tests
@@ -2524,7 +2485,6 @@ apache/airflow,31697687632,3,Additional PROD image tests / Test e2e integration 
 apache/airflow,31766125215,2,Kubernetes tests / K8S Lang-SDK:3.10-v1.30.13
 apache/airflow,31796806207,2,CI image checks / Static checks
 apache/airflow,31938297958,2,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.psr
-apache/airflow,31938297958,2,Summarize warnings
 apache/airflow,31957148611,2,CI image checks / Static checks
 apache/airflow,32009881306,2,CI image checks / Static checks
 apache/airflow,32031476806,2,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
@@ -2632,7 +2592,6 @@ apache/airflow,32040633251,2,Non-DB tests: core / Non-DB-core::3.10:API...CLI
 apache/airflow,32040633251,2,Provider distributions tests / Compat 3.1.8:P3.10:
 apache/airflow,32040633251,2,Provider distributions tests / Compat 3.3.1:P3.10:
 apache/airflow,32040633251,2,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
-apache/airflow,32040633251,2,Summarize warnings
 apache/airflow,32043586184,2,Basic tests / Static checks: basic checks only
 apache/airflow,32045687153,2,Provider distributions tests / Providers wheel tests
 apache/airflow,32054996542,2,Additional PROD image tests / Remote logging tests with PROD image / Remote logging e2e test
@@ -2651,7 +2610,6 @@ apache/airflow,32237353074,2,Postgres tests: core / DB-core:Postgres:14:3.10:API
 apache/airflow,32239469627,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,32246777479,2,MyPy providers checks
 apache/airflow,32246777479,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.10:Core...Serialization
-apache/airflow,32246777479,2,Summarize warnings
 apache/airflow,32249526464,2,Helm tests / Unit tests Helm: redis (K8S 1.30.13)
 apache/airflow,32338982965,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,32384411956,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
@@ -2663,7 +2621,6 @@ apache/airflow,32901934690,2,Non-DB tests: core / Non-DB-core::3.10:API...CLI
 apache/airflow,33068545353,2,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,33069705553,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,33069705553,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
-apache/airflow,33069705553,2,Summarize warnings
 apache/airflow,33081807732,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,33081807732,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,33081807732,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -2708,11 +2665,9 @@ apache/airflow,33185930275,2,CI image checks / Static checks
 apache/airflow,33323781763,2,Provider distributions tests / Compat 3.2.2:P3.10:
 apache/airflow,33365689748,2,CI image checks / Static checks
 apache/airflow,33365689748,2,"Non-DB tests: providers / Non-DB-prov::3.14:-amazon,celer...standard"
-apache/airflow,33365689748,2,Summarize warnings
 apache/airflow,33416982471,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
 apache/airflow,33531295162,2,Java SDK docs
 apache/airflow,33638885388,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
-apache/airflow,33638885388,2,Summarize warnings
 apache/airflow,33651691668,2,Provider distributions tests / Compat 3.1.8:P3.10:
 apache/airflow,33865961692,2,Basic tests / Static checks: basic checks only
 apache/airflow,33865961692,3,Basic tests / Static checks: basic checks only
@@ -2723,7 +2678,6 @@ apache/airflow,34114862072,2,Additional PROD image tests / WebKit UI e2e tests w
 apache/airflow,34131365977,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,34134072342,2,Postgres tests: core / DB-core:Postgres:14:3.10:API...CLI
 apache/airflow,34156509713,2,"MySQL tests: providers / DB-prov:MySQL:8.0:3.10:-amazon,celer...standard"
-apache/airflow,34156509713,2,Summarize warnings
 apache/airflow,34203214501,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,34203214501,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,34203214501,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
@@ -2739,7 +2693,6 @@ apache/airflow,34248339902,2,CI image checks / Publish documentation and validat
 apache/airflow,34248339902,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Always
 apache/airflow,34248957276,2,Non-DB tests: core / Non-DB-core::3.10:Core...Serialization
 apache/airflow,34257209977,2,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.mss
-apache/airflow,34257209977,2,Summarize warnings
 apache/airflow,34283764927,2,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,34289841201,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,34289841201,2,Finalize tests / Deps 3.10:constraints-no-providers
@@ -2918,13 +2871,11 @@ apache/airflow,34971017882,2,Additional PROD image tests / Chromium UI e2e tests
 apache/airflow,34971017882,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,34971017882,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,34976527775,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.10:Core...Serialization
-apache/airflow,34976527775,2,Summarize warnings
 apache/airflow,34998039183,2,CI image checks / Static checks
 apache/airflow,35069803126,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,35069803126,2,Finalize tests / Deps 3.10:constraints-no-providers
 apache/airflow,35069803126,2,Finalize tests / Deps 3.10:constraints-source-providers
 apache/airflow,35069803126,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
-apache/airflow,35069803126,2,Summarize warnings
 apache/airflow,35073007582,2,Finalize tests / Deps 3.10:constraints
 apache/airflow,35073007582,2,Finalize tests / Deps 3.10:constraints-no-providers
 apache/airflow,35073007582,2,Finalize tests / Deps 3.10:constraints-source-providers
@@ -2941,20 +2892,16 @@ apache/airflow,35073007582,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,35073007582,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,35073007582,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,35073007582,2,Low dep tests: providers / prov:LowestDeps:14:3.12:elasticsearch...microsoft.mss
-apache/airflow,35073007582,2,Summarize warnings
 apache/airflow,35109625984,2,Low dep tests: providers / prov:LowestDeps:14:3.10:elasticsearch...microsoft.mss
-apache/airflow,35109625984,2,Summarize warnings
 apache/airflow,35112036205,2,Provider distributions tests / Compat 3.2.2:P3.10:amazon...standard
 apache/airflow,35138265837,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
 apache/airflow,35144366528,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.10:Core...Serialization
-apache/airflow,35144366528,2,Summarize warnings
 apache/airflow,35145633345,2,"Provider distributions tests / Compat 2.11.1:P3.10:-amazon,celer...standard"
 apache/airflow,35185300943,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,35185300943,3,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,35189864921,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.3.1, true) / OpenLineage e2e compat 3.3.1"
 apache/airflow,35197123844,2,"Provider distributions tests / Compat 3.3.1:P3.10:-amazon,celer...standard"
 apache/airflow,35225208099,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:API...CLI
-apache/airflow,35225208099,2,Summarize warnings
 apache/airflow,35242659764,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,35242659764,2,Low dep tests:core / core:LowestDeps:14:3.10:API...CLI
 apache/airflow,35288435712,2,Low dep tests:core / core:LowestDeps:14:3.10:API...Always
@@ -2965,7 +2912,6 @@ apache/airflow,35328870567,2,"Provider distributions tests / Compat 3.0.6:P3.10:
 apache/airflow,35347818085,2,CI image checks / Build documentation (--spellcheck-only)
 apache/airflow,35347818085,2,CI image checks / Publish documentation and validate versions
 apache/airflow,35352759117,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
-apache/airflow,35352759117,2,Summarize warnings
 apache/airflow,35371516330,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,35371516330,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,35371516330,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
@@ -3075,13 +3021,10 @@ apache/airflow,35430661870,2,Special tests / System test: / System-core:SystemTe
 apache/airflow,35430661870,2,Sqlite tests: core / DB-core:Sqlite:3.10:API...CLI
 apache/airflow,35430661870,2,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
 apache/airflow,35430661870,2,"Sqlite tests: providers / DB-prov:Sqlite:3.10:-amazon,celer...standard"
-apache/airflow,35430661870,2,Summarize warnings
 apache/airflow,35430661870,2,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,35466935644,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
 apache/airflow,35466935644,3,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
-apache/airflow,35466935644,3,Summarize warnings
 apache/airflow,35572154319,2,Low dep tests: providers / prov:LowestDeps:14:3.10:edge3...microsoft.mss
-apache/airflow,35572154319,2,Summarize warnings
 apache/airflow,35649361105,2,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,35658297720,2,CI image checks / Static checks
 apache/airflow,35658297720,2,Finalize tests / Deps 3.10:constraints
@@ -3101,12 +3044,10 @@ apache/airflow,35769619756,2,Generate constraints / Generate constraints for 3.1
 apache/airflow,35845634853,2,Generate constraints / Generate constraints for 3.10 on linux/amd64
 apache/airflow,35855262310,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,35855528179,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.10:Core...Serialization
-apache/airflow,35855528179,2,Summarize warnings
 apache/airflow,35874952205,3,Build CI images / Build CI linux/amd64 image 3.10
 apache/airflow,35904115737,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,35916020422,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.10:Core...Serialization
 apache/airflow,35916020422,2,"Special tests / Latest SQLAlchemy test: providers / DB-prov:LatestSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,35916020422,2,Summarize warnings
 apache/airflow,36008479634,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,36019018285,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,36019018285,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
@@ -3115,11 +3056,8 @@ apache/airflow,36026599220,2,Postgres tests: core / DB-core:Postgres:14:3.10:Cor
 apache/airflow,36041770338,2,Helm tests / Unit tests Helm: other (K8S 1.30.13)
 apache/airflow,36041770338,2,Integration and System Tests / Integration core kerberos
 apache/airflow,36041770338,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
-apache/airflow,36041770338,2,Summarize warnings
 apache/airflow,36061234891,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.10:Core...Serialization
-apache/airflow,36061234891,2,Summarize warnings
 apache/airflow,36093381472,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
-apache/airflow,36093381472,2,Summarize warnings
 apache/airflow,36120004832,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,36141472826,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,36147462195,2,Additional PROD image tests / TypeScript SDK e2e tests with PROD image / TypeScript SDK e2e test
@@ -3129,7 +3067,6 @@ apache/airflow,36149473562,2,Special tests / Min SQLAlchemy test: core / DB-core
 apache/airflow,36149473562,3,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:Core...Serialization
 apache/airflow,36149473562,3,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.10:Core...Serialization
 apache/airflow,36162838747,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.10:Core...Serialization
-apache/airflow,36162838747,2,Summarize warnings
 apache/airflow,36188132287,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,36188132287,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,36209141170,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
@@ -3155,10 +3092,8 @@ apache/airflow,36330603061,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,36330603061,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,36330603061,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,36330603061,2,MySQL tests: core / DB-core:MySQL:8.0:3.10:Core...Serialization
-apache/airflow,36330603061,2,Summarize warnings
 apache/airflow,36331026417,2,Postgres tests: core / DB-core:Postgres:14:3.10:Core...Serialization
 apache/airflow,36331026417,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.10:Core...Serialization
-apache/airflow,36331026417,2,Summarize warnings
 apache/airflow,36393322675,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,36393322675,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,36393322675,2,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test
@@ -3234,7 +3169,6 @@ apache/airflow,36838379960,2,CI image checks / Static checks
 apache/airflow,36857004520,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,36857004520,3,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,36980990293,2,Low dep tests: providers / prov:LowestDeps:14:3.10:edge3...microsoft.mss
-apache/airflow,36980990293,2,Summarize warnings
 apache/airflow,37035333228,2,CI image checks / Static checks
 apache/airflow,37102123918,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,37123969867,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
@@ -3250,7 +3184,6 @@ apache/airflow,37222680803,2,Additional PROD image tests / Chromium UI e2e tests
 apache/airflow,37222680803,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,37222680803,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,37243800148,2,"Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:14:3.10:-amazon,celer...standard"
-apache/airflow,37243800148,2,Summarize warnings
 apache/airflow,37288490171,2,Low dep tests:core / core:LowestDeps:14:3.10:Core...Serialization
 apache/airflow,37323622771,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,37359057155,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
@@ -3283,7 +3216,6 @@ apache/airflow,37367128319,2,Special tests / Min SQLAlchemy test: core / DB-core
 apache/airflow,37367128319,2,Special tests / Quarantined test: core / Qrnt-core:Postgres:14:3.10:API...CLI
 apache/airflow,37367128319,2,Special tests / Quarantined test: core / Qrnt-core:Postgres:14:3.10:Core...Serialization
 apache/airflow,37367128319,2,"Sqlite tests: providers / DB-prov:Sqlite:3.10:-amazon,celer...standard"
-apache/airflow,37367128319,2,Summarize warnings
 apache/airflow,37367329412,2,Basic tests / Breeze unit tests
 apache/airflow,37367329412,2,CI image checks / Build documentation (--docs-only)
 apache/airflow,37367329412,2,CI image checks / Publish documentation and validate versions
@@ -3347,7 +3279,6 @@ apache/airflow,37368500486,2,Special tests / Quarantined test: core / Qrnt-core:
 apache/airflow,37368500486,2,Special tests / Quarantined test: core / Qrnt-core:Postgres:14:3.10:Core...Serialization
 apache/airflow,37368500486,2,"Special tests / Quarantined test: providers / Qrnt-prov:Postgres:14:3.10:-amazon,celer...standard"
 apache/airflow,37368500486,2,Sqlite tests: core / DB-core:Sqlite:3.10:Core...Serialization
-apache/airflow,37368500486,2,Summarize warnings
 apache/airflow,37368500486,2,Task SDK tests / task-sdk:P3.10 tests
 apache/airflow,37408128519,2,CI image checks / Static checks
 apache/airflow,37471493601,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.10, 3.0.6, true) / OpenLineage e2e compat 3.0.6"
@@ -3409,7 +3340,6 @@ apache/airflow,37989429785,5,Provider distributions tests / Providers wheel test
 apache/airflow,37989429785,5,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,37989429785,5,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
 apache/airflow,37989429785,5,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard"
-apache/airflow,37989429785,5,Summarize warnings
 apache/airflow,37989429785,5,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,37993324565,2,Build CI images / Build CI linux/amd64 image 3.11
 apache/airflow,37993324565,2,Java SDK docs
@@ -3525,7 +3455,6 @@ apache/airflow,37993324565,3,Special tests / System test: / System-core:SystemTe
 apache/airflow,37993324565,3,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,37993324565,3,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
 apache/airflow,37993324565,3,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard"
-apache/airflow,37993324565,3,Summarize warnings
 apache/airflow,37993324565,3,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,37998484670,2,CI image checks / Build documentation (--spellcheck-only)
 apache/airflow,38030658881,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI
@@ -3534,19 +3463,14 @@ apache/airflow,38075648747,2,CI image checks / Static checks
 apache/airflow,38075649059,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
 apache/airflow,38076676696,2,CI image checks / Static checks
 apache/airflow,38086716125,2,Postgres tests: core / DB-core:Postgres:14:3.11:Core...Serialization
-apache/airflow,38086716125,2,Summarize warnings
 apache/airflow,38086716125,3,Postgres tests: core / DB-core:Postgres:14:3.11:Core...Serialization
-apache/airflow,38086716125,3,Summarize warnings
 apache/airflow,38107088087,2,Integration and System Tests / Integration: providers ydb
 apache/airflow,38129657705,2,Kubernetes tests / K8S Lang-SDK:3.11-v1.31.12
 apache/airflow,38129657705,2,MySQL tests: core / DB-core:MySQL:8.0:3.13:API...CLI
-apache/airflow,38129657705,2,Summarize warnings
 apache/airflow,38208442780,2,CI image checks / Publish documentation and validate versions
 apache/airflow,38215063289,2,"Postgres tests: providers / DB-prov:Postgres:14:3.11:-amazon,celer...standard"
-apache/airflow,38215063289,2,Summarize warnings
 apache/airflow,38309984846,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization
 apache/airflow,38357671624,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard"
-apache/airflow,38357671624,2,Summarize warnings
 apache/airflow,38372027976,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,38376546848,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,38377986542,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
@@ -3590,7 +3514,6 @@ apache/airflow,38384714176,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1
 apache/airflow,38384714176,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-true
 apache/airflow,38384714176,2,Kustomize overlays smoke tests / Overlay smoke test: kerberos
 apache/airflow,38384714176,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI
-apache/airflow,38384714176,2,Summarize warnings
 apache/airflow,38384973718,2,Build PROD images / Build Airflow and provider distributions
 apache/airflow,38384973718,2,Build PROD images / Build PROD Regular image 3.11
 apache/airflow,38384973718,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
@@ -3608,7 +3531,6 @@ apache/airflow,38413453618,2,Finalize tests / Deps 3.11:constraints
 apache/airflow,38413453618,2,Finalize tests / Deps 3.11:constraints-no-providers
 apache/airflow,38413453618,2,Finalize tests / Deps 3.11:constraints-source-providers
 apache/airflow,38469841664,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard"
-apache/airflow,38469841664,2,Summarize warnings
 apache/airflow,38501100633,2,Finalize tests / Deps 3.11:constraints
 apache/airflow,38501100633,2,Finalize tests / Deps 3.11:constraints-no-providers
 apache/airflow,38501100633,2,Finalize tests / Deps 3.11:constraints-source-providers
@@ -3622,20 +3544,16 @@ apache/airflow,38501100633,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,38501100633,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,38501100633,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,38501100633,2,MySQL tests: core / DB-core:MySQL:8.0:3.13:API...CLI
-apache/airflow,38501100633,2,Summarize warnings
 apache/airflow,38811990881,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,38820344775,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.4.0, true) / OpenLineage e2e compat 3.4.0"
 apache/airflow,38878514559,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization
-apache/airflow,38878514559,2,Summarize warnings
 apache/airflow,38926036941,2,Additional PROD image tests / OpenLineage e2e tests with PROD image / OpenLineage e2e test
 apache/airflow,38926036941,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:Core...Serialization
-apache/airflow,38926036941,2,Summarize warnings
 apache/airflow,38930100397,2,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization
 apache/airflow,38930100397,3,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization
 apache/airflow,38930100397,4,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization
 apache/airflow,38934998844,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,38948266192,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:Core...Serialization
-apache/airflow,38948266192,2,Summarize warnings
 apache/airflow,38963138509,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,38963138509,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
 apache/airflow,38963138509,2,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test
@@ -3654,7 +3572,6 @@ apache/airflow,38973779749,2,Low dep tests:core / core:LowestDeps:14:3.11:Core..
 apache/airflow,38973779749,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI
 apache/airflow,38973779749,2,Postgres tests: core / DB-core:Postgres:14:3.11:API...CLI
 apache/airflow,38973779749,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
-apache/airflow,38973779749,2,Summarize warnings
 apache/airflow,38974952759,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,38987974517,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,38987974517,3,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
@@ -3683,7 +3600,6 @@ apache/airflow,39004464506,2,Special tests / Min SQLAlchemy test: core / DB-core
 apache/airflow,39004464506,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization
 apache/airflow,39004464506,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,39004464506,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
-apache/airflow,39004464506,2,Summarize warnings
 apache/airflow,39004464506,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,39034647520,2,Finalize tests / Deps 3.11:constraints
 apache/airflow,39034647520,2,Finalize tests / Deps 3.11:constraints-no-providers
@@ -3698,7 +3614,6 @@ apache/airflow,39034647520,2,Finalize tests / Deps 3.14:constraints
 apache/airflow,39034647520,2,Finalize tests / Deps 3.14:constraints-no-providers
 apache/airflow,39034647520,2,Finalize tests / Deps 3.14:constraints-source-providers
 apache/airflow,39034647520,2,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...CLI
-apache/airflow,39034647520,2,Summarize warnings
 apache/airflow,39036296749,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,39047502526,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.4.0, true) / OpenLineage e2e compat 3.4.0"
 apache/airflow,39047502526,2,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization
@@ -3749,7 +3664,6 @@ apache/airflow,39388878303,2,Finalize tests / Deps 3.14:constraints-source-provi
 apache/airflow,39425239135,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,39444821760,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
 apache/airflow,39444821760,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...CLI
-apache/airflow,39444821760,2,Summarize warnings
 apache/airflow,39448980439,2,Build CI images / Build CI linux/amd64 image 3.11
 apache/airflow,39479992643,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,39479992643,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
@@ -3767,7 +3681,6 @@ apache/airflow,39479992643,2,Kubernetes tests / K8S System:KubernetesExecutor-3.
 apache/airflow,39479992643,2,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-true
 apache/airflow,39479992643,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-false
 apache/airflow,39479992643,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-true
-apache/airflow,39511207543,2,Summarize warnings
 apache/airflow,39713440325,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,39713440325,2,Agent framework tests / Agent framework tests: google-adk (image versions)
 apache/airflow,39713440325,2,Agent framework tests / Agent framework tests: openai-agents (image versions)
@@ -4015,9 +3928,7 @@ apache/airflow,39955718866,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...S
 apache/airflow,39961004841,2,Basic tests / Breeze unit tests
 apache/airflow,39992768774,2,Basic tests / React UI tests
 apache/airflow,39999413864,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
-apache/airflow,39999413864,2,Summarize warnings
 apache/airflow,40011596374,2,"Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:14:3.11:-amazon,celer...standard"
-apache/airflow,40011596374,2,Summarize warnings
 apache/airflow,40116787687,2,Provider distributions tests / Providers wheel tests
 apache/airflow,40119954681,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,40137975894,2,Provider distributions tests / Providers wheel tests
@@ -4053,12 +3964,10 @@ apache/airflow,40152831678,2,Kustomize overlays smoke tests / Overlay smoke test
 apache/airflow,40207881565,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization
 apache/airflow,40207881565,2,"MySQL tests: providers / DB-prov:MySQL:8.0:3.11:-amazon,celer...standard"
 apache/airflow,40207881565,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
-apache/airflow,40207881565,2,Summarize warnings
 apache/airflow,40211792592,2,Low dep tests:core / core:LowestDeps:14:3.11:API...CLI
 apache/airflow,40211792592,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI
 apache/airflow,40211792592,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...CLI
 apache/airflow,40211792592,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:Core...Serialization
-apache/airflow,40211792592,2,Summarize warnings
 apache/airflow,40222592467,2,"Postgres tests: providers / DB-prov:Postgres:14:3.11:-amazon,celer...standard"
 apache/airflow,40222592467,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,40222592467,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
@@ -4071,9 +3980,7 @@ apache/airflow,40222592467,2,"Special tests / Latest SQLAlchemy test: providers 
 apache/airflow,40222592467,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI
 apache/airflow,40222592467,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,40222592467,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard"
-apache/airflow,40222592467,2,Summarize warnings
 apache/airflow,40230573060,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization
-apache/airflow,40230573060,2,Summarize warnings
 apache/airflow,40317714680,2,CI image checks / Build documentation
 apache/airflow,40323226433,2,CI image checks / Static checks
 apache/airflow,40348199045,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:common.compat,fab"
@@ -4083,10 +3990,8 @@ apache/airflow,40348200286,2,Kubernetes tests / K8S System:KubernetesExecutor-3.
 apache/airflow,40363018121,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI
 apache/airflow,40363018121,3,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI
 apache/airflow,40363018121,4,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI
-apache/airflow,40363018121,4,Summarize warnings
 apache/airflow,40363540627,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization
 apache/airflow,40363540627,3,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization
-apache/airflow,40363540627,3,Summarize warnings
 apache/airflow,40424130526,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,40424130526,2,Additional PROD image tests / Event driven tests with PROD image / Event driven e2e test
 apache/airflow,40424130526,2,CI image checks / Build documentation
@@ -4105,7 +4010,6 @@ apache/airflow,40424130526,2,"Special tests / Latest SQLAlchemy test: providers 
 apache/airflow,40424130526,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:Core...Serialization
 apache/airflow,40424130526,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard"
 apache/airflow,40424130526,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard"
-apache/airflow,40424130526,2,Summarize warnings
 apache/airflow,40452049754,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,40452049754,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
 apache/airflow,40452049754,2,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test
@@ -4299,7 +4203,6 @@ apache/airflow,40559414102,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-ama
 apache/airflow,40559414102,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,40559414102,3,Low dep tests: providers / prov:LowestDeps:14:3.11:microsoft.psr...salesforce
 apache/airflow,40559414102,3,"Non-DB tests: providers / Non-DB-prov::3.11:-amazon,celer...standard"
-apache/airflow,40559414102,3,Summarize warnings
 apache/airflow,40589767876,2,Additional PROD image tests / Elasticsearch remote logging tests with PROD image / Elasticsearch remote logging e2e test
 apache/airflow,40591556559,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.0.6, true) / OpenLineage e2e compat 3.0.6"
 apache/airflow,40591556559,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.2.2, true) / OpenLineage e2e compat 3.2.2"
@@ -4324,7 +4227,6 @@ apache/airflow,40612391938,2,Basic tests / Shared distributions tests
 apache/airflow,40612391938,2,Low dep tests: providers / prov:LowestDeps:14:3.11:airbyte...apache.tinker
 apache/airflow,40612391938,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
 apache/airflow,40612391938,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
-apache/airflow,40612391938,2,Summarize warnings
 apache/airflow,40619825844,2,Basic tests / Shared distributions tests
 apache/airflow,40619825844,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk
 apache/airflow,40619825844,2,Provider distributions tests / Compat 2.11.1:P3.11:airbyte...zendesk
@@ -4337,7 +4239,6 @@ apache/airflow,40628529078,2,Generate constraints / Generate constraints for 3.1
 apache/airflow,40628959343,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,40631805887,2,Low dep tests: providers / prov:LowestDeps:14:3.11:databricks...odbc
 apache/airflow,40631805887,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...Serialization
-apache/airflow,40631805887,2,Summarize warnings
 apache/airflow,40632336252,2,Basic tests / Shared distributions tests
 apache/airflow,40632336252,2,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization
 apache/airflow,40632336252,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization
@@ -4377,7 +4278,6 @@ apache/airflow,40669933230,2,Provider distributions tests / Providers wheel test
 apache/airflow,40681166613,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,40723983272,2,Additional PROD image tests / Go SDK e2e tests with PROD image / Go SDK e2e test
 apache/airflow,40728407205,2,Low dep tests:core / core:LowestDeps:14:3.11:API...CLI
-apache/airflow,40728407205,2,Summarize warnings
 apache/airflow,40731779446,2,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard
 apache/airflow,40731779446,2,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard
 apache/airflow,40747878535,2,CI image checks / Static checks
@@ -4399,7 +4299,6 @@ apache/airflow,40761779412,2,Special tests / Min SQLAlchemy test: core / DB-core
 apache/airflow,40761779412,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...CLI
 apache/airflow,40761779412,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:Core...Serialization
 apache/airflow,40761779412,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
-apache/airflow,40761779412,2,Summarize warnings
 apache/airflow,40761780334,2,Low dep tests:core / core:LowestDeps:14:3.11:API...CLI
 apache/airflow,40761780334,2,Postgres tests: core / DB-core:Postgres:14:3.11:Core...Serialization
 apache/airflow,40761781151,2,Low dep tests:core / core:LowestDeps:14:3.11:Core...Serialization
@@ -4448,7 +4347,6 @@ apache/airflow,40761781706,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,40761782203,2,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-true
 apache/airflow,40790734368,2,Helm tests / Unit tests Helm: airflow_aux (K8S 1.31.12)
 apache/airflow,40790734368,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...CLI
-apache/airflow,40790734368,2,Summarize warnings
 apache/airflow,40802431744,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,40802431744,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...CLI
 apache/airflow,40802431744,3,Generate constraints / Generate constraints for 3.11 on linux/amd64
@@ -4648,7 +4546,6 @@ apache/airflow,40916281887,2,Special tests / System test: / System-core:SystemTe
 apache/airflow,40916281887,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,40916281887,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
 apache/airflow,40916281887,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard"
-apache/airflow,40916281887,2,Summarize warnings
 apache/airflow,40916281887,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,40916284035,2,Additional CI image checks / Check that image builds quickly
 apache/airflow,40916284035,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -4758,7 +4655,6 @@ apache/airflow,40968123434,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1
 apache/airflow,40968123434,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...Serialization
 apache/airflow,40968123434,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...Serialization
 apache/airflow,40968123434,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
-apache/airflow,40968123434,2,Summarize warnings
 apache/airflow,40968123434,3,Additional PROD image tests / Test examples of PROD image building
 apache/airflow,40968123434,4,Additional PROD image tests / Test examples of PROD image building
 apache/airflow,41010279786,2,Additional PROD image tests / Test examples of PROD image building
@@ -4871,7 +4767,6 @@ apache/airflow,41049604638,2,"Special tests / Quarantined test: providers / Qrnt
 apache/airflow,41049604638,2,Special tests / System test: / System-core:SystemTest:14:3.11:API...Serialization
 apache/airflow,41049604638,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
 apache/airflow,41049604638,2,Sqlite tests: providers / DB-prov:Sqlite:3.11:airbyte...zendesk
-apache/airflow,41049604638,2,Summarize warnings
 apache/airflow,41049604638,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,41059331021,2,Additional PROD image tests / Task SDK integration tests with PROD image
 apache/airflow,41059331021,2,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test
@@ -4968,7 +4863,6 @@ apache/airflow,41082915715,2,"Provider distributions tests / Compat 2.11.1:P3.11
 apache/airflow,41082915715,2,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard"
 apache/airflow,41082915715,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,41082915715,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
-apache/airflow,41082915715,2,Summarize warnings
 apache/airflow,41101235866,2,Build PROD images / Build Airflow and provider distributions
 apache/airflow,41101235866,2,Build PROD images / Build PROD Regular image 3.11
 apache/airflow,41101235866,2,Build PROD images / Build PROD Regular image 3.12
@@ -4993,7 +4887,6 @@ apache/airflow,41101235866,2,Special tests / Latest SQLAlchemy test: core / DB-c
 apache/airflow,41101235866,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...Serialization
 apache/airflow,41101235866,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
 apache/airflow,41101235866,2,Sqlite tests: core / DB-core:Sqlite:3.12:API...Serialization
-apache/airflow,41101235866,2,Summarize warnings
 apache/airflow,41101235866,2,Task SDK tests / task-sdk:P3.12 tests
 apache/airflow,41101235866,3,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,41101235866,3,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
@@ -5084,7 +4977,6 @@ apache/airflow,41101235866,4,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...Se
 apache/airflow,41101235866,4,Postgres tests: core / DB-core:Postgres:15:3.12:API...Serialization
 apache/airflow,41101235866,4,Sqlite tests: core / DB-core:Sqlite:3.12:API...Serialization
 apache/airflow,41101235866,6,Low dep tests:core / core:LowestDeps:14:3.12:API...Serialization
-apache/airflow,41101235866,6,Summarize warnings
 apache/airflow,41102988533,2,CI image checks / Static checks
 apache/airflow,41102988533,2,Integration and System Tests / System Tests
 apache/airflow,41117708806,2,Additional PROD image tests / Go SDK e2e tests with PROD image / Go SDK e2e test
@@ -5093,7 +4985,6 @@ apache/airflow,41117708806,2,"Provider distributions tests / Compat 3.1.8:P3.11:
 apache/airflow,41117708806,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
 apache/airflow,41117708806,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...Serialization
 apache/airflow,41117708806,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
-apache/airflow,41117708806,2,Summarize warnings
 apache/airflow,41142586032,2,Finalize tests / Deps 3.11:constraints
 apache/airflow,41142586032,2,Finalize tests / Deps 3.11:constraints-no-providers
 apache/airflow,41142586032,2,Finalize tests / Deps 3.11:constraints-source-providers
@@ -5104,7 +4995,6 @@ apache/airflow,41182353803,2,Low dep tests:core / core:LowestDeps:14:3.12:API...
 apache/airflow,41182353803,2,MySQL tests: core / DB-core:MySQL:8.4:3.12:API...Serialization
 apache/airflow,41182353803,2,Postgres tests: core / DB-core:Postgres:15:3.12:API...Serialization
 apache/airflow,41182353803,2,Sqlite tests: core / DB-core:Sqlite:3.12:API...Serialization
-apache/airflow,41182353803,2,Summarize warnings
 apache/airflow,41184063822,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,41190220612,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,41197929665,2,CI image checks / Static checks
@@ -5112,7 +5002,6 @@ apache/airflow,41197929665,2,Low dep tests:core / core:LowestDeps:14:3.12:Core..
 apache/airflow,41197929665,2,MySQL tests: core / DB-core:MySQL:8.4:3.12:Core...Serialization
 apache/airflow,41197929665,2,Postgres tests: core / DB-core:Postgres:15:3.12:Core...Serialization
 apache/airflow,41197929665,2,Sqlite tests: core / DB-core:Sqlite:3.12:Core...Serialization
-apache/airflow,41197929665,2,Summarize warnings
 apache/airflow,41197929665,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,41253120342,2,Additional PROD image tests / Test examples of PROD image building
 apache/airflow,41253120342,3,Additional PROD image tests / Test examples of PROD image building
@@ -5139,7 +5028,6 @@ apache/airflow,41688613868,2,Integration and System Tests / Integration core red
 apache/airflow,41688613868,2,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard"
 apache/airflow,41688613868,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,41688613868,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
-apache/airflow,41688613868,2,Summarize warnings
 apache/airflow,41694370250,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,41694370250,2,CI image checks / Publish documentation and validate versions
 apache/airflow,41694370250,2,Finalize tests / Deps 3.11:constraints
@@ -5163,7 +5051,6 @@ apache/airflow,41694370250,2,"Provider distributions tests / Compat 3.3.2:P3.11:
 apache/airflow,41694370250,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...Serialization
 apache/airflow,41694370250,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
 apache/airflow,41694370250,2,Sqlite tests: core / DB-core:Sqlite:3.12:API...Serialization
-apache/airflow,41694370250,2,Summarize warnings
 apache/airflow,41718782828,2,CI image checks / Static checks
 apache/airflow,41718782828,2,Finalize tests / Deps 3.11:constraints
 apache/airflow,41718782828,2,Finalize tests / Deps 3.11:constraints-no-providers
@@ -5171,7 +5058,6 @@ apache/airflow,41718782828,2,Finalize tests / Deps 3.11:constraints-source-provi
 apache/airflow,41748712162,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,41748712162,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...Serialization
 apache/airflow,41748712162,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:14:3.11:API...Serialization
-apache/airflow,41748712162,2,Summarize warnings
 apache/airflow,41820938340,2,Additional PROD image tests / OpenLineage e2e tests with PROD image / OpenLineage e2e test
 apache/airflow,41820938340,3,Additional PROD image tests / OpenLineage e2e tests with PROD image / OpenLineage e2e test
 apache/airflow,41820938340,4,Additional PROD image tests / OpenLineage e2e tests with PROD image / OpenLineage e2e test
@@ -5186,10 +5072,8 @@ apache/airflow,41843366452,2,Finalize tests / Deps 3.11:constraints
 apache/airflow,41843366452,2,Finalize tests / Deps 3.11:constraints-no-providers
 apache/airflow,41843366452,2,Finalize tests / Deps 3.11:constraints-source-providers
 apache/airflow,41843366452,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
-apache/airflow,41843366452,2,Summarize warnings
 apache/airflow,41847842719,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,41847842719,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Always
-apache/airflow,41847842719,2,Summarize warnings
 apache/airflow,41853308284,2,Basic tests / React UI tests
 apache/airflow,41864853008,2,Postgres tests: core / DB-core:Postgres:14:3.11:API...Serialization
 apache/airflow,41869930599,2,Build PROD images / Build PROD Regular image 3.11
@@ -5325,7 +5209,6 @@ apache/airflow,41982465787,2,Additional PROD image tests / WebKit UI e2e tests w
 apache/airflow,41982465787,3,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,41982465787,4,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
 apache/airflow,42077842666,2,Postgres tests: core / DB-core:Postgres:18:3.11:API...CLI
-apache/airflow,42077842666,2,Summarize warnings
 apache/airflow,42145006248,2,CI image checks / Build documentation
 apache/airflow,42145006248,2,CI image checks / Publish documentation and validate versions
 apache/airflow,42157863123,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
@@ -5340,19 +5223,16 @@ apache/airflow,42192620411,2,"Provider distributions tests / Compat 3.2.2:P3.11:
 apache/airflow,42192621210,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:14:3.11:API...Serialization
 apache/airflow,42225780610,2,Low dep tests: providers / prov:LowestDeps:14:3.11:openai...zendesk
 apache/airflow,42225780610,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
-apache/airflow,42225780610,2,Summarize warnings
 apache/airflow,42243833535,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
 apache/airflow,42250062537,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
 apache/airflow,42250063016,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
 apache/airflow,42250063016,2,Non-DB tests: providers / Non-DB-prov::3.11:Providers
 apache/airflow,42250063016,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
-apache/airflow,42250063016,2,Summarize warnings
 apache/airflow,42297380090,2,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-false
 apache/airflow,42297380090,2,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-true
 apache/airflow,42351034668,2,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-false
 apache/airflow,42385256129,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...Serialization
 apache/airflow,42385256129,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
-apache/airflow,42385256129,2,Summarize warnings
 apache/airflow,42386239482,2,Basic tests / React UI tests
 apache/airflow,42568318039,2,Build CI images / Build CI linux/amd64 image 3.11
 apache/airflow,42568318039,2,Build CI images / Build CI linux/amd64 image 3.12
@@ -5466,7 +5346,6 @@ apache/airflow,42580074390,2,"Special tests / Quarantined test: providers / Qrnt
 apache/airflow,42580074390,2,Special tests / System test: / System-core:SystemTest:14:3.11:API...Serialization
 apache/airflow,42580074390,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
 apache/airflow,42580074390,2,Sqlite tests: providers / DB-prov:Sqlite:3.11:airbyte...zendesk
-apache/airflow,42580074390,2,Summarize warnings
 apache/airflow,42580074390,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,42580074390,3,CI image checks / Static checks
 apache/airflow,42580074390,3,Kubernetes tests / K8S Lang-SDK:3.11-v1.31.12
@@ -5713,7 +5592,6 @@ apache/airflow,42580320199,2,Special tests / System test: / System-core:SystemTe
 apache/airflow,42580320199,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...CLI
 apache/airflow,42580320199,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
 apache/airflow,42580320199,2,"Sqlite tests: providers / DB-prov:Sqlite:3.11:-amazon,celer...standard"
-apache/airflow,42580320199,2,Summarize warnings
 apache/airflow,42580320199,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,42588049338,2,Additional PROD image tests / Airflow CTL integration tests with PROD image
 apache/airflow,42588049338,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
@@ -5783,11 +5661,9 @@ apache/airflow,42634026063,2,Basic tests / React UI tests
 apache/airflow,42674668536,2,Low dep tests:core / core:LowestDeps:14:3.11:API...Serialization
 apache/airflow,42674668536,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,42674668536,2,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard"
-apache/airflow,42674668536,2,Summarize warnings
 apache/airflow,42674669212,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
 apache/airflow,42689846385,2,MyPy providers checks
 apache/airflow,42689846385,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth
-apache/airflow,42689846385,2,Summarize warnings
 apache/airflow,42699322904,2,Basic tests / React UI tests
 apache/airflow,42707650268,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
 apache/airflow,42707650268,2,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard
@@ -5800,18 +5676,15 @@ apache/airflow,42751996321,2,Basic tests / React UI tests
 apache/airflow,42752256271,2,Basic tests / React UI tests
 apache/airflow,42758937163,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
 apache/airflow,42758937163,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
-apache/airflow,42758937163,2,Summarize warnings
 apache/airflow,42862738866,2,CI image checks / Static checks
 apache/airflow,42862739423,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
 apache/airflow,42862739423,2,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard"
 apache/airflow,42862744236,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,42862744236,2,Provider distributions tests / Providers wheel tests
 apache/airflow,42868029234,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
-apache/airflow,42868029234,2,Summarize warnings
 apache/airflow,42884688146,2,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa"
 apache/airflow,42884736850,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
 apache/airflow,42908066168,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk
-apache/airflow,42908066168,2,Summarize warnings
 apache/airflow,42917664793,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,42917664967,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
 apache/airflow,42926615150,2,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa"
@@ -5843,7 +5716,6 @@ apache/airflow,43064681199,2,Provider distributions tests / Compat 3.3.2:P3.11:a
 apache/airflow,43092990304,2,Basic tests / Static checks: basic checks only
 apache/airflow,43258713952,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
 apache/airflow,43258713952,2,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.11:-amazon,celer...standard"
-apache/airflow,43258713952,2,Summarize warnings
 apache/airflow,43280000474,2,CI image checks / Build documentation
 apache/airflow,43280000474,2,CI image checks / Publish documentation and validate versions
 apache/airflow,43280000474,2,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard
@@ -5881,7 +5753,6 @@ apache/airflow,43556681078,3,"Provider distributions tests / Compat 3.0.6:P3.11:
 apache/airflow,43556865196,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
 apache/airflow,43590296279,2,Postgres tests: providers / DB-prov:Postgres:14:3.11:amazon-hooks...standard-pyth
 apache/airflow,43679408517,2,Postgres tests: core / DB-core:Postgres:15:3.12:Core...Serialization
-apache/airflow,43679408517,2,Summarize warnings
 apache/airflow,43757319466,2,Generate constraints / Generate constraints for 3.14 on linux/amd64
 apache/airflow,43796510569,2,CI image checks / Build documentation
 apache/airflow,43796510569,2,CI image checks / Publish documentation and validate versions
@@ -5896,14 +5767,12 @@ apache/airflow,44042957911,2,Provider distributions tests / Providers wheel test
 apache/airflow,44126758641,2,Low dep tests:core / core:LowestDeps:14:3.11:API...Serialization
 apache/airflow,44126758641,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...Serialization
 apache/airflow,44126758641,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
-apache/airflow,44126758641,2,Summarize warnings
 apache/airflow,44134412664,2,Basic tests / Breeze unit tests
 apache/airflow,44146092395,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
 apache/airflow,44146092395,2,Sqlite tests: providers / DB-prov:Sqlite:3.11:airbyte...zendesk
 apache/airflow,44146095518,2,Postgres tests: core / DB-core:Postgres:14:3.11:API...Serialization
 apache/airflow,44146095518,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:14:3.11:API...Serialization
 apache/airflow,44146095518,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:14:3.11:API...Serialization
-apache/airflow,44146095518,2,Summarize warnings
 apache/airflow,44255855751,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
 apache/airflow,44303527126,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization
 apache/airflow,44303527126,2,Postgres tests: core / DB-core:Postgres:14:3.11:Core...Serialization
@@ -6085,7 +5954,6 @@ apache/airflow,44908567421,2,Additional PROD image tests / Test e2e integration 
 apache/airflow,44908567421,2,CI image checks / Build documentation
 apache/airflow,45058275974,2,Lang SDK serialization conformance (java)
 apache/airflow,45155764618,2,Postgres tests: core / DB-core:Postgres:16:3.12:Core...Serialization
-apache/airflow,45155764618,2,Summarize warnings
 apache/airflow,45379973459,2,CI image checks / Build documentation
 apache/airflow,45379973459,2,CI image checks / Publish documentation and validate versions
 apache/airflow,45379973459,2,CI image checks / Static checks
@@ -6275,7 +6143,6 @@ apache/airflow,46916308659,2,Postgres tests: core / DB-core:Postgres:14:3.11:API
 apache/airflow,46929735650,2,Kubernetes tests / K8S System:KubernetesExecutor-3.12-v1.36.4-true
 apache/airflow,46929735650,2,Kubernetes tests / K8S System:KubernetesExecutor-3.13-v1.33.12-true
 apache/airflow,46929735650,2,MySQL tests: core / DB-core:MySQL:8.0:3.13:API...Serialization
-apache/airflow,46929735650,2,Summarize warnings
 apache/airflow,46930833485,2,CI image checks / Build documentation
 apache/airflow,46930833485,2,Helm tests / Unit tests Helm: All (K8S 1.31.12)
 apache/airflow,46930833485,2,Kubernetes tests / K8S Lang-SDK:3.11-v1.31.12
@@ -6356,7 +6223,6 @@ apache/airflow,47400776981,2,Low dep tests:core / core:LowestDeps:15:3.11:API...
 apache/airflow,47400776981,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:15:3.11:API...Serialization
 apache/airflow,47400776981,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:15:3.11:API...Serialization
 apache/airflow,47400776981,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization
-apache/airflow,47400776981,2,Summarize warnings
 apache/airflow,47407422426,2,Low dep tests:core / core:LowestDeps:14:3.11:API...Serialization
 apache/airflow,47407422426,2,Low dep tests:core / core:LowestDeps:14:3.14:API...Serialization
 apache/airflow,47407422426,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
@@ -6426,13 +6292,10 @@ apache/airflow,47412149461,2,"Provider distributions tests / Compat 3.3.2:P3.11:
 apache/airflow,47412149461,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:15:3.11:API...Serialization
 apache/airflow,47412149461,2,Special tests / System test: / System-core:SystemTest:15:3.11:API...Serialization
 apache/airflow,47412149461,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
-apache/airflow,47412149461,2,Summarize warnings
 apache/airflow,47412149461,2,Task SDK tests / task-sdk:P3.11 tests
 apache/airflow,47433555373,2,CI image checks / Static checks
 apache/airflow,47433555373,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
-apache/airflow,47433555373,2,Summarize warnings
 apache/airflow,47496386888,2,Special tests / Latest SQLAlchemy test: core / DB-core:LatestSQLAlchemy-Postgres:15:3.11:API...CLI
-apache/airflow,47496386888,2,Summarize warnings
 apache/airflow,47524377675,2,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard"
 apache/airflow,47581188850,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...CLI
 apache/airflow,47582912374,2,CI image checks / Static checks
@@ -6440,7 +6303,6 @@ apache/airflow,47621044185,2,Low dep tests:core / core:LowestDeps:15:3.11:Core..
 apache/airflow,47628526349,2,CI image checks / Static checks
 apache/airflow,47632450141,2,Generate constraints / Generate constraints for 3.11 on linux/amd64
 apache/airflow,47679072326,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
-apache/airflow,47679072326,2,Summarize warnings
 apache/airflow,47679118625,2,Integration and System Tests / Integration: providers mongo
 apache/airflow,47679118625,2,Integration and System Tests / Integration: providers redis
 apache/airflow,47679118625,2,Integration and System Tests / Integration: providers ydb
@@ -6448,6 +6310,206 @@ apache/airflow,47703147684,2,Basic tests / React UI tests
 apache/airflow,47706651906,2,CI image checks / Build documentation
 apache/airflow,47706651906,2,CI image checks / Publish documentation and validate versions
 apache/airflow,47717323006,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
+apache/airflow,47720066696,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Always
+apache/airflow,47745574073,2,CI image checks / Build documentation
+apache/airflow,47745574073,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,47745574073,2,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard
+apache/airflow,47786523368,2,Non-DB tests: providers / Non-DB-prov::3.11:Providers
+apache/airflow,47786523368,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
+apache/airflow,47786523368,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
+apache/airflow,47786523368,2,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard"
+apache/airflow,47786523368,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
+apache/airflow,47786523368,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
+apache/airflow,47786523368,2,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard"
+apache/airflow,47786523368,2,Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,47786523368,2,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,47849541868,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
+apache/airflow,47849541868,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
+apache/airflow,47849541868,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
+apache/airflow,47849541868,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
+apache/airflow,47849541868,2,Additional PROD image tests / Test examples of PROD image building
+apache/airflow,47849541868,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
+apache/airflow,47849541868,2,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test
+apache/airflow,47849541868,2,Build PROD images / Build PROD Regular image 3.11
+apache/airflow,47876137373,2,CI image checks / Static checks
+apache/airflow,47883692391,2,Additional CI image checks / Check that image builds quickly
+apache/airflow,47883692391,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
+apache/airflow,47883692391,2,Additional PROD image tests / Language SDK XCom object storage backend tests with PROD image / Language SDK XCom object storage backend e2e test
+apache/airflow,47883692391,2,CI image checks / Static checks
+apache/airflow,47896308943,2,CI image checks / Static checks
+apache/airflow,47896308943,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,47896308943,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,47896308943,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,47896308943,2,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard
+apache/airflow,47896308943,2,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard
+apache/airflow,47896308943,2,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard
+apache/airflow,47896308943,2,Provider distributions tests / Providers wheel tests
+apache/airflow,47973968214,2,Additional CI image checks / Check that image builds quickly
+apache/airflow,47973968214,2,CI image checks / Build documentation
+apache/airflow,47973968214,2,CI image checks / Publish documentation and validate versions
+apache/airflow,47973968214,2,CI image checks / Static checks
+apache/airflow,47974164329,2,CI image checks / Build documentation
+apache/airflow,47974164329,2,CI image checks / Static checks
+apache/airflow,47974164329,2,Low dep tests: providers / prov:LowestDeps:15:3.11:amazon-hooks...standard-pyth
+apache/airflow,47974164329,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth
+apache/airflow,47974164329,2,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa"
+apache/airflow,47974164329,2,Postgres tests: providers / DB-prov:Postgres:15:3.11:amazon-hooks...standard-pyth
+apache/airflow,48004161147,2,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.3.2, true) / OpenLineage e2e compat 3.3.2"
+apache/airflow,48017665206,2,Additional CI image checks / Check that image builds quickly
+apache/airflow,48027095149,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
+apache/airflow,48027095149,2,CI image checks / Static checks
+apache/airflow,48027095149,2,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.11-false
+apache/airflow,48089220686,2,Additional PROD image tests / Docker Compose quick start with PROD image verifying
+apache/airflow,48089220686,2,Additional PROD image tests / Task SDK integration tests with PROD image
+apache/airflow,48089220686,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
+apache/airflow,48089220686,2,Additional PROD image tests / Test examples of PROD image building
+apache/airflow,48089220686,2,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test
+apache/airflow,48089220686,2,Build PROD images / Build PROD Regular image 3.11
+apache/airflow,48124199269,2,CI image checks / Static checks
+apache/airflow,48124199269,2,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-true
+apache/airflow,48124199269,2,Low dep tests: providers / prov:LowestDeps:15:3.11:airbyte...common.messag
+apache/airflow,48124199269,2,Low dep tests: providers / prov:LowestDeps:15:3.11:common.sql...neo4j
+apache/airflow,48124199269,2,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk
+apache/airflow,48124199269,2,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization
+apache/airflow,48124199269,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
+apache/airflow,48124199269,2,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard"
+apache/airflow,48124199269,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
+apache/airflow,48124199269,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
+apache/airflow,48124199269,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization
+apache/airflow,48124199269,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization
+apache/airflow,48149328145,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,48149328145,2,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard
+apache/airflow,48149328145,2,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard
+apache/airflow,48149328145,2,Provider distributions tests / Providers sdist tests
+apache/airflow,48153488075,2,CI image checks / Build documentation
+apache/airflow,48153488075,2,CI image checks / Publish documentation and validate versions
+apache/airflow,48153488075,2,CI image checks / Static checks
+apache/airflow,48153488075,2,MyPy providers checks
+apache/airflow,48153488075,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth
+apache/airflow,48153488075,2,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa"
+apache/airflow,48153488075,2,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard
+apache/airflow,48153488075,2,Sqlite tests: providers / DB-prov:Sqlite:3.11:amazon-hooks...standard-pyth
+apache/airflow,48174338787,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization
+apache/airflow,48174338787,2,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,48174338787,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
+apache/airflow,48174463508,2,CI image checks / Test Python API client
+apache/airflow,48174463508,2,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization
+apache/airflow,48174463508,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization
+apache/airflow,48174463508,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization
+apache/airflow,48174463508,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
+apache/airflow,48182704773,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
+apache/airflow,48182704773,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
+apache/airflow,48182704773,2,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard"
+apache/airflow,48182704773,2,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard"
+apache/airflow,48186136282,2,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests
+apache/airflow,48186136282,2,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests
+apache/airflow,48186136282,2,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test
+apache/airflow,48186136282,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
+apache/airflow,48189845907,2,MyPy providers checks
+apache/airflow,48196004438,2,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk
+apache/airflow,48196004438,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
+apache/airflow,48196004438,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk
+apache/airflow,48196004438,2,Non-DB tests: providers / Non-DB-prov::3.11:Providers
+apache/airflow,48196004438,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
+apache/airflow,48196004438,2,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,48219062252,2,CI image checks / Build documentation
+apache/airflow,48219062252,2,Low dep tests:core / core:LowestDeps:15:3.11:Core...Serialization
+apache/airflow,48232668346,2,CI image checks / Static checks
+apache/airflow,48251501533,2,CI image checks / Build documentation
+apache/airflow,48251501533,2,CI image checks / Publish documentation and validate versions
+apache/airflow,48280531006,2,Basic tests / React UI tests
+apache/airflow,48348787457,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
+apache/airflow,48348787457,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
+apache/airflow,48348787457,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,48348787457,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,48359566599,2,CI image checks / Static checks
+apache/airflow,48359566599,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,48359566599,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,48359566599,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,48359566599,2,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard
+apache/airflow,48359566599,2,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard
+apache/airflow,48359566599,2,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard
+apache/airflow,48359566599,2,Provider distributions tests / Providers wheel tests
+apache/airflow,48364948767,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
+apache/airflow,48444939975,2,Non-DB tests: providers / Non-DB-prov::3.11:Providers
+apache/airflow,48503330179,2,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization
+apache/airflow,48546279468,2,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization
+apache/airflow,48546279468,2,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard"
+apache/airflow,48585847775,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,48585847775,2,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard
+apache/airflow,48585855800,2,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard
+apache/airflow,48586619047,2,CI image checks / Static checks
+apache/airflow,48590964138,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...CLI
+apache/airflow,48644590178,2,Basic tests / React UI tests
+apache/airflow,48659643182,2,CI image checks / Static checks
+apache/airflow,48659643182,2,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-false
+apache/airflow,48659643182,2,Low dep tests: providers / prov:LowestDeps:15:3.11:airbyte...common.messag
+apache/airflow,48659643182,2,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk
+apache/airflow,48659643182,2,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk
+apache/airflow,48659643182,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
+apache/airflow,48659643182,2,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:15:3.11:API...Serialization
+apache/airflow,48662619198,2,CI image checks / Static checks
+apache/airflow,48662619198,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
+apache/airflow,48662619198,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
+apache/airflow,48734876609,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization
+apache/airflow,48737246295,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...CLI
+apache/airflow,48737246295,3,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...CLI
+apache/airflow,48776958795,2,CI image checks / Static checks
+apache/airflow,48776958795,2,Provider distributions tests / Providers wheel tests
+apache/airflow,48786538894,2,CI image checks / Static checks
+apache/airflow,48824244455,2,CI image checks / Static checks
+apache/airflow,48824244455,2,Integration and System Tests / Integration: providers ydb
+apache/airflow,48824244455,2,Low dep tests: providers / prov:LowestDeps:15:3.11:airbyte...common.messag
+apache/airflow,48824244455,2,Low dep tests: providers / prov:LowestDeps:15:3.11:common.sql...neo4j
+apache/airflow,48824244455,2,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk
+apache/airflow,48824244455,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
+apache/airflow,48824244455,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
+apache/airflow,48824244455,2,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard"
+apache/airflow,48824244455,2,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard"
+apache/airflow,48824244455,2,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard"
+apache/airflow,48824244455,2,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard"
+apache/airflow,48824244455,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization
+apache/airflow,48824244455,2,Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,48824244455,2,Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,48824244455,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization
+apache/airflow,48824244455,2,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk
+apache/airflow,48824244455,2,Special tests / Quarantined test: core / Qrnt-core:Postgres:15:3.11:API...Serialization
+apache/airflow,48832382271,2,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization
+apache/airflow,48832382271,2,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization
+apache/airflow,48832382271,2,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization
+apache/airflow,48834294041,2,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test
+apache/airflow,48834294041,2,CI image checks / Static checks
+apache/airflow,48834294041,2,Java SDK docs
+apache/airflow,48834294041,2,Java SDK tests
+apache/airflow,48834294041,2,Lang SDK serialization conformance (java)
+apache/airflow,48834641735,2,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization
+apache/airflow,48834641735,2,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization
+apache/airflow,48835342368,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-false
+apache/airflow,48835342368,2,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-true
+apache/airflow,48836932803,2,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests
+apache/airflow,48936465451,2,Provider distributions tests / Providers wheel tests
+apache/airflow,48979069957,2,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization
+apache/airflow,48998039821,2,Low dep tests:core / core:LowestDeps:15:3.11:API...CLI
+apache/airflow,49077356444,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,49090075806,2,"Postgres tests: providers / DB-prov:Postgres:18:3.14:-amazon,celer...standard"
+apache/airflow,49090075806,3,Low dep tests:core / core:LowestDeps:15:3.11:API...CLI
+apache/airflow,49144818556,2,Postgres tests: core / DB-core:Postgres:15:3.11:API...CLI
+apache/airflow,49157399375,2,Dependency upgrade summary / Deps 3.14:constraints
+apache/airflow,49161935834,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,49161935834,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,49161935834,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,49161936893,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,49161936893,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,49161936893,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,49161937006,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,49161937006,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,49161937006,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,49161938989,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,49161938989,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,49161938989,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
+apache/airflow,49162985595,2,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard
+apache/airflow,49162985595,2,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard
+apache/airflow,49162985595,2,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard
 containerd/containerd,26805233406,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)"
 containerd/containerd,26805233406,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)"
 containerd/containerd,26805233406,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)"
@@ -8409,6 +8471,80 @@ containerd/containerd,47222119544,2,"Linux Integration (io.containerd.runc.v2-rs
 containerd/containerd,47537493823,2,CRI-in-UserNS (systemd)
 containerd/containerd,47537493823,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
 containerd/containerd,47537493823,3,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,47826150811,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47832939822,2,"Binaries (macos-latest, 1.26.11)"
+containerd/containerd,47832939822,2,"Binaries (ubuntu-24.04, 1.26.11)"
+containerd/containerd,47832939822,2,"Binaries (ubuntu-24.04-arm, 1.26.11)"
+containerd/containerd,47832939822,2,"Binaries (windows-latest, 1.26.11)"
+containerd/containerd,47832939822,2,CRI-in-UserNS (cgroupfs)
+containerd/containerd,47832939822,2,CRI-in-UserNS (systemd)
+containerd/containerd,47832939822,2,"Crossbuild Binaries (freebsd, amd64)"
+containerd/containerd,47832939822,2,"Crossbuild Binaries (freebsd, arm64)"
+containerd/containerd,47832939822,2,"Crossbuild Binaries (linux, arm, 5)"
+containerd/containerd,47832939822,2,"Crossbuild Binaries (linux, arm, 7)"
+containerd/containerd,47832939822,2,"Crossbuild Binaries (windows, arm64)"
+containerd/containerd,47832939822,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)"
+containerd/containerd,47832939822,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)"
+containerd/containerd,47832939822,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47832939822,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)"
+containerd/containerd,47832939822,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, cgroupfs)"
+containerd/containerd,47832939822,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)"
+containerd/containerd,47832939822,2,MacOS unit tests
+containerd/containerd,47832939822,2,Project Checks
+containerd/containerd,47832939822,2,"VM integration (almalinux-10, cgroupfs, runc)"
+containerd/containerd,47832939822,2,"VM integration (almalinux-10, systemd, runc)"
+containerd/containerd,47832939822,2,"VM integration (almalinux-8, cgroupfs, runc)"
+containerd/containerd,47832939822,2,"VM integration (almalinux-8, systemd, runc)"
+containerd/containerd,47832939822,2,"VM integration (almalinux-9, cgroupfs, runc)"
+containerd/containerd,47832939822,2,"VM integration (almalinux-9, systemd, runc)"
+containerd/containerd,47832939822,2,"VM integration (fedora-44, cgroupfs, crun)"
+containerd/containerd,47832939822,2,"VM integration (fedora-44, cgroupfs, runc)"
+containerd/containerd,47832939822,2,"VM integration (fedora-44, systemd, crun)"
+containerd/containerd,47832939822,2,"VM integration (fedora-44, systemd, runc)"
+containerd/containerd,47832939822,2,"Windows Integration (windows-2022, cgroupfs)"
+containerd/containerd,47832939822,3,"VM integration (almalinux-8, cgroupfs, runc)"
+containerd/containerd,47832939822,3,"VM integration (almalinux-8, systemd, runc)"
+containerd/containerd,47836619481,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47860002976,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47860002976,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47860002976,2,runsc (gVisor) integration (cgroupfs)
+containerd/containerd,47917036816,2,E2E / Kubernetes Node
+containerd/containerd,47917036816,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47917036816,3,E2E / Kubernetes Node
+containerd/containerd,47952812092,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,47952812092,2,"Windows Integration (windows-2022, cgroupfs)"
+containerd/containerd,48138659409,2,E2E / Kubernetes Node
+containerd/containerd,48138659409,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48138659409,3,E2E / Kubernetes Node
+containerd/containerd,48140094185,2,E2E / Kubernetes Node (master)
+containerd/containerd,48140094185,2,"VM integration (fedora-44, cgroupfs, crun)"
+containerd/containerd,48140094185,2,"Windows Integration (windows-2022, cgroupfs)"
+containerd/containerd,48197706779,2,E2E / Kubernetes Node
+containerd/containerd,48197706779,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48197706779,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48367700342,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48367700342,2,"VM integration (almalinux-9, cgroupfs, runc)"
+containerd/containerd,48420038786,2,E2E / Kubernetes Node
+containerd/containerd,48439072673,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48493764067,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)"
+containerd/containerd,48493764067,2,"VM integration (almalinux-9, systemd, runc)"
+containerd/containerd,48501314746,2,E2E / Kubernetes Node
+containerd/containerd,48501314746,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48501314746,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48599684671,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48687971833,2,E2E / Kubernetes Node
+containerd/containerd,48687971833,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48879510302,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48879510302,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48897249965,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48897249965,3,"VM integration (fedora-44, cgroupfs, crun)"
+containerd/containerd,48897268345,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)"
+containerd/containerd,48897268345,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
+containerd/containerd,48897297133,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,48897394683,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)"
+containerd/containerd,48897394683,2,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)"
+containerd/containerd,49038358620,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)"
+containerd/containerd,49171785838,2,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)"
 microsoft/vscode,26739687095,2,macOS / Electron
 microsoft/vscode,26757769228,2,Windows / Electron
 microsoft/vscode,26774840070,2,Windows / Remote
@@ -13825,6 +13961,21 @@ microsoft/vscode,47486434288,2,Linux / Electron (extension host)
 microsoft/vscode,47492866894,2,Linux / Remote (integration)
 microsoft/vscode,47527503369,2,Linux / Electron (extension host)
 microsoft/vscode,47532236410,2,Linux / Remote (integration)
+microsoft/vscode,47794512823,2,Linux / Electron-Smoke (shard 3/3)
+microsoft/vscode,47797562905,2,Linux / Electron-Smoke (shard 3/3)
+microsoft/vscode,47797562905,2,Linux / Remote (integration)
+microsoft/vscode,47970797843,2,Windows / Electron-Unit (node)
+microsoft/vscode,48129384906,2,Linux / Electron-Smoke (shard 3/3)
+microsoft/vscode,48129384906,3,Linux / Electron-Smoke (shard 3/3)
+microsoft/vscode,48393359148,2,Windows / Electron-Unit (electron)
+microsoft/vscode,48611481880,2,Linux / Remote (integration)
+microsoft/vscode,48790816694,2,Linux / CLI
+microsoft/vscode,48848528563,2,Linux / CLI
+microsoft/vscode,48857774044,2,Windows / Electron (extension host)
+microsoft/vscode,48905007438,2,Linux / Electron-Unit (electron)
+microsoft/vscode,49150826704,2,Linux / Electron-Unit (electron)
+microsoft/vscode,49150826704,2,Windows / Electron-Unit (electron)
+microsoft/vscode,49150826704,3,Windows / Electron-Unit (electron)
 moby/moby,26775629846,2,"test (graphdriver) / integration (ubuntu-24.04, systemd)"
 moby/moby,26815453529,2,"test (amd64, ubuntu-24.04, snapshotter) / docker-py"
 moby/moby,26815453529,2,"test (arm64, ubuntu-24.04-arm, snapshotter) / docker-py"
@@ -16380,6 +16531,21 @@ moby/moby,47189855566,2,"test (amd64, snapshotter) / integration-cli (DockerCLIS
 moby/moby,47305958980,2,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, nftables+firewalld)"
 moby/moby,47382584663,2,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, userns)"
 moby/moby,47597103964,2,"test (arm64, snapshotter) / docker-py"
+moby/moby,47787615721,2,"test (arm64, snapshotter) / integration-cli (DockerSwarmSuite)"
+moby/moby,47860643195,2,"test (amd64, graphdriver) / integration-cli (DockerSwarmSuite)"
+moby/moby,47860841819,2,"test (amd64, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit..."
+moby/moby,48094383836,2,"test (amd64, graphdriver) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit..."
+moby/moby,48094383836,2,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, embedded)"
+moby/moby,48137571752,2,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, systemd)"
+moby/moby,48367160601,2,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04)"
+moby/moby,48508300081,2,"smoke (binary-smoketest, linux/arm/v6)"
+moby/moby,48521451135,2,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, iptables+firewalld)"
+moby/moby,48583319037,2,"test (amd64, snapshotter) / docker-py"
+moby/moby,48584246437,2,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, userns)"
+moby/moby,48606808788,2,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless)"
+moby/moby,48667265391,2,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless-systemd)"
+moby/moby,48667265391,2,test-unit (amd64) / unit
+moby/moby,48989573583,2,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04)"
 netty/netty,21860648112,2,linux-x86_64-java25 build
 netty/netty,21860648112,2,linux-x86_64-java25-unsafe-buffer build
 netty/netty,21879669302,2,linux-x86_64-java24 build
@@ -17001,6 +17167,33 @@ netty/netty,47349356980,2,linux-x86_64-java11-awslc build
 netty/netty,47401754090,2,windows-x86_64-java25-boringssl
 netty/netty,47402625834,2,linux-x86_64-java25-unsafe-buffer build
 netty/netty,47415487289,2,windows-x86_64-java25-boringssl
+netty/netty,47827205135,2,linux-x86_64-java24 build
+netty/netty,47866487815,2,verify-pr
+netty/netty,47896810042,2,linux-x86_64-java11-boringssl build
+netty/netty,48068344954,2,linux-x86_64-java25-unsafe-buffer build
+netty/netty,48076694733,2,linux-x86_64-java11-boringssl build
+netty/netty,48882210422,3,linux-aarch64-verify-native
+netty/netty,48882210422,3,linux-x86_64-java11 build
+netty/netty,48882210422,3,linux-x86_64-java11-awslc build
+netty/netty,48882210422,3,linux-x86_64-java11-boringssl build
+netty/netty,48882210422,3,linux-x86_64-java11-boringssl-jdk8-tests build
+netty/netty,48882210422,3,linux-x86_64-java11-pooled build
+netty/netty,48882210422,3,linux-x86_64-java17 build
+netty/netty,48882210422,3,linux-x86_64-java21 build
+netty/netty,48882210422,3,linux-x86_64-java21-graal build
+netty/netty,48882210422,3,linux-x86_64-java24 build
+netty/netty,48882210422,3,linux-x86_64-java25 build
+netty/netty,48882210422,3,linux-x86_64-java26 build
+netty/netty,48882210422,3,macos-aarch64-java11-boringssl  build
+netty/netty,48882210422,3,macos-x86_64-java11-boringssl  build
+netty/netty,48882210422,3,verify-pr
+netty/netty,48882210422,3,windows-x86_64-java11-boringssl
+netty/netty,48921811401,2,linux-x86_64-java25 build
+netty/netty,48921811401,2,linux-x86_64-java25-adaptive build
+netty/netty,48921811401,2,linux-x86_64-java25-unsafe-buffer build
+netty/netty,48921811401,2,macos-x86_64-java25-boringssl  build
+netty/netty,48999433984,2,linux-x86_64-java11-awslc build
+netty/netty,48999433984,2,macos-x86_64-java11-boringssl  build
 python/cpython,26746780247,2,"Windows / Build and test (x64, tail-call)"
 python/cpython,26747099654,2,Ubuntu / build and test (ubuntu-24.04-arm)
 python/cpython,26747099654,2,WASI / build and test
@@ -18356,6 +18549,38 @@ python/cpython,47623052404,2,"Windows / Build and test (arm64, tail-call)"
 python/cpython,47623052404,2,"Windows / Build and test (x64, switch-case)"
 python/cpython,47623052404,2,"Windows / Build and test (x64, tail-call)"
 python/cpython,47707530658,2,Sanitizers / MSan
+python/cpython,47996110514,2,Ubuntu / build and test (ubuntu-24.04)
+python/cpython,47996277855,2,Sanitizers / TSan (free-threading)
+python/cpython,48052080111,2,Sanitizers / TSan (free-threading)
+python/cpython,48107861604,2,iOS (free-threading)
+python/cpython,48144070868,2,Sanitizers / MSan
+python/cpython,48144070868,3,Emscripten / build and test
+python/cpython,48154617585,2,Sanitizers / TSan (free-threading)
+python/cpython,48156057346,2,Sanitizers / TSan (free-threading)
+python/cpython,48162875358,2,Sanitizers / TSan (free-threading)
+python/cpython,48164783902,2,Android (x86_64)
+python/cpython,48182073100,2,Android (x86_64)
+python/cpython,48222609329,2,Sanitizers / TSan (free-threading)
+python/cpython,48308923551,2,Sanitizers / TSan (free-threading)
+python/cpython,48346241623,2,Sanitizers / TSan (free-threading)
+python/cpython,48365931622,2,Cross build Linux
+python/cpython,48546924020,2,Ubuntu / build and test (ubuntu-26.04)
+python/cpython,48546924020,2,macOS / build and test (macos-26-intel)
+python/cpython,48586751330,2,Address sanitizer (ubuntu-26.04)
+python/cpython,48619308804,2,Docs / Doctest
+python/cpython,48620425299,2,Ubuntu (free-threading) / build and test (ubuntu-26.04)
+python/cpython,48620425299,2,"Ubuntu SSL tests / build and test (ubuntu-26.04, aws-lc, 5.15.0)"
+python/cpython,48620425299,2,"Ubuntu SSL tests / build and test (ubuntu-26.04, openssl, 3.5.10)"
+python/cpython,48620425299,2,macOS / build and test (macos-26-intel)
+python/cpython,48649737575,2,Sanitizers / MSan
+python/cpython,48649737575,2,"Ubuntu SSL tests / build and test (ubuntu-26.04, openssl, 4.0.4)"
+python/cpython,48649737575,2,macOS / build and test (macos-26-intel)
+python/cpython,49070891490,2,Sanitizers / TSan (free-threading)
+python/cpython,49101217137,2,macOS / build and test (macos-26-intel)
+python/cpython,49104830690,2,"Windows (free-threading) / Build and test (arm64, tail-call)"
+python/cpython,49155040461,2,"Ubuntu SSL tests (FIPS) / build and test (ubuntu-26.04, openssl, 3.5.10)"
+python/cpython,49159095519,2,"Ubuntu (installed) / build, install and test"
+python/cpython,49159095519,2,"Ubuntu SSL tests (FIPS) / build and test (ubuntu-26.04, openssl, 3.5.10)"
 pytorch/pytorch,26729074109,2,linux-docs / build-docs-cpp-false
 pytorch/pytorch,26729074109,2,linux-docs / build-docs-python-false
 pytorch/pytorch,26729074109,3,linux-docs / build-docs-cpp-false
@@ -24101,6 +24326,124 @@ trinodb/trino,47252004393,4,test (plugin/trino-exasol)
 trinodb/trino,47259960439,2,pt (SuiteExasol)
 trinodb/trino,47259960439,2,test (plugin/trino-exasol)
 trinodb/trino,47376399653,2,test (plugin/trino-oracle)
+trinodb/trino,47777256335,2,test (plugin/trino-cassandra)
+trinodb/trino,47850781140,2,test (plugin/trino-cassandra)
+trinodb/trino,48303839863,2,test (plugin/trino-bigquery)
+trinodb/trino,48303839863,2,test (plugin/trino-cassandra)
+trinodb/trino,48344201955,2,test-other-modules
+trinodb/trino,48531384115,2,test (plugin/trino-iceberg)
+trinodb/trino,48540158149,2,test (testing/trino-tests)
+trinodb/trino,48755935067,2,test (plugin/trino-iceberg)
+trinodb/trino,48782983570,2,test-other-modules
+trinodb/trino,48791719422,2,test (testing/trino-tests)
+trinodb/trino,48804684517,2,build-pt
+trinodb/trino,48804684517,2,pt (SuiteAllConnectorsSmoke)
+trinodb/trino,48804684517,2,pt (SuiteAuthorization)
+trinodb/trino,48804684517,2,pt (SuiteClients)
+trinodb/trino,48804684517,2,pt (SuiteCompatibility)
+trinodb/trino,48804684517,2,pt (SuiteDeltaLakeAlluxioCaching)
+trinodb/trino,48804684517,2,pt (SuiteDeltaLakeFloci)
+trinodb/trino,48804684517,2,pt (SuiteDeltaLakeHdfs)
+trinodb/trino,48804684517,2,pt (SuiteDeltaLakeOss)
+trinodb/trino,48804684517,2,pt (SuiteGcs)
+trinodb/trino,48804684517,2,pt (SuiteHdfsImpersonation)
+trinodb/trino,48804684517,2,pt (SuiteHive4)
+trinodb/trino,48804684517,2,pt (SuiteHiveAlluxioCaching)
+trinodb/trino,48804684517,2,pt (SuiteHiveBasic)
+trinodb/trino,48804684517,2,pt (SuiteHiveSpark)
+trinodb/trino,48804684517,2,pt (SuiteHiveStorageFormats)
+trinodb/trino,48804684517,2,pt (SuiteHiveTransactional)
+trinodb/trino,48804684517,2,pt (SuiteHmsOnly)
+trinodb/trino,48804684517,2,pt (SuiteHudi)
+trinodb/trino,48804684517,2,pt (SuiteIceberg)
+trinodb/trino,48804684517,2,pt (SuiteIcebergVariants)
+trinodb/trino,48804684517,2,pt (SuiteParquet)
+trinodb/trino,48804684517,2,pt (SuiteSqlCancel)
+trinodb/trino,48804684517,2,pt (SuiteStorageFormatsDetailed)
+trinodb/trino,48804684517,2,pt (SuiteTpcds)
+trinodb/trino,48804684517,2,pt (SuiteTpch)
+trinodb/trino,48804684517,2,pt (SuiteTwoHives)
+trinodb/trino,48832593015,2,build-pt
+trinodb/trino,48832593015,3,build-pt
+trinodb/trino,48832593015,3,pt (SuiteAllConnectorsSmoke)
+trinodb/trino,48832593015,3,pt (SuiteAuthorization)
+trinodb/trino,48832593015,3,pt (SuiteBlackHole)
+trinodb/trino,48832593015,3,pt (SuiteCassandra)
+trinodb/trino,48832593015,3,pt (SuiteClickhouse)
+trinodb/trino,48832593015,3,pt (SuiteClients)
+trinodb/trino,48832593015,3,pt (SuiteCompatibility)
+trinodb/trino,48832593015,3,pt (SuiteDeltaLakeAlluxioCaching)
+trinodb/trino,48832593015,3,pt (SuiteDeltaLakeFloci)
+trinodb/trino,48832593015,3,pt (SuiteDeltaLakeHdfs)
+trinodb/trino,48832593015,3,pt (SuiteDeltaLakeOss)
+trinodb/trino,48832593015,3,pt (SuiteExasol)
+trinodb/trino,48832593015,3,pt (SuiteFaultTolerant)
+trinodb/trino,48832593015,3,pt (SuiteFunctions)
+trinodb/trino,48832593015,3,pt (SuiteGcs)
+trinodb/trino,48832593015,3,pt (SuiteHdfsImpersonation)
+trinodb/trino,48832593015,3,pt (SuiteHive4)
+trinodb/trino,48832593015,3,pt (SuiteHiveAlluxioCaching)
+trinodb/trino,48832593015,3,pt (SuiteHiveBasic)
+trinodb/trino,48832593015,3,pt (SuiteHiveSpark)
+trinodb/trino,48832593015,3,pt (SuiteHiveStorageFormats)
+trinodb/trino,48832593015,3,pt (SuiteHiveTransactional)
+trinodb/trino,48832593015,3,pt (SuiteHmsOnly)
+trinodb/trino,48832593015,3,pt (SuiteHudi)
+trinodb/trino,48832593015,3,pt (SuiteIceberg)
+trinodb/trino,48832593015,3,pt (SuiteIcebergVariants)
+trinodb/trino,48832593015,3,pt (SuiteIgnite)
+trinodb/trino,48832593015,3,pt (SuiteJdbcKerberos)
+trinodb/trino,48832593015,3,pt (SuiteKafka)
+trinodb/trino,48832593015,3,pt (SuiteLdap)
+trinodb/trino,48832593015,3,pt (SuiteLoki)
+trinodb/trino,48832593015,3,pt (SuiteMysql)
+trinodb/trino,48832593015,3,pt (SuiteOauth2)
+trinodb/trino,48832593015,3,pt (SuiteParquet)
+trinodb/trino,48832593015,3,pt (SuitePostgresql)
+trinodb/trino,48832593015,3,pt (SuiteRanger)
+trinodb/trino,48832593015,3,pt (SuiteSqlCancel)
+trinodb/trino,48832593015,3,pt (SuiteSqlServer)
+trinodb/trino,48832593015,3,pt (SuiteStorageFormatsDetailed)
+trinodb/trino,48832593015,3,pt (SuiteTls)
+trinodb/trino,48832593015,3,pt (SuiteTpcds)
+trinodb/trino,48832593015,3,pt (SuiteTpch)
+trinodb/trino,48832593015,3,pt (SuiteTwoHives)
+trinodb/trino,48934126195,2,artifact-checks
+trinodb/trino,48935641793,2,pt (SuiteAzure)
+trinodb/trino,48938179127,2,"test (plugin/trino-hive, test-parquet)"
+trinodb/trino,48980963115,2,artifact-checks
+trinodb/trino,48997323995,2,test (plugin/trino-cassandra)
+trinodb/trino,49022139124,2,artifact-checks
+trinodb/trino,49077209385,2,artifact-checks
+trinodb/trino,49106679557,2,build-pt
+trinodb/trino,49106679557,2,pt (SuiteAllConnectorsSmoke)
+trinodb/trino,49106679557,2,pt (SuiteAuthorization)
+trinodb/trino,49106679557,2,pt (SuiteClients)
+trinodb/trino,49106679557,2,pt (SuiteCompatibility)
+trinodb/trino,49106679557,2,pt (SuiteDeltaLakeAlluxioCaching)
+trinodb/trino,49106679557,2,pt (SuiteDeltaLakeFloci)
+trinodb/trino,49106679557,2,pt (SuiteDeltaLakeHdfs)
+trinodb/trino,49106679557,2,pt (SuiteDeltaLakeOss)
+trinodb/trino,49106679557,2,pt (SuiteGcs)
+trinodb/trino,49106679557,2,pt (SuiteHdfsImpersonation)
+trinodb/trino,49106679557,2,pt (SuiteHive4)
+trinodb/trino,49106679557,2,pt (SuiteHiveAlluxioCaching)
+trinodb/trino,49106679557,2,pt (SuiteHiveBasic)
+trinodb/trino,49106679557,2,pt (SuiteHiveSpark)
+trinodb/trino,49106679557,2,pt (SuiteHiveStorageFormats)
+trinodb/trino,49106679557,2,pt (SuiteHiveTransactional)
+trinodb/trino,49106679557,2,pt (SuiteHmsOnly)
+trinodb/trino,49106679557,2,pt (SuiteHudi)
+trinodb/trino,49106679557,2,pt (SuiteIceberg)
+trinodb/trino,49106679557,2,pt (SuiteIcebergVariants)
+trinodb/trino,49106679557,2,pt (SuiteParquet)
+trinodb/trino,49106679557,2,pt (SuiteSqlCancel)
+trinodb/trino,49106679557,2,pt (SuiteStorageFormatsDetailed)
+trinodb/trino,49106679557,2,pt (SuiteTpcds)
+trinodb/trino,49106679557,2,pt (SuiteTpch)
+trinodb/trino,49106679557,2,pt (SuiteTwoHives)
+trinodb/trino,49150489922,2,test-other-modules
+trinodb/trino,49172517901,2,test (testing/trino-tests)
 vercel/next.js,26729426123,2,Test new and changed tests when deployed (1/5) / build
 vercel/next.js,26729426123,2,Test new and changed tests when deployed (2/5) / build
 vercel/next.js,26729426123,2,Test new and changed tests when deployed (3/5) / build
@@ -34509,7 +34852,6 @@ vercel/next.js,39741585338,2,test turbopack production (6/7) / build
 vercel/next.js,39741585338,2,test turbopack production (7/7) / build
 vercel/next.js,39741585338,2,test unit (20) / build
 vercel/next.js,39741585338,2,test unit (22) / build
-vercel/next.js,39741585338,2,test unit (24) / build
 vercel/next.js,39741585338,2,types and precompiled / build
 vercel/next.js,39748781204,2,test dev (5/10) / build
 vercel/next.js,39748781204,2,test prod (10/10) / build
@@ -38028,3 +38370,326 @@ vercel/next.js,47534955789,2,test cargo unit / build
 vercel/next.js,47550424498,2,test cache components dev (6/6) / build
 vercel/next.js,47566088712,2,test turbopack dev (4/7) / build
 vercel/next.js,47681727256,2,test turbopack dev (7/7) / build
+vercel/next.js,47774957422,2,test cache components prod (5/7) / build
+vercel/next.js,47776683274,2,test next-swc wasi / build
+vercel/next.js,47778610844,2,test dev (8/10) / build
+vercel/next.js,47805248179,2,test cargo unit / build
+vercel/next.js,47833888389,2,test cache components dev (4/6) / build
+vercel/next.js,47835473462,2,test cargo unit / build
+vercel/next.js,47835473462,3,test cargo unit / build
+vercel/next.js,47924625481,2,test cache components prod (5/7) / build
+vercel/next.js,47942938506,2,test unit (20) / build
+vercel/next.js,47942938506,2,test unit (22) / build
+vercel/next.js,47942938506,2,test unit windows (20) / build
+vercel/next.js,47942938506,2,test unit windows (22) / build
+vercel/next.js,47942938506,2,test unit windows (24) / build
+vercel/next.js,47954678925,2,test next-swc wasi / build
+vercel/next.js,47962974667,2,test next-swc wasi / build
+vercel/next.js,47966461635,2,test next-swc wasi / build
+vercel/next.js,47980445825,2,Test new tests when deployed (1/5) / build
+vercel/next.js,47980445825,2,Test new tests when deployed (2/5) / build
+vercel/next.js,47980445825,2,Test new tests when deployed (3/5) / build
+vercel/next.js,47980445825,2,Test new tests when deployed (4/5) / build
+vercel/next.js,47980445825,2,Test new tests when deployed (5/5) / build
+vercel/next.js,47980445825,2,test prod (7/7) / build
+vercel/next.js,48021472173,2,test next-swc wasi / build
+vercel/next.js,48025680973,2,"Test new and changed tests when deployed (adapter, 1/5) / build"
+vercel/next.js,48025680973,2,"Test new and changed tests when deployed (cache components, adapter, 1/5) / build"
+vercel/next.js,48102881797,2,test cargo unit / build
+vercel/next.js,48149604224,2,test cargo unit / build
+vercel/next.js,48157469738,2,test turbopack production (2/7) / build
+vercel/next.js,48162745482,2,test cargo unit / build
+vercel/next.js,48183110995,2,test dev (3/6) / build
+vercel/next.js,48183110995,2,test turbopack development integration (4/6) / build
+vercel/next.js,48183110995,2,test turbopack production (6/7) / build
+vercel/next.js,48187717123,2,test cargo unit / build
+vercel/next.js,48188009498,2,test dev (5/10) / build
+vercel/next.js,48189023410,2,test cargo unit / build
+vercel/next.js,48216832311,2,test dev (8/10) / build
+vercel/next.js,48261402190,2,test turbopack dev (4/7) / build
+vercel/next.js,48265440856,2,"Test new and changed tests when deployed (adapter, 1/5) / build"
+vercel/next.js,48265440856,2,"Test new and changed tests when deployed (non-adapter, 1/5) / build"
+vercel/next.js,48265440856,2,test turbopack production (3/7) / build
+vercel/next.js,48271727305,2,test cargo unit / build
+vercel/next.js,48282561652,2,test dev (4/10) / build
+vercel/next.js,48282561652,2,test turbopack dev (6/7) / build
+vercel/next.js,48282561652,2,test turbopack production (2/7) / build
+vercel/next.js,48312172245,2,test unit windows (24) / build
+vercel/next.js,48312172245,3,test unit windows (24) / build
+vercel/next.js,48318268979,2,test unit windows (20) / build
+vercel/next.js,48318268979,2,test unit windows (24) / build
+vercel/next.js,48318413667,2,build-native-windows / build
+vercel/next.js,48318413667,3,build-native-windows / build
+vercel/next.js,48318413667,3,test dev windows / build
+vercel/next.js,48318413667,3,test integration windows / build
+vercel/next.js,48318413667,3,test prod windows / build
+vercel/next.js,48318413667,3,test unit windows (20) / build
+vercel/next.js,48318413667,3,test unit windows (22) / build
+vercel/next.js,48318413667,3,test unit windows (24) / build
+vercel/next.js,48318413667,4,test prod windows / build
+vercel/next.js,48318413667,4,test unit windows (24) / build
+vercel/next.js,48332662261,2,test dev windows / build
+vercel/next.js,48332662261,2,test integration windows / build
+vercel/next.js,48332662261,2,test prod windows / build
+vercel/next.js,48332662261,2,test unit windows (20) / build
+vercel/next.js,48332662261,2,test unit windows (22) / build
+vercel/next.js,48333854709,2,test turbopack production (6/7) / build
+vercel/next.js,48334023785,2,test prod (4/10) / build
+vercel/next.js,48334023785,2,test unit windows (22) / build
+vercel/next.js,48334023785,2,test unit windows (24) / build
+vercel/next.js,48339490218,2,test dev windows / build
+vercel/next.js,48339490218,2,test prod windows / build
+vercel/next.js,48339490218,2,test unit windows (22) / build
+vercel/next.js,48347484074,2,test unit windows (24) / build
+vercel/next.js,48355824540,2,build-native-windows / build
+vercel/next.js,48355824540,2,test dev windows / build
+vercel/next.js,48355824540,2,test integration windows / build
+vercel/next.js,48355824540,2,test prod windows / build
+vercel/next.js,48355824540,2,test unit windows (20) / build
+vercel/next.js,48355824540,2,test unit windows (22) / build
+vercel/next.js,48355824540,2,test unit windows (24) / build
+vercel/next.js,48359420853,2,test integration windows / build
+vercel/next.js,48359420853,2,test unit windows (20) / build
+vercel/next.js,48359889176,2,test turbopack production (1/7) / build
+vercel/next.js,48359889176,2,test turbopack production (5/7) / build
+vercel/next.js,48359889176,2,test unit windows (20) / build
+vercel/next.js,48360480007,2,test cache components prod (6/7) / build
+vercel/next.js,48360480007,2,test integration windows / build
+vercel/next.js,48360480007,2,test prod windows / build
+vercel/next.js,48360480007,2,test unit windows (20) / build
+vercel/next.js,48360480007,2,test unit windows (22) / build
+vercel/next.js,48361186559,2,test dev (6/10) / build
+vercel/next.js,48361186559,2,test turbopack production (5/7) / build
+vercel/next.js,48361536842,2,test cache components prod (5/7) / build
+vercel/next.js,48361536842,2,test cache components prod (7/7) / build
+vercel/next.js,48361536842,2,test prod windows / build
+vercel/next.js,48361536842,2,test turbopack production (5/7) / build
+vercel/next.js,48365917223,2,test cache components dev (1/6) / build
+vercel/next.js,48365917223,2,test cache components dev (3/6) / build
+vercel/next.js,48365917223,2,test cache components prod (4/7) / build
+vercel/next.js,48365917223,2,test cache components prod (5/7) / build
+vercel/next.js,48365917223,2,test dev (1/10) / build
+vercel/next.js,48365917223,2,test dev (6/10) / build
+vercel/next.js,48365917223,2,test prod (4/10) / build
+vercel/next.js,48365917223,2,test prod (9/10) / build
+vercel/next.js,48365917223,2,test turbopack dev (1/7) / build
+vercel/next.js,48365917223,2,test turbopack dev (7/7) / build
+vercel/next.js,48365917223,2,test turbopack production (1/7) / build
+vercel/next.js,48365917223,2,test turbopack production (3/7) / build
+vercel/next.js,48373730383,2,test unit windows (20) / build
+vercel/next.js,48378556152,2,test dev windows / build
+vercel/next.js,48380156326,2,build-native-windows / build
+vercel/next.js,48380156326,2,test dev windows / build
+vercel/next.js,48380156326,2,test integration windows / build
+vercel/next.js,48380156326,2,test prod windows / build
+vercel/next.js,48380156326,2,test unit windows (20) / build
+vercel/next.js,48380156326,2,test unit windows (22) / build
+vercel/next.js,48380156326,2,test unit windows (24) / build
+vercel/next.js,48380156326,3,test integration windows / build
+vercel/next.js,48382248921,2,test cache components dev (1/6) / build
+vercel/next.js,48382248921,2,test cache components dev (3/6) / build
+vercel/next.js,48382248921,2,test cache components dev (4/6) / build
+vercel/next.js,48382248921,2,test cache components prod (3/7) / build
+vercel/next.js,48382248921,2,test cache components prod (6/7) / build
+vercel/next.js,48382248921,2,test dev (1/10) / build
+vercel/next.js,48382248921,2,test dev (4/10) / build
+vercel/next.js,48382248921,2,test dev (7/10) / build
+vercel/next.js,48382248921,2,test dev (9/10) / build
+vercel/next.js,48382248921,2,test prod (10/10) / build
+vercel/next.js,48382248921,2,test prod (6/10) / build
+vercel/next.js,48382248921,2,test turbopack dev (1/7) / build
+vercel/next.js,48382248921,2,test turbopack dev (4/7) / build
+vercel/next.js,48382248921,2,test turbopack production (1/7) / build
+vercel/next.js,48382248921,2,test turbopack production (3/7) / build
+vercel/next.js,48382248921,2,types and precompiled / build
+vercel/next.js,48383037278,2,test cache components dev (1/6) / build
+vercel/next.js,48383037278,2,test cache components dev (2/6) / build
+vercel/next.js,48383037278,2,test cache components dev (6/6) / build
+vercel/next.js,48383037278,2,test cache components prod (2/7) / build
+vercel/next.js,48383037278,2,test cache components prod (5/7) / build
+vercel/next.js,48383037278,2,test cargo unit / build
+vercel/next.js,48383037278,2,test dev (2/10) / build
+vercel/next.js,48383037278,2,test dev (3/10) / build
+vercel/next.js,48383037278,2,test dev (5/10) / build
+vercel/next.js,48383037278,2,test prod (1/10) / build
+vercel/next.js,48383037278,2,test prod (8/10) / build
+vercel/next.js,48383037278,2,test turbopack dev (1/7) / build
+vercel/next.js,48383037278,2,test turbopack dev (7/7) / build
+vercel/next.js,48383037278,2,test turbopack production (1/7) / build
+vercel/next.js,48383037278,2,test turbopack production (4/7) / build
+vercel/next.js,48383037278,2,types and precompiled / build
+vercel/next.js,48383122545,2,test dev windows / build
+vercel/next.js,48383122545,3,test unit windows (24) / build
+vercel/next.js,48383122545,4,test firefox and safari / build
+vercel/next.js,48384289843,2,test cache components dev (1/6) / build
+vercel/next.js,48384289843,2,test cache components dev (3/6) / build
+vercel/next.js,48384289843,2,test cache components dev (6/6) / build
+vercel/next.js,48384289843,2,test cache components prod (4/7) / build
+vercel/next.js,48384289843,2,test cache components prod (6/7) / build
+vercel/next.js,48384289843,2,test dev (3/10) / build
+vercel/next.js,48384289843,2,test dev (4/10) / build
+vercel/next.js,48384289843,2,test dev (6/10) / build
+vercel/next.js,48384289843,2,test integration windows / build
+vercel/next.js,48384289843,2,test prod (8/10) / build
+vercel/next.js,48384289843,2,test prod (9/10) / build
+vercel/next.js,48384289843,2,test turbopack dev (1/7) / build
+vercel/next.js,48384289843,2,test turbopack dev (5/7) / build
+vercel/next.js,48384289843,2,test turbopack dev (7/7) / build
+vercel/next.js,48384289843,2,test turbopack production (1/7) / build
+vercel/next.js,48384289843,2,test turbopack production (4/7) / build
+vercel/next.js,48384289843,2,test unit windows (20) / build
+vercel/next.js,48384289843,2,test unit windows (24) / build
+vercel/next.js,48384289843,2,types and precompiled / build
+vercel/next.js,48384948801,2,Test new and changed tests for flakes (prod) (1/5) / build
+vercel/next.js,48384948801,2,build-native-windows / build
+vercel/next.js,48384948801,2,test cache components dev (4/6) / build
+vercel/next.js,48384948801,2,test cache components dev (6/6) / build
+vercel/next.js,48384948801,2,test cache components prod (2/7) / build
+vercel/next.js,48384948801,2,test cache components prod (7/7) / build
+vercel/next.js,48384948801,2,test dev (2/10) / build
+vercel/next.js,48384948801,2,test dev (5/10) / build
+vercel/next.js,48384948801,2,test dev windows / build
+vercel/next.js,48384948801,2,test integration windows / build
+vercel/next.js,48384948801,2,test prod (4/10) / build
+vercel/next.js,48384948801,2,test prod (7/10) / build
+vercel/next.js,48384948801,2,test prod (9/10) / build
+vercel/next.js,48384948801,2,test prod windows / build
+vercel/next.js,48384948801,2,test turbopack dev (1/7) / build
+vercel/next.js,48384948801,2,test turbopack dev (7/7) / build
+vercel/next.js,48384948801,2,test turbopack production (3/7) / build
+vercel/next.js,48384948801,2,test turbopack production (4/7) / build
+vercel/next.js,48384948801,2,test turbopack production (6/7) / build
+vercel/next.js,48384948801,2,test unit windows (20) / build
+vercel/next.js,48384948801,2,test unit windows (22) / build
+vercel/next.js,48384948801,2,test unit windows (24) / build
+vercel/next.js,48391098430,2,test integration windows / build
+vercel/next.js,48391098430,3,test prod windows / build
+vercel/next.js,48391098430,4,test unit windows (24) / build
+vercel/next.js,48392396899,2,test integration windows / build
+vercel/next.js,48392396899,3,test dev windows / build
+vercel/next.js,48399814859,2,test unit (20) / build
+vercel/next.js,48399814859,2,test unit (22) / build
+vercel/next.js,48399814859,2,test unit windows (20) / build
+vercel/next.js,48399814859,2,test unit windows (22) / build
+vercel/next.js,48399814859,2,test unit windows (24) / build
+vercel/next.js,48399898623,2,lint / build
+vercel/next.js,48411968833,2,test cache components prod (7/7) / build
+vercel/next.js,48413019173,2,test unit (20) / build
+vercel/next.js,48413019173,2,test unit (22) / build
+vercel/next.js,48413019173,2,test unit windows (20) / build
+vercel/next.js,48413019173,2,test unit windows (22) / build
+vercel/next.js,48413019173,2,test unit windows (24) / build
+vercel/next.js,48418630696,2,test turbopack production (2/7) / build
+vercel/next.js,48418630696,2,test unit (20) / build
+vercel/next.js,48418630696,2,test unit (22) / build
+vercel/next.js,48418630696,2,test unit windows (20) / build
+vercel/next.js,48418630696,2,test unit windows (22) / build
+vercel/next.js,48418630696,2,test unit windows (24) / build
+vercel/next.js,48436560361,2,test cargo unit / build
+vercel/next.js,48441264425,2,Test new tests when deployed (1/5) / build
+vercel/next.js,48441264425,2,Test new tests when deployed (2/5) / build
+vercel/next.js,48441264425,2,Test new tests when deployed (3/5) / build
+vercel/next.js,48441264425,2,Test new tests when deployed (4/5) / build
+vercel/next.js,48441264425,2,Test new tests when deployed (5/5) / build
+vercel/next.js,48441264425,2,test integration (9/13) / build
+vercel/next.js,48441264425,2,test ppr dev (1/6) / build
+vercel/next.js,48441264425,2,test prod (5/7) / build
+vercel/next.js,48441380037,2,test dev (5/10) / build
+vercel/next.js,48478473081,2,test cache components prod (7/7) / build
+vercel/next.js,48519537366,2,test cache components prod (3/7) / build
+vercel/next.js,48529358714,2,build-native-windows / build
+vercel/next.js,48529358714,2,test dev windows / build
+vercel/next.js,48529358714,2,test integration windows / build
+vercel/next.js,48529358714,2,test prod windows / build
+vercel/next.js,48529358714,2,test turbopack production (3/7) / build
+vercel/next.js,48529358714,2,test unit windows (20) / build
+vercel/next.js,48529358714,2,test unit windows (22) / build
+vercel/next.js,48529358714,2,test unit windows (24) / build
+vercel/next.js,48534393632,2,test cargo unit / build
+vercel/next.js,48543126999,2,test dev (8/10) / build
+vercel/next.js,48544848212,2,test cargo unit / build
+vercel/next.js,48547397316,2,test cargo unit / build
+vercel/next.js,48554118032,2,test cache components dev (1/6) / build
+vercel/next.js,48554118032,2,test cache components dev (2/6) / build
+vercel/next.js,48554118032,2,test cache components dev (3/6) / build
+vercel/next.js,48554118032,2,test cache components dev (4/6) / build
+vercel/next.js,48554118032,2,test cache components dev (5/6) / build
+vercel/next.js,48554118032,2,test cache components dev (6/6) / build
+vercel/next.js,48554118032,2,test cache components prod (1/7) / build
+vercel/next.js,48554118032,2,test cache components prod (2/7) / build
+vercel/next.js,48554118032,2,test cache components prod (3/7) / build
+vercel/next.js,48554118032,2,test cache components prod (4/7) / build
+vercel/next.js,48554118032,2,test cache components prod (5/7) / build
+vercel/next.js,48554118032,2,test cache components prod (6/7) / build
+vercel/next.js,48554118032,2,test cache components prod (7/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (1/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (2/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (3/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (4/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (5/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (6/7) / build
+vercel/next.js,48554118032,2,test turbopack dev (7/7) / build
+vercel/next.js,48554118032,2,test turbopack production (1/7) / build
+vercel/next.js,48554118032,2,test turbopack production (2/7) / build
+vercel/next.js,48554118032,2,test turbopack production (3/7) / build
+vercel/next.js,48554118032,2,test turbopack production (4/7) / build
+vercel/next.js,48554118032,2,test turbopack production (5/7) / build
+vercel/next.js,48554118032,2,test turbopack production (6/7) / build
+vercel/next.js,48554118032,2,test turbopack production (7/7) / build
+vercel/next.js,48557137689,2,test cargo unit / build
+vercel/next.js,48644753618,2,test cache components prod (1/7) / build
+vercel/next.js,48662457090,2,test dev (10/10) / build
+vercel/next.js,48662457090,2,test dev (6/10) / build
+vercel/next.js,48662457090,2,test turbopack dev (4/7) / build
+vercel/next.js,48662457090,2,test turbopack dev (7/7) / build
+vercel/next.js,48662457090,2,test turbopack production (4/7) / build
+vercel/next.js,48663651894,2,test cache components dev (1/6) / build
+vercel/next.js,48663651894,2,test dev windows / build
+vercel/next.js,48663651894,2,test turbopack dev (5/7) / build
+vercel/next.js,48674171514,2,test cache components prod (5/7) / build
+vercel/next.js,48684463787,2,test turbopack production (3/7) / build
+vercel/next.js,48736537984,2,test cargo unit / build
+vercel/next.js,48740251523,2,test cargo unit / build
+vercel/next.js,48746800725,2,test cargo unit / build
+vercel/next.js,48746800725,2,test dev (8/10) / build
+vercel/next.js,48748333522,2,test turbopack production (6/7) / build
+vercel/next.js,48755943959,2,test cargo unit / build
+vercel/next.js,48755943959,2,test turbopack production (5/7) / build
+vercel/next.js,48762146889,2,test integration windows / build
+vercel/next.js,48778049410,2,test cache components prod (4/7) / build
+vercel/next.js,48805474038,2,test unit windows (24) / build
+vercel/next.js,48806109499,2,test next-swc wasi / build
+vercel/next.js,48810075676,2,test unit windows (24) / build
+vercel/next.js,48850691224,2,build-native-windows / build
+vercel/next.js,48850691224,2,test cache components dev (3/6) / build
+vercel/next.js,48850691224,2,test cache components prod (4/7) / build
+vercel/next.js,48850691224,2,test dev (6/10) / build
+vercel/next.js,48850691224,2,test dev (7/10) / build
+vercel/next.js,48850691224,2,test prod (2/10) / build
+vercel/next.js,48850691224,2,test prod (4/10) / build
+vercel/next.js,48850691224,2,test turbopack dev (2/7) / build
+vercel/next.js,48850691224,2,test turbopack dev (5/7) / build
+vercel/next.js,48850691224,2,test turbopack production (3/7) / build
+vercel/next.js,48850691224,2,test turbopack production (4/7) / build
+vercel/next.js,48850691224,3,build-native-windows / build
+vercel/next.js,48850691224,3,test cache components dev (3/6) / build
+vercel/next.js,48850691224,3,test cache components prod (4/7) / build
+vercel/next.js,48850691224,3,test dev (6/10) / build
+vercel/next.js,48850691224,3,test dev (7/10) / build
+vercel/next.js,48850691224,3,test prod (2/10) / build
+vercel/next.js,48850691224,3,test prod (4/10) / build
+vercel/next.js,48850691224,3,test turbopack dev (2/7) / build
+vercel/next.js,48850691224,3,test turbopack dev (5/7) / build
+vercel/next.js,48850691224,3,test turbopack production (3/7) / build
+vercel/next.js,48850691224,3,test turbopack production (4/7) / build
+vercel/next.js,48858610084,2,test prod (3/10) / build
+vercel/next.js,48858610084,2,test turbopack production (6/7) / build
+vercel/next.js,48858610084,2,test unit windows (20) / build
+vercel/next.js,48880503011,2,test prod (6/10) / build
+vercel/next.js,49001584056,2,test cache components prod (4/7) / build
+vercel/next.js,49042027339,2,test turbopack production (6/7) / build
+vercel/next.js,49044262071,2,test unit windows (20) / build
+vercel/next.js,49076861560,2,test cache components prod (4/7) / build
+vercel/next.js,49076861560,2,test turbopack production (1/7) / build
+vercel/next.js,49088313688,2,test dev (2/10) / build
+vercel/next.js,49088313688,2,test next-config-ts-native-ts dev (22) / build

@@ -1,10 +1,10 @@
 # VS Code (Microsoft)
 
-Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from June 1 to December 6, 2026.
+Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) from June 1 to December 13, 2026.
 
 ## What to do
 
-- **Fix this job first: `Linux / Electron-Smoke (all shards)`.** It ran again after 482 failures and passed 390 times on the same commit, the last time on December 4.
+- **Fix this job first: `Linux / Electron-Smoke (all shards)`.** It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4.
 
 `Windows / Electron` failed at random 379 times, but not once in the last four weeks of the data, the last time on November 3. It may be fixed, renamed, or removed, so I give no recommendation for it.
 
@@ -16,13 +16,13 @@ The job that fails at random most often changes from month to month. From June t
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 42,746 |
-| Failed runs | 8,111 |
-| Failed runs that were rerun | 2,846 of 8,111 (35.1%) |
-| Turned green after a rerun | 2,346 of 2,846 (82.4%, 81.0–83.8%) |
-| First rerun succeeded | 2,078 of 2,846 (73.0%, 71.4–74.6%) |
-| Second rerun succeeded | 221 of 329 (67.2%, 61.9–72.0%) |
-| Green after a person reran it | 2,329 of 2,826 (82.4%) |
+| Workflow runs | 44,225 |
+| Failed runs | 8,176 |
+| Failed runs that were rerun | 2,857 of 8,176 (34.9%) |
+| Turned green after a rerun | 2,353 of 2,857 (82.4%, 80.9–83.7%) |
+| First rerun succeeded | 2,084 of 2,857 (72.9%, 71.3–74.5%) |
+| Second rerun succeeded | 222 of 331 (67.1%, 61.8–71.9%) |
+| Green after a person reran it | 2,336 of 2,837 (82.3%) |
 | Green after a bot reran it | 17 of 20 |
 | Typical time to green | 27 min |
 | Middle half of runs | 16 min – 1.1 h |
@@ -47,16 +47,16 @@ These are list prices for November 2026, the last complete month of the data, an
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `macOS / Electron` | 640 of 3,295 (19.4%) |
-| `Windows / Electron` | 621 of 3,295 (18.8%) |
-| `Linux / Electron-Smoke` | 475 of 3,295 (14.4%) |
-| `Linux / Electron` | 429 of 3,295 (13.0%) |
-| `Windows / Electron-Smoke` | 323 of 3,295 (9.8%) |
-| `macOS / Electron-Smoke` | 287 of 3,295 (8.7%) |
-| `Compile & Hygiene` | 253 of 3,295 (7.7%) |
-| `Windows / Remote` | 242 of 3,295 (7.3%) |
-| `macOS / Browser` | 239 of 3,295 (7.3%) |
-| `Linux / Remote` | 213 of 3,295 (6.5%) |
+| `macOS / Electron` | 640 of 3,308 (19.3%) |
+| `Windows / Electron` | 621 of 3,308 (18.8%) |
+| `Linux / Electron-Smoke` | 475 of 3,308 (14.4%) |
+| `Linux / Electron` | 429 of 3,308 (13.0%) |
+| `Windows / Electron-Smoke` | 323 of 3,308 (9.8%) |
+| `macOS / Electron-Smoke` | 287 of 3,308 (8.7%) |
+| `Compile & Hygiene` | 253 of 3,308 (7.6%) |
+| `Windows / Remote` | 242 of 3,308 (7.3%) |
+| `macOS / Browser` | 239 of 3,308 (7.2%) |
+| `Linux / Remote` | 213 of 3,308 (6.4%) |
 
 ## Which jobs fail at random?
 
@@ -81,10 +81,10 @@ This compares one automatic rerun after every failure with what people did.
 
 | Measure | Result |
 | --- | ---: |
-| Runs green sooner per week | 76.3 |
+| Runs green sooner per week | 73.8 |
 | Typical wait removed | 7 min |
-| Extra job hours per week | 105 |
-| Extra cost per week | $166 |
+| Extra job hours per week | 102 |
+| Extra cost per week | $160 |
 | Cost per run, if the failures nobody reran never pass | $2.17 |
 | Cost per run, if they pass half as often as the others | $1.12 |
 | Cost per run, if they pass as often as the others | $0.76 |
