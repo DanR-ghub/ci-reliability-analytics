@@ -4,7 +4,7 @@ Pull request runs of [moby/moby](https://github.com/moby/moby) from June 1 to De
 
 ## What to do
 
-- **Find the tests that fail at random.** In the last four weeks, 32 jobs failed at random 46 times.
+- **Fix this test first: `TestRemoveDeadContainersOnDaemonRestart`.** It failed in 28 runs of 28 pull requests since September 17, the last time on December 12.
 - **Rerun the failed jobs once, automatically.** People typically wait 1.7 hours to rerun. Removing the wait costs about $1.52 per run.
 
 ## Do reruns help?

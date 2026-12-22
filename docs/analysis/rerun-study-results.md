@@ -32,18 +32,18 @@ This table and the project pages use all the data and are rebuilt every week ([W
 | [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.82 per run. |
 | [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / TSan (free-threading)` | It ran again after 168 failures and passed 140 times on the same commit, the last time on December 13. |
 | [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 42 of 98 second reruns succeeded, compared with 791 of 1,026 first ones. |
-| [Moby](recommendations/moby.md) | Find the tests that fail at random | In the last four weeks, 32 jobs failed at random 46 times. |
+| [Moby](recommendations/moby.md) | Fix this test first: `TestRemoveDeadContainersOnDaemonRestart` | It failed in 28 runs of 28 pull requests since September 17, the last time on December 12. |
 | [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.52 per run. |
 | [Netty](recommendations/netty.md) | Make downloads more reliable | 37 of 46 random failures came from a download or another server, not from a test. |
 | [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 4,226 failures and passed 3,196 times on the same commit. |
 | [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 115 of 312 second reruns succeeded, compared with 1,868 of 2,636 first ones. |
-| [PyTorch (Meta)](recommendations/pytorch.md) | Find the tests that fail at random | In the last four weeks, 32 jobs failed at random 68 times. |
-| [PyTorch (Meta)](recommendations/pytorch.md) | Limit the reruns that bots start | 265 of 369 reruns that a bot started failed again, and took 594 job hours. |
+| [PyTorch (Meta)](recommendations/pytorch.md) | Let bots rerun tests, but not builds | 65 of 93 bot reruns succeeded after a failed test, but only 34 of 222 after a failed build. The build reruns that failed again took 292 job hours. |
+| [PyTorch (Meta)](recommendations/pytorch.md) | Start with this job: `linux-jammy-py3.10-clang21-asan / test (default, mt-l-x86iavx512-16-128) (all shards)` | It had 11 of the 68 random failures in the four weeks to September 20. |
 | [Trino](recommendations/trino.md) | Fix this test first: `TestWorkerRestart.testStartDuringQuery` | It failed in 18 runs of 17 pull requests. |
 | [Trino](recommendations/trino.md) | Check the failure before a second rerun | 31 of 50 second reruns succeeded, compared with 560 of 686 first ones. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4. |
 
-Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each recommendation needs at least 25 cases behind it.
+Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each rule needs at least 25 cases. A project that no rule fits gets a job to start with.
 
 > **The sections below are a record, and I do not update their numbers.** They show the results of the original window up to November 22, 2026, and what I changed and corrected later. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) takes many of its fixed numbers from here and shows the current results next to them.
 
@@ -316,7 +316,7 @@ The rule has two limits. I know the failed jobs only of the failed runs that wer
 
 **Bots in PyTorch.** A bot reruns the failed jobs of most failed PyTorch runs within seconds. 265 of 369 of these reruns failed again, so 28% succeeded (24–33%), and under 50% in every month from June to September. The failed ones took 594 job hours in the sample. None of these runs was stopped on purpose by `[no-ci]`, which [I left out on December 5](#pytorch-runs-that-asked-for-no-ci). The old rule needed fewer than 10% of the runs to turn green after a bot reran them. The new one asks whether most reruns that bots start fail again. People choose which failures to rerun, while the bot reruns them all, so I do not compare the bot with people.
 
-**Random failures spread over many jobs.** With the stricter rule for jobs, Netty had no recommendation. Its jobs still failed at random 32 times in the last four weeks, but 16 jobs shared them, and none of the jobs failed at random often enough to fix it first. Airflow, Moby, PyTorch, and Trino are in the same position. A new rule asks these projects to find the tests that fail at random, when their jobs failed at random at least 25 times in the last four weeks. A project with a job to fix does not get it, because fixing that job comes first.
+**Random failures spread over many jobs.** With the stricter rule for jobs, Netty had no recommendation. Its jobs still failed at random 32 times in the last four weeks, but 16 jobs shared them, and none of the jobs failed at random often enough to fix it first. Airflow, Moby, PyTorch, and Trino are in the same position. A new rule asks these projects to find the tests that fail at random, when their jobs failed at random at least 25 times in the last four weeks. A project with a job to fix does not get it, because fixing that job comes first. On December 22, 2026, [more concrete advice](#concrete-advice-for-every-project) replaced this rule.
 
 | Project | Before | Now |
 | --- | --- | --- |
@@ -331,6 +331,32 @@ The rule has two limits. I know the failed jobs only of the failed runs that wer
 | Trino | Check the failure before a second rerun | Also find the tests that fail at random |
 
 The recommendation of Angular stays the same.
+
+### Concrete advice for every project
+
+**What I found.** On December 22, 2026, two projects were still asked only to find the tests that fail at random. That names nothing to fix, and in PyTorch I did not even know that tests were the cause, because GitHub had deleted all its logs.
+
+**Bots in PyTorch rerun two kinds of failures.** The bot reruns builds and tests alike, but only the reruns of tests usually help. The table counts the first bot reruns from June 1 to September 20, 2026.
+
+| What failed first | Bot reruns | Succeeded | 95% interval |
+| --- | ---: | ---: | ---: |
+| A test, but no build | 93 | 65 (69.9%) | 59.9–78.3% |
+| A build, but no test | 222 | 34 (15.3%) | 11.2–20.6% |
+| Both | 35 | 2 (5.7%) | 1.6–18.6% |
+| Something else | 19 | 3 (15.8%) | 5.5–37.6% |
+
+Tests did better in every month from June to September. The build reruns that failed again took 292 job hours in the sample. Without them, someone would have to rerun the 34 runs that did turn green. A build may fail because of an error in the code, which a rerun does not change, but I could not check this without the logs.
+
+**A test in Moby that kept failing.** Tests cause most random failures in Moby, but in the four weeks to December 13 no test failed in the 5 runs that the rule asks for. `TestRemoveDeadContainersOnDaemonRestart` failed in 4, and in 28 runs of 28 pull requests since September 17.
+
+**What I changed.** The [rules](rerun-study-protocol.md#recommendations) now tell builds from tests in the reruns of bots, can name a test from all the logs if it still fails, and otherwise name the job with the most random failures lately. I wrote them after seeing these numbers, so they sum up the data and do not test it.
+
+| Project | Before | Now |
+| --- | --- | --- |
+| Moby | Find the tests that fail at random | Fix `TestRemoveDeadContainersOnDaemonRestart` first |
+| PyTorch | Find the tests that fail at random, and limit the reruns that bots start | Let bots rerun tests, but not builds, and start with `linux-jammy-py3.10-clang21-asan / test` |
+
+The recommendations of the other eight projects stay the same.
 
 ## Rebuild the results
 

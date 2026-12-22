@@ -611,9 +611,33 @@ models:
         description: True if the last four weeks have at least half the random failures of an average four weeks.
         data_tests: [not_null]
 
+  - name: rerun_bot_reruns_by_failed_jobs
+    description: First reruns that bots started, by what had failed in the first attempt of the run.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, failed_jobs)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: failed_jobs
+        description: >
+          builds if a build failed and no test did, tests if a test failed and no build did, both, or other. The names
+          of the jobs tell a build from a test.
+        data_tests:
+          - accepted_values:
+              values: [builds, tests, both, other]
+      - name: reruns
+        description: First reruns that a bot started.
+      - name: successful_reruns
+        description: Those that succeeded.
+      - name: failed_hours
+        description: Job hours of those that did not succeed.
+
   - name: rerun_recommendations
     description: >
-      What each project should do, in the order to do it. Every recommendation needs at least 25 cases behind it.
+      What each project should do, in the order to do it. Every rule needs at least 25 cases. A project that no rule
+      fits gets the job with the most random failures lately, so every project has a recommendation.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, recommendation)"

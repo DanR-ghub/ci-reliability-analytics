@@ -117,7 +117,7 @@ On the same day, after I had seen the list of tests, I changed how two kinds of 
 
 The first check, on December 16, 2026, read 88 logs, and 74 agreed (84%). In 12 of the other 14 cases the rules said "unknown" where I could see the cause, and in two they took a failed preparation step for a test. I corrected the rules with these logs before drawing the second sample. In the second check, on the same day, 82 of 88 new logs agreed (93%), so I kept the rules as they were. Five of the six differences were again "unknown" where I could see the cause. I checked only the cause this way, not every test name. Angular had no logs outside the first sample, so its rules are not checked on new logs.
 
-**What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. Without such a cause, or without logs, the advice stays the same as before.
+**What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. If the cause is a test but no test meets the condition above, I name a test that failed in at least 5 runs of all the logs and in at least 3 pull requests of the last four weeks. Without such a cause, or without logs, the project gets a [job to start with](#recommendations).
 
 ## Predicting whether a rerun helps
 
@@ -173,18 +173,22 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 
 ## Recommendations
 
-I wrote these rules on December 4, 2026, after seeing all the results. They only sum up what the data already shows. Every project goes through the same rules, and a recommendation needs at least 25 cases.
+I wrote these rules on December 4, 2026, after seeing all the results. They only sum up what the data already shows. Every project goes through the same rules, and each rule needs at least 25 cases, except for the job to start with.
 
 On December 8, 2026, I checked every recommendation against the newest weeks and changed the rules for jobs to fix and for bots. On the same day, I added the rule for the tests that fail at random ([why](rerun-study-results.md#new-recommendation-rules)). These rules are also written after seeing the results.
+
+On December 22, 2026, I replaced the advice to find the tests that fail at random, because it named nothing to fix. Its place took the job to start with, the wider rule for naming a test, and the rule that tells builds from tests in the reruns of bots ([why](rerun-study-results.md#concrete-advice-for-every-project)). I wrote these rules after I had seen what they give for Moby and PyTorch.
 
 | Recommendation | When I give it |
 | --- | --- |
 | Fix this job first | The job has at least 25 random failures and at least 10% of all of them in the project, and it still fails at random: its last four weeks have at least half the random failures of an average four weeks. The shards of a job, such as `test prod (3/10)`, count as one job. Every job that qualifies gets a recommendation, the one with the most random failures first. With three or more, they share one recommendation. |
-| Find the tests that fail at random | No job qualifies for the rule above, and the project's jobs failed at random at least 25 times in the last four weeks. Jobs with a median time under a minute are left out, and the shards of a job count as one job. |
+| Fix this test first, move long jobs off Spot machines, or make downloads more reliable | No job qualifies for the rule above, the project's jobs failed at random at least 25 times in the last four weeks, and the logs show a [main cause](#why-jobs-fail-at-random). |
 | Check the failure before a second rerun | The second rerun succeeds less often than the first, and their 95% intervals do not overlap. |
 | Rerun the failed jobs once, automatically | People typically wait at least an hour, and removing the wait costs at most $2 per run, even if none of the failures nobody reran would pass. |
 | Limit the reruns that bots start | Most reruns that bots start fail again: with at least 25 of them, the 95% interval of their success is below 50%. |
+| Let bots rerun tests, but not builds | The rule above holds, and the first bot reruns after a failed build succeed less often than those after a failed test. Each group needs at least 25 reruns, and their 95% intervals must not overlap. A run in which both a build and a test failed counts in neither group. The names of the jobs tell a build from a test. This advice replaces the one above. |
+| Start with this job | The random failures are spread over many jobs, as above, but the logs show no main cause, no test can be named, or no log is left. It names the job with the most random failures in the last four weeks of the data. A project that no other rule fits gets it too, even with fewer than 25 cases, so every project has something to start with. Jobs with a median time under a minute are left out, and the shards of a job count as one job. |
 
-A project's recommendations come in this order: jobs to fix or the tests to find, the automatic rerun, the second rerun, and bots. Costs in the recommendations are GitHub list prices from December 3, 2026, over all weeks of the data.
+A project's recommendations come in this order: jobs to fix or the main cause, the automatic rerun, the second rerun, bots, and the job to start with. Costs in the recommendations are GitHub list prices from December 3, 2026, over all weeks of the data.
 
-A project gets no advice where its numbers are too small or too close to call.
+A rule gives no advice where the numbers are too small or too close to call.

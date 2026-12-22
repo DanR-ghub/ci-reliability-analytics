@@ -112,17 +112,19 @@ LABELS = {
 # The recommendations come from SQL in English. In Polish each one is rewritten from its pattern, with the numbers in
 # Polish style, and a text that matches no pattern stops the build, so a new rule cannot reach the page untranslated.
 COUNT = r"(\d[\d,]*)"
+DAY = r"([A-Z][a-z]+ \d+)"
 RECOMMENDATIONS_PL = [
     (r"Fix this job first: (.+)", "Najpierw napraw ten job: {0}"),
     (r"Then fix this job: (.+)", "Potem napraw ten job: {0}"),
     (r"Fix these jobs first: (.+)", "Najpierw napraw te joby: {0}"),
     (r"Fix this test first: (.+)", "Najpierw napraw ten test: {0}"),
-    (r"Find the tests that fail at random", "Znajdź testy, które padają losowo"),
+    (r"Start with this job: (.+)", "Zacznij od tego joba: {0}"),
     (r"Move long jobs off Spot machines", "Przenieś długie joby z maszyn Spot"),
     (r"Make downloads more reliable", "Zadbaj o niezawodność pobierania"),
     (r"Check the failure before a second rerun", "Sprawdź awarię przed drugim ponowieniem"),
     (r"Rerun the failed jobs once, automatically", "Raz automatycznie ponów joby, które padły"),
     (r"Limit the reruns that bots start", "Ogranicz ponowienia uruchamiane przez boty"),
+    (r"Let bots rerun tests, but not builds", "Niech boty ponawiają testy, ale nie buildy"),
 ]
 REASONS_PL = [
     (rf"It ran again after {COUNT} failures and passed {COUNT} times on the same commit, the last time on (\w+) (\d+)\.",
@@ -135,14 +137,22 @@ REASONS_PL = [
      "Utracono maszynę w {0} z {1} losowych awarii."),
     (rf"{COUNT} of {COUNT} random failures came from a download or another server, not from a test\.",
      "{0} z {1} losowych awarii pochodziło z pobierania lub innego serwera, a nie z testu."),
-    (rf"In the last four weeks, {COUNT} jobs failed at random {COUNT} times\.",
-     "W ostatnich czterech tygodniach losowe awarie wystąpiły w {0} jobach (łącznie {1})."),
+    (rf"It failed in {COUNT} runs of {COUNT} pull requests since {DAY}, the last time on {DAY}\.",
+     "Padł w {0} przebiegach z {1} pull requestów od {2}, ostatnio {3}."),
+    (rf"It had {COUNT} of the {COUNT} random failures in the four weeks to {DAY}\.",
+     "Miał {0} z {1} losowych awarii w czterech tygodniach do {2}."),
+    (rf"It had {COUNT} of the {COUNT} random failures, the last one on {DAY}\.",
+     "Miał {0} z {1} losowych awarii, ostatnią {2}."),
     (rf"{COUNT} of {COUNT} second reruns succeeded, compared with {COUNT} of {COUNT} first ones\.",
      "Udane drugie ponowienia: {0} z {1}, wobec {2} z {3} pierwszych."),
     (r"People typically wait ([\d.]+) hours to rerun\. Removing the wait costs about \$([\d.]+) per run\.",
      "Ludzie zwykle czekają z ponowieniem {0} h. Usunięcie czekania kosztuje około {1} na przebieg."),
     (rf"{COUNT} of {COUNT} reruns that a bot started failed again, and took {COUNT} job hours\.",
      "Po ponowieniu przez bota awaria wróciła w {0} z {1} przypadków, co zajęło {2} h pracy jobów."),
+    (rf"{COUNT} of {COUNT} bot reruns succeeded after a failed test, but only {COUNT} of {COUNT} after a failed build\. "
+     rf"The build reruns that failed again took {COUNT} job hours\.",
+     "Udane ponowienia przez boty: {0} z {1} po awarii testu, ale tylko {2} z {3} po awarii buildu. "
+     "Ponowienia buildów, które znowu padły, zajęły {4} h pracy jobów."),
 ]
 
 
@@ -402,6 +412,11 @@ def collect(gold, analytics, results):
     values["months"] = records(gold, f"""
         select repository, month, status, rerun_runs, recovered_runs
         from report_months where month >= '{common}' order by month""")
+    bot_reruns = {}
+    for row in records(analytics, "select * from analytics.rerun_bot_reruns_by_failed_jobs"):
+        bot_reruns.setdefault(row["repository"], {})[row["failed_jobs"]] = (row["successful_reruns"], row["reruns"])
+    for p in P.values():
+        p.bot_reruns = bot_reruns.get(p.repository, {})
     values["recommendations"] = records(gold, """
         select r.repository, p.project, r.recommendation, r.reason
         from report_recommendations as r join report_projects as p using (repository)
@@ -457,10 +472,14 @@ def claims(v, fixed):
     v["test_projects"] = projects_with("Fix this test")
     v["spot_projects"] = projects_with("Move long jobs")
     v["download_projects"] = projects_with("Make downloads")
-    v["find_projects"] = projects_with("Find")
+    v["start_projects"] = projects_with("Start with")
     v["auto_projects"] = projects_with("Rerun")
     v["second_projects"] = projects_with("Check")
     v["bot_projects"] = projects_with("Limit")
+    v["bot_test_projects"] = projects_with("Let bots")
+    told = [p for p in P.values() if p.name in v["bot_test_projects"]]
+    for kind in ("tests", "builds"):
+        v[f"bot_{kind}_rate"] = ratio(*map(sum, zip(*(p.bot_reruns[kind] for p in told)))) if told else None
     # Random failures: the projects in which one job has most of them, and the largest share of one job elsewhere.
     spread = [p for p in P.values() if p.random_failures]
     v["one_job"] = [p for p in spread if p.random_top_share > 0.5]
@@ -798,7 +817,13 @@ def translate_recommendation(language, recommendation, reason):
     if language == "en":
         return recommendation, reason
     fmt = Formats(language)
-    count = lambda text: fmt.number(int(text.replace(",", "")))
+
+    def count(text):
+        """A number, or a day such as December 12, in Polish."""
+        month, _, day = text.partition(" ")
+        if day:
+            return f"{int(day)} {MONTH_NAMES['pl'][MONTH_NAMES['en'].index(month)]}"
+        return fmt.number(int(text.replace(",", "")))
 
     def times(text):
         n = int(text.replace(",", ""))

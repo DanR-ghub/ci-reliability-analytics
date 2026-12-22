@@ -545,6 +545,10 @@
     "value": "2026-11-22",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
   },
+  "concrete_day": {
+    "value": "2026-12-22",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#recommendations"
+  },
   "rules_day": {
     "value": "2026-12-08",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-protocol.md#recommendations"
