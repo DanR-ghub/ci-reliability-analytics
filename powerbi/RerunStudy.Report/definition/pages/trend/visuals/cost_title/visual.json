@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Title of the cost chart'"
+                  "Value": "'Estimated cost of reruns, by month'"
                 }
               }
             }

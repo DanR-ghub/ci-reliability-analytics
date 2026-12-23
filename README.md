@@ -49,7 +49,7 @@ The pictures show the data up to December 13, 2026. The reports are updated ever
 | The report in Power BI | [The file](powerbi/RerunStudy.pbix), which also works offline, or [the template](powerbi/RerunStudy.pbit), which loads the latest data from GitHub, and [what each page and measure means](docs/power-bi-kpi.md) |
 | The SQL and the data model | [The dbt models](dbt/models) and [the data architecture](docs/data-architecture.md) |
 | How I chose, collected, and checked the data | [The collection](rerun_study/README.md) and [the study protocol](docs/analysis/rerun-study-protocol.md) |
-| What I published first and corrected later | [The record of the results](docs/analysis/rerun-study-results.md) |
+| What I published first and corrected later | [What I corrected and changed](docs/analysis/rerun-study-results.md#what-i-corrected-and-changed) |
 
 ## How it is built
 
@@ -68,7 +68,7 @@ The pictures show the data up to December 13, 2026. The reports are updated ever
 
 The data goes through three layers in dbt: bronze views of the raw tables, silver tables that classify runs and jobs, and gold tables for the reports. The tables the reports read are exported to CSV files in [`data/gold`](data/gold), so the Power BI report and the browser report show the same numbers and a pull request shows each changed row. [Data architecture](docs/data-architecture.md) explains the layers, where each raw file comes from, and why I chose DuckDB.
 
-Every Monday, a workflow collects the weeks that have finished and opens a pull request with the new data ([Weekly data refresh](docs/data-refresh.md)). Every pull request rebuilds the models, the data of the Power BI report, and the website from the data in this repository. The check fails if any file changes or if a number on the website differs from the [SQL check](powerbi/validation/rerun-study.sql). A [DAX query](powerbi/validation/rerun-study.dax) checks the Power BI report against the same SQL.
+Every Monday, a workflow collects the weeks that have finished and opens a pull request with the new data ([Weekly data refresh](docs/data-refresh.md)). Every pull request, and `main` after every merge, rebuilds the models, the data of the Power BI report, and the website from the data in this repository. The check fails if any file changes or if a number on the website differs from the [SQL check](powerbi/validation/rerun-study.sql). A [DAX query](powerbi/validation/rerun-study.dax) checks the Power BI report against the same SQL.
 
 ### Why not Microsoft Fabric
 

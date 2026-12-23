@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estimated Cost'"
+                  "Value": "'Estimated cost'"
                 }
               }
             }

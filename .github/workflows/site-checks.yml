@@ -1,9 +1,12 @@
 name: Site checks
 
 # Checks the browser report in a real browser and the links in the site and the docs.
-# External links are checked once a week, so that a page that is down for a moment does not fail a pull request.
+# It runs on main too, because I merge pull requests on my computer. External links are checked once a week, so that a
+# page that is down for a moment does not fail a pull request or a merge.
 # See docs/browser-report.md.
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - '.github/workflows/site-checks.yml'
@@ -76,7 +79,7 @@ jobs:
           jobSummary: true
 
   external-links:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

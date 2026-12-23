@@ -565,7 +565,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Runs'"
+                  "Value": "'Failed runs that were rerun'"
                 }
               }
             }

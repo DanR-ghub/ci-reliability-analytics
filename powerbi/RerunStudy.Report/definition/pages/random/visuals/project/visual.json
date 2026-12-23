@@ -260,7 +260,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Workflow'"
+                  "Value": "'Project'"
                 }
               }
             }

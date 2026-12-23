@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Random Share'"
+                  "Value": "'Share that passed'"
                 }
               }
             }

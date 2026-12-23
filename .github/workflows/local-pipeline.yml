@@ -1,6 +1,10 @@
-name: Local pilot pipeline
+name: Data checks
 
+# Rebuilds the pilot, the models, the report tables, the project pages, the browser report, and the README numbers from
+# the raw files, and fails if any file changes. It runs on main too, because I merge pull requests on my computer.
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - '.gitattributes'
@@ -58,11 +62,11 @@ jobs:
         with:
           node-version: '24.22.1'
           package-manager-cache: false
-      - name: Install pilot dependencies
+      - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Check that every raw file is recorded with its digest
         run: python scripts/write_manifest.py --check
-      - name: Build and verify the recovery KPI
+      - name: Rebuild the pilot and check its recovery rates
         run: python scripts/run_pilot.py
       - name: Run Python and dbt regression tests
         run: python -m unittest discover -s tests -v

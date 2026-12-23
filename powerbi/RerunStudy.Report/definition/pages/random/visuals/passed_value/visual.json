@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Passed Later'"
+                  "Value": "'Passed on the same commit'"
                 }
               }
             }

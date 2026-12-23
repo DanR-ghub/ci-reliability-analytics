@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Priced Hours'"
+                  "Value": "'Job hours at GitHub prices'"
                 }
               }
             }

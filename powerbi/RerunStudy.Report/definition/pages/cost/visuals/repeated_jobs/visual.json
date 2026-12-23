@@ -485,7 +485,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Repeated jobs'"
+                  "Value": "'Jobs that start again most often'"
                 }
               }
             }

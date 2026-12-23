@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Failed Runs'"
+                  "Value": "'Failed runs'"
                 }
               }
             }
