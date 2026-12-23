@@ -1,4 +1,3 @@
-warning: in the working copy of 'docs/local-pipeline.md', LF will be replaced by CRLF the next time Git touches it
 # Local pilot pipeline
 
 Run the pilot with Python 3.12 from the repository root in an activated virtual environment. The setup downloads dependencies. The subsequent build uses local fixtures and runs without GitHub credentials or Fabric.
@@ -8,7 +7,7 @@ python -m pip install -r requirements.txt
 python scripts/run_pilot.py
 ```
 
-The command loads the fixtures into a temporary DuckDB database, runs `dbt build`, and compares the SQL results with `data/pilot/expected.json`. It writes `data/local/pilot.duckdb` after successful validation. A failed rebuild leaves the previous output available. The pull request workflow runs the same command.
+The command loads the fixtures into a temporary DuckDB database, runs `dbt build`, and compares the SQL results with `data/pilot/expected.json`. It writes `data/local/pilot.duckdb` after successful validation. A failed rebuild leaves the previous output available. The [Data checks workflow](../.github/workflows/local-pipeline.yml) runs the same command.
 
 Use `--fixtures PATH` to select a different fixture directory and `--output PATH` to select a different `.duckdb` file.
 

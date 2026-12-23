@@ -49,7 +49,7 @@ The pictures show the data up to December 13, 2026. The reports are updated ever
 | The report in Power BI | [The file](powerbi/RerunStudy.pbix), which also works offline, or [the template](powerbi/RerunStudy.pbit), which loads the latest data from GitHub, and [what each page and measure means](docs/power-bi-kpi.md) |
 | The SQL and the data model | [The dbt models](dbt/models) and [the data architecture](docs/data-architecture.md) |
 | How I chose, collected, and checked the data | [The collection](rerun_study/README.md) and [the study protocol](docs/analysis/rerun-study-protocol.md) |
-| What I published first and corrected later | [The record of the results](docs/analysis/rerun-study-results.md) |
+| What I published first and corrected later | [What I corrected and changed](docs/analysis/rerun-study-results.md#what-i-corrected-and-changed) |
 
 ## How it is built
 

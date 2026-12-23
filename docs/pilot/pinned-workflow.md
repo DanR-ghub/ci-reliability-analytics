@@ -11,21 +11,21 @@
 | Attempt 1 | `failure`, started at `2026-11-24T00:40:59Z` |
 | Attempt 2 | `success`, started at `2026-11-24T16:07:29Z` |
 
-The attempt jobs API returned 29 entries per attempt. In attempt 2, 27 entries have start times before that attempt's start. `codegen` and `required` are the two jobs that started during the second attempt. For example, `smoke` appears under both attempts with different job IDs and identical start and end times. Keep the API's attempt job inventory, and use job and attempt timestamps when counting work that started during a rerun. Treat missing timestamps as unknown.
+The attempt jobs API returned 29 entries per attempt. In attempt 2, 27 entries have start times before that attempt's start. `codegen` and `required` are the two jobs that started during the second attempt. For example, `smoke` appears under both attempts with different job IDs and identical start and end times. So I kept the list of jobs as the API returns it, and used the times of the jobs and the attempts to count only the work that started during a rerun. A missing time counts as unknown.
 
-The public `smoke` job ran in the GitHub Actions runner group. Its lifetime was 286 seconds from `2026-11-24T00:41:04Z` to `2026-11-24T00:45:50Z`. The build step took 228 seconds, while the two compiler checks took 17 and 2 seconds. These timings describe one observed execution. The race-enabled build took most of the time, so I tested [restoring its Go build cache](../experiments/typescript-go-build-cache-results.md).
+The public `smoke` job ran in the GitHub Actions runner group. It took 286 seconds, from `2026-11-24T00:41:04Z` to `2026-11-24T00:45:50Z`. The build step took 228 seconds, while the two compiler checks took 17 and 2 seconds. These times describe a single run. The race-enabled build took most of the time, so I tested [restoring its Go build cache](../experiments/typescript-go-build-cache-results.md).
 
 ### Controlled TypeScript smoke baseline
 
-Run the pinned `smoke` sequence in [TypeScript smoke baseline](../../.github/workflows/typescript-smoke-baseline.yml). It uses Ubuntu 24.04, Node.js 24.22.1, npm 11.21.1, Go 1.27.2, and the upstream lockfile. It records the exact revision, host or runner image, tool versions, and individual wall times. Cache restoration is disabled for the reference run. The rest of upstream CI includes a wider test matrix, PR context, a Microsoft runner, and coverage integration. The controlled result applies to the `smoke` job only.
+I repeated the steps of the `smoke` job at this revision in the workflow [TypeScript smoke baseline](../../.github/workflows/typescript-smoke-baseline.yml). It uses Ubuntu 24.04, Node.js 24.22.1, npm 11.21.1, Go 1.27.2, and the lockfile of the project. It records the exact revision, the machine image, the versions of the tools, and the time of each step. The baseline does not restore any cache. The rest of the TypeScript CI has more tests, the context of a PR, a Microsoft runner, and coverage reports, so the result applies to the `smoke` job only.
 
-For a local Linux run, prepare the same tool versions, Python 3, and a working C compiler for the race-enabled Go build. Obtain a clean checkout of the revision above and run this from the portfolio repository:
+To run it on your own Linux machine, install the same versions of the tools, Python 3, and a C compiler for the Go build with race detection. Check out the revision above and run this from the root of this repository:
 
 ```console
 python3 scripts/run-typescript-smoke.py /path/to/pinned-typescript-checkout
 ```
 
-A successful [controlled baseline run](https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614547032) on December 1, 2026 verified the pinned revision in the portfolio repository. The GitHub-hosted runner logged `ubuntu24 20261122.23.1` on Linux `x86_64`. Node.js 24.22.1, npm 11.21.1, and Go 1.27.2 passed the version checks. The run started with empty Go build, Go module, and npm caches.
+A successful [controlled baseline run](https://github.com/DanR-ghub/ci-reliability-analytics/actions/runs/46614547032) on December 1, 2026 confirmed that this revision runs in my repository. The GitHub-hosted runner logged `ubuntu24 20261122.23.1` on Linux `x86_64`. Node.js 24.22.1, npm 11.21.1, and Go 1.27.2 passed the version checks. The run started with empty Go build, Go module, and npm caches.
 
 | Command | Outcome | Elapsed (seconds) |
 | --- | --- | ---: |
@@ -47,11 +47,11 @@ GitHub Actions checks the baseline when its workflow or runner script changes in
 | Attempt 1 | `failure`, started at `2026-11-26T20:21:07Z`, 32 jobs |
 | Attempt 2 | `success`, started at `2026-11-26T20:35:32Z`, 32 jobs |
 
-Both attempt endpoints reported the same run head SHA. The pinned workflow file has a package-build job, a test matrix, and external actions and dependencies. The run was triggered by a pull request. A manual dispatch at the run head cannot guarantee the same PR checkout context, runner image, or cache state. Historical attempt metadata establishes the failure-to-success sequence. A new upstream execution remains unverified.
+Both attempts have the same head SHA. The workflow builds the package, runs a matrix of tests, and uses external actions and dependencies. A pull request started the run. Starting it by hand at the same commit would not guarantee the same checkout, machine image, or caches. The data of the two attempts shows that the run went from failure to success. I did not run the tests of pytest again myself.
 
 ## Offline data replay
 
-The pilot replay checks the run, attempt, and job data path and reproduces the recovery result offline. It is a separate case from running the pytest suite on GitHub-hosted runners. It supports data and KPI verification. It carries no estimate of the original workflow's runtime or the reason for the first failure.
+The replay loads the saved runs, attempts, and jobs and calculates the recovery again without the network. It does not run the tests of pytest. It checks the data and the calculation, and says nothing about how long the original workflow took or why the first attempt failed.
 
 The replay uses the [pilot fixtures](../../data/pilot/README.md). Run the following command from the repository root:
 
@@ -59,4 +59,4 @@ The replay uses the [pilot fixtures](../../data/pilot/README.md). Run the follow
 python -m unittest discover -s tests -p test_pilot_fixtures.py -v
 ```
 
-The fixture tests run locally with Python 3.12 and require no GitHub credentials. The pull request workflow runs the same tests. The upstream pytest run is the source for the fixture evidence.
+The tests need Python 3.12 and no GitHub token. The [Data checks workflow](../../.github/workflows/local-pipeline.yml) runs them too. The fixture comes from the pytest run above.

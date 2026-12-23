@@ -10,13 +10,7 @@ These are the numbers up to December 13, 2026, and they are rebuilt every week. 
 
 The study covers pull request runs from ten projects. The original window of the study covers 56 days, or 41 weeks for Angular and Netty, which rerun fewer runs. The [protocol](rerun-study-protocol.md) defines the measures, and [How I chose and checked the data](../../rerun_study/README.md) explains the sample.
 
-> **I changed the recommendation rules on December 8, 2026.** Some recommended jobs no longer failed at random, the shards of one job split its random failures, and a project got only its first job. The recommendations of nine projects changed, and every project has one again. [New recommendation rules](#new-recommendation-rules)
-
-> **I added the runs from June 1 on December 7, 2026.** The recovery stayed within 10 percentage points in every project, and four recommendations changed. [Runs from June 1](#runs-from-june-1)
-
-> **I corrected an error in my data on December 4, 2026.** A quarter of the runs I had counted as failed never started a single job. The rerun rates were too low, and the recovery rates did not change. [What happened](#a-quarter-of-the-failed-runs-never-started)
-
-> **I corrected another error on December 5, 2026.** 571 PyTorch runs that I had counted as failed were stopped on purpose by a job that checks whether a pull request asked for no CI. The PyTorch recovery rose from 7.9% to 30.1%, and its recommendation to limit the reruns that bots start no longer holds. [What happened](#pytorch-runs-that-asked-for-no-ci)
+**I corrected two errors in this data in December 2026.** I had counted runs in which no job ever started, and PyTorch runs that a job stopped on purpose, as failed. Later I added the runs from June 1 and changed the rules of the recommendations. [What I corrected and changed](#what-i-corrected-and-changed) lists every step.
 
 ## What should each project do?
 
@@ -46,6 +40,18 @@ This table and the project pages are rebuilt every week ([Weekly data refresh](.
 Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each needs at least 25 cases, except for a test to fix and the job to start with.
 
 > **The sections below are a record, and I do not update their numbers.** They show the results of the original window up to November 22, 2026, and what I changed and corrected later. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) takes many of its fixed numbers from here and shows the current results next to them.
+
+## What I corrected and changed
+
+| Date in 2026 | What changed | Effect |
+| --- | --- | --- |
+| December 4 | **Error:** a quarter of the runs I had counted as failed [never started a job](#a-quarter-of-the-failed-runs-never-started). They no longer count as failed. | Every rerun rate rose, the most in PyTorch, from 25.9% to 43.2%, and in VS Code, from 22.0% to 34.8%. The recovery did not change. |
+| December 5 | **Error:** a job had [stopped 571 PyTorch runs on purpose](#pytorch-runs-that-asked-for-no-ci), because their pull requests asked for no CI. They no longer count as failed. | The recovery in PyTorch rose from 7.9% to 30.1%, and its rerun rate fell from 43.2% to 13.4%. The recommendation to limit the reruns that bots start no longer held. |
+| December 7 | I added the [runs from June 1](#runs-from-june-1). | The recovery stayed within 10 percentage points in every project. Four recommendations changed. |
+| December 8 | [New recommendation rules](#new-recommendation-rules): the shards of a job count as one job, every job with many random failures is named, and it must still fail at random. | The recommendations of nine projects changed, and every project had one again. |
+| December 22 | [Concrete advice for every project](#concrete-advice-for-every-project), instead of asking to find the tests that fail at random. | The recommendations of Moby and PyTorch changed. |
+| December 23 | A recommended test must [still fail](#a-test-that-had-stopped-failing), and failures that come only from [tests that have stopped](#a-job-that-failed-because-of-stopped-tests) no longer count for a job. | The recommendations of Trino and VS Code changed. |
+| December 23 | I added the missing prices of [two kinds of GitHub machines](rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns). | The reruns of June cost $10 more in CPython, and four months in Angular cost $4 more together. |
 
 ## Do reruns help?
 
