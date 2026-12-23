@@ -518,6 +518,10 @@ models:
         description: Of those, failures that passed when the job ran again.
       - name: recent_random_failures
         description: Random failures in the last four weeks of the data.
+      - name: recent_without_stopped_tests
+        description: >
+          Of those, failures that did not come only from tests that have stopped failing since. This number chooses the
+          job to start with.
       - name: last_random_failure
         description: When the last run with a random failure of the job was created.
       - name: weeks
@@ -559,7 +563,8 @@ models:
 
   - name: rerun_random_failure_tests
     description: >
-      Tests that failed at random in at least 5 runs of at least 3 pull requests in the last four weeks of the data.
+      Tests that failed at random in at least 5 runs of at least 3 pull requests in the last four weeks of the data. The
+      recommendations name only those that still fail.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, rank)"
@@ -578,6 +583,8 @@ models:
         description: Pull requests of these runs.
       - name: last_failure
         description: When the last of these runs was created, in UTC.
+      - name: still_failing
+        description: Whether the test failed in the last two weeks of the data.
       - name: rank
         description: 1 for the test that failed in the most runs.
 
