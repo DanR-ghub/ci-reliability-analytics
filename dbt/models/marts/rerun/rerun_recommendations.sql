@@ -1,5 +1,5 @@
--- What each project should do, in the order to do it. Every rule needs at least 25 cases. A project that no rule fits
--- still gets a place to start: the job with the most random failures lately.
+-- What each project should do, in the order to do it. Every rule needs at least 25 cases, except for a test to fix.
+-- A project that no rule fits still gets a place to start: the job with the most random failures lately.
 with fix_jobs as (
     select
         *,

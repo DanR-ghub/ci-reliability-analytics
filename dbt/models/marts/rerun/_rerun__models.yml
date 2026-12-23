@@ -648,8 +648,9 @@ models:
 
   - name: rerun_recommendations
     description: >
-      What each project should do, in the order to do it. Every rule needs at least 25 cases. A project that no rule
-      fits gets the job with the most random failures lately, so every project has a recommendation.
+      What each project should do, in the order to do it. Every rule needs at least 25 cases, except for a test to
+      fix. A project that no rule fits gets the job with the most random failures lately, so every project has a
+      recommendation.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, recommendation)"
