@@ -98,9 +98,9 @@ class FieldTests(unittest.TestCase):
 
     def test_numbers_written_as_words_were_read(self):
         # Each of these was read: the design of the study (ten projects, six months, the three projects of the
-        # first study, the last four or two weeks of a rule), the two errors, what I found on a given day (three problems,
-        # three ways to estimate), a number checked twice (by dbt and by SQL), and definitions such as "more than
-        # half of the time". A number that the data can change, such as "three days" or "a third of its runs",
+        # first study, the last four weeks of a rule, a test quiet for one to two weeks), the two errors, what I found
+        # on a given day (three problems, three ways to estimate), a number checked twice (by dbt and by SQL), and
+        # definitions such as "more than half of the time". A number that the data can change, such as "three days" or "a third of its runs",
         # belongs in a field instead.
         self.assertEqual(["four weeks", "half", "half of", "six months", "ten comparisons", "ten open-source",
                           "ten projects", "ten well-known", "three problems", "three projects", "three things",
@@ -109,8 +109,7 @@ class FieldTests(unittest.TestCase):
                          write_study.stray_number_words("en"))
         # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
         self.assertEqual(["czterech tygodni", "czterech tygodniach", "dwa błędy", "dwa pierwsze", "dwa razy", "dwie części",
-                          "dwoma błędami", "dwoma kolejnymi", "dwóch błędów", "dwóch tygodniach",
-                          "dziesięciu projektach",
+                          "dwoma błędami", "dwoma kolejnymi", "dwóch", "dwóch błędów", "dziesięciu projektach",
                           "dziesięciu projektów", "dziesięć porównań", "dziesięć projektów", "dziesięć znanych",
                           "kilka otwartych", "kilka pytań", "kilku innych", "kilku minutach", "połowy", "połowę",
                           "połowę czasu", "połowę tych", "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
@@ -143,7 +142,6 @@ class FieldTests(unittest.TestCase):
               "It failed in 28 runs of 27 pull requests since September 17, the last time on December 12."),
              ("Najpierw napraw ten test: TestOne",
               "Padł w 28 przebiegach z 27 pull requestów od 17 września, ostatnio 12 grudnia.")),
-            # The most frequent test of containerd, which has jobs to fix, so the data does not show this sentence today.
             (("Fix this test first: TestTwo",
               "It failed in 27 runs of 23 pull requests in the four weeks to December 13, the last time on December 13."),
              ("Najpierw napraw ten test: TestTwo",

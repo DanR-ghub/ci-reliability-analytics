@@ -569,6 +569,26 @@
     "value": "2026-11-25",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-test-that-had-stopped-failing"
   },
+  "stopped_job": {
+    "value": "Linux / Electron-Smoke",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-job-that-failed-because-of-stopped-tests"
+  },
+  "stopped_job_failures": {
+    "value": 35,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-job-that-failed-because-of-stopped-tests"
+  },
+  "stopped_job_quiet": {
+    "value": 25,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-job-that-failed-because-of-stopped-tests"
+  },
+  "quiet_tests": {
+    "value": 81,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#recommendations"
+  },
+  "quiet_failed_again": {
+    "value": 30,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#recommendations"
+  },
   "rules_day": {
     "value": "2026-12-08",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-protocol.md#recommendations"

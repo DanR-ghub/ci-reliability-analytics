@@ -4,11 +4,25 @@ Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) fro
 
 ## What to do
 
-- **Fix this job first: `Linux / Electron-Smoke (all shards)`.** It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4.
+- **Fix this test first: `Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open`.** It failed in 8 runs of 8 pull requests in the four weeks to December 13, the last time on December 10.
+
+`Linux / Electron-Smoke` failed at random 390 times, 35 of them in the last four weeks of the data, the last time on December 4. But in 25 of these 35, the logs name only tests that did not fail at random in the last week, so I give no recommendation for it.
 
 `Windows / Electron` failed at random 379 times, but not once in the last four weeks of the data, the last time on November 3. It may be fixed, renamed, or removed, so I give no recommendation for it.
 
 `macOS / Electron` failed at random 363 times, but not once in the last four weeks of the data, the last time on October 27. It may be fixed, renamed, or removed, so I give no recommendation for it.
+
+I give no recommendation for tests that failed at random often in the last four weeks of the data, but not in the last week. They may be fixed, renamed, removed, or only quiet for now. Their failures also do not count when I choose a job to fix or to start with.
+
+| Test | Failed runs | Pull requests | Last failed |
+| --- | ---: | ---: | ---: |
+| `Markdown editor bridge › does not isolate adjacent typing when a short paste is queued behind an in-flight write` | 33 | 31 | November 29 |
+| `Markdown editor bridge › groups contiguous typing into word-level undo steps` | 31 | 29 | November 29 |
+| `Markdown editor bridge › preserves word-level undo boundaries during burst typing without awaiting each write` | 31 | 29 | November 29 |
+| `chat - browser tools › click and typing tools can handle dialogs in main, opaque, and nested frames` | 30 | 30 | November 30 |
+| `VSCode Smoke Tests (Electron) › Agents Window (Dev Container AgentHost) › Starts a session in a Dev Container` | 14 | 13 | December 4 |
+| `git.artifactProvider.worktrees › notifies about a change in the repository when a worktree is removed outside of the repository` | 12 | 12 | November 25 |
+| `VSCode Smoke Tests (Electron) › Agents Window (Dev Container handoff) › Continues a task in a new Dev Container session` | 11 | 9 | November 28 |
 
 The job that fails at random most often changes from month to month. From June to November, five different jobs came first. At the end of October the project split its Electron smoke tests into shards, and `Windows / Electron` and `macOS / Electron` last appear in the data on November 3 and 10. In the original window from September 28, `Compile & Hygiene` came first. In 11 of the 16 of its failures that I read, the system killed a process, which usually means that the machine ran out of memory.
 

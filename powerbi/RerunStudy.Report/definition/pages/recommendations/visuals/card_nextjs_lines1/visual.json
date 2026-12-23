@@ -586,11 +586,11 @@
   },
   "name": "card_nextjs_lines1",
   "position": {
-    "x": 865,
-    "y": 399,
+    "x": 47,
+    "y": 297,
     "z": 3101,
     "width": 378,
-    "height": 173,
-    "tabOrder": 3303
+    "height": 165,
+    "tabOrder": 2603
   }
 }

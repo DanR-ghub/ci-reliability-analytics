@@ -624,7 +624,7 @@ function failingTests(data, state, focus, when) {
       cells: [escape(p.name), `<code class="wrap">${escape(test)}</code>`, number(failed), number(pulls), when.label(last)] })),
     { numeric: [2, 3], focus: state.project ? "" : focus,
       empty: "No test failed at random in 5 runs of 3 pull requests in the last four weeks.",
-      note: `<p class="note">Runs in which the test failed and the job later passed on the same commit. A test is listed after 5 runs of 3 pull requests, and the recommendations name it only if it also failed in the last two weeks of the data. Next.js names the file of the test.${hint}</p>` });
+      note: `<p class="note">Runs in which the test failed and the job later passed on the same commit. A test is listed after 5 runs of 3 pull requests, and the recommendations name it only if it also failed in the last week of the data. Next.js names the file of the test.${hint}</p>` });
 }
 
 function random(data, state, projects, focus, when) {
@@ -720,7 +720,7 @@ function advice(data) {
   return `
 <section id="recommendations" aria-labelledby="advice-title">
 <h2 id="advice-title">What should each project do?</h2>
-<p>The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it, except for the job to start with.</p>
+<p>The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases, except for a test to fix or a job to start with.</p>
 <div class="cards" style="--columns: ${columns.length}">${columns.map((column) => `<div class="card-column">${column.map((card) => card.html).join("")}</div>`).join("")}</div>
 <p class="note">Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.</p>
 </section>`;

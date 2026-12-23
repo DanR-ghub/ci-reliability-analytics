@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_nextjs_link",
   "position": {
-    "x": 1123,
-    "y": 397,
+    "x": 305,
+    "y": 295,
     "z": 3160,
     "width": 110,
     "height": 22,
-    "tabOrder": 3302
+    "tabOrder": 2602
   },
   "visual": {
     "visualType": "actionButton",

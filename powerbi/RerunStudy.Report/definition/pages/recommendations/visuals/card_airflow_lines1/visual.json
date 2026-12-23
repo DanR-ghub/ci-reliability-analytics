@@ -586,11 +586,11 @@
   },
   "name": "card_airflow_lines1",
   "position": {
-    "x": 456,
-    "y": 359,
+    "x": 865,
+    "y": 567,
     "z": 3001,
     "width": 378,
-    "height": 140,
-    "tabOrder": 3003
+    "height": 130,
+    "tabOrder": 3403
   }
 }

@@ -520,8 +520,8 @@ models:
         description: Random failures in the last four weeks of the data.
       - name: recent_without_stopped_tests
         description: >
-          Of those, failures that did not come only from tests that have stopped failing since. This number chooses the
-          job to start with.
+          Of those, failures that did not come only from tests that have stopped failing since. This number decides
+          whether a job still fails at random, and which job to start with.
       - name: last_random_failure
         description: When the last run with a random failure of the job was created.
       - name: weeks
@@ -584,14 +584,15 @@ models:
       - name: last_failure
         description: When the last of these runs was created, in UTC.
       - name: still_failing
-        description: Whether the test failed in the last two weeks of the data.
+        description: Whether the test failed in the last week of the data.
       - name: rank
         description: 1 for the test that failed in the most runs.
 
   - name: rerun_fix_job_candidates
     description: >
       Jobs with at least 25 random failures and at least 10% of those of their project. A job still fails at random
-      if its last four weeks have at least half the random failures of an average four weeks.
+      if its last four weeks have at least 25 random failures or half those of an average four weeks, without the
+      failures of tests that have stopped.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, job_group)"
@@ -612,10 +613,14 @@ models:
         description: Share of the random failures of the project.
       - name: recent_random_failures
         description: Random failures in the last four weeks of the data.
+      - name: recent_without_stopped_tests
+        description: Of those, failures that did not come only from tests that have stopped failing since.
       - name: last_random_failure
         description: When the last run with a random failure of the job was created.
       - name: still_failing
-        description: True if the last four weeks have at least half the random failures of an average four weeks.
+        description: >
+          True if recent_without_stopped_tests is at least 25, or at least half the random failures of an average four
+          weeks.
         data_tests: [not_null]
 
   - name: rerun_bot_reruns_by_failed_jobs
@@ -643,8 +648,9 @@ models:
 
   - name: rerun_recommendations
     description: >
-      What each project should do, in the order to do it. Every rule needs at least 25 cases. A project that no rule
-      fits gets the job with the most random failures lately, so every project has a recommendation.
+      What each project should do, in the order to do it. Every rule needs at least 25 cases, except for a test to
+      fix. A project that no rule fits gets the job with the most random failures lately, so every project has a
+      recommendation.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, recommendation)"

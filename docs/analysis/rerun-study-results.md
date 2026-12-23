@@ -41,9 +41,9 @@ This table and the project pages are rebuilt every week ([Weekly data refresh](.
 | [PyTorch (Meta)](recommendations/pytorch.md) | Start with this job: `linux-jammy-py3.10-clang21-asan / test (default, mt-l-x86iavx512-16-128) (all shards)` | It had 11 of the 68 random failures in the four weeks to September 20. |
 | [Trino](recommendations/trino.md) | Check the failure before a second rerun | 31 of 50 second reruns succeeded, compared with 560 of 686 first ones. |
 | [Trino](recommendations/trino.md) | Start with this job: `build-pt` | It had 11 of the 81 random failures in the four weeks to December 13. |
-| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4. |
+| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this test first: `Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open` | It failed in 8 runs of 8 pull requests in the four weeks to December 13, the last time on December 10. |
 
-Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each needs at least 25 cases, except for the job to start with.
+Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each needs at least 25 cases, except for a test to fix and the job to start with.
 
 > **The sections below are a record, and I do not update their numbers.** They show the results of the original window up to November 22, 2026, and what I changed and corrected later. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) takes many of its fixed numbers from here and shows the current results next to them.
 
@@ -312,7 +312,7 @@ The rule has two limits. I know the failed jobs only of the failed runs that wer
 - Some projects split a job into shards, such as `test prod (1/10)` to `(10/10)` in Next.js. The random failures of the job are spread over its shards, so no shard reached 10%.
 - The rule named only the job with the most random failures. In CPython, the first two had 132 and 131.
 
-**What I changed.** The [rules](rerun-study-protocol.md#recommendations) now count the shards of a job as one job and name every job with at least 10% of the random failures. A job must still fail at random: its last four weeks need at least half the random failures of an average four weeks. A project page names the jobs that this check leaves out.
+**What I changed.** The [rules](rerun-study-protocol.md#recommendations) now count the shards of a job as one job and name every job with at least 10% of the random failures. A job must still fail at random: its last four weeks need at least half the random failures of an average four weeks. A project page names the jobs that this check leaves out. On December 23, 2026, I [changed the check](#a-job-that-failed-because-of-stopped-tests).
 
 **Bots in PyTorch.** A bot reruns the failed jobs of most failed PyTorch runs within seconds. 265 of 369 of these reruns failed again, so 28% succeeded (24–33%), and under 50% in every month from June to September. The failed ones took 594 job hours in the sample. None of these runs was stopped on purpose by `[no-ci]`, which [I left out on December 5](#pytorch-runs-that-asked-for-no-ci). The old rule needed fewer than 10% of the runs to turn green after a bot reran them. The new one asks whether most reruns that bots start fail again. People choose which failures to rerun, while the bot reruns them all, so I do not compare the bot with people.
 
@@ -364,13 +364,33 @@ The recommendations of the other eight projects stay the same. The next day, I [
 
 The same test hid behind a job. `test (testing/trino-tests)` had the most random failures in these four weeks, 23, but 18 of them came from this test.
 
-**What I changed.** The [rules](rerun-study-protocol.md#recommendations) now recommend a test only if it also failed in the last two weeks of the data. The failures of tests that have stopped no longer count when I choose the job to start with. The tables of tests in the reports still list them, now with the day of the last failure. A dbt test fails if the advice names a test that has stopped. I chose the two weeks after seeing the data.
+**What I changed.** The [rules](rerun-study-protocol.md#recommendations) now recommend a test only if it also failed in the last two weeks of the data. The failures of tests that have stopped no longer count when I choose the job to start with. The tables of tests in the reports still list them, now with the day of the last failure. A dbt test fails if the advice names a test that has stopped. I chose the two weeks after seeing the data. Later that day, I [shortened them to one](#a-job-that-failed-because-of-stopped-tests).
 
 | Project | Before | Now |
 | --- | --- | --- |
 | Trino | Fix `TestWorkerRestart.testStartDuringQuery` first | Start with `build-pt` |
 
 The recommendations of the other nine projects stay the same.
+
+### A job that failed because of stopped tests
+
+**What I found.** Later on December 23, 2026, I looked for the same problem in the jobs to fix. In the data up to December 13, VS Code was asked to fix `Linux / Electron-Smoke`, which had failed at random 35 times in the last four weeks. But in 25 of these failures, the logs name only tests that did not fail at random in the last week. The job itself had not failed at random after December 4.
+
+Two weeks were also too long for the tests. Without that job, the advice would have named a test of the browser tools that VS Code had [skipped](https://github.com/microsoft/vscode/pull/350592) on December 1.
+
+**What I changed.** The [rules](rerun-study-protocol.md#recommendations) are still the same for every project:
+
+- A listed test has stopped if it did not fail at random in the last week of the data, not in the last two.
+- Failures that come only from stopped tests no longer count when I check whether a job to fix still fails at random.
+- 25 other random failures in the last four weeks are enough for a job to fix. Half of an average four weeks would be 78 for `test prod / build` in Next.js. Without the stopped tests it still failed at random 73 times, so it is not fixed.
+
+| Project | Before | Now |
+| --- | --- | --- |
+| VS Code | Fix `Linux / Electron-Smoke` first | Fix the test `Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open` first |
+
+The recommendations of the other nine projects stay the same. The new advice for VS Code rests on 8 runs, so a weekly refresh can change it soon.
+
+I chose these numbers after seeing the data. With 10 or 12 days instead of a week, the advice for VS Code would name another test. The shorter time has a price: about a third of the tests that had been quiet for one to two weeks [failed at random again](rerun-study-protocol.md#recommendations) in the next four weeks.
 
 ## Rebuild the results
 

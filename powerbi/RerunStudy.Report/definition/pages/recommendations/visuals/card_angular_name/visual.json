@@ -3,11 +3,11 @@
   "name": "card_angular_name",
   "position": {
     "x": 47,
-    "y": 601,
+    "y": 484,
     "z": 2610,
     "width": 250,
     "height": 26,
-    "tabOrder": 2801
+    "tabOrder": 2701
   },
   "visual": {
     "visualType": "actionButton",
