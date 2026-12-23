@@ -46,8 +46,9 @@ seeds:
 
   - name: trend_notes
     description: >
-      Why the trend of a project changed, where the 95% intervals of two months in a row do not overlap. I check each
-      change against the history of the project's workflow file and the jobs that failed. See docs/analysis/trends-over-time.md.
+      Why the trend of a project changed. I check each change against the history of the project's workflow file and the
+      jobs that failed. A change of months that did not hold after the adjustment for many comparisons says that it can
+      also be chance. See docs/analysis/trends-over-time.md.
     config:
       column_types: {repository: varchar, day: date, note: varchar, link: varchar}
     columns:
@@ -67,4 +68,56 @@ seeds:
         data_tests: [not_null]
       - name: link
         description: The pull request, commit, or file history that shows the change.
+        data_tests: [not_null]
+
+  - name: rate_comparisons
+    description: >
+      The 227 comparisons of rates in the study, adjusted for many comparisons with Holm's method inside each family.
+      I calculated them on December 23, 2026, with rerun_study/adjust_comparisons.py, from the runs created before
+      December 14, 2026. New weeks do not change them. See docs/analysis/rerun-study-protocol.md.
+    config:
+      column_types: {family: varchar, project: varchar, first: varchar, second: varchar, first_successes: bigint, first_runs: bigint, second_successes: bigint, second_runs: bigint, difference: double, standard_error: double, p_value: double, adjusted_p_value: double, holds: boolean, held_before: boolean}
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', family, project, first, second)"
+    columns:
+      - name: family
+        description: The question that the comparison belongs to. Each family is adjusted on its own.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [rerun-rate-months, recovery-months, recovery-new-weeks, rerun-rate-summer, recovery-summer, rerun-rate-projects, recovery-projects, second-rerun, bot-reruns]
+      - name: project
+        description: The project, as owner/name. Empty if the comparison is between two projects.
+      - name: first
+        description: The first month, project, period, or group of the comparison.
+        data_tests: [not_null]
+      - name: second
+        description: The second one.
+        data_tests: [not_null]
+      - name: first_successes
+        description: Reruns, or green reruns, in the first one. Empty if the second one is compared with 50%.
+      - name: first_runs
+        description: Runs behind the first share.
+      - name: second_successes
+        description: Reruns, or green reruns, in the second one.
+      - name: second_runs
+        description: Runs behind the second share.
+      - name: difference
+        description: The second share minus the first, from -1 to 1.
+        data_tests: [not_null]
+      - name: standard_error
+        description: Standard error of the difference, from how much the weeks differ.
+      - name: p_value
+        description: How often chance alone gives a difference this large, before the adjustment.
+        data_tests: [not_null]
+      - name: adjusted_p_value
+        description: The same after Holm's adjustment inside the family.
+        data_tests: [not_null]
+      - name: holds
+        description: True if the adjusted value is below 0.05.
+        data_tests: [not_null]
+      - name: held_before
+        description: True if the study counted the difference as real before the adjustment.
         data_tests: [not_null]

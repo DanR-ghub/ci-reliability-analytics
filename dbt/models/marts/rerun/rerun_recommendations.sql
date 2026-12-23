@@ -69,62 +69,50 @@ first_logs as (
     group by repository
 ),
 
--- 95% Wilson intervals for the first and the second rerun.
+-- The success of the first and the second rerun, with intervals that count with runs of a week that fail together.
 success as (
     select
-        *,
-        successful_reruns / reruns as rate,
-        (rate + 1.9208 / reruns) / (1 + 3.8416 / reruns) as center,
-        1.96 * sqrt(rate * (1 - rate) / reruns + 0.9604 / reruns ** 2) / (1 + 3.8416 / reruns) as margin
-    from {{ ref('rerun_success_by_number') }}
+        f.repository,
+        f.successes as successful_first_reruns,
+        f.runs as first_reruns,
+        s.successes as successful_second_reruns,
+        s.runs as second_reruns
+    from {{ ref('rerun_rate_intervals') }} as f
+    join {{ ref('rerun_rate_intervals') }} as s using (repository)
+    where f.share = 'first rerun' and s.share = 'second rerun' and s.runs >= 25 and s.high < f.low
 ),
 
--- Reruns that bots started, with a 95% Wilson interval for their success and the job hours of those that failed.
+-- Projects where most reruns that bots start fail again, with the job hours of the reruns that failed.
 bot_reruns as (
     select
-        r.repository,
-        count(distinct r.run_id || '|' || r.run_attempt) as reruns,
-        count(distinct r.run_id || '|' || r.run_attempt) filter (where r.conclusion <> 'success') as failed_reruns,
-        sum(j.job_execution_seconds) filter (where r.conclusion <> 'success') / 3600 as failed_hours
-    from {{ ref('reruns_after_failure') }} as r
-    left join {{ ref('rerun_job_outcomes') }} as j
-        on j.repository = r.repository and j.run_id = r.run_id and j.run_attempt = r.run_attempt
-        and j.start_attribution = 'started_in_attempt'
-    where r.by_bot
-    group by r.repository
-),
-
-bot_success as (
-    select
-        *,
-        1 - failed_reruns / reruns as rate,
-        (rate + 1.9208 / reruns) / (1 + 3.8416 / reruns) as center,
-        1.96 * sqrt(rate * (1 - rate) / reruns + 0.9604 / reruns ** 2) / (1 + 3.8416 / reruns) as margin
-    from bot_reruns
-),
-
--- The same intervals for the bot reruns after a failed build and after a failed test.
-bot_kinds as (
-    select
-        *,
-        successful_reruns / reruns as rate,
-        (rate + 1.9208 / reruns) / (1 + 3.8416 / reruns) as center,
-        1.96 * sqrt(rate * (1 - rate) / reruns + 0.9604 / reruns ** 2) / (1 + 3.8416 / reruns) as margin
-    from {{ ref('rerun_bot_reruns_by_failed_jobs') }}
-    where reruns >= 25
+        i.repository,
+        i.runs as reruns,
+        i.runs - i.successes as failed_reruns,
+        (
+            select sum(j.job_execution_seconds) / 3600
+            from {{ ref('reruns_after_failure') }} as r
+            join {{ ref('rerun_job_outcomes') }} as j
+                on j.repository = r.repository and j.run_id = r.run_id and j.run_attempt = r.run_attempt
+                and j.start_attribution = 'started_in_attempt'
+            where r.by_bot and r.conclusion <> 'success' and r.repository = i.repository
+        ) as failed_hours
+    from {{ ref('rerun_rate_intervals') }} as i
+    where i.share = 'bot reruns' and i.runs >= 25 and i.high < 0.5
 ),
 
 builds_fail_again as (
     select
         b.repository,
-        b.reruns,
-        b.successful_reruns,
-        b.failed_hours,
-        t.reruns as test_reruns,
-        t.successful_reruns as successful_test_reruns
-    from bot_kinds as b
-    join bot_kinds as t using (repository)
-    where b.failed_jobs = 'builds' and t.failed_jobs = 'tests' and b.center + b.margin < t.center - t.margin
+        b.runs as reruns,
+        b.successes as successful_reruns,
+        k.failed_hours,
+        t.runs as test_reruns,
+        t.successes as successful_test_reruns
+    from {{ ref('rerun_rate_intervals') }} as b
+    join {{ ref('rerun_rate_intervals') }} as t using (repository)
+    join {{ ref('rerun_bot_reruns_by_failed_jobs') }} as k on k.repository = b.repository and k.failed_jobs = 'builds'
+    where b.share = 'bot reruns of builds' and t.share = 'bot reruns of tests' and b.runs >= 25 and t.runs >= 25
+        and b.high < t.low
 ),
 
 rules as (
@@ -202,15 +190,12 @@ where assumption = 'never pass' and sooner_runs >= 25
 union all
 
 select
-    f.repository,
+    repository,
     20,
     'Check the failure before a second rerun',
     format('{:,} of {:,} second reruns succeeded, compared with {:,} of {:,} first ones.',
-        s.successful_reruns, s.reruns, f.successful_reruns, f.reruns)
-from success as f
-join success as s using (repository)
-where f.rerun_number = 1 and s.rerun_number = 2 and s.reruns >= 25
-    and s.center + s.margin < f.center - f.margin
+        successful_second_reruns, second_reruns, successful_first_reruns, first_reruns)
+from success
 
 union all
 
@@ -229,9 +214,8 @@ select
             || 'The build reruns that failed again took {:,} job hours.',
             k.successful_test_reruns, k.test_reruns, k.successful_reruns, k.reruns, round(k.failed_hours)::bigint)
     end
-from bot_success as s
+from bot_reruns as s
 left join builds_fail_again as k using (repository)
-where s.reruns >= 25 and s.center + s.margin < 0.5
 ),
 
 -- Where to start when the random failures are spread over many jobs and the logs give no advice, or when no rule fits

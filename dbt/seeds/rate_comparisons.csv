@@ -1,0 +1,228 @@
+family,project,first,second,first_successes,first_runs,second_successes,second_runs,difference,standard_error,p_value,adjusted_p_value,holds,held_before
+rerun-rate-months,angular/angular,2026-02,2026-03,48,299,12,315,-0.12244,0.0293651,0.000216986,0.0121512,True,True
+rerun-rate-months,angular/angular,2026-03,2026-04,12,315,21,256,0.043936,0.0240508,0.0770714,1,False,False
+rerun-rate-months,angular/angular,2026-04,2026-05,21,256,23,209,0.0280166,0.0334213,0.408089,1,False,False
+rerun-rate-months,angular/angular,2026-05,2026-06,23,209,13,127,-0.00768564,0.0426229,0.858041,1,False,False
+rerun-rate-months,angular/angular,2026-06,2026-07,13,127,12,176,-0.0341804,0.0392363,0.390166,1,False,False
+rerun-rate-months,angular/angular,2026-07,2026-08,12,176,14,156,0.0215618,0.0361856,0.555456,1,False,False
+rerun-rate-months,angular/angular,2026-08,2026-09,14,156,10,234,-0.0470085,0.0304242,0.132155,1,False,False
+rerun-rate-months,angular/angular,2026-09,2026-10,10,234,23,344,0.0241254,0.0240813,0.32394,1,False,False
+rerun-rate-months,angular/angular,2026-10,2026-11,23,344,20,245,0.0147722,0.0266371,0.583043,1,False,False
+rerun-rate-months,apache/airflow,2026-06,2026-07,125,1297,130,1498,-0.00959388,0.0424272,0.823399,1,False,False
+rerun-rate-months,apache/airflow,2026-07,2026-08,130,1498,77,912,-0.00235255,0.0457199,0.959473,1,False,False
+rerun-rate-months,apache/airflow,2026-08,2026-09,77,912,99,1089,0.00647927,0.0493887,0.896936,1,False,False
+rerun-rate-months,apache/airflow,2026-09,2026-10,99,1089,237,1821,0.0392392,0.047559,0.419069,1,False,True
+rerun-rate-months,apache/airflow,2026-10,2026-11,237,1821,133,507,0.132179,0.0713233,0.0786606,1,False,True
+rerun-rate-months,containerd/containerd,2026-06,2026-07,83,333,95,336,0.0334888,0.0407455,0.420823,1,False,False
+rerun-rate-months,containerd/containerd,2026-07,2026-08,95,336,95,318,0.016004,0.0423543,0.709514,1,False,False
+rerun-rate-months,containerd/containerd,2026-08,2026-09,95,318,98,444,-0.0780214,0.0380966,0.0539192,1,False,False
+rerun-rate-months,containerd/containerd,2026-09,2026-10,98,444,113,383,0.0743184,0.0362512,0.0536945,1,False,False
+rerun-rate-months,containerd/containerd,2026-10,2026-11,113,383,106,394,-0.0260036,0.0384959,0.5071,1,False,False
+rerun-rate-months,microsoft/vscode,2026-06,2026-07,401,1029,288,1012,-0.105114,0.0704906,0.151521,1,False,True
+rerun-rate-months,microsoft/vscode,2026-07,2026-08,288,1012,356,1174,0.0186518,0.0658398,0.779865,1,False,False
+rerun-rate-months,microsoft/vscode,2026-08,2026-09,356,1174,619,1572,0.0905291,0.0621518,0.160753,1,False,True
+rerun-rate-months,microsoft/vscode,2026-09,2026-10,619,1572,803,2118,-0.0146346,0.0545534,0.791244,1,False,False
+rerun-rate-months,microsoft/vscode,2026-10,2026-11,803,2118,293,967,-0.0761323,0.062542,0.237659,1,False,True
+rerun-rate-months,moby/moby,2026-06,2026-07,94,194,88,243,-0.122396,0.0509474,0.0261165,1,False,False
+rerun-rate-months,moby/moby,2026-07,2026-08,88,243,103,210,0.128336,0.0499421,0.0182847,0.987371,False,False
+rerun-rate-months,moby/moby,2026-08,2026-09,103,210,105,244,-0.0601483,0.0503417,0.246142,1,False,False
+rerun-rate-months,moby/moby,2026-09,2026-10,105,244,98,259,-0.0519495,0.046983,0.281977,1,False,False
+rerun-rate-months,moby/moby,2026-10,2026-11,98,259,57,146,0.0120326,0.0539937,0.825911,1,False,False
+rerun-rate-months,netty/netty,2026-02,2026-03,46,152,50,165,0.000398724,0.0786926,0.995989,1,False,False
+rerun-rate-months,netty/netty,2026-03,2026-04,50,165,23,152,-0.151715,0.0721039,0.0433154,1,False,True
+rerun-rate-months,netty/netty,2026-04,2026-05,23,152,16,111,-0.00717165,0.0675913,0.916163,1,False,False
+rerun-rate-months,netty/netty,2026-05,2026-06,16,111,23,138,0.0225225,0.070589,0.75175,1,False,False
+rerun-rate-months,netty/netty,2026-06,2026-07,23,138,15,149,-0.0659955,0.0609977,0.287368,1,False,False
+rerun-rate-months,netty/netty,2026-07,2026-08,15,149,31,213,0.0448688,0.0541852,0.413768,1,False,False
+rerun-rate-months,netty/netty,2026-08,2026-09,31,213,35,180,0.0489045,0.0576526,0.402593,1,False,False
+rerun-rate-months,netty/netty,2026-09,2026-10,35,180,20,342,-0.135965,0.0430676,0.00346459,0.190552,False,True
+rerun-rate-months,netty/netty,2026-10,2026-11,20,342,25,174,0.0851986,0.0400221,0.0410658,1,False,True
+rerun-rate-months,python/cpython,2026-06,2026-07,169,681,246,886,0.0294879,0.0277933,0.301347,1,False,False
+rerun-rate-months,python/cpython,2026-07,2026-08,246,886,139,462,0.0232134,0.0320387,0.477124,1,False,False
+rerun-rate-months,python/cpython,2026-08,2026-09,139,462,95,449,-0.0892845,0.035786,0.0214634,1,False,True
+rerun-rate-months,python/cpython,2026-09,2026-10,95,449,210,831,0.0411263,0.0308417,0.197369,1,False,False
+rerun-rate-months,python/cpython,2026-10,2026-11,210,831,107,413,0.00637232,0.0324264,0.846189,1,False,False
+rerun-rate-months,pytorch/pytorch,2026-06,2026-07,125,695,181,726,0.0694552,0.0563641,0.241451,1,False,True
+rerun-rate-months,pytorch/pytorch,2026-07,2026-08,181,726,78,467,-0.0822877,0.0631886,0.217269,1,False,True
+rerun-rate-months,pytorch/pytorch,2026-08,2026-09,78,467,45,439,-0.0645179,0.0588357,0.294345,1,False,True
+rerun-rate-months,trinodb/trino,2026-06,2026-07,140,494,126,493,-0.0278227,0.0341018,0.424183,1,False,False
+rerun-rate-months,trinodb/trino,2026-07,2026-08,126,493,122,662,-0.0712881,0.0294917,0.025313,1,False,True
+rerun-rate-months,trinodb/trino,2026-08,2026-09,122,662,103,418,0.0621215,0.0306309,0.0560838,1,False,False
+rerun-rate-months,trinodb/trino,2026-09,2026-10,103,418,89,428,-0.0384676,0.0347743,0.281766,1,False,False
+rerun-rate-months,trinodb/trino,2026-10,2026-11,89,428,70,300,0.0253894,0.0375595,0.506797,1,False,False
+rerun-rate-months,vercel/next.js,2026-06,2026-07,388,1256,343,1233,-0.0307339,0.0424002,0.476938,1,False,False
+rerun-rate-months,vercel/next.js,2026-07,2026-08,343,1233,443,1521,0.0130725,0.0401869,0.748339,1,False,False
+rerun-rate-months,vercel/next.js,2026-08,2026-09,443,1521,417,1975,-0.0801165,0.0341175,0.0292575,1,False,True
+rerun-rate-months,vercel/next.js,2026-09,2026-10,417,1975,400,1487,0.0578587,0.033854,0.102912,1,False,True
+rerun-rate-months,vercel/next.js,2026-10,2026-11,400,1487,358,1335,-0.000833189,0.0388064,0.983083,1,False,False
+rerun-rate-projects,,angular/angular,apache/airflow,199,2437,914,7533,0.039675,0.0174197,0.0322766,0.355042,False,True
+rerun-rate-projects,,angular/angular,containerd/containerd,199,2437,636,2364,0.187378,0.0156994,8.64171e-12,3.71594e-10,True,True
+rerun-rate-projects,,angular/angular,microsoft/vscode,199,2437,2857,8176,0.26778,0.0239163,9.04853e-11,3.52893e-09,True,True
+rerun-rate-projects,,angular/angular,moby/moby,199,2437,565,1352,0.336242,0.0180078,0,0,True,True
+rerun-rate-projects,,angular/angular,netty/netty,199,2437,303,1866,0.0807216,0.0172843,4.79482e-05,0.00119871,True,True
+rerun-rate-projects,,angular/angular,python/cpython,199,2437,1026,3943,0.17855,0.0126057,8.19337e-13,3.60508e-11,True,True
+rerun-rate-projects,,angular/angular,pytorch/pytorch,199,2437,429,2327,0.1027,0.0242066,0.00084436,0.0168872,True,True
+rerun-rate-projects,,angular/angular,trinodb/trino,199,2437,686,2941,0.151596,0.0141255,1.18909e-10,4.51855e-09,True,True
+rerun-rate-projects,,angular/angular,vercel/next.js,199,2437,2636,9616,0.192469,0.0162077,1.13885e-11,4.78318e-10,True,True
+rerun-rate-projects,,apache/airflow,containerd/containerd,914,7533,636,2364,0.147703,0.018767,5.32157e-08,1.80933e-06,True,True
+rerun-rate-projects,,apache/airflow,microsoft/vscode,914,7533,2857,8176,0.228105,0.0287699,5.11775e-08,1.79121e-06,True,True
+rerun-rate-projects,,apache/airflow,moby/moby,914,7533,565,1352,0.296567,0.0247964,2.57881e-11,1.05731e-09,True,True
+rerun-rate-projects,,apache/airflow,netty/netty,914,7533,303,1866,0.0410466,0.0232714,0.0909225,0.517036,False,True
+rerun-rate-projects,,apache/airflow,python/cpython,914,7533,1026,3943,0.138875,0.0175593,5.42395e-08,1.80933e-06,True,True
+rerun-rate-projects,,apache/airflow,pytorch/pytorch,914,7533,429,2327,0.0630247,0.0284591,0.0441361,0.397225,False,True
+rerun-rate-projects,,apache/airflow,trinodb/trino,914,7533,686,2941,0.111921,0.020823,1.79624e-05,0.000484986,True,True
+rerun-rate-projects,,apache/airflow,vercel/next.js,914,7533,2636,9616,0.152794,0.0182254,1.7726e-08,6.38137e-07,True,True
+rerun-rate-projects,,containerd/containerd,microsoft/vscode,636,2364,2857,8176,0.0804018,0.0222699,0.00147792,0.0266026,True,True
+rerun-rate-projects,,containerd/containerd,moby/moby,636,2364,565,1352,0.148864,0.0218243,6.10907e-07,1.89381e-05,True,True
+rerun-rate-projects,,containerd/containerd,netty/netty,636,2364,303,1866,-0.106656,0.0229926,9.61383e-05,0.00221118,True,True
+rerun-rate-projects,,containerd/containerd,python/cpython,636,2364,1026,3943,-0.00882757,0.0144076,0.546117,1,False,False
+rerun-rate-projects,,containerd/containerd,pytorch/pytorch,636,2364,429,2327,-0.084678,0.0267673,0.00700665,0.1051,False,True
+rerun-rate-projects,,containerd/containerd,trinodb/trino,636,2364,686,2941,-0.0357815,0.017919,0.0572813,0.45825,False,True
+rerun-rate-projects,,containerd/containerd,vercel/next.js,636,2364,2636,9616,0.00509092,0.0182757,0.782912,1,False,False
+rerun-rate-projects,,microsoft/vscode,moby/moby,2857,8176,565,1352,0.068462,0.0291423,0.027834,0.334008,False,True
+rerun-rate-projects,,microsoft/vscode,netty/netty,2857,8176,303,1866,-0.187058,0.0282512,9.51156e-07,2.85347e-05,True,True
+rerun-rate-projects,,microsoft/vscode,python/cpython,2857,8176,1026,3943,-0.0892294,0.0244073,0.00132562,0.0251869,True,True
+rerun-rate-projects,,microsoft/vscode,pytorch/pytorch,2857,8176,429,2327,-0.16508,0.0306087,9.9454e-05,0.00221118,True,True
+rerun-rate-projects,,microsoft/vscode,trinodb/trino,2857,8176,686,2941,-0.116183,0.0227317,3.57626e-05,0.000929827,True,True
+rerun-rate-projects,,microsoft/vscode,vercel/next.js,2857,8176,2636,9616,-0.0753109,0.0272694,0.0111221,0.144588,False,True
+rerun-rate-projects,,moby/moby,netty/netty,565,1352,303,1866,-0.25552,0.0226159,7.90507e-11,3.16203e-09,True,True
+rerun-rate-projects,,moby/moby,python/cpython,565,1352,1026,3943,-0.157691,0.0202532,7.1259e-08,2.28029e-06,True,True
+rerun-rate-projects,,moby/moby,pytorch/pytorch,565,1352,429,2327,-0.233542,0.0305793,2.55275e-06,7.14771e-05,True,True
+rerun-rate-projects,,moby/moby,trinodb/trino,565,1352,686,2941,-0.184645,0.0214932,1.30509e-08,4.82883e-07,True,True
+rerun-rate-projects,,moby/moby,vercel/next.js,565,1352,2636,9616,-0.143773,0.022218,1.37179e-06,3.97818e-05,True,True
+rerun-rate-projects,,netty/netty,python/cpython,303,1866,1026,3943,0.0978285,0.0203487,7.62478e-05,0.00182995,True,True
+rerun-rate-projects,,netty/netty,pytorch/pytorch,303,1866,429,2327,0.0219781,0.0319676,0.503146,1,False,False
+rerun-rate-projects,,netty/netty,trinodb/trino,303,1866,686,2941,0.0708746,0.0203613,0.00192796,0.0327753,True,True
+rerun-rate-projects,,netty/netty,vercel/next.js,303,1866,2636,9616,0.111747,0.0244243,0.000116368,0.00244373,True,True
+rerun-rate-projects,,python/cpython,pytorch/pytorch,1026,3943,429,2327,-0.0758504,0.0244841,0.00797527,0.111654,False,True
+rerun-rate-projects,,python/cpython,trinodb/trino,1026,3943,686,2941,-0.026954,0.0150311,0.0861726,0.517036,False,False
+rerun-rate-projects,,python/cpython,vercel/next.js,1026,3943,2636,9616,0.0139185,0.0144833,0.346601,1,False,False
+rerun-rate-projects,,pytorch/pytorch,trinodb/trino,429,2327,686,2941,0.0488965,0.0250641,0.0716709,0.501696,False,True
+rerun-rate-projects,,pytorch/pytorch,vercel/next.js,429,2327,2636,9616,0.0897689,0.027243,0.0054012,0.0864192,False,True
+rerun-rate-projects,,trinodb/trino,vercel/next.js,686,2941,2636,9616,0.0408725,0.0181337,0.0335861,0.355042,False,True
+recovery-months,apache/airflow,2026-06,2026-07,80,125,82,130,-0.00923077,0.0853201,0.914923,1,False,False
+recovery-months,apache/airflow,2026-07,2026-08,82,130,56,77,0.0965035,0.0959204,0.326395,1,False,False
+recovery-months,apache/airflow,2026-08,2026-09,56,77,65,99,-0.0707071,0.0996561,0.486198,1,False,False
+recovery-months,apache/airflow,2026-09,2026-10,65,99,149,237,-0.0278737,0.0814281,0.735689,1,False,False
+recovery-months,apache/airflow,2026-10,2026-11,149,237,93,133,0.0705561,0.0729224,0.344824,1,False,False
+recovery-months,containerd/containerd,2026-06,2026-07,76,83,91,95,0.0422321,0.0371699,0.269308,1,False,False
+recovery-months,containerd/containerd,2026-07,2026-08,91,95,90,95,-0.0105263,0.031667,0.743041,1,False,False
+recovery-months,containerd/containerd,2026-08,2026-09,90,95,87,98,-0.0596133,0.0407887,0.159409,1,False,False
+recovery-months,containerd/containerd,2026-09,2026-10,87,98,101,113,0.00605021,0.0441974,0.892486,1,False,False
+recovery-months,containerd/containerd,2026-10,2026-11,101,113,83,106,-0.110786,0.0509068,0.0416934,1,False,False
+recovery-months,microsoft/vscode,2026-06,2026-07,336,401,227,288,-0.0497108,0.0299721,0.112804,1,False,False
+recovery-months,microsoft/vscode,2026-07,2026-08,227,288,281,356,0.0011314,0.0324708,0.97255,1,False,False
+recovery-months,microsoft/vscode,2026-08,2026-09,281,356,512,619,0.0378147,0.0260169,0.161606,1,False,False
+recovery-months,microsoft/vscode,2026-09,2026-10,512,619,672,803,0.00972122,0.0200432,0.632937,1,False,False
+recovery-months,microsoft/vscode,2026-10,2026-11,672,803,252,293,0.0232065,0.0249206,0.362847,1,False,False
+recovery-months,moby/moby,2026-06,2026-07,81,94,81,88,0.0587524,0.047497,0.230426,1,False,False
+recovery-months,moby/moby,2026-07,2026-08,81,88,88,103,-0.0660856,0.0474475,0.178966,1,False,False
+recovery-months,moby/moby,2026-08,2026-09,88,103,96,105,0.0599168,0.0453633,0.201476,1,False,False
+recovery-months,moby/moby,2026-09,2026-10,96,105,81,98,-0.0877551,0.0480566,0.0828061,1,False,False
+recovery-months,moby/moby,2026-10,2026-11,81,98,46,57,-0.0195131,0.0656145,0.769236,1,False,False
+recovery-months,netty/netty,2026-02,2026-03,21,46,38,50,0.303478,0.119484,0.0163178,0.620075,False,True
+recovery-months,netty/netty,2026-08,2026-09,12,31,24,35,0.298618,0.147573,0.0517128,1,False,False
+recovery-months,python/cpython,2026-06,2026-07,143,169,187,246,-0.0859912,0.0599368,0.166826,1,False,False
+recovery-months,python/cpython,2026-07,2026-08,187,246,110,139,0.0312043,0.0662333,0.642648,1,False,False
+recovery-months,python/cpython,2026-08,2026-09,110,139,86,95,0.113896,0.0729802,0.134292,1,False,False
+recovery-months,python/cpython,2026-09,2026-10,86,95,184,210,-0.0290727,0.058581,0.625106,1,False,False
+recovery-months,python/cpython,2026-10,2026-11,184,210,95,107,0.01166,0.0573489,0.840942,1,False,False
+recovery-months,pytorch/pytorch,2026-06,2026-07,28,125,76,181,0.19589,0.11272,0.107808,1,False,True
+recovery-months,pytorch/pytorch,2026-07,2026-08,76,181,18,78,-0.18912,0.13327,0.181327,1,False,True
+recovery-months,pytorch/pytorch,2026-08,2026-09,18,78,24,45,0.302564,0.181646,0.121646,1,False,True
+recovery-months,trinodb/trino,2026-06,2026-07,131,140,99,126,-0.15,0.0420073,0.00191377,0.0765506,False,True
+recovery-months,trinodb/trino,2026-07,2026-08,99,126,105,122,0.0749415,0.0485233,0.138158,1,False,False
+recovery-months,trinodb/trino,2026-08,2026-09,105,122,84,103,-0.0451218,0.049056,0.368639,1,False,False
+recovery-months,trinodb/trino,2026-09,2026-10,84,103,73,89,0.00469074,0.0558753,0.933931,1,False,False
+recovery-months,trinodb/trino,2026-10,2026-11,73,89,68,70,0.151204,0.0506178,0.00728316,0.284043,False,True
+recovery-months,vercel/next.js,2026-06,2026-07,295,388,273,343,0.0356091,0.0545524,0.521351,1,False,False
+recovery-months,vercel/next.js,2026-07,2026-08,273,343,348,443,-0.0103653,0.0517959,0.843409,1,False,False
+recovery-months,vercel/next.js,2026-08,2026-09,348,443,308,417,-0.0469439,0.0513234,0.371262,1,False,False
+recovery-months,vercel/next.js,2026-09,2026-10,308,417,313,400,0.0438909,0.0528485,0.416058,1,False,False
+recovery-months,vercel/next.js,2026-10,2026-11,313,400,278,358,-0.00596369,0.0533229,0.912064,1,False,False
+recovery-projects,,angular/angular,apache/airflow,116,199,594,914,0.066976,0.0456558,0.158268,1,False,False
+recovery-projects,,angular/angular,containerd/containerd,116,199,569,636,0.31174,0.0438169,3.11855e-07,1.30979e-05,True,True
+recovery-projects,,angular/angular,microsoft/vscode,116,199,2353,2857,0.240677,0.04458,2.91927e-05,0.000817395,True,True
+recovery-projects,,angular/angular,moby/moby,116,199,492,565,0.287882,0.0461579,2.63616e-06,9.49019e-05,True,True
+recovery-projects,,angular/angular,netty/netty,116,199,197,303,0.0672504,0.0534748,0.221223,1,False,False
+recovery-projects,,angular/angular,python/cpython,116,199,859,1026,0.254317,0.052245,7.07537e-05,0.00169809,True,True
+recovery-projects,,angular/angular,pytorch/pytorch,116,199,146,429,-0.242588,0.0781289,0.00980402,0.155776,False,True
+recovery-projects,,angular/angular,trinodb/trino,116,199,594,686,0.282975,0.0455256,2.48696e-06,9.20176e-05,True,True
+recovery-projects,,angular/angular,vercel/next.js,116,199,2041,2636,0.191365,0.0434497,0.000207853,0.00457277,True,True
+recovery-projects,,apache/airflow,containerd/containerd,594,914,569,636,0.244763,0.0222625,8.02522e-10,3.61135e-08,True,True
+recovery-projects,,apache/airflow,microsoft/vscode,594,914,2353,2857,0.173701,0.0230641,3.36051e-07,1.37781e-05,True,True
+recovery-projects,,apache/airflow,moby/moby,594,914,492,565,0.220906,0.027798,1.50408e-07,6.46753e-06,True,True
+recovery-projects,,apache/airflow,netty/netty,594,914,197,303,0.000274426,0.0508182,0.995746,1,False,False
+recovery-projects,,apache/airflow,python/cpython,594,914,859,1026,0.187341,0.0301424,4.99232e-06,0.000169739,True,True
+recovery-projects,,apache/airflow,pytorch/pytorch,594,914,146,429,-0.309564,0.055373,0.000151485,0.00348415,True,True
+recovery-projects,,apache/airflow,trinodb/trino,594,914,594,686,0.215999,0.0252403,4.81012e-08,2.11645e-06,True,True
+recovery-projects,,apache/airflow,vercel/next.js,594,914,2041,2636,0.124389,0.0204318,6.55883e-06,0.000209883,True,True
+recovery-projects,,containerd/containerd,microsoft/vscode,569,636,2353,2857,-0.0710629,0.0194601,0.001619,0.029142,True,True
+recovery-projects,,containerd/containerd,moby/moby,569,636,492,565,-0.0238576,0.0186366,0.213635,1,False,False
+recovery-projects,,containerd/containerd,netty/netty,569,636,197,303,-0.244489,0.0460135,1.58173e-05,0.000458701,True,True
+recovery-projects,,containerd/containerd,python/cpython,569,636,859,1026,-0.0574221,0.0286792,0.0576137,0.576137,False,True
+recovery-projects,,containerd/containerd,pytorch/pytorch,569,636,146,429,-0.554328,0.0601664,1.4429e-06,5.77161e-05,True,True
+recovery-projects,,containerd/containerd,trinodb/trino,569,636,594,686,-0.0287649,0.0261945,0.283217,1,False,False
+recovery-projects,,containerd/containerd,vercel/next.js,569,636,2041,2636,-0.120375,0.0192034,1.68155e-06,6.38989e-05,True,True
+recovery-projects,,microsoft/vscode,moby/moby,2353,2857,492,565,0.0472053,0.0193239,0.0241406,0.265546,False,True
+recovery-projects,,microsoft/vscode,netty/netty,2353,2857,197,303,-0.173426,0.0415087,0.000477707,0.00947285,True,True
+recovery-projects,,microsoft/vscode,python/cpython,2353,2857,859,1026,0.0136408,0.0195045,0.492505,1,False,False
+recovery-projects,,microsoft/vscode,pytorch/pytorch,2353,2857,146,429,-0.483265,0.0601223,5.52985e-06,0.000182485,True,True
+recovery-projects,,microsoft/vscode,trinodb/trino,2353,2857,594,686,0.042298,0.0160517,0.0160059,0.192071,False,True
+recovery-projects,,microsoft/vscode,vercel/next.js,2353,2857,2041,2636,-0.049312,0.0173324,0.0101112,0.155776,False,True
+recovery-projects,,moby/moby,netty/netty,492,565,197,303,-0.220631,0.0423559,3.0435e-05,0.000821744,True,True
+recovery-projects,,moby/moby,python/cpython,492,565,859,1026,-0.0335645,0.0256887,0.204715,1,False,False
+recovery-projects,,moby/moby,pytorch/pytorch,492,565,146,429,-0.53047,0.0582108,1.60971e-06,6.27785e-05,True,True
+recovery-projects,,moby/moby,trinodb/trino,492,565,594,686,-0.00490725,0.0272231,0.858574,1,False,False
+recovery-projects,,moby/moby,vercel/next.js,492,565,2041,2636,-0.0965172,0.0196428,6.25028e-05,0.00159904,True,True
+recovery-projects,,netty/netty,python/cpython,197,303,859,1026,0.187067,0.0428918,0.000244709,0.00513889,True,True
+recovery-projects,,netty/netty,pytorch/pytorch,197,303,146,429,-0.309839,0.0757549,0.00172046,0.0292478,True,True
+recovery-projects,,netty/netty,trinodb/trino,197,303,594,686,0.215724,0.0443748,6.15015e-05,0.00159904,True,True
+recovery-projects,,netty/netty,vercel/next.js,197,303,2041,2636,0.124114,0.044235,0.00973597,0.155776,False,True
+recovery-projects,,python/cpython,pytorch/pytorch,859,1026,146,429,-0.496906,0.0639712,7.68874e-06,0.000238351,True,True
+recovery-projects,,python/cpython,trinodb/trino,859,1026,594,686,0.0286572,0.0258743,0.279898,1,False,False
+recovery-projects,,python/cpython,vercel/next.js,859,1026,2041,2636,-0.0629528,0.0236872,0.0143062,0.18598,False,True
+recovery-projects,,pytorch/pytorch,trinodb/trino,146,429,594,686,0.525563,0.0642936,4.69721e-06,0.000164402,True,True
+recovery-projects,,pytorch/pytorch,vercel/next.js,146,429,2041,2636,0.433953,0.0600207,1.51797e-05,0.000455392,True,True
+recovery-projects,,trinodb/trino,vercel/next.js,594,686,2041,2636,-0.09161,0.0226079,0.000473642,0.00947285,True,True
+recovery-new-weeks,angular/angular,original window,new weeks,24,41,30,49,0.026879,0.128103,0.841776,1,False,False
+recovery-new-weeks,apache/airflow,original window,new weeks,233,359,283,431,0.00758746,0.0500672,0.885132,1,False,False
+recovery-new-weeks,containerd/containerd,original window,new weeks,161,194,344,371,0.0973268,0.0414987,0.0552628,0.552628,False,False
+recovery-new-weeks,microsoft/vscode,original window,new weeks,834,993,1356,1664,-0.0249753,0.0150358,0.160507,1,False,False
+recovery-new-weeks,moby/moby,original window,new weeks,116,144,346,390,0.0816239,0.0439212,0.111426,1,False,False
+recovery-new-weeks,netty/netty,original window,new weeks,21,33,66,104,-0.00174825,0.133347,0.990051,1,False,False
+recovery-new-weeks,python/cpython,original window,new weeks,257,295,526,649,-0.0607088,0.0364785,0.153159,1,False,False
+recovery-new-weeks,pytorch/pytorch,original window,new weeks,44,146,102,283,0.0590542,0.115058,0.627894,1,False,False
+recovery-new-weeks,trinodb/trino,original window,new weeks,125,142,419,491,-0.0269212,0.0423265,0.547385,1,False,False
+recovery-new-weeks,vercel/next.js,original window,new weeks,516,667,1224,1591,-0.00428573,0.0315825,0.896015,1,False,False
+rerun-rate-summer,angular/angular,original window,summer weeks,41,545,40,486,0.00707517,0.0198819,0.734225,1,False,False
+rerun-rate-summer,apache/airflow,original window,summer weeks,359,2253,341,3854,-0.0708636,0.0492916,0.20432,1,False,False
+rerun-rate-summer,containerd/containerd,original window,summer weeks,194,699,303,1106,-0.00357912,0.0291205,0.906009,1,False,False
+rerun-rate-summer,microsoft/vscode,original window,summer weeks,993,2856,1135,3566,-0.0294053,0.0506566,0.58308,1,False,False
+rerun-rate-summer,moby/moby,original window,summer weeks,144,371,318,721,0.0529139,0.0360479,0.193522,1,False,False
+rerun-rate-summer,netty/netty,original window,summer weeks,33,450,72,523,0.064334,0.0308342,0.0928229,0.835406,False,False
+rerun-rate-summer,python/cpython,original window,summer weeks,295,1163,577,2129,0.0173649,0.0198494,0.419261,1,False,False
+rerun-rate-summer,trinodb/trino,original window,summer weeks,142,644,410,1732,0.0162237,0.0269051,0.566223,1,False,False
+rerun-rate-summer,vercel/next.js,original window,summer weeks,667,2421,1241,4283,0.0142442,0.0250767,0.588723,1,False,False
+recovery-summer,angular/angular,original window,summer weeks,24,41,28,40,0.114634,0.1184,0.37577,1,False,False
+recovery-summer,apache/airflow,original window,summer weeks,233,359,220,341,-0.00386378,0.0534307,0.944996,1,False,False
+recovery-summer,containerd/containerd,original window,summer weeks,161,194,283,303,0.104096,0.0420642,0.046116,0.415044,False,True
+recovery-summer,microsoft/vscode,original window,summer weeks,834,993,923,1135,-0.0266633,0.0164091,0.168015,1,False,False
+recovery-summer,moby/moby,original window,summer weeks,116,144,278,318,0.0686583,0.0440216,0.168812,1,False,False
+recovery-summer,netty/netty,original window,summer weeks,21,33,45,72,-0.0113636,0.147402,0.941568,1,False,False
+recovery-summer,python/cpython,original window,summer weeks,257,295,462,577,-0.0704932,0.0384922,0.122768,0.982147,False,False
+recovery-summer,trinodb/trino,original window,summer weeks,125,142,354,410,-0.0168671,0.0433133,0.709926,1,False,False
+recovery-summer,vercel/next.js,original window,summer weeks,516,667,953,1241,-0.0056841,0.0343327,0.873351,1,False,False
+second-rerun,angular/angular,first rerun,second rerun,101,199,14,31,-0.0559248,0.0961508,0.580218,1,False,False
+second-rerun,apache/airflow,first rerun,second rerun,569,914,18,72,-0.372538,0.0699117,0.00011149,0.00078043,True,True
+second-rerun,containerd/containerd,first rerun,second rerun,473,636,78,114,-0.0595002,0.0476862,0.228552,0.706878,False,False
+second-rerun,microsoft/vscode,first rerun,second rerun,2084,2857,222,331,-0.0587416,0.0271356,0.0481226,0.240613,False,False
+second-rerun,moby/moby,first rerun,second rerun,443,565,44,63,-0.0856581,0.0603575,0.17672,0.706878,False,False
+second-rerun,netty/netty,first rerun,second rerun,177,303,18,33,-0.0387039,0.104313,0.716686,1,False,False
+second-rerun,python/cpython,first rerun,second rerun,791,1026,42,98,-0.342384,0.0565491,8.14465e-05,0.000651572,True,True
+second-rerun,trinodb/trino,first rerun,second rerun,560,686,31,50,-0.196327,0.070218,0.0127458,0.0764749,False,True
+second-rerun,vercel/next.js,first rerun,second rerun,1868,2636,115,312,-0.34006,0.0441406,2.63488e-07,2.37139e-06,True,True
+bot-reruns,pytorch/pytorch,50%,reruns by bots,,,104,369,-0.218157,0.0532929,0.00156784,0.00470352,True,True
+bot-reruns,pytorch/pytorch,builds,tests,34,222,65,93,0.545772,0.0554983,0.000266593,0.00106637,True,True
+bot-reruns,pytorch/pytorch,person,bot,26,60,104,369,-0.151491,0.159519,0.393808,0.393808,False,False
+bot-reruns,apache/airflow,person,bot,435,726,134,188,0.113592,0.0477962,0.0708134,0.141627,False,True

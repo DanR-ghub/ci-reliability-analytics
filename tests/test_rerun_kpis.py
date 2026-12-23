@@ -7,10 +7,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import duckdb
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "rerun_study")]
 
+from compare_rates import interval, times_fewer_runs
 from run_rerun_kpis import build_kpis
 
 
@@ -233,6 +235,29 @@ class RerunKpisTests(unittest.TestCase):
                 and job_execution_seconds is not null
             order by job_id
         """).fetchall(), [(129418773769, 71), (129419489308, 4)])
+
+    def test_intervals_match_the_python_formula(self):
+        green, runs = np.array([1, 7, 2, 8]), np.array([8, 9, 8, 8])
+        example, run_id = snapshot(1), 0
+        for week_number, day in enumerate(("2026-10-27", "2026-11-03", "2026-11-10", "2026-11-17")):
+            for number in range(runs[week_number]):
+                run_id += 1
+                created_at = f"{day}T00:00:00Z"
+                add_run(example, run_id, ["failure", "success" if number < green[week_number] else "failure"],
+                        created_at=created_at, starts=[created_at] * 2)
+        with TemporaryDirectory() as directory:
+            with duckdb.connect(str(build_weeks(directory, [example])), read_only=True) as db:
+                found = db.execute("""
+                    select share, weeks, runs, successes, times_fewer_runs, low, high
+                    from analytics.rerun_rate_intervals order by share desc
+                """).fetchall()
+        fewer = float(times_fewer_runs(green, runs))
+        self.assertGreater(fewer, 3)
+        self.assertEqual(["recovery", "first rerun"], [row[0] for row in found])
+        for row in found:
+            with self.subTest(row[0]):
+                self.assertEqual((4, 33, 18), row[1:4])
+                np.testing.assert_allclose(row[4:], (fewer, *interval(18, 33, fewer)), rtol=1e-4)
 
     def test_starters_second_reruns_costs_and_jobs(self):
         second, third = "2026-10-27T00:00:00Z", "2026-10-28T00:00:00Z"

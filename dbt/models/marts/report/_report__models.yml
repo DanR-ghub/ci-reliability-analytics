@@ -29,6 +29,11 @@ models:
         description: Runs that GitHub listed in the window. Larger than listed_runs only for PyTorch, which is a random sample.
       - name: all_jobs_read
         description: True if the jobs of every rerun of a failed run were collected.
+      - name: recovery_times_fewer_runs
+        description: >
+          How many times fewer independent runs would be as certain about the recovery, from rerun_rate_intervals. The
+          reports divide the runs by it for the 95% interval of the recovery.
+        data_tests: [not_null]
 
   - name: report_failed_runs
     description: One row per failed run. Costs count only in the cost month, the last complete month of the data.

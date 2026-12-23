@@ -646,6 +646,47 @@ models:
       - name: failed_hours
         description: Job hours of those that did not succeed.
 
+  - name: rerun_rate_intervals
+    description: >
+      The shares that the reports and the recommendations compare, with 95% intervals. Runs of the same week often fail
+      together, so the interval counts fewer runs than there are. The method is in docs/analysis/rerun-study-protocol.md.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, share)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: share
+        description: >
+          What the share measures. recovery is the share of rerun failures that turned green. The others are the share
+          of reruns that succeeded.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [recovery, first rerun, second rerun, bot reruns, bot reruns of builds, bot reruns of tests]
+      - name: weeks
+        description: Weeks with at least one of these runs.
+      - name: runs
+        description: Runs, or reruns, behind the share.
+        data_tests: [not_null]
+      - name: successes
+        description: Those that turned green, or succeeded.
+      - name: rate
+        description: successes divided by runs.
+      - name: times_fewer_runs
+        description: >
+          How many times fewer independent runs would be as certain as these runs, from how much the weeks differ.
+          1 if the weeks do not differ more than chance explains.
+        data_tests: [not_null]
+      - name: low
+        description: Lower end of the 95% interval, from 0 to 1.
+        data_tests: [not_null]
+      - name: high
+        description: Upper end of the 95% interval, from 0 to 1.
+        data_tests: [not_null]
+
   - name: rerun_recommendations
     description: >
       What each project should do, in the order to do it. Every rule needs at least 25 cases, except for a test to

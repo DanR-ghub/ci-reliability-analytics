@@ -24,7 +24,10 @@ select
     not exists (
         from {{ ref('reruns_after_failure') }} as r
         where r.repository = k.repository and not r.has_job_listing
-    ) as all_jobs_read
+    ) as all_jobs_read,
+    -- The reports divide the runs by this number for the interval of the recovery, for the project and for each month.
+    i.times_fewer_runs as recovery_times_fewer_runs
 from {{ ref('rerun_workflow_kpis') }} as k
 join {{ ref('int_rerun_periods') }} as c using (repository, workflow_id)
 join {{ ref('projects') }} as p using (repository)
+left join {{ ref('rerun_rate_intervals') }} as i on i.repository = k.repository and i.share = 'recovery'
