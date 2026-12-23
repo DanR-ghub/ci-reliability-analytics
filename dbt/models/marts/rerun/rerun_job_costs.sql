@@ -22,9 +22,9 @@ machines as (
         replace(regexp_extract(label, '(ubuntu|windows|macos)', 1), 'ubuntu', 'linux') as os,
         regexp_matches(label, '(^|-)arm(-|$)') as arm,
         case
-            when regexp_matches(label, '-[0-9]+-core') then regexp_extract(label, '([0-9]+)-core', 1)::integer
+            when regexp_matches(label, '-[0-9]+-?core') then regexp_extract(label, '([0-9]+)-?core', 1)::integer
             when label = 'ubuntu-slim' then 1
-            when regexp_matches(label, '^(ubuntu|windows)-(latest|[0-9.]+)(-arm)?$') then 2
+            when regexp_matches(label, '^(ubuntu|windows)-(latest|[0-9.]+)(-vs[0-9]+)?(-arm)?$') then 2
             when regexp_matches(label, '^macos-(latest|[0-9]+)(-intel)?$') then 3
             when regexp_matches(label, '^macos-(latest|[0-9]+)-xlarge$') then 5
         end as cores

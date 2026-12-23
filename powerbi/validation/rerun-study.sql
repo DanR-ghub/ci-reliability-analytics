@@ -1,18 +1,18 @@
 -- Every number the report shows per project. Compare it with rerun-study.dax.
 -- Costs cover the cost month, the last complete month of the data, in every project. A week belongs to the month of
--- its Thursday.
+-- its Thursday. Weeks and months are in UTC, whatever time zone DuckDB runs in.
 with complete_months as (
     -- The month of the last week, or the month before it if the Thursday of the next week is in the same month.
     select date_trunc('month', window_end - interval 4 day)
         - case when month(window_end + interval 3 day) = month(window_end - interval 4 day) then interval 1 month else interval 0 month end
         as month
-    from analytics.rerun_workflow_kpis
+    from (select timezone('UTC', window_end) as window_end from analytics.rerun_workflow_kpis)
 ),
 
 cost_period as (
     select r.run_id, r.recovered
     from analytics.rerun_run_outcomes as r
-    where date_trunc('month', date_trunc('week', r.created_at) + interval 3 day) = (select max(month) from complete_months)
+    where date_trunc('month', date_trunc('week', timezone('UTC', r.created_at)) + interval 3 day) = (select max(month) from complete_months)
 ),
 
 starters as (

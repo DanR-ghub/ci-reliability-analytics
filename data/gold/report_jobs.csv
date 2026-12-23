@@ -209,8 +209,8 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 22346396985/2,netty/netty,64714001218,linux-x86_64-java11-boringssl build,ubuntu-latest,Failure,3123,0.318
 22346396985/2,netty/netty,64714001254,linux-x86_64-java11-boringssl-jdk8-tests build,ubuntu-latest,Success,2448,0.246
 22346396985/3,netty/netty,64811857251,linux-x86_64-java11-boringssl build,ubuntu-latest,Failure,2964,0.300
-22363090708/2,angular/angular,64747582281,test,Own machine,Failure,1486,
-22363090708/3,angular/angular,64755524794,test,Own machine,Success,1767,
+22363090708/2,angular/angular,64747582281,test,ubuntu-latest-8core,Failure,1486,0.550
+22363090708/3,angular/angular,64755524794,test,ubuntu-latest-8core,Success,1767,0.660
 22363090708/3,angular/angular,64758557496,artifacts,ubuntu-latest,Success,470,0.048
 22378981957/2,angular/angular,64776893940,test,ubuntu-latest,Failure,1179,0.120
 22402845986/2,netty/netty,64865098806,linux-x86_64-java21 build,ubuntu-latest,Success,4103,0.414
@@ -450,8 +450,8 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 25047405390/2,angular/angular,73396361863,test,ubuntu-latest,Success,380,0.042
 25068743544/2,angular/angular,73443592658,adev,ubuntu-latest,Failure,58,0.006
 25074156306/2,netty/netty,73477609718,windows-x86_64-java25-boringssl,windows-2022,Success,2156,0.360
-25152940116/2,angular/angular,73733642413,test,Own machine,Failure,1761,
-25152940116/3,angular/angular,73748084854,test,Own machine,Failure,1663,
+25152940116/2,angular/angular,73733642413,test,ubuntu-latest-8core,Failure,1761,0.660
+25152940116/3,angular/angular,73748084854,test,ubuntu-latest-8core,Failure,1663,0.616
 25193124759/2,angular/angular,73874354798,test,ubuntu-latest,Success,402,0.042
 25194912490/2,angular/angular,73890775890,test,ubuntu-latest,Success,355,0.036
 25207629686/2,angular/angular,73912050911,test,ubuntu-latest,Failure,379,0.042
@@ -466,7 +466,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 25382150638/2,netty/netty,74496744875,linux-x86_64-java25-adaptive build,ubuntu-22.04,Failure,625,0.066
 25382150638/2,netty/netty,74496744983,linux-x86_64-java25 build,ubuntu-22.04,Failure,1356,0.138
 25386295862/2,angular/angular,74457769668,test,ubuntu-latest,Success,431,0.048
-25436977557/2,angular/angular,74658419083,test,Own machine,Success,1766,
+25436977557/2,angular/angular,74658419083,test,ubuntu-latest-8core,Success,1766,0.660
 25436977557/2,angular/angular,74663458110,artifacts,ubuntu-latest,Success,485,0.054
 25472118455/2,netty/netty,74746486926,linux-x86_64-java11-boringssl build,ubuntu-22.04,Success,3100,0.312
 25537807115/2,netty/netty,74967511750,windows-x86_64-java11-boringssl,windows-2022,Failure,1297,0.220
@@ -530,10 +530,10 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26452971270/2,netty/netty,78032637205,linux-x86_64-java26 build,ubuntu-22.04,Success,2521,0.258
 26452971270/2,netty/netty,78032637241,linux-x86_64-java11-boringssl-jdk8-tests build,ubuntu-22.04,Success,2665,0.270
 26512428733/2,angular/angular,78083142419,test,ubuntu-latest,Success,352,0.036
-26512774668/2,angular/angular,78084738492,test,Own machine,Success,421,
+26512774668/2,angular/angular,78084738492,test,ubuntu-latest-8core,Success,421,0.176
 26512774668/2,angular/angular,78086181282,artifacts,ubuntu-latest,Success,503,0.054
 26537628125/2,angular/angular,78173065135,test,ubuntu-latest,Success,351,0.036
-26537671304/2,angular/angular,78183281742,test,Own machine,Success,511,
+26537671304/2,angular/angular,78183281742,test,ubuntu-latest-8core,Success,511,0.198
 26537671304/2,angular/angular,78184501008,artifacts,ubuntu-latest,Success,571,0.060
 26624495080/2,angular/angular,78459162857,test,ubuntu-latest,Success,293,0.030
 26729074109/2,pytorch/pytorch,78781241188,linux-docs / build-docs-python-false,Own machine,Failure,874,
@@ -585,7 +585,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26737482649/2,pytorch/pytorch,78802306073,linux-docs / build-docs-cpp-false,Own machine,Failure,343,
 26737482649/2,pytorch/pytorch,78802306082,linux-docs / build-docs-python-false,Own machine,Failure,878,
 26739687095/2,microsoft/vscode,78803074837,macOS / Electron,macos-14-xlarge,Success,1590,2.754
-26741630178/2,angular/angular,78809430493,test,Own machine,Success,405,
+26741630178/2,angular/angular,78809430493,test,ubuntu-latest-8core,Success,405,0.154
 26741630178/2,angular/angular,78810437640,artifacts,ubuntu-latest,Success,537,0.054
 26742869958/2,pytorch/pytorch,78831645034,linux-docs / build-docs-cpp-false,Own machine,Failure,359,
 26742869958/2,pytorch/pytorch,78831645050,linux-docs / build-docs-python-false,Own machine,Failure,862,
@@ -605,7 +605,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26746104432/2,pytorch/pytorch,78834168357,linux-docs / build-docs-cpp-false,Own machine,Failure,348,
 26746647609/2,pytorch/pytorch,78841411314,linux-docs / build-docs-cpp-false,Own machine,Failure,347,
 26746647609/2,pytorch/pytorch,78841411358,linux-docs / build-docs-python-false,Own machine,Failure,857,
-26746780247/2,python/cpython,78832432428,"Windows / Build and test (x64, tail-call)",Own machine,Success,658,
+26746780247/2,python/cpython,78832432428,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,658,0.110
 26746780247/2,python/cpython,78834091558,All required checks pass,ubuntu-latest,Success,4,0.006
 26747099654/2,python/cpython,78959145089,WASI / build and test,ubuntu-24.04-arm,Success,328,0.030
 26747099654/2,python/cpython,78959145279,Ubuntu / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Success,729,0.065
@@ -792,7 +792,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26756515211/2,vercel/next.js,78868410333,Test new and changed tests when deployed (2/5) / build,ubuntu-latest-16-core-oss,Success,103,0.084
 26756515211/2,vercel/next.js,78868772730,"thank you, next",ubuntu-latest,Success,3,0.006
 26757769228/2,microsoft/vscode,78868320951,Windows / Electron,Own machine,Success,1791,
-26757850941/2,python/cpython,78891228926,"Windows / Build and test (x64, switch-case)",Own machine,Success,1162,
+26757850941/2,python/cpython,78891228926,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1162,0.200
 26757850941/2,python/cpython,78894986096,All required checks pass,ubuntu-latest,Success,4,0.006
 26758232132/2,vercel/next.js,78872209350,test cache components dev (6/6) / build,ubuntu-latest-16-core-oss,Success,113,0.084
 26758232132/2,vercel/next.js,78872209953,test turbopack production (6/7) / build,ubuntu-latest-16-core-oss,Success,124,0.126
@@ -880,10 +880,10 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26768724283/2,pytorch/pytorch,78930778292,linux-docs / build-docs-python-false,Own machine,Failure,854,
 26768724293/2,pytorch/pytorch,78930967178,linux-docs / build-docs-cpp-false,Own machine,Failure,345,
 26768724293/2,pytorch/pytorch,78930967364,linux-docs / build-docs-python-false,Own machine,Failure,881,
-26769134701/2,python/cpython,78910517605,"Windows / Build and test (x64, tail-call)",Own machine,Success,639,
-26769134701/2,python/cpython,78910517619,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1233,
+26769134701/2,python/cpython,78910517605,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,639,0.110
+26769134701/2,python/cpython,78910517619,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1233,0.210
 26769134701/2,python/cpython,78914161668,All required checks pass,ubuntu-latest,Success,4,0.006
-26774580138/2,python/cpython,78941570168,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,805,
+26774580138/2,python/cpython,78941570168,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,805,0.140
 26774580138/2,python/cpython,78943997987,All required checks pass,ubuntu-latest,Success,3,0.006
 26774840070/2,microsoft/vscode,78940276376,Windows / Remote,Own machine,Success,897,
 26775629846/2,moby/moby,78944389313,"test (graphdriver) / integration (ubuntu-24.04, systemd)",ubuntu-24.04,Success,1482,0.150
@@ -1676,12 +1676,12 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26845625735/2,python/cpython,79167122381,"Ubuntu SSL tests (ubuntu-24.04, aws-lc, 1.72.1)",ubuntu-24.04,Success,166,0.018
 26845625735/2,python/cpython,79167122426,"Windows / Build and test (arm64, switch-case)",windows-11-arm,Failure,1133,0.190
 26845625735/2,python/cpython,79167122443,WASI / build and test,ubuntu-24.04-arm,Failure,326,0.030
-26845625735/2,python/cpython,79167122464,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Failure,750,
+26845625735/2,python/cpython,79167122464,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Failure,750,0.130
 26845625735/2,python/cpython,79167122466,"Windows (free-threading) / Build and test (arm64, switch-case)",windows-11-arm,Failure,1576,0.270
-26845625735/2,python/cpython,79167122468,"Windows / Build and test (x64, switch-case)",Own machine,Failure,1236,
+26845625735/2,python/cpython,79167122468,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Failure,1236,0.210
 26845625735/2,python/cpython,79167122471,CIFuzz / python3-libraries (address),ubuntu-latest,Success,1408,0.144
-26845625735/2,python/cpython,79167122472,"Windows / Build and test (Win32, switch-case)",Own machine,Failure,1155,
-26845625735/2,python/cpython,79167122484,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Failure,1537,
+26845625735/2,python/cpython,79167122472,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Failure,1155,0.200
+26845625735/2,python/cpython,79167122484,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Failure,1537,0.260
 26845625735/2,python/cpython,79167122486,Emscripten / build and test,ubuntu-24.04,Failure,1273,0.132
 26845625735/2,python/cpython,79167122488,CIFuzz / cpython3 (memory),ubuntu-latest,Success,1376,0.138
 26845625735/2,python/cpython,79167122491,macOS / build and test (macos-26),macos-26,Failure,698,0.744
@@ -1691,7 +1691,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26845625735/2,python/cpython,79167122558,Ubuntu / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Failure,802,0.070
 26845625735/2,python/cpython,79167122561,Docs / Docs,ubuntu-latest,Success,156,0.018
 26845625735/2,python/cpython,79167122568,Sanitizers / UBSan,ubuntu-24.04,Failure,1214,0.126
-26845625735/2,python/cpython,79167122580,"Windows / Build and test (x64, tail-call)",Own machine,Failure,649,
+26845625735/2,python/cpython,79167122580,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Failure,649,0.110
 26845625735/2,python/cpython,79167122590,Sanitizers / TSan,ubuntu-24.04,Success,805,0.084
 26845625735/2,python/cpython,79167122592,Ubuntu / build and test (ubuntu-24.04),ubuntu-24.04,Failure,795,0.084
 26845625735/2,python/cpython,79167122597,Docs / Check EPUB,ubuntu-latest,Success,139,0.018
@@ -2589,7 +2589,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26957815968/2,vercel/next.js,79549572526,"thank you, next",ubuntu-latest,Success,3,0.006
 26958452764/2,microsoft/vscode,79548373778,macOS / Browser,macos-14-xlarge,Success,501,0.918
 26959801795/2,microsoft/vscode,79565458489,Windows / Remote,Own machine,Cancelled,21,
-26960015782/2,python/cpython,79553660331,"Windows / Build and test (Win32, switch-case)",Own machine,Success,923,
+26960015782/2,python/cpython,79553660331,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,923,0.160
 26960015782/2,python/cpython,79556831269,All required checks pass,ubuntu-latest,Failure,4,0.006
 26960015782/3,python/cpython,79561687991,macOS / build and test (macos-26),macos-26,Cancelled,329,0.372
 26960015782/3,python/cpython,79562794583,All required checks pass,ubuntu-latest,Failure,4,0.006
@@ -2634,17 +2634,17 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26965256816/2,python/cpython,79570364311,WASI / build and test,ubuntu-24.04-arm,Success,326,0.030
 26965256816/2,python/cpython,79570364325,macOS / build and test (macos-26),macos-26,Success,793,0.868
 26965256816/2,python/cpython,79570364328,macOS / build and test (macos-26-intel),macos-26-intel,Success,1189,1.240
-26965256816/2,python/cpython,79570364340,"Windows / Build and test (x64, tail-call)",Own machine,Success,656,
+26965256816/2,python/cpython,79570364340,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,656,0.110
 26965256816/2,python/cpython,79570364375,"Windows (free-threading) / Build and test (arm64, switch-case)",windows-11-arm,Success,1536,0.260
-26965256816/2,python/cpython,79570364379,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1244,
+26965256816/2,python/cpython,79570364379,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1244,0.210
 26965256816/2,python/cpython,79570364381,Ubuntu  (bolt) / build and test (ubuntu-24.04),ubuntu-24.04,Success,1084,0.114
-26965256816/2,python/cpython,79570364389,"Windows / Build and test (x64, switch-case)",Own machine,Success,967,
-26965256816/2,python/cpython,79570364392,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,772,
+26965256816/2,python/cpython,79570364389,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,967,0.170
+26965256816/2,python/cpython,79570364392,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,772,0.130
 26965256816/2,python/cpython,79570364399,"Windows / Build and test (arm64, switch-case)",windows-11-arm,Success,1216,0.210
 26965256816/2,python/cpython,79570364401,Ubuntu (free-threading) / build and test (ubuntu-24.04),ubuntu-24.04,Success,1097,0.114
 26965256816/2,python/cpython,79570364407,Ubuntu (free-threading) / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Success,706,0.060
 26965256816/2,python/cpython,79570364432,Sanitizers / TSan,ubuntu-24.04,Success,783,0.084
-26965256816/2,python/cpython,79570364441,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1115,
+26965256816/2,python/cpython,79570364441,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1115,0.190
 26965256816/2,python/cpython,79570364454,Sanitizers / UBSan,ubuntu-24.04,Success,1183,0.120
 26965256816/2,python/cpython,79570364455,Ubuntu / build and test (ubuntu-24.04),ubuntu-24.04,Success,789,0.084
 26965256816/2,python/cpython,79570364493,Ubuntu / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Success,824,0.070
@@ -2830,7 +2830,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26971238853/2,apache/airflow,80063064215,CI image checks / Static checks,ubuntu-22.04,Failure,69,0.012
 26971307459/2,python/cpython,79602945802,macOS (free-threading) / build and test (macos-26),macos-26,Success,768,0.806
 26971307459/2,python/cpython,79605241957,All required checks pass,ubuntu-latest,Success,5,0.006
-26972810196/2,python/cpython,80266497071,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,719,
+26972810196/2,python/cpython,80266497071,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,719,0.120
 26972810196/2,python/cpython,80268306210,All required checks pass,ubuntu-latest,Success,3,0.006
 26974834078/2,microsoft/vscode,79604553932,Windows / Electron,Own machine,Success,1147,
 26975007654/2,vercel/next.js,79754207322,test prod (2/10) / build,ubuntu-latest-16-core-oss,Success,139,0.126
@@ -2846,7 +2846,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 26977244089/2,apache/airflow,79620462192,"Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:14:3.10:-amazon,celer...standard",ubuntu-22.04,Cancelled,1001,0.102
 26977244089/2,apache/airflow,79622999175,Summarize warnings,,Cancelled,,
 26977395319/2,microsoft/vscode,79611622995,Windows / Remote,Own machine,Success,1544,
-26977440552/2,python/cpython,79625070919,"Windows / Build and test (x64, tail-call)",Own machine,Success,725,
+26977440552/2,python/cpython,79625070919,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,725,0.130
 26977440552/2,python/cpython,79626734089,All required checks pass,ubuntu-latest,Success,2,0.006
 26978128958/2,apache/airflow,79622446230,Basic tests / React UI tests,ubuntu-22.04,Success,131,0.018
 26978447323/2,microsoft/vscode,79616579604,Windows / Electron,Own machine,Success,1138,
@@ -2983,7 +2983,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27002146020/2,microsoft/vscode,79718241133,Copilot - Test (Linux),Own machine,Success,710,
 27002996191/2,python/cpython,79700790259,Sanitizers / UBSan,ubuntu-24.04,Success,1213,0.126
 27002996191/2,python/cpython,79703870045,All required checks pass,ubuntu-latest,Success,4,0.006
-27003549018/2,python/cpython,79720955699,"Windows / Build and test (x64, switch-case)",Own machine,Success,1272,
+27003549018/2,python/cpython,79720955699,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1272,0.220
 27003549018/2,python/cpython,79724062956,All required checks pass,ubuntu-latest,Success,4,0.006
 27004534998/2,vercel/next.js,79699373067,test cache components dev (2/6) / build,ubuntu-latest-16-core-oss,Success,115,0.084
 27004534998/2,vercel/next.js,79699373214,test cache components dev (1/6) / build,ubuntu-latest-16-core-oss,Success,126,0.126
@@ -3025,7 +3025,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27014454204/2,vercel/next.js,79737828579,Test new and changed tests when deployed (3/5) / build,ubuntu-latest-16-core-oss,Success,81,0.084
 27014454204/2,vercel/next.js,79737828643,Test new and changed tests when deployed (2/5) / build,ubuntu-latest-16-core-oss,Success,95,0.084
 27014454204/2,vercel/next.js,79738119670,"thank you, next",ubuntu-latest,Success,3,0.006
-27016841242/2,python/cpython,79759387538,"Windows / Build and test (x64, switch-case)",Own machine,Success,1264,
+27016841242/2,python/cpython,79759387538,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1264,0.220
 27016841242/2,python/cpython,79763061642,All required checks pass,ubuntu-latest,Failure,3,0.006
 27016841242/3,python/cpython,79763898621,Sanitizers / TSan (free-threading),ubuntu-24.04,Cancelled,83,0.012
 27016841242/3,python/cpython,79764143521,All required checks pass,ubuntu-latest,Failure,5,0.006
@@ -3848,8 +3848,8 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27096715184/2,apache/airflow,79973898985,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests,ubuntu-22.04,Success,916,0.096
 27096715184/2,apache/airflow,79973898986,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,ubuntu-22.04,Success,1064,0.108
 27096715184/2,apache/airflow,79973898998,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests,ubuntu-22.04,Success,1026,0.108
-27096988588/2,python/cpython,79972957569,"Windows / Build and test (x64, tail-call)",Own machine,Success,616,
-27096988588/2,python/cpython,79972957572,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1507,
+27096988588/2,python/cpython,79972957569,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,616,0.110
+27096988588/2,python/cpython,79972957572,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1507,0.260
 27096988588/2,python/cpython,79974552202,All required checks pass,ubuntu-latest,Success,5,0.006
 27097368260/2,vercel/next.js,79997120813,test prod (6/10) / build,ubuntu-latest-16-core-oss,Success,128,0.126
 27097368260/2,vercel/next.js,79997263447,Test new and changed tests when deployed (2/5) / build,ubuntu-latest-16-core-oss,Success,95,0.084
@@ -4792,7 +4792,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27202698669/2,vercel/next.js,80320100567,Test new and changed tests when deployed (5/5) / build,ubuntu-latest-16-core-oss,Success,82,0.084
 27202698669/2,vercel/next.js,80320445608,"thank you, next",ubuntu-latest,Success,2,0.006
 27203990798/2,microsoft/vscode,80328762679,Windows / Electron,Own machine,Success,1800,
-27204756270/2,python/cpython,80324172706,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1761,
+27204756270/2,python/cpython,80324172706,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1761,0.300
 27204756270/2,python/cpython,80329990797,All required checks pass,ubuntu-latest,Success,3,0.006
 27205135811/2,vercel/next.js,80324155603,test turbopack dev (5/7) / build,ubuntu-latest-16-core-oss,Failure,157,0.126
 27205135811/2,vercel/next.js,80324155624,test dev (3/10) / build,ubuntu-latest-16-core-oss,Failure,181,0.168
@@ -4911,21 +4911,21 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27225354700/3,python/cpython,80391787715,macOS (free-threading) / build and test (macos-26),macos-26,Success,851,0.930
 27225354700/3,python/cpython,80391787721,Ubuntu (free-threading) / build and test (ubuntu-24.04),ubuntu-24.04,Success,1016,0.102
 27225354700/3,python/cpython,80391787725,Sanitizers / UBSan,ubuntu-24.04,Success,917,0.096
-27225354700/3,python/cpython,80391787728,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1675,
+27225354700/3,python/cpython,80391787728,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1675,0.280
 27225354700/3,python/cpython,80391787741,CIFuzz / cpython3 (address),ubuntu-latest,Success,1154,0.120
 27225354700/3,python/cpython,80391787752,CIFuzz / cpython3 (undefined),ubuntu-latest,Success,1293,0.132
-27225354700/3,python/cpython,80391787755,"Windows / Build and test (x64, switch-case)",Own machine,Success,1048,
+27225354700/3,python/cpython,80391787755,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1048,0.180
 27225354700/3,python/cpython,80391787759,Ubuntu / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Success,774,0.065
 27225354700/3,python/cpython,80391787768,Ubuntu / build and test (ubuntu-24.04),ubuntu-24.04,Success,808,0.084
 27225354700/3,python/cpython,80391787776,CIFuzz / cpython3 (memory),ubuntu-latest,Success,1378,0.138
 27225354700/3,python/cpython,80391787788,Ubuntu (free-threading) / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Success,643,0.055
-27225354700/3,python/cpython,80391787885,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,744,
-27225354700/3,python/cpython,80391787886,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1159,
+27225354700/3,python/cpython,80391787885,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,744,0.130
+27225354700/3,python/cpython,80391787886,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1159,0.200
 27225354700/3,python/cpython,80391787892,"Windows (free-threading) / Build and test (arm64, switch-case)",windows-11-arm,Success,1644,0.280
 27225354700/3,python/cpython,80391787902,Ubuntu  (bolt) / build and test (ubuntu-24.04),ubuntu-24.04,Success,884,0.090
 27225354700/3,python/cpython,80391787924,"Windows / Build and test (arm64, switch-case)",windows-11-arm,Success,1153,0.200
 27225354700/3,python/cpython,80391787940,C API Docs / Check if all C APIs are documented,ubuntu-latest,Success,20,0.006
-27225354700/3,python/cpython,80391788052,"Windows / Build and test (x64, tail-call)",Own machine,Success,580,
+27225354700/3,python/cpython,80391788052,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,580,0.100
 27225354700/3,python/cpython,80397186173,All required checks pass,ubuntu-latest,Success,5,0.006
 27226105168/2,vercel/next.js,80399665732,build-native-windows / build,windows-latest-8-core-oss,Success,94,0.084
 27226105168/2,vercel/next.js,80399668361,test prod (7/10) / build,ubuntu-latest-16-core-oss,Success,128,0.126
@@ -5795,12 +5795,12 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27353351167/3,microsoft/vscode,80859976636,Windows / Electron,Own machine,Failure,43,
 27353351167/4,microsoft/vscode,80862556993,Windows / Electron,Own machine,Failure,1079,
 27353351167/5,microsoft/vscode,80876340375,Windows / Electron,Own machine,Success,1761,
-27354264616/2,python/cpython,80849113279,"Windows / Build and test (x64, tail-call)",Own machine,Success,693,
+27354264616/2,python/cpython,80849113279,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,693,0.120
 27354264616/2,python/cpython,80851572033,All required checks pass,ubuntu-latest,Success,3,0.006
 27354833850/2,microsoft/vscode,80846061172,Windows / Remote,Own machine,Success,1458,
 27354833850/2,microsoft/vscode,80846061212,Windows / Browser,Own machine,Success,1416,
 27354833850/2,microsoft/vscode,80846061271,Windows / Electron,Own machine,Success,2351,
-27355441340/2,python/cpython,80880589163,"Windows / Build and test (x64, switch-case)",Own machine,Success,1367,
+27355441340/2,python/cpython,80880589163,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1367,0.230
 27355441340/2,python/cpython,80885079812,All required checks pass,ubuntu-latest,Success,3,0.006
 27356741973/2,containerd/containerd,80845078406,"Windows Integration (windows-2022, cgroupfs)",windows-2022,Success,2253,0.380
 27356741973/2,containerd/containerd,80853093070,Report required job statuses,ubuntu-latest,Success,3,0.006
@@ -5890,7 +5890,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27375685273/2,containerd/containerd,80941726210,"Vagrant integration (fedora/44-cloud-base, cgroupfs, runc)",ubuntu-latest,Success,1448,0.150
 27375685273/2,containerd/containerd,80941726211,"Vagrant integration (almalinux/8, cgroupfs, runc)",ubuntu-latest,Success,1618,0.162
 27375705648/2,python/cpython,80915020545,Sanitizers / TSan (free-threading),ubuntu-24.04,Failure,1384,0.144
-27375705648/2,python/cpython,80915020612,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1230,
+27375705648/2,python/cpython,80915020612,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1230,0.210
 27375705648/2,python/cpython,80918532968,All required checks pass,ubuntu-latest,Failure,3,0.006
 27376680422/2,microsoft/vscode,80919240504,macOS / Browser,macos-14-xlarge,Success,819,1.428
 27377037290/2,vercel/next.js,80909759029,test cache components dev (3/6) / build,ubuntu-latest-16-core-oss,Success,115,0.084
@@ -6004,7 +6004,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27418136053/2,vercel/next.js,81044460513,Test new and changed tests when deployed (5/5) / build,ubuntu-latest-16-core-oss,Success,127,0.126
 27418136053/2,vercel/next.js,81046239669,"thank you, next",ubuntu-latest,Success,3,0.006
 27418831580/2,microsoft/vscode,81045618809,macOS / Browser,macos-14-xlarge,Success,795,1.428
-27420065479/2,python/cpython,81376271507,"Windows / Build and test (x64, tail-call)",Own machine,Success,664,
+27420065479/2,python/cpython,81376271507,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,664,0.120
 27420065479/2,python/cpython,81378186914,All required checks pass,ubuntu-latest,Success,3,0.006
 27422718227/2,apache/airflow,81063988803,CI image checks / Static checks,ubuntu-22.04,Success,1215,0.126
 27422752129/2,trinodb/trino,81065332861,test (testing/trino-tests),ubuntu-latest,Success,1837,0.186
@@ -6196,7 +6196,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27459159896/2,trinodb/trino,81349446805,test (testing/trino-tests),ubuntu-latest,Failure,817,0.084
 27459159896/2,trinodb/trino,81350692064,build-success,ubuntu-latest,Failure,3,0.006
 27462025943/2,microsoft/vscode,81182314810,Windows / Electron,Own machine,Success,1145,
-27463542896/2,python/cpython,81935992249,"Windows / Build and test (x64, switch-case)",Own machine,Success,1403,
+27463542896/2,python/cpython,81935992249,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1403,0.240
 27463542896/2,python/cpython,81941197952,All required checks pass,ubuntu-latest,Success,3,0.006
 27464205098/2,vercel/next.js,81185608622,test prod (10/10) / build,ubuntu-latest-16-core-oss,Success,113,0.084
 27464205098/2,vercel/next.js,81185724057,Test new and changed tests when deployed (5/5) / build,ubuntu-latest-16-core-oss,Success,65,0.084
@@ -6529,15 +6529,15 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27508064189/2,python/cpython,81304320462,Emscripten / build and test,ubuntu-24.04,Success,1089,0.114
 27508064189/2,python/cpython,81304320463,"Ubuntu SSL tests (ubuntu-24.04, openssl, 4.0.1)",ubuntu-24.04,Success,160,0.018
 27508064189/2,python/cpython,81304320506,WASI / build and test,ubuntu-24.04-arm,Success,322,0.030
-27508064189/2,python/cpython,81304320516,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1685,
-27508064189/2,python/cpython,81304320518,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1125,
+27508064189/2,python/cpython,81304320516,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1685,0.290
+27508064189/2,python/cpython,81304320518,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1125,0.190
 27508064189/2,python/cpython,81304320520,"Windows / Build and test (arm64, switch-case)",windows-11-arm,Success,1106,0.190
-27508064189/2,python/cpython,81304320526,"Windows / Build and test (x64, switch-case)",Own machine,Success,1160,
+27508064189/2,python/cpython,81304320526,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1160,0.200
 27508064189/2,python/cpython,81304320528,"Windows (free-threading) / Build and test (arm64, switch-case)",windows-11-arm,Success,1480,0.250
 27508064189/2,python/cpython,81304320542,macOS / build and test (macos-26-intel),macos-26-intel,Success,1532,1.612
-27508064189/2,python/cpython,81304320549,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,801,
+27508064189/2,python/cpython,81304320549,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,801,0.140
 27508064189/2,python/cpython,81304320555,macOS / build and test (macos-26),macos-26,Success,598,0.620
-27508064189/2,python/cpython,81304320556,"Windows / Build and test (x64, tail-call)",Own machine,Success,609,
+27508064189/2,python/cpython,81304320556,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,609,0.110
 27508064189/2,python/cpython,81304320563,Ubuntu / build and test (ubuntu-24.04),ubuntu-24.04,Success,542,0.060
 27508064189/2,python/cpython,81304320565,macOS (free-threading) / build and test (macos-26),macos-26,Success,747,0.806
 27508064189/2,python/cpython,81304320568,Ubuntu / build and test (ubuntu-24.04-arm),ubuntu-24.04-arm,Success,740,0.065
@@ -7261,12 +7261,12 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27684308037/2,python/cpython,81879782425,Emscripten / build and test,ubuntu-24.04,Success,1082,0.114
 27684308037/2,python/cpython,81879782594,WASI / build and test,ubuntu-24.04-arm,Success,348,0.030
 27684308037/2,python/cpython,81879782790,"Windows (free-threading) / Build and test (arm64, switch-case)",windows-11-arm,Success,1517,0.260
-27684308037/2,python/cpython,81879782794,"Windows / Build and test (x64, tail-call)",Own machine,Success,636,
-27684308037/2,python/cpython,81879782813,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,747,
+27684308037/2,python/cpython,81879782794,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,636,0.110
+27684308037/2,python/cpython,81879782813,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,747,0.130
 27684308037/2,python/cpython,81879782821,"Windows / Build and test (arm64, switch-case)",windows-11-arm,Success,1223,0.210
-27684308037/2,python/cpython,81879782896,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1235,
-27684308037/2,python/cpython,81879782913,"Windows / Build and test (x64, switch-case)",Own machine,Success,1295,
-27684308037/2,python/cpython,81879782935,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1638,
+27684308037/2,python/cpython,81879782896,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1235,0.210
+27684308037/2,python/cpython,81879782913,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1295,0.220
+27684308037/2,python/cpython,81879782935,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1638,0.280
 27684308037/2,python/cpython,81879783139,macOS / build and test (macos-26),macos-26,Success,733,0.806
 27684308037/2,python/cpython,81879783150,macOS / build and test (macos-26-intel),macos-26-intel,Success,1280,1.364
 27684308037/2,python/cpython,81879783196,Sanitizers / TSan (free-threading),ubuntu-24.04,Success,1409,0.144
@@ -7489,7 +7489,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27747713083/2,containerd/containerd,82185766307,Report required job statuses,ubuntu-latest,Success,2,0.006
 27749087689/2,moby/moby,82103544196,"test (amd64, snapshotter) / integration (amd64, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1784,0.180
 27749087689/2,moby/moby,82108785578,"test (amd64, snapshotter) / integration-report",ubuntu-24.04,Success,41,0.006
-27750110621/2,python/cpython,82104616428,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,724,
+27750110621/2,python/cpython,82104616428,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,724,0.130
 27750110621/2,python/cpython,82106758756,All required checks pass,ubuntu-latest,Success,3,0.006
 27750964470/2,vercel/next.js,82129744947,test cache components dev (5/6) / build,ubuntu-latest-16-core-oss,Success,92,0.084
 27750964470/2,vercel/next.js,82130053750,"thank you, next",ubuntu-latest,Success,3,0.006
@@ -7651,9 +7651,9 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27807382723/2,moby/moby,82301936495,"test (amd64, snapshotter) / integration-report",ubuntu-24.04,Success,41,0.006
 27807382723/2,moby/moby,82302264063,"test (arm64, snapshotter) / integration-cli-report",ubuntu-24.04,Success,28,0.006
 27809954033/2,netty/netty,82723323800,linux-x86_64-java21 build,ubuntu-22.04,Success,3774,0.378
-27811342022/2,python/cpython,82306522205,"Windows / Build and test (Win32, switch-case)",Own machine,Failure,1338,
+27811342022/2,python/cpython,82306522205,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Failure,1338,0.230
 27811342022/2,python/cpython,82309799138,All required checks pass,ubuntu-latest,Failure,3,0.006
-27811342022/3,python/cpython,82319501186,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1280,
+27811342022/3,python/cpython,82319501186,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1280,0.220
 27811342022/3,python/cpython,82319501552,Sanitizers / TSan (free-threading),ubuntu-24.04,Success,1422,0.144
 27811342022/3,python/cpython,82323321492,All required checks pass,ubuntu-latest,Success,5,0.006
 27812179460/2,python/cpython,82310757276,Sanitizers / TSan (free-threading),ubuntu-24.04,Success,1402,0.144
@@ -7868,7 +7868,7 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27850883310/2,python/cpython,82434417767,Sanitizers / TSan (free-threading),ubuntu-24.04,Success,1405,0.144
 27850883310/2,python/cpython,82436161769,All required checks pass,ubuntu-latest,Success,3,0.006
 27851791535/2,microsoft/vscode,82452340679,Linux / Electron-Smoke,ubuntu-24.04,Success,747,0.078
-27852717840/2,python/cpython,82462369288,"Windows / Build and test (x64, switch-case)",Own machine,Success,1156,
+27852717840/2,python/cpython,82462369288,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1156,0.200
 27852717840/2,python/cpython,82463554852,All required checks pass,ubuntu-latest,Success,3,0.006
 27854179410/2,netty/netty,82716151335,windows-x86_64-java11-boringssl,windows-2022,Success,2126,0.360
 27854288635/2,microsoft/vscode,82515386142,Linux / Electron-Smoke,ubuntu-24.04,Success,717,0.072
@@ -7899,13 +7899,13 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27867356185/2,python/cpython,82474043789,"Ubuntu SSL tests (ubuntu-24.04, openssl, 1.1.1w)",ubuntu-24.04,Success,146,0.018
 27867356185/2,python/cpython,82474043841,Emscripten / build and test,ubuntu-24.04,Success,1223,0.126
 27867356185/2,python/cpython,82474043843,"Windows (free-threading) / Build and test (arm64, switch-case)",windows-11-arm,Success,1529,0.260
-27867356185/2,python/cpython,82474043853,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,774,
-27867356185/2,python/cpython,82474043854,"Windows / Build and test (x64, switch-case)",Own machine,Success,1338,
+27867356185/2,python/cpython,82474043853,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,774,0.130
+27867356185/2,python/cpython,82474043854,"Windows / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1338,0.230
 27867356185/2,python/cpython,82474043862,WASI / build and test,ubuntu-24.04-arm,Success,315,0.030
-27867356185/2,python/cpython,82474043867,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1696,
+27867356185/2,python/cpython,82474043867,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1696,0.290
 27867356185/2,python/cpython,82474043868,"Windows / Build and test (arm64, switch-case)",windows-11-arm,Success,1145,0.200
-27867356185/2,python/cpython,82474043869,"Windows / Build and test (Win32, switch-case)",Own machine,Success,1343,
-27867356185/2,python/cpython,82474043872,"Windows / Build and test (x64, tail-call)",Own machine,Success,667,
+27867356185/2,python/cpython,82474043869,"Windows / Build and test (Win32, switch-case)",windows-2025-vs2026,Success,1343,0.230
+27867356185/2,python/cpython,82474043872,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,667,0.120
 27867356185/2,python/cpython,82474043873,macOS / build and test (macos-26-intel),macos-26-intel,Success,1196,1.240
 27867356185/2,python/cpython,82474043891,macOS / build and test (macos-26),macos-26,Success,599,0.620
 27867356185/2,python/cpython,82474043892,macOS (free-threading) / build and test (macos-26),macos-26,Success,617,0.682
@@ -7926,8 +7926,8 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27867356185/2,python/cpython,82474181016,Docs / Check for removed HTML IDs / Check for removed HTML IDs,ubuntu-latest,Success,132,0.018
 27867356185/2,python/cpython,82475699540,All required checks pass,ubuntu-latest,Success,2,0.006
 27868256204/2,python/cpython,82481347307,iOS,macos-14,Success,1006,1.054
-27868256204/2,python/cpython,82481347362,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1695,
-27868256204/2,python/cpython,82481347365,"Windows (free-threading) / Build and test (x64, tail-call)",Own machine,Success,681,
+27868256204/2,python/cpython,82481347362,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1695,0.290
+27868256204/2,python/cpython,82481347365,"Windows (free-threading) / Build and test (x64, tail-call)",windows-2025-vs2026,Success,681,0.120
 27868256204/2,python/cpython,82482976102,All required checks pass,ubuntu-latest,Success,3,0.006
 27868344645/2,python/cpython,82481733934,Sanitizers / TSan (free-threading),ubuntu-24.04,Failure,1977,0.198
 27868344645/2,python/cpython,82483626277,All required checks pass,ubuntu-latest,Failure,2,0.006
@@ -7935,9 +7935,9 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 27868344645/3,python/cpython,82486321712,All required checks pass,ubuntu-latest,Success,2,0.006
 27868556420/2,python/cpython,82478646542,Sanitizers / TSan (free-threading),ubuntu-24.04,Success,1431,0.144
 27868556420/2,python/cpython,82480024300,All required checks pass,ubuntu-latest,Success,4,0.006
-27870508721/2,python/cpython,82483943687,"Windows / Build and test (x64, tail-call)",Own machine,Success,558,
+27870508721/2,python/cpython,82483943687,"Windows / Build and test (x64, tail-call)",windows-2025-vs2026,Success,558,0.100
 27870508721/2,python/cpython,82484536890,All required checks pass,ubuntu-latest,Success,5,0.006
-27871694244/2,python/cpython,82486458443,"Windows (free-threading) / Build and test (x64, switch-case)",Own machine,Success,1168,
+27871694244/2,python/cpython,82486458443,"Windows (free-threading) / Build and test (x64, switch-case)",windows-2025-vs2026,Success,1168,0.200
 27871694244/2,python/cpython,82487659287,All required checks pass,ubuntu-latest,Success,5,0.006
 27871959408/2,python/cpython,82490737805,Sanitizers / TSan (free-threading),ubuntu-24.04,Failure,2036,0.204
 27871959408/2,python/cpython,82492904874,All required checks pass,ubuntu-latest,Failure,4,0.006

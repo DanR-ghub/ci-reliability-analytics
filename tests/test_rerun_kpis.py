@@ -243,9 +243,10 @@ class RerunKpisTests(unittest.TestCase):
         example = snapshot(1)
         add_run(example, 1, ["failure", "failure", "success"], starts=[START, second, third], job_listings={
             2: [named(1, START, "2026-10-26T00:01:00Z", "lint", "ubuntu-latest"),
-                named(2, second, "2026-10-27T00:01:01Z", "test", "ubuntu-latest") | {"conclusion": "failure"}],
+                named(2, second, "2026-10-27T00:01:01Z", "test", "windows-2025-vs2026") | {"conclusion": "failure"}],
             3: [named(3, third, "2026-10-28T00:10:00Z", "test", "example-ubuntu-16-core-arm"),
-                named(4, third, "2026-10-28T00:10:00Z", "gpu", "own-machine")],
+                named(4, third, "2026-10-28T00:10:00Z", "gpu", "own-machine"),
+                named(5, third, "2026-10-28T00:10:00Z", "docs", "ubuntu-latest-8core")],
         })
         add_run(example, 2, ["failure", "success"], starts=[START, second])
         for history, bots in zip(example["histories"], ([False, False, True], [False, True]), strict=True):
@@ -265,7 +266,7 @@ class RerunKpisTests(unittest.TestCase):
                                  rows("started_by, rerun_runs, recovered_runs", "rerun_recovery_by_starter"))
                 self.assertEqual([(1, 2, 1), (2, 1, 1)],
                                  rows("rerun_number, reruns, successful_reruns", "rerun_success_by_number"))
-                self.assertEqual([(2, 2, 0.012), (3, 10, 0.26), (4, 10, None)],
+                self.assertEqual([(2, 2, 0.02), (3, 10, 0.26), (4, 10, None), (5, 10, 0.22)],
                                  rows("job_id, billed_minutes, usd::double", "rerun_job_costs"))
                 self.assertEqual([("test", 1, 1)],
                                  rows("job_name, repeated_in, partial_reruns", "rerun_repeated_jobs"))

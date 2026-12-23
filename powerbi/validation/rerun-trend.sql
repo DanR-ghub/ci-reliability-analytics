@@ -1,13 +1,16 @@
 -- Every number the trend shows per project and month. Compare it with rerun-trend.dax.
 -- It reads the analytics tables, not report_months, so it checks that model too.
--- A week runs from Monday to Sunday in UTC and belongs to the month of its Thursday.
+-- A week runs from Monday to Sunday in UTC, whatever time zone DuckDB runs in, and belongs to the month of its Thursday.
 with weeks as (
     select
         k.repository,
         k.window_end,
         date_trunc('month', w.monday + interval 3 day)::date as month,
         w.monday::date as monday
-    from analytics.rerun_workflow_kpis as k,
+    from (
+        select repository, timezone('UTC', window_start) as window_start, timezone('UTC', window_end) as window_end
+        from analytics.rerun_workflow_kpis
+    ) as k,
         generate_series(k.window_start, k.window_end - interval 1 day, interval 7 day) as w(monday)
 ),
 
@@ -28,7 +31,7 @@ months as (
 runs as (
     select
         repository,
-        date_trunc('month', date_trunc('week', created_at) + interval 3 day)::date as month,
+        date_trunc('month', date_trunc('week', timezone('UTC', created_at)) + interval 3 day)::date as month,
         count(*) as workflow_runs,
         count(*) filter (where initially_failed) as failed_runs,
         count(*) filter (where initially_failed and rerun_initial_failure) as rerun_runs,
@@ -40,7 +43,7 @@ runs as (
 costs as (
     select
         r.repository,
-        date_trunc('month', date_trunc('week', r.created_at) + interval 3 day)::date as month,
+        date_trunc('month', date_trunc('week', timezone('UTC', r.created_at)) + interval 3 day)::date as month,
         sum(c.usd) as cost_usd,
         -- Job time on the projects' own machines, which have no price.
         sum(c.job_execution_seconds) filter (where c.usd is null) / 3600 as own_hours
