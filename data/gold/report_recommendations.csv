@@ -5,7 +5,7 @@ apache/airflow,20,Check the failure before a second rerun,"18 of 72 second rerun
 containerd/containerd,1,Fix this job first: E2E / Kubernetes Node,"It ran again after 144 failures and passed 130 times on the same commit, the last time on December 9."
 containerd/containerd,2,"Then fix this job: Windows Integration (windows-2022, cgroupfs)","It ran again after 131 failures and passed 118 times on the same commit, the last time on December 8."
 containerd/containerd,10,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.82 per run.
-microsoft/vscode,1,Fix this job first: Linux / Electron-Smoke (all shards),"It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4."
+microsoft/vscode,5,Fix this test first: Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open,"It failed in 8 runs of 8 pull requests in the four weeks to December 13, the last time on December 10."
 moby/moby,5,Fix this test first: TestRemoveDeadContainersOnDaemonRestart,"It failed in 28 runs of 28 pull requests since September 17, the last time on December 12."
 moby/moby,10,"Rerun the failed jobs once, automatically",People typically wait 1.7 hours to rerun. Removing the wait costs about $1.52 per run.
 netty/netty,5,Make downloads more reliable,"37 of 46 random failures came from a download or another server, not from a test."

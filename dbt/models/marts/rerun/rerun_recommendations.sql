@@ -43,7 +43,7 @@ frequent_tests as (
 ),
 
 -- The test to fix when tests are the main cause, but no test above still fails. It failed in at least 5 runs of all the
--- logs, in at least 3 pull requests of the last four weeks, and at least once in the last two weeks.
+-- logs, in at least 3 pull requests of the last four weeks, and at least once in the last week.
 lasting_tests as (
     select
         repository,
@@ -55,7 +55,7 @@ lasting_tests as (
     join {{ ref('int_rerun_periods') }} as p using (repository)
     group by repository, test
     having count(distinct run_id) >= 5 and count(distinct pull_request) filter (where recent) >= 3
-        and max(created_at) >= any_value(p.window_end) - interval 14 day
+        and max(created_at) >= any_value(p.window_end) - interval 7 day
     qualify row_number() over (
         partition by repository
         order by count(distinct run_id) filter (where recent) desc, count(distinct run_id) desc, max(created_at) desc, test
