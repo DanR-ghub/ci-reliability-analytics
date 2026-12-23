@@ -71,6 +71,7 @@ I added these measures on December 3, 2026, while the job data was still being c
 
 - **Cost** is an estimate from the [GitHub price list](https://docs.github.com/en/billing/reference/actions-runner-pricing) as of December 3, 2026. It is not what the projects paid, because GitHub provides standard machines to public repositories for free. I match each job to a price by the operating system, processor type, and core count in its machine label. Jobs on other machines, including a project's own, are reported in hours only.
   Until December 7, 2026, costs covered the last 56 days of each project. After seeing the costs, I changed the period to the last complete month of the data, the same calendar month for every project, so that the reports can name it and compare it with the months of the trend. A week belongs to the month of its Thursday, so a month has four or five weeks. With the runs up to November 29, it is November 2026. A project whose data ends earlier has no costs, so PyTorch, whose sample ends on September 20, has none. The change does not affect the recommendations, which do not use this period.
+  On December 23, 2026, I found two kinds of GitHub machines, `windows-2025-vs2026` in CPython and `ubuntu-latest-8core` in Angular, that had no price and counted as the projects' own machines. With their prices, the reruns of June cost $10 more in CPython, and four months in Angular cost $4 more together. The costs of November and the recommendations did not change. A dbt test now warns about a GitHub machine without a price.
   On the same day, I changed which month a week belongs to: from the month of its Monday to the month of its Thursday, which holds most of its days, as the weeks of ISO 8601 do. With the Monday rule, November would be complete only on December 14, because its last week ran to December 6. The change moves a week into the next month when it starts on the last Monday to Wednesday of a month. It applies to the costs and to the [trend over time](trends-over-time.md). The comparisons fixed in #78 keep their own periods, so their results do not change.
 - **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
   On December 4, 2026, I added [jobs that fail at random](#jobs-that-fail-at-random) to answer that question.
@@ -171,6 +172,27 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 - The ratio now uses only reruns that kept jobs from the previous attempt. People sometimes rerun the whole workflow, and an automatic rerun would not.
 - I compared the extra job time with two simpler estimates: the average partial rerun, and the failed jobs alone. For Airflow they differ almost four times from the ratio, so I give no cost for it.
 
+## How certain the rates are
+
+The 95% Wilson interval of a share treats every run as independent. That is not quite true: a broken server or a bad change makes many runs fail in the same week. On December 23, 2026, I calculated the intervals again with whole weeks as the independent units, from how much each week differs from the average ([query](../../dbt/analyses/intervals_by_week.sql)). The numbers cover the data up to December 13, 2026.
+
+| Project | Recovery | Interval in the reports | Interval by weeks | Times as wide |
+| --- | ---: | ---: | ---: | ---: |
+| PyTorch | 34.0% | 29.7–38.6% | 22.7–45.4% | 2.5 |
+| CPython | 83.7% | 81.3–85.9% | 79.6–87.8% | 1.8 |
+| Next.js | 77.4% | 75.8–79.0% | 74.8–80.0% | 1.6 |
+| Netty | 65.0% | 59.5–70.2% | 56.9–73.1% | 1.5 |
+| Airflow | 65.0% | 61.8–68.0% | 61.0–69.0% | 1.3 |
+| containerd | 89.5% | 86.8–91.6% | 86.4–92.6% | 1.3 |
+| Trino | 86.6% | 83.8–88.9% | 83.4–89.8% | 1.3 |
+| Angular | 58.3% | 51.3–64.9% | 49.9–66.7% | 1.2 |
+| Moby | 87.1% | 84.1–89.6% | 83.9–90.2% | 1.1 |
+| VS Code | 82.4% | 80.9–83.7% | 81.0–83.7% | 1.0 |
+
+The reports still show the Wilson intervals, so read them as the least uncertainty a rate has. A small difference between two projects or two months can be chance even if their intervals do not overlap.
+
+The recommendations that compare rates hold with the wider intervals too. In Airflow, CPython, Trino, and Next.js, the second rerun still succeeds less often than the first. Trino is the closest: 49.8–74.2% for the second rerun and 78.0–85.3% for the first. In PyTorch, the reruns that bots start still succeed less than half of the time (17.8–38.5%), and less often after a failed build (7.9–22.7%) than after a failed test (61.4–78.4%).
+
 ## Recommendations
 
 I wrote these rules on December 4, 2026, after seeing all the results. They only sum up what the data already shows. Every project goes through the same rules, and each rule needs at least 25 cases, except for a test to fix and the job to start with. [Differences between the projects](#differences-between-the-projects) lists what is not the same in their data.
@@ -216,7 +238,7 @@ Every project goes through the same SQL, the same thresholds, and the same formu
 | Names of tests | Each test tool writes its failures in its own way, so I read each one with its own pattern. Next.js names the file of a test, and Angular often the target. In CPython and Next.js, which run failed tests again in the same job, only the tests that failed in the end count. | A name in Next.js or Angular can stand for several tests. |
 | Jobs that stop CI on purpose | Only PyTorch has such jobs. | Their runs do not count as failed ([why](rerun-study-results.md#pytorch-runs-that-asked-for-no-ci)). |
 | Bots | They start 86% of the reruns in PyTorch, 21% in Airflow, and fewer than 3% elsewhere. | I estimate automatic reruns only where people start most of the reruns, so PyTorch has no estimate. |
-| Machines | PyTorch runs almost all reruns on its own machines, and VS Code and Airflow a part of them. CPython and Angular have a few job hours without a price too. | The costs leave out the hours without a price, and the reports show them separately. |
+| Machines | PyTorch runs almost all reruns on its own machines, and VS Code and Airflow a part of them. | The costs leave out the hours without a price, and the reports show them separately. |
 | Cost of automatic reruns | In Airflow, three ways to estimate it differ almost four times. | Its page shows no such cost. |
 | Advice for lost machines | Its text names Spot machines, because those are what Airflow loses. | If machines were the main cause in another project, I would have to check this text first. |
 | Notes by hand | The page of VS Code has a note on how its jobs changed, and the notes on the [trend](trends-over-time.md) cover the changes I could explain. | They explain numbers and change none. |

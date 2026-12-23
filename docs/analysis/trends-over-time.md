@@ -32,7 +32,7 @@ Power BI cannot mark single months on a line, so its chart leaves a gap in the l
 
 ## Notes on larger changes
 
-I looked for the months in which a result changes more than chance explains: two months in a row, each with at least 25 runs, whose 95% intervals do not overlap. With the runs up to November 22, eight projects had 21 such pairs of months, for the rerun rate or the recovery. Ten projects, two measures, and up to nine pairs of months make many comparisons, so some of these changes are chance.
+I looked for the months in which a result changes more than chance explains: two months in a row, each with at least 25 runs, whose 95% intervals do not overlap. With the runs up to November 22, eight projects had 21 such pairs of months, for the rerun rate or the recovery. Ten projects, two measures, and up to nine pairs of months make many comparisons, so some of these changes are chance. The intervals also treat runs of the same week as independent, so they [can be too narrow](rerun-study-protocol.md#how-certain-the-rates-are).
 
 On December 23, 2026, I looked again with the runs up to December 13. November is now complete, and I left out December, which is still in progress. The same eight projects have 22 such pairs. The new one is the rerun rate of Netty, which rose again in November.
 

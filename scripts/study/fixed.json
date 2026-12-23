@@ -600,5 +600,21 @@
   "airflow_own_since": {
     "value": "2026-10-25",
     "source": "https://github.com/apache/airflow/pull/74889"
+  },
+  "week_wider_projects": {
+    "value": 9,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  },
+  "week_times_wider": {
+    "value": 2.5,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  },
+  "week_low": {
+    "value": 0.227,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  },
+  "week_high": {
+    "value": 0.454,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
   }
 }
