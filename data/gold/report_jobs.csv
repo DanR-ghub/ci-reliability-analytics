@@ -57886,3 +57886,1122 @@ rerun_key,repository,job_id,job,machine,result,seconds,usd
 47707530658/2,python/cpython,146285470860,All required checks pass,ubuntu-latest,Success,3,0.006
 47717323006/2,apache/airflow,146597643431,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization,Own machine,Success,1458,
 47717323006/2,apache/airflow,146611568652,CI passed,Own machine,Success,5,
+47720066696/2,apache/airflow,146318752089,MySQL tests: core / DB-core:MySQL:8.0:3.11:Always,Own machine,Cancelled,444,
+47720066696/2,apache/airflow,146321431586,CI passed (run cancelled),Own machine,Success,4,
+47720066696/2,apache/airflow,146321432479,Summarize warnings,,Cancelled,,
+47720066696/2,apache/airflow,146321432930,Check for timed-out CI jobs,,Cancelled,,
+47720066696/2,apache/airflow,146321578261,Notify Slack,,Cancelled,,
+47745574073/2,apache/airflow,146400103629,CI image checks / Build documentation,Own machine,Failure,466,
+47745574073/2,apache/airflow,146400104122,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Success,1331,
+47745574073/2,apache/airflow,146400104177,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,Own machine,Success,1094,
+47745574073/2,apache/airflow,146408225417,CI passed,Own machine,Failure,5,
+47774957422/2,vercel/next.js,146500714773,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,60,0.026
+47774957422/2,vercel/next.js,146501278457,"thank you, next",ubuntu-latest,Success,3,0.006
+47776683274/2,vercel/next.js,146495766414,test next-swc wasi / build,ubuntu-latest-16-core-arm-oss,Success,265,0.130
+47776683274/2,vercel/next.js,146498048588,"thank you, next",ubuntu-latest,Success,4,0.006
+47777256335/2,trinodb/trino,146548059156,test (plugin/trino-cassandra),ubuntu-latest,Success,701,0.072
+47777256335/2,trinodb/trino,146554808088,build-success,ubuntu-latest,Success,3,0.006
+47778610844/2,vercel/next.js,146507777633,test dev (8/10) / build,ubuntu-latest-16-core-arm-oss,Success,106,0.052
+47778610844/2,vercel/next.js,146508739158,"thank you, next",ubuntu-latest,Success,3,0.006
+47786523368/2,apache/airflow,146541412616,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard",Own machine,Failure,1984,
+47786523368/2,apache/airflow,146541412730,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard",Own machine,Failure,2174,
+47786523368/2,apache/airflow,146541412769,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard",Own machine,Failure,2058,
+47786523368/2,apache/airflow,146541412773,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard",Own machine,Failure,1657,
+47786523368/2,apache/airflow,146541412812,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",Own machine,Failure,2025,
+47786523368/2,apache/airflow,146541412855,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard",Own machine,Failure,1830,
+47786523368/2,apache/airflow,146541412968,Non-DB tests: providers / Non-DB-prov::3.11:Providers,Own machine,Failure,579,
+47786523368/2,apache/airflow,146541413853,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk,Own machine,Failure,523,
+47786523368/2,apache/airflow,146541414335,Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:15:3.11:airbyte...zendesk,Own machine,Failure,541,
+47786523368/2,apache/airflow,146562384008,CI passed,Own machine,Failure,5,
+47787615721/2,moby/moby,146844649148,"test (arm64, snapshotter) / integration-cli (DockerSwarmSuite)",ubuntu-26.04-arm,Success,1671,0.140
+47787615721/2,moby/moby,146864121011,"test (arm64, snapshotter) / integration-cli-report",ubuntu-26.04,Success,26,0.006
+47794512823/2,microsoft/vscode,146558042788,Linux / Electron-Smoke (shard 3/3),vscode-large-runners-ubuntu-8-core-merge-queue,Failure,1073,0.396
+47794512823/2,microsoft/vscode,146568324407,PR Gate,vscode-large-runners-ubuntu-8-core-merge-queue,Failure,4,0.022
+47797562905/2,microsoft/vscode,146568181507,Linux / Electron-Smoke (shard 3/3),vscode-large-runners-ubuntu-8-core-merge-queue,Failure,1078,0.396
+47797562905/2,microsoft/vscode,146568181970,Linux / Remote (integration),vscode-large-runners-ubuntu-8-core-merge-queue,Success,365,0.154
+47797562905/2,microsoft/vscode,146578363356,PR Gate,vscode-large-runners-ubuntu-8-core-merge-queue,Failure,2,0.022
+47805248179/2,vercel/next.js,146623259495,test cargo unit / build,ubuntu-latest-16-core-oss,Success,878,0.630
+47805248179/2,vercel/next.js,146631895715,"thank you, next",ubuntu-latest,Success,3,0.006
+47826150811/2,containerd/containerd,146710127445,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Failure,1476,0.150
+47826150811/2,containerd/containerd,146727336826,Report required job statuses,ubuntu-24.04,Failure,3,0.006
+47827205135/2,netty/netty,149480400812,linux-x86_64-java24 build,ubuntu-24.04,Success,344,0.036
+47832939822/2,containerd/containerd,148414272659,Project Checks,ubuntu-24.04,Success,101,0.012
+47832939822/2,containerd/containerd,148415603766,MacOS unit tests,macos-latest,Success,95,0.124
+47832939822/2,containerd/containerd,148415603800,CRI-in-UserNS (cgroupfs),ubuntu-24.04,Success,390,0.042
+47832939822/2,containerd/containerd,148415603808,CRI-in-UserNS (systemd),ubuntu-24.04,Success,482,0.054
+47832939822/2,containerd/containerd,148415603825,"Binaries (ubuntu-24.04-arm, 1.26.11)",ubuntu-24.04-arm,Success,89,0.010
+47832939822/2,containerd/containerd,148415603841,"Crossbuild Binaries (linux, arm, 5)",ubuntu-24.04,Success,265,0.030
+47832939822/2,containerd/containerd,148415603848,"Binaries (ubuntu-24.04, 1.26.11)",ubuntu-24.04,Success,109,0.012
+47832939822/2,containerd/containerd,148415603873,"Binaries (macos-latest, 1.26.11)",macos-latest,Success,81,0.124
+47832939822/2,containerd/containerd,148415603897,"Crossbuild Binaries (windows, arm64)",ubuntu-24.04,Success,105,0.012
+47832939822/2,containerd/containerd,148415603900,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",ubuntu-22.04,Success,1963,0.198
+47832939822/2,containerd/containerd,148415603958,"Binaries (windows-latest, 1.26.11)",windows-latest,Success,194,0.040
+47832939822/2,containerd/containerd,148415603988,"Crossbuild Binaries (freebsd, amd64)",ubuntu-24.04,Success,78,0.012
+47832939822/2,containerd/containerd,148415604002,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,2013,0.204
+47832939822/2,containerd/containerd,148415604029,"Crossbuild Binaries (freebsd, arm64)",ubuntu-24.04,Success,71,0.012
+47832939822/2,containerd/containerd,148415604062,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)",ubuntu-22.04,Success,1851,0.186
+47832939822/2,containerd/containerd,148415604083,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1763,0.180
+47832939822/2,containerd/containerd,148415604089,"Crossbuild Binaries (linux, arm, 7)",ubuntu-24.04,Success,128,0.018
+47832939822/2,containerd/containerd,148415604090,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)",ubuntu-24.04-arm,Success,1416,0.120
+47832939822/2,containerd/containerd,148415604103,"VM integration (fedora-44, cgroupfs, crun)",ubuntu-24.04,Success,1328,0.138
+47832939822/2,containerd/containerd,148415604117,"Windows Integration (windows-2022, cgroupfs)",windows-2022,Success,2152,0.360
+47832939822/2,containerd/containerd,148415604146,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, cgroupfs)",ubuntu-24.04-arm,Success,1395,0.120
+47832939822/2,containerd/containerd,148415604184,"VM integration (fedora-44, systemd, runc)",ubuntu-24.04,Success,1317,0.132
+47832939822/2,containerd/containerd,148415604199,"VM integration (almalinux-9, cgroupfs, runc)",ubuntu-24.04,Success,1333,0.138
+47832939822/2,containerd/containerd,148415604218,"VM integration (fedora-44, systemd, crun)",ubuntu-24.04,Success,1432,0.144
+47832939822/2,containerd/containerd,148415604233,"VM integration (almalinux-8, systemd, runc)",ubuntu-24.04,Cancelled,3618,0.366
+47832939822/2,containerd/containerd,148415604295,"VM integration (fedora-44, cgroupfs, runc)",ubuntu-24.04,Success,1508,0.156
+47832939822/2,containerd/containerd,148415604377,"VM integration (almalinux-9, systemd, runc)",ubuntu-24.04,Success,1185,0.120
+47832939822/2,containerd/containerd,148415604423,"VM integration (almalinux-8, cgroupfs, runc)",ubuntu-24.04,Cancelled,3616,0.366
+47832939822/2,containerd/containerd,148415604509,"VM integration (almalinux-10, systemd, runc)",ubuntu-24.04,Success,1468,0.150
+47832939822/2,containerd/containerd,148415604891,"VM integration (almalinux-10, cgroupfs, runc)",ubuntu-24.04,Success,1425,0.144
+47832939822/2,containerd/containerd,148442975779,Report required job statuses,ubuntu-24.04,Success,2,0.006
+47832939822/3,containerd/containerd,148478485290,"VM integration (almalinux-8, cgroupfs, runc)",ubuntu-24.04,Success,1408,0.144
+47832939822/3,containerd/containerd,148478485425,"VM integration (almalinux-8, systemd, runc)",ubuntu-24.04,Success,1538,0.156
+47833888389/2,vercel/next.js,146748959426,test cache components dev (4/6) / build,ubuntu-latest-16-core-arm-oss,Success,69,0.052
+47833888389/2,vercel/next.js,146751684811,"thank you, next",ubuntu-latest,Success,2,0.006
+47835473462/2,vercel/next.js,146711365161,test cargo unit / build,ubuntu-latest-16-core-oss,Failure,76,0.084
+47835473462/2,vercel/next.js,146712288969,"thank you, next",ubuntu-latest,Failure,4,0.006
+47835473462/3,vercel/next.js,146720188227,test cargo unit / build,ubuntu-latest-16-core-oss,Failure,65,0.084
+47835473462/3,vercel/next.js,146720978038,"thank you, next",ubuntu-latest,Failure,4,0.006
+47836619481/2,containerd/containerd,146749113616,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1562,0.162
+47836619481/2,containerd/containerd,146768035408,Report required job statuses,ubuntu-24.04,Success,3,0.006
+47849541868/2,apache/airflow,146745056067,Build PROD images / Build PROD Regular image 3.11,Own machine,Success,387,
+47849541868/2,apache/airflow,146750071235,Additional PROD image tests / Docker Compose quick start with PROD image verifying,Own machine,Success,178,
+47849541868/2,apache/airflow,146750071455,Additional PROD image tests / Test examples of PROD image building,Own machine,Success,164,
+47849541868/2,apache/airflow,146750073401,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,Own machine,Success,526,
+47849541868/2,apache/airflow,146750073657,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests,Own machine,Success,566,
+47849541868/2,apache/airflow,146750073831,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test,Own machine,Success,180,
+47849541868/2,apache/airflow,146750073940,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests,Own machine,Success,537,
+47849541868/2,apache/airflow,146750074139,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,Own machine,Success,615,
+47849541868/2,apache/airflow,146757817949,CI passed,Own machine,Success,5,
+47850781140/2,trinodb/trino,146908769764,test (plugin/trino-cassandra),ubuntu-latest,Success,711,0.072
+47850781140/2,trinodb/trino,146912393823,build-success,ubuntu-latest,Success,2,0.006
+47860002976/2,containerd/containerd,146801681660,runsc (gVisor) integration (cgroupfs),ubuntu-latest,Success,518,0.054
+47860002976/2,containerd/containerd,146801683335,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1421,0.144
+47860002976/2,containerd/containerd,146801683546,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1759,0.180
+47860002976/2,containerd/containerd,146822901530,Report required job statuses,ubuntu-24.04,Success,3,0.006
+47860643195/2,moby/moby,146842207374,"test (amd64, graphdriver) / integration-cli (DockerSwarmSuite)",ubuntu-26.04,Success,1829,0.186
+47860643195/2,moby/moby,146863518339,"test (amd64, graphdriver) / integration-cli-report",ubuntu-26.04,Success,24,0.006
+47860841819/2,moby/moby,146828619185,"test (amd64, snapshotter) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",ubuntu-26.04,Success,780,0.078
+47860841819/2,moby/moby,146838040703,"test (amd64, snapshotter) / integration-cli-report",ubuntu-26.04,Success,25,0.006
+47866487815/2,netty/netty,146926159957,verify-pr,ubuntu-22.04,Failure,217,0.024
+47876137373/2,apache/airflow,147424305400,CI image checks / Static checks,ubuntu-22.04,Failure,586,0.060
+47876137373/2,apache/airflow,147453381649,CI passed,Own machine,Failure,5,
+47883692391/2,apache/airflow,147576184698,Additional CI image checks / Check that image builds quickly,ubuntu-22.04,Failure,65,0.012
+47883692391/2,apache/airflow,147576185235,CI image checks / Static checks,ubuntu-22.04,Failure,2110,0.216
+47883692391/2,apache/airflow,147576217340,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,ubuntu-22.04,Failure,279,0.030
+47883692391/2,apache/airflow,147576217754,Additional PROD image tests / Language SDK XCom object storage backend tests with PROD image / Language SDK XCom object storage backend e2e test,ubuntu-22.04,Failure,272,0.030
+47883692391/2,apache/airflow,147636597485,CI passed,Own machine,Failure,5,
+47896308943/2,apache/airflow,146914294323,CI image checks / Static checks,Own machine,Failure,492,
+47896308943/2,apache/airflow,146914294618,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard,Own machine,Success,1811,
+47896308943/2,apache/airflow,146914294691,Provider distributions tests / Providers wheel tests,Own machine,Success,1018,
+47896308943/2,apache/airflow,146914294722,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Success,1604,
+47896308943/2,apache/airflow,146914294734,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Success,1300,
+47896308943/2,apache/airflow,146914294742,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,Own machine,Success,1090,
+47896308943/2,apache/airflow,146914294769,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Success,1128,
+47896308943/2,apache/airflow,146914294779,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard,Own machine,Success,1075,
+47896308943/2,apache/airflow,146935192136,CI passed,Own machine,Failure,5,
+47896810042/2,netty/netty,146963713742,linux-x86_64-java11-boringssl build,ubuntu-24.04,Failure,3824,0.384
+47917036816/2,containerd/containerd,147678550130,E2E / Kubernetes Node,ubuntu-24.04,Failure,2761,0.282
+47917036816/2,containerd/containerd,147678554064,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1720,0.174
+47917036816/2,containerd/containerd,147711114842,Report required job statuses,ubuntu-24.04,Failure,2,0.006
+47917036816/3,containerd/containerd,147741817248,E2E / Kubernetes Node,ubuntu-24.04,Success,2505,0.252
+47917036816/3,containerd/containerd,147770865458,Report required job statuses,ubuntu-24.04,Success,2,0.006
+47924625481/2,vercel/next.js,147010646743,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,57,0.026
+47924625481/2,vercel/next.js,147011324506,"thank you, next",ubuntu-latest,Success,2,0.006
+47942938506/2,vercel/next.js,147079075762,test unit windows (24) / build,windows-latest-8-core-oss,Failure,248,0.210
+47942938506/2,vercel/next.js,147079076007,test unit windows (20) / build,windows-latest-8-core-oss,Failure,319,0.252
+47942938506/2,vercel/next.js,147079076297,test unit windows (22) / build,windows-latest-8-core-oss,Failure,323,0.252
+47942938506/2,vercel/next.js,147079076460,test unit (20) / build,ubuntu-latest-16-core-arm-oss,Failure,57,0.026
+47942938506/2,vercel/next.js,147079076843,test unit (22) / build,ubuntu-latest-16-core-arm-oss,Failure,50,0.026
+47942938506/2,vercel/next.js,147079076960,test unit (24) / build,ubuntu-latest-16-core-arm-oss,Failure,54,0.026
+47942938506/2,vercel/next.js,147081988763,"thank you, next",ubuntu-latest,Failure,2,0.006
+47943977366/2,angular/angular,147081639420,test,ubuntu-latest,Success,317,0.036
+47952812092/2,containerd/containerd,147127861901,"Windows Integration (windows-2022, cgroupfs)",windows-2022,Success,2279,0.380
+47952812092/2,containerd/containerd,147127862425,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1427,0.144
+47952812092/2,containerd/containerd,147145472397,Report required job statuses,ubuntu-24.04,Success,3,0.006
+47954678925/2,vercel/next.js,147111913519,test next-swc wasi / build,ubuntu-latest-16-core-arm-oss,Success,293,0.130
+47954678925/2,vercel/next.js,147116272563,"thank you, next",ubuntu-latest,Failure,3,0.006
+47962974667/2,vercel/next.js,147142425072,test next-swc wasi / build,ubuntu-latest-16-core-arm-oss,Success,258,0.130
+47962974667/2,vercel/next.js,147144411586,"thank you, next",ubuntu-latest,Success,4,0.006
+47966461635/2,vercel/next.js,147151494582,test next-swc wasi / build,ubuntu-latest-16-core-arm-oss,Success,252,0.130
+47966461635/2,vercel/next.js,147153483256,"thank you, next",ubuntu-latest,Success,2,0.006
+47970797843/2,microsoft/vscode,147163225528,Windows / Electron-Unit (node),vscode-large-runners-windows-8-core,Success,190,0.168
+47970797843/2,microsoft/vscode,147164630209,PR Gate,vscode-large-runners-ubuntu-8-core,Success,4,0.022
+47973968214/2,apache/airflow,147187765960,CI image checks / Build documentation,Own machine,Success,507,
+47973968214/2,apache/airflow,147187765980,Additional CI image checks / Check that image builds quickly,Own machine,Failure,72,
+47973968214/2,apache/airflow,147187765991,CI image checks / Static checks,Own machine,Failure,490,
+47973968214/2,apache/airflow,147191480194,CI image checks / Publish documentation and validate versions,Own machine,Success,62,
+47973968214/2,apache/airflow,147192066932,CI passed,Own machine,Failure,4,
+47974164329/2,apache/airflow,147187470231,CI image checks / Build documentation,Own machine,Success,443,
+47974164329/2,apache/airflow,147187470246,CI image checks / Static checks,Own machine,Failure,463,
+47974164329/2,apache/airflow,147187470350,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth,Own machine,Success,388,
+47974164329/2,apache/airflow,147187470354,Low dep tests: providers / prov:LowestDeps:15:3.11:amazon-hooks...standard-pyth,Own machine,Success,663,
+47974164329/2,apache/airflow,147187470368,Postgres tests: providers / DB-prov:Postgres:15:3.11:amazon-hooks...standard-pyth,Own machine,Success,368,
+47974164329/2,apache/airflow,147187470380,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa",Own machine,Success,409,
+47974164329/2,apache/airflow,147192287200,CI passed,Own machine,Failure,5,
+47980445825/2,vercel/next.js,147268226885,test prod (7/7) / build,ubuntu-latest-16-core-oss,Success,872,0.630
+47980445825/2,vercel/next.js,147274801505,"thank you, next",ubuntu-latest,Success,4,0.006
+47980445825/2,vercel/next.js,147274801833,Test new tests when deployed (3/5) / build,ubuntu-latest-16-core-oss,Success,91,0.084
+47980445825/2,vercel/next.js,147274801847,Test new tests when deployed (4/5) / build,ubuntu-latest-16-core-oss,Success,87,0.084
+47980445825/2,vercel/next.js,147274801898,Test new tests when deployed (1/5) / build,ubuntu-latest-16-core-oss,Success,85,0.084
+47980445825/2,vercel/next.js,147274801947,Test new tests when deployed (2/5) / build,ubuntu-latest-16-core-oss,Success,79,0.084
+47980445825/2,vercel/next.js,147274802029,Test new tests when deployed (5/5) / build,ubuntu-latest-16-core-oss,Success,90,0.084
+47996110514/2,python/cpython,147518232092,Ubuntu / build and test (ubuntu-24.04),ubuntu-24.04,Success,699,0.072
+47996110514/2,python/cpython,147526336292,All required checks pass,ubuntu-latest,Success,5,0.006
+47996277855/2,python/cpython,147529413417,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1423,0.144
+47996277855/2,python/cpython,147546283695,All required checks pass,ubuntu-latest,Success,3,0.006
+48004161147/2,apache/airflow,147332479528,"Additional PROD image tests / OpenLineage e2e compat tests with PROD image (3.11, 3.3.2, true) / OpenLineage e2e compat 3.3.2",ubuntu-22.04,Success,394,0.042
+48004161147/2,apache/airflow,147355094116,CI passed,Own machine,Success,4,
+48017665206/2,apache/airflow,147376972796,Additional CI image checks / Check that image builds quickly,ubuntu-22.04,Failure,61,0.012
+48017665206/2,apache/airflow,147390665942,CI passed,Own machine,Failure,4,
+48021472173/2,vercel/next.js,147445045204,test next-swc wasi / build,ubuntu-latest-16-core-arm-oss,Success,285,0.130
+48021472173/2,vercel/next.js,147447925745,"thank you, next",ubuntu-latest,Success,2,0.006
+48025680973/2,vercel/next.js,148278795234,"Test new and changed tests when deployed (cache components, adapter, 1/5) / build",ubuntu-latest-16-core-arm-oss,Success,133,0.078
+48025680973/2,vercel/next.js,148278795783,"Test new and changed tests when deployed (adapter, 1/5) / build",ubuntu-latest-16-core-arm-oss,Success,127,0.078
+48025680973/2,vercel/next.js,148280193204,"thank you, next",ubuntu-latest,Success,2,0.006
+48027095149/2,apache/airflow,147362574499,CI image checks / Static checks,Own machine,Cancelled,15,
+48027095149/2,apache/airflow,147362588416,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,Own machine,Cancelled,14,
+48027095149/2,apache/airflow,147362596741,Kubernetes tests / K8S System:LocalExecutor-3.14-v1.34.11-false,Own machine,Cancelled,13,
+48027095149/2,apache/airflow,147362733410,CI passed (run cancelled),Own machine,Success,4,
+48027095149/2,apache/airflow,147362736370,Check for timed-out CI jobs,,Cancelled,,
+48027095149/2,apache/airflow,147362999556,Notify Slack,,Cancelled,,
+48052080111/2,python/cpython,147508974780,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1334,0.138
+48052080111/2,python/cpython,147523982416,All required checks pass,ubuntu-latest,Success,7,0.006
+48068344954/2,netty/netty,147621968294,linux-x86_64-java25-unsafe-buffer build,ubuntu-24.04,Success,3064,0.312
+48076694733/2,netty/netty,147620981777,linux-x86_64-java11-boringssl build,ubuntu-24.04,Success,3716,0.372
+48089220686/2,apache/airflow,147581568428,Build PROD images / Build PROD Regular image 3.11,Own machine,Success,514,
+48089220686/2,apache/airflow,147588053079,Additional PROD image tests / Test examples of PROD image building,Own machine,Success,160,
+48089220686/2,apache/airflow,147588053210,Additional PROD image tests / Task SDK integration tests with PROD image,Own machine,Success,171,
+48089220686/2,apache/airflow,147588053297,Additional PROD image tests / Docker Compose quick start with PROD image verifying,Own machine,Success,164,
+48089220686/2,apache/airflow,147588054091,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,Own machine,Success,539,
+48089220686/2,apache/airflow,147588054544,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test,Own machine,Success,194,
+48089220686/2,apache/airflow,147594797857,CI passed,Own machine,Success,5,
+48094383836/2,moby/moby,147779673930,"test (amd64, graphdriver) / integration-cli (DockerCLISNISuite|DockerCLISaveLoadSuite|DockerCLISearchSuite|DockerCLIStartSuit...",ubuntu-26.04,Success,854,0.090
+48094383836/2,moby/moby,147779674482,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, embedded)",ubuntu-26.04,Success,1635,0.168
+48094383836/2,moby/moby,147789436467,"test (amd64, graphdriver) / integration-cli-report",ubuntu-26.04,Success,27,0.006
+48094383836/2,moby/moby,147798230226,"test (amd64, snapshotter) / integration-report",ubuntu-26.04,Success,50,0.006
+48102881797/2,vercel/next.js,147855137974,test cargo unit / build,ubuntu-latest-16-core-oss,Failure,690,0.504
+48102881797/2,vercel/next.js,147862662813,"thank you, next",ubuntu-latest,Failure,2,0.006
+48107861604/2,python/cpython,148241069828,iOS (free-threading),macos-26,Success,1812,1.922
+48107861604/2,python/cpython,148259043649,All required checks pass,ubuntu-latest,Success,3,0.006
+48124199269/2,apache/airflow,147710191318,Low dep tests: providers / prov:LowestDeps:15:3.11:common.sql...neo4j,Own machine,Success,686,
+48124199269/2,apache/airflow,147710191334,Low dep tests: providers / prov:LowestDeps:15:3.11:airbyte...common.messag,Own machine,Success,831,
+48124199269/2,apache/airflow,147710191485,CI image checks / Static checks,Own machine,Failure,776,
+48124199269/2,apache/airflow,147710191597,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk,Own machine,Success,667,
+48124199269/2,apache/airflow,147710191962,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization,Own machine,Success,2439,
+48124199269/2,apache/airflow,147710192502,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization,Own machine,Success,2153,
+48124199269/2,apache/airflow,147710192596,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard",Own machine,Success,2086,
+48124199269/2,apache/airflow,147710192715,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard",Own machine,Success,1954,
+48124199269/2,apache/airflow,147710192729,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",Own machine,Success,2221,
+48124199269/2,apache/airflow,147710192937,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization,Own machine,Success,1957,
+48124199269/2,apache/airflow,147710193120,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard",Own machine,Success,1738,
+48124199269/2,apache/airflow,147710204403,Kubernetes tests / K8S System:KubernetesExecutor-3.11-v1.31.12-true,Own machine,Success,620,
+48124199269/2,apache/airflow,147738904012,Summarize warnings,Own machine,Success,29,
+48124199269/2,apache/airflow,147738905822,CI passed,Own machine,Failure,5,
+48129384906/2,microsoft/vscode,147717259382,Linux / Electron-Smoke (shard 3/3),vscode-large-runners-ubuntu-8-core-merge-queue,Failure,1171,0.440
+48129384906/2,microsoft/vscode,147730823464,PR Gate,vscode-large-runners-ubuntu-8-core-merge-queue,Failure,2,0.022
+48129384906/3,microsoft/vscode,147734556618,Linux / Electron-Smoke (shard 3/3),vscode-large-runners-ubuntu-8-core-merge-queue,Failure,1165,0.440
+48129384906/3,microsoft/vscode,147748274341,PR Gate,vscode-large-runners-ubuntu-8-core-merge-queue,Failure,4,0.022
+48137571752/2,moby/moby,147780884126,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, systemd)",ubuntu-26.04,Success,1479,0.150
+48137571752/2,moby/moby,147797626761,"test (amd64, graphdriver) / integration-report",ubuntu-26.04,Success,33,0.006
+48138659409/2,containerd/containerd,148007409183,E2E / Kubernetes Node,ubuntu-24.04,Failure,2497,0.252
+48138659409/2,containerd/containerd,148007411135,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1818,0.186
+48138659409/2,containerd/containerd,148025535746,Report required job statuses,ubuntu-24.04,Failure,4,0.006
+48138659409/3,containerd/containerd,148158556406,E2E / Kubernetes Node,ubuntu-24.04,Success,2424,0.246
+48138659409/3,containerd/containerd,148181086416,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48140094185/2,containerd/containerd,148007628372,E2E / Kubernetes Node (master),ubuntu-24.04,Success,2563,0.258
+48140094185/2,containerd/containerd,148007628854,"Windows Integration (windows-2022, cgroupfs)",windows-2022,Success,2104,0.360
+48140094185/2,containerd/containerd,148007630269,"VM integration (fedora-44, cgroupfs, crun)",ubuntu-24.04,Success,1569,0.162
+48140094185/2,containerd/containerd,148026203679,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48144070868/2,python/cpython,147826968478,Sanitizers / MSan,ubuntu-26.04,Success,1980,0.198
+48144070868/2,python/cpython,147848802752,All required checks pass,ubuntu-latest,Success,5,0.006
+48144070868/3,python/cpython,147907365978,Emscripten / build and test,ubuntu-26.04,Success,1012,0.102
+48144070868/3,python/cpython,147916612181,All required checks pass,ubuntu-latest,Success,3,0.006
+48149328145/2,apache/airflow,147790124028,Provider distributions tests / Providers sdist tests,Own machine,Success,362,
+48149328145/2,apache/airflow,147790124782,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Success,1554,
+48149328145/2,apache/airflow,147790124888,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard,Own machine,Success,1774,
+48149328145/2,apache/airflow,147790125194,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard,Own machine,Success,1112,
+48149328145/2,apache/airflow,147810266963,CI passed,Own machine,Success,5,
+48149604224/2,vercel/next.js,147789348598,test cargo unit / build,ubuntu-latest-16-core-oss,Success,749,0.546
+48149604224/2,vercel/next.js,147797808037,"thank you, next",ubuntu-latest,Success,2,0.006
+48153488075/2,apache/airflow,147808630720,MyPy providers checks,Own machine,Success,374,
+48153488075/2,apache/airflow,147808630789,CI image checks / Build documentation,Own machine,Success,510,
+48153488075/2,apache/airflow,147808630846,CI image checks / Static checks,Own machine,Success,493,
+48153488075/2,apache/airflow,147808631115,Sqlite tests: providers / DB-prov:Sqlite:3.11:amazon-hooks...standard-pyth,Own machine,Success,419,
+48153488075/2,apache/airflow,147808631242,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:amazon-hooks...standard-pyth,Own machine,Success,379,
+48153488075/2,apache/airflow,147808631915,"Non-DB tests: providers / Non-DB-prov::3.11:amazon,common.ai,common.compa",Own machine,Success,515,
+48153488075/2,apache/airflow,147808632331,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard,Own machine,Success,1734,
+48153488075/2,apache/airflow,147814678979,CI image checks / Publish documentation and validate versions,Own machine,Success,45,
+48153488075/2,apache/airflow,147828497826,CI passed,Own machine,Success,5,
+48154617585/2,python/cpython,148336371073,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1506,0.156
+48154617585/2,python/cpython,148353043258,All required checks pass,ubuntu-latest,Success,8,0.006
+48156057346/2,python/cpython,148345409355,Sanitizers / TSan (free-threading),ubuntu-26.04,Failure,1883,0.192
+48156057346/2,python/cpython,148367021312,All required checks pass,ubuntu-latest,Failure,4,0.006
+48157469738/2,vercel/next.js,147813497327,test turbopack production (2/7) / build,ubuntu-latest-16-core-arm-oss,Success,65,0.052
+48157469738/2,vercel/next.js,147814294669,"thank you, next",ubuntu-latest,Success,4,0.006
+48162745482/2,vercel/next.js,147851409642,test cargo unit / build,ubuntu-latest-16-core-oss,Success,937,0.672
+48162745482/2,vercel/next.js,147861695224,"thank you, next",ubuntu-latest,Success,2,0.006
+48162875358/2,python/cpython,148643876665,Sanitizers / TSan (free-threading),ubuntu-26.04,Failure,1851,0.186
+48162875358/2,python/cpython,148664851334,All required checks pass,ubuntu-latest,Failure,7,0.006
+48164783902/2,python/cpython,147862097062,Android (x86_64),ubuntu-26.04,Success,1244,0.126
+48174338787/2,apache/airflow,147888814109,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization,Own machine,Success,1814,
+48174338787/2,apache/airflow,147888814843,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization,Own machine,Success,2101,
+48174338787/2,apache/airflow,147888815546,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk,Own machine,Success,545,
+48174338787/2,apache/airflow,147909328454,Summarize warnings,Own machine,Success,26,
+48174338787/2,apache/airflow,147909329103,CI passed,Own machine,Success,4,
+48174463508/2,apache/airflow,147892118969,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization,Own machine,Success,1682,
+48174463508/2,apache/airflow,147892119168,CI image checks / Test Python API client,Own machine,Success,232,
+48174463508/2,apache/airflow,147892119785,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization,Own machine,Success,2068,
+48174463508/2,apache/airflow,147892120932,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization,Own machine,Success,2081,
+48174463508/2,apache/airflow,147892121485,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization,Own machine,Success,2368,
+48174463508/2,apache/airflow,147914754494,Summarize warnings,Own machine,Success,28,
+48174463508/2,apache/airflow,147914756004,CI passed,Own machine,Success,4,
+48182073100/2,python/cpython,147901850110,Android (x86_64),ubuntu-24.04,Success,1034,0.108
+48182704773/2,apache/airflow,147915032108,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,Own machine,Success,2281,
+48182704773/2,apache/airflow,147915033040,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization,Own machine,Success,1725,
+48182704773/2,apache/airflow,147915033465,"Provider distributions tests / Compat 3.3.2:P3.11:-amazon,celer...standard",Own machine,Success,1991,
+48182704773/2,apache/airflow,147915033481,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard",Own machine,Success,1960,
+48182704773/2,apache/airflow,147935541224,Summarize warnings,Own machine,Cancelled,21,
+48182704773/2,apache/airflow,147935544592,CI passed,Own machine,Success,7,
+48183110995/2,vercel/next.js,147910080746,test turbopack development integration (4/6) / build,ubuntu-latest-16-core-oss,Success,268,0.210
+48183110995/2,vercel/next.js,147910082192,test turbopack production (6/7) / build,ubuntu-latest-16-core-oss,Success,752,0.546
+48183110995/2,vercel/next.js,147910082974,test dev (3/6) / build,ubuntu-latest-16-core-oss,Success,551,0.420
+48183110995/2,vercel/next.js,147916902214,"thank you, next",ubuntu-latest,Success,2,0.006
+48186136282/2,apache/airflow,147912510477,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,Own machine,Success,507,
+48186136282/2,apache/airflow,147912510704,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,Own machine,Success,595,
+48186136282/2,apache/airflow,147912510748,Additional PROD image tests / Firefox UI e2e tests with PROD image / Firefox UI e2e tests,Own machine,Success,547,
+48186136282/2,apache/airflow,147912510842,Additional PROD image tests / Chromium UI e2e tests with PROD image / Chromium UI e2e tests,Own machine,Success,494,
+48186136282/2,apache/airflow,147918037885,CI passed,Own machine,Success,5,
+48187717123/2,vercel/next.js,147925256174,test cargo unit / build,ubuntu-latest-16-core-oss,Cancelled,681,0.504
+48187717123/2,vercel/next.js,147931423776,"thank you, next",ubuntu-latest,Failure,4,0.006
+48188009498/2,vercel/next.js,147929560152,test dev (5/10) / build,ubuntu-latest-16-core-arm-oss,Success,101,0.052
+48188009498/2,vercel/next.js,147930539957,"thank you, next",ubuntu-latest,Success,3,0.006
+48189023410/2,vercel/next.js,147928877920,test cargo unit / build,ubuntu-latest-16-core-oss,Failure,724,0.546
+48189023410/2,vercel/next.js,147935308571,"thank you, next",ubuntu-latest,Failure,3,0.006
+48189845907/2,apache/airflow,147940951755,MyPy providers checks,Own machine,Success,347,
+48189845907/2,apache/airflow,147944061888,CI passed,Own machine,Success,5,
+48196004438/2,apache/airflow,147957701451,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk,Own machine,Success,471,
+48196004438/2,apache/airflow,147957701663,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization,Own machine,Success,1869,
+48196004438/2,apache/airflow,147957701780,Non-DB tests: providers / Non-DB-prov::3.11:Providers,Own machine,Success,585,
+48196004438/2,apache/airflow,147957702607,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk,Own machine,Success,680,
+48196004438/2,apache/airflow,147957702693,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",Own machine,Success,2027,
+48196004438/2,apache/airflow,147957703060,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk,Own machine,Success,551,
+48196004438/2,apache/airflow,147972971213,Summarize warnings,Own machine,Success,26,
+48196004438/2,apache/airflow,147974204426,CI passed,Own machine,Success,5,
+48197706779/2,containerd/containerd,147966617638,E2E / Kubernetes Node,ubuntu-24.04,Success,2391,0.240
+48197706779/2,containerd/containerd,147966619734,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1647,0.168
+48197706779/2,containerd/containerd,147966619800,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1350,0.138
+48197706779/2,containerd/containerd,147985193919,Report required job statuses,ubuntu-24.04,Success,4,0.006
+48216832311/2,vercel/next.js,148026281513,test dev (8/10) / build,ubuntu-latest-16-core-arm-oss,Success,77,0.052
+48216832311/2,vercel/next.js,148026887933,"thank you, next",ubuntu-latest,Success,3,0.006
+48219062252/2,apache/airflow,148043968244,CI image checks / Build documentation,ubuntu-22.04,Failure,731,0.078
+48219062252/2,apache/airflow,148043969315,Low dep tests:core / core:LowestDeps:15:3.11:Core...Serialization,ubuntu-22.04,Success,1600,0.162
+48219062252/2,apache/airflow,148055777450,CI passed,Own machine,Failure,4,
+48222609329/2,python/cpython,151087881607,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1235,0.126
+48222609329/2,python/cpython,151094366167,All required checks pass,ubuntu-latest,Success,5,0.006
+48232668346/2,apache/airflow,148098267518,CI image checks / Static checks,ubuntu-22.04,Cancelled,633,0.066
+48232668346/2,apache/airflow,148102965327,CI passed (run cancelled),Own machine,Success,4,
+48232668346/2,apache/airflow,148102966580,Check for timed-out CI jobs,,Cancelled,,
+48232668346/2,apache/airflow,148103162083,Notify Slack,,Cancelled,,
+48251501533/2,apache/airflow,148845154618,CI image checks / Build documentation,ubuntu-22.04,Success,767,0.078
+48251501533/2,apache/airflow,148853191005,CI image checks / Publish documentation and validate versions,ubuntu-22.04,Success,53,0.006
+48251501533/2,apache/airflow,148853674407,CI passed,Own machine,Success,5,
+48261402190/2,vercel/next.js,148180447360,test turbopack dev (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,61,0.052
+48261402190/2,vercel/next.js,148181090262,"thank you, next",ubuntu-latest,Success,3,0.006
+48265440856/2,vercel/next.js,148255267804,"Test new and changed tests when deployed (non-adapter, 2/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1818,0.806
+48265440856/2,vercel/next.js,148255268072,"Test new and changed tests when deployed (non-adapter, 5/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1819,0.806
+48265440856/2,vercel/next.js,148255268462,"Test new and changed tests when deployed (adapter, 5/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1819,0.806
+48265440856/2,vercel/next.js,148255268518,"Test new and changed tests when deployed (adapter, 1/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1818,0.806
+48265440856/2,vercel/next.js,148255268884,"Test new and changed tests when deployed (non-adapter, 3/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1822,0.806
+48265440856/2,vercel/next.js,148255268918,"Test new and changed tests when deployed (adapter, 2/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1823,0.806
+48265440856/2,vercel/next.js,148255269136,"Test new and changed tests when deployed (adapter, 3/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1819,0.806
+48265440856/2,vercel/next.js,148255269756,"Test new and changed tests when deployed (non-adapter, 1/5) / build",ubuntu-latest-16-core-arm-oss,Cancelled,1821,0.806
+48265440856/2,vercel/next.js,148255273624,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,93,0.052
+48265440856/2,vercel/next.js,148255280472,"Test new and changed tests when deployed (cache components, adapter, 2/5) / build",ubuntu-latest-16-core-arm-oss,Success,1745,0.780
+48265440856/2,vercel/next.js,148273359084,"thank you, next",ubuntu-latest,Failure,3,0.006
+48271727305/2,vercel/next.js,148202874955,test cargo unit / build,ubuntu-latest-16-core-oss,Success,753,0.546
+48271727305/2,vercel/next.js,148210407998,"thank you, next",ubuntu-latest,Success,2,0.006
+48280531006/2,apache/airflow,148491240424,Basic tests / React UI tests,ubuntu-22.04,Success,354,0.036
+48280531006/2,apache/airflow,148528473963,CI passed,Own machine,Success,6,
+48282561652/2,vercel/next.js,148254047022,test turbopack dev (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,593,0.260
+48282561652/2,vercel/next.js,148254047355,test turbopack production (2/7) / build,ubuntu-latest-16-core-arm-oss,Success,132,0.078
+48282561652/2,vercel/next.js,148254048559,test dev (4/10) / build,ubuntu-latest-16-core-arm-oss,Success,689,0.312
+48282561652/2,vercel/next.js,148261085813,"thank you, next",ubuntu-latest,Success,2,0.006
+48303839863/2,trinodb/trino,148330189090,test (plugin/trino-bigquery),ubuntu-latest,Success,868,0.090
+48303839863/2,trinodb/trino,148330189131,test (plugin/trino-cassandra),ubuntu-latest,Success,648,0.066
+48303839863/2,trinodb/trino,148339729971,build-success,ubuntu-latest,Success,4,0.006
+48308923551/2,python/cpython,148350933239,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1523,0.156
+48308923551/2,python/cpython,148368667176,All required checks pass,ubuntu-latest,Success,3,0.006
+48312172245/2,vercel/next.js,148358370087,test unit windows (24) / build,windows-latest-8-core-oss,Failure,42,0.042
+48312172245/2,vercel/next.js,148358872218,"thank you, next",ubuntu-latest,Failure,2,0.006
+48312172245/3,vercel/next.js,148367455571,test unit windows (24) / build,windows-latest-8-core-oss,Success,669,0.504
+48312172245/3,vercel/next.js,148375603015,"thank you, next",ubuntu-latest,Success,4,0.006
+48318268979/2,vercel/next.js,148381026824,test unit windows (24) / build,windows-latest-8-core-oss,Success,705,0.504
+48318268979/2,vercel/next.js,148381026920,test unit windows (20) / build,windows-latest-8-core-oss,Success,460,0.336
+48318268979/2,vercel/next.js,148389772618,"thank you, next",ubuntu-latest,Success,2,0.006
+48318413667/2,vercel/next.js,148368347044,build-native-windows / build,windows-latest-8-core-oss,Failure,61,0.084
+48318413667/2,vercel/next.js,148369099179,"thank you, next",ubuntu-latest,Success,3,0.006
+48318413667/3,vercel/next.js,148378643554,build-native-windows / build,windows-latest-8-core-oss,Success,815,0.588
+48318413667/3,vercel/next.js,148388727272,test prod windows / build,windows-latest-8-core-oss,Failure,44,0.042
+48318413667/3,vercel/next.js,148388727287,test dev windows / build,windows-latest-8-core-oss,Success,549,0.420
+48318413667/3,vercel/next.js,148388727337,test integration windows / build,windows-latest-8-core-oss,Success,358,0.252
+48318413667/3,vercel/next.js,148388727536,test unit windows (22) / build,windows-latest-8-core-oss,Success,681,0.504
+48318413667/3,vercel/next.js,148388727594,test unit windows (24) / build,windows-latest-8-core-oss,Failure,42,0.042
+48318413667/3,vercel/next.js,148388727628,test unit windows (20) / build,windows-latest-8-core-oss,Success,804,0.588
+48318413667/3,vercel/next.js,148398669246,"thank you, next",ubuntu-latest,Failure,3,0.006
+48318413667/4,vercel/next.js,148402665397,test prod windows / build,windows-latest-8-core-oss,Success,563,0.420
+48318413667/4,vercel/next.js,148402670572,test unit windows (24) / build,windows-latest-8-core-oss,Success,642,0.462
+48318413667/4,vercel/next.js,148410743663,"thank you, next",ubuntu-latest,Success,4,0.006
+48332662261/2,vercel/next.js,148427774825,test prod windows / build,windows-latest-8-core-oss,Success,573,0.420
+48332662261/2,vercel/next.js,148427775282,test integration windows / build,windows-latest-8-core-oss,Success,493,0.378
+48332662261/2,vercel/next.js,148427776597,test dev windows / build,windows-latest-8-core-oss,Success,539,0.378
+48332662261/2,vercel/next.js,148427781549,test unit windows (22) / build,windows-latest-8-core-oss,Success,933,0.672
+48332662261/2,vercel/next.js,148427781563,test unit windows (20) / build,windows-latest-8-core-oss,Success,927,0.672
+48332662261/2,vercel/next.js,148439640685,"thank you, next",ubuntu-latest,Success,4,0.006
+48333854709/2,vercel/next.js,148429618078,test turbopack production (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,231,0.104
+48333854709/2,vercel/next.js,148432601932,"thank you, next",ubuntu-latest,Success,3,0.006
+48334023785/2,vercel/next.js,148494548961,test prod (4/10) / build,ubuntu-latest-16-core-arm-oss,Success,162,0.078
+48334023785/2,vercel/next.js,148494550540,test unit windows (24) / build,windows-latest-8-core-oss,Success,880,0.630
+48334023785/2,vercel/next.js,148494550553,test unit windows (22) / build,windows-latest-8-core-oss,Success,852,0.630
+48334023785/2,vercel/next.js,148505638035,"thank you, next",ubuntu-latest,Success,3,0.006
+48339490218/2,vercel/next.js,148466926931,test dev windows / build,windows-latest-8-core-oss,Success,591,0.420
+48339490218/2,vercel/next.js,148466927016,test prod windows / build,windows-latest-8-core-oss,Success,567,0.420
+48339490218/2,vercel/next.js,148466933326,test unit windows (22) / build,windows-latest-8-core-oss,Success,740,0.546
+48339490218/2,vercel/next.js,148476388284,"thank you, next",ubuntu-latest,Success,3,0.006
+48344201955/2,trinodb/trino,155461520340,test-other-modules,ubuntu-latest,Success,601,0.066
+48344201955/2,trinodb/trino,155467543692,build-success,ubuntu-latest,Success,3,0.006
+48346241623/2,python/cpython,149080947706,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1223,0.126
+48346241623/2,python/cpython,149093282265,All required checks pass,ubuntu-latest,Success,5,0.006
+48347484074/2,vercel/next.js,148491044781,test unit windows (24) / build,windows-latest-8-core-oss,Success,447,0.336
+48347484074/2,vercel/next.js,148496798262,"thank you, next",ubuntu-latest,Success,2,0.006
+48348787457/2,apache/airflow,148490152415,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,Own machine,Cancelled,353,
+48348787457/2,apache/airflow,148490153343,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization,Own machine,Cancelled,352,
+48348787457/2,apache/airflow,148490153574,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Cancelled,352,
+48348787457/2,apache/airflow,148490154729,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Cancelled,353,
+48348787457/2,apache/airflow,148494941739,Summarize warnings,,Cancelled,,
+48348787457/2,apache/airflow,148494951448,CI passed (run cancelled),Own machine,Success,6,
+48348787457/2,apache/airflow,148494953141,Check for timed-out CI jobs,,Cancelled,,
+48348787457/2,apache/airflow,148495399551,Notify Slack,,Cancelled,,
+48355824540/2,vercel/next.js,148536271122,build-native-windows / build,windows-latest-8-core-oss,Success,834,0.588
+48355824540/2,vercel/next.js,148546350209,test prod windows / build,windows-latest-8-core-oss,Success,596,0.420
+48355824540/2,vercel/next.js,148546350469,test integration windows / build,windows-latest-8-core-oss,Success,523,0.378
+48355824540/2,vercel/next.js,148546350578,test dev windows / build,windows-latest-8-core-oss,Success,566,0.420
+48355824540/2,vercel/next.js,148546350998,test unit windows (24) / build,windows-latest-8-core-oss,Success,728,0.546
+48355824540/2,vercel/next.js,148546351072,test unit windows (20) / build,windows-latest-8-core-oss,Success,786,0.588
+48355824540/2,vercel/next.js,148546351076,test unit windows (22) / build,windows-latest-8-core-oss,Success,630,0.462
+48355824540/2,vercel/next.js,148555943753,"thank you, next",ubuntu-latest,Success,3,0.006
+48359420853/2,vercel/next.js,148536280167,test integration windows / build,windows-latest-8-core-oss,Success,452,0.336
+48359420853/2,vercel/next.js,148536285813,test unit windows (20) / build,windows-latest-8-core-oss,Success,725,0.546
+48359420853/2,vercel/next.js,148545062193,"thank you, next",ubuntu-latest,Success,2,0.006
+48359566599/2,apache/airflow,148522172603,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Failure,1351,
+48359566599/2,apache/airflow,148522172618,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,Own machine,Success,1125,
+48359566599/2,apache/airflow,148522172631,CI image checks / Static checks,Own machine,Success,479,
+48359566599/2,apache/airflow,148522172635,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Success,1581,
+48359566599/2,apache/airflow,148522172659,Provider distributions tests / Compat 3.2.2:P3.11:amazon...standard,Own machine,Success,1814,
+48359566599/2,apache/airflow,148522172718,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Failure,1135,
+48359566599/2,apache/airflow,148522173189,Provider distributions tests / Providers wheel tests,Own machine,Success,867,
+48359566599/2,apache/airflow,148522173573,Provider distributions tests / Compat 3.3.2:P3.11:amazon...standard,Own machine,Success,1117,
+48359566599/2,apache/airflow,148544336494,CI passed,Own machine,Failure,5,
+48359889176/2,vercel/next.js,148536262653,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,83,0.052
+48359889176/2,vercel/next.js,148536262946,test turbopack production (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,121,0.078
+48359889176/2,vercel/next.js,148536264225,test unit windows (20) / build,windows-latest-8-core-oss,Success,698,0.504
+48359889176/2,vercel/next.js,148544712171,"thank you, next",ubuntu-latest,Failure,3,0.006
+48360480007/2,vercel/next.js,148536246273,test prod windows / build,windows-latest-8-core-oss,Success,603,0.462
+48360480007/2,vercel/next.js,148536246715,test integration windows / build,windows-latest-8-core-oss,Success,289,0.210
+48360480007/2,vercel/next.js,148536248883,test unit windows (22) / build,windows-latest-8-core-oss,Success,878,0.630
+48360480007/2,vercel/next.js,148536250116,test unit windows (20) / build,windows-latest-8-core-oss,Success,579,0.420
+48360480007/2,vercel/next.js,148536254596,test cache components prod (6/7) / build,ubuntu-latest-16-core-arm-oss,Failure,116,0.052
+48360480007/2,vercel/next.js,148546857053,"thank you, next",ubuntu-latest,Failure,3,0.006
+48361186559/2,vercel/next.js,148536225277,test turbopack production (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,84,0.052
+48361186559/2,vercel/next.js,148536228422,test dev (6/10) / build,ubuntu-latest-16-core-arm-oss,Failure,95,0.052
+48361186559/2,vercel/next.js,148537437369,"thank you, next",ubuntu-latest,Failure,3,0.006
+48361536842/2,vercel/next.js,148536997601,test prod windows / build,windows-latest-8-core-oss,Success,340,0.252
+48361536842/2,vercel/next.js,148537000720,test cache components prod (7/7) / build,ubuntu-latest-16-core-arm-oss,Failure,182,0.104
+48361536842/2,vercel/next.js,148537000972,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,100,0.052
+48361536842/2,vercel/next.js,148537002709,test turbopack production (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,96,0.052
+48361536842/2,vercel/next.js,148541116491,"thank you, next",ubuntu-latest,Failure,3,0.006
+48364948767/2,apache/airflow,148544694770,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,Own machine,Success,1828,
+48364948767/2,apache/airflow,148567152670,CI passed,Own machine,Success,6,
+48365917223/2,vercel/next.js,148551498390,test dev (6/10) / build,ubuntu-latest-16-core-arm-oss,Failure,112,0.052
+48365917223/2,vercel/next.js,148551498654,test dev (1/10) / build,ubuntu-latest-16-core-arm-oss,Failure,102,0.052
+48365917223/2,vercel/next.js,148551498935,test cache components dev (3/6) / build,ubuntu-latest-16-core-arm-oss,Failure,113,0.052
+48365917223/2,vercel/next.js,148551499206,test cache components dev (1/6) / build,ubuntu-latest-16-core-arm-oss,Failure,91,0.052
+48365917223/2,vercel/next.js,148551499885,test turbopack dev (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,89,0.052
+48365917223/2,vercel/next.js,148551499903,test turbopack dev (7/7) / build,ubuntu-latest-16-core-arm-oss,Failure,94,0.052
+48365917223/2,vercel/next.js,148551500819,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,85,0.052
+48365917223/2,vercel/next.js,148551501419,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Failure,93,0.052
+48365917223/2,vercel/next.js,148551502463,test prod (9/10) / build,ubuntu-latest-16-core-arm-oss,Failure,113,0.052
+48365917223/2,vercel/next.js,148551502481,test prod (4/10) / build,ubuntu-latest-16-core-arm-oss,Failure,100,0.052
+48365917223/2,vercel/next.js,148551503722,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,98,0.052
+48365917223/2,vercel/next.js,148551504038,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,94,0.052
+48365917223/2,vercel/next.js,148553005094,"thank you, next",ubuntu-latest,Failure,3,0.006
+48365931622/2,python/cpython,148838680714,Cross build Linux,ubuntu-26.04,Success,285,0.030
+48365931622/2,python/cpython,148840936783,All required checks pass,ubuntu-latest,Success,4,0.006
+48367160601/2,moby/moby,149434760646,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04)",ubuntu-22.04,Success,1944,0.198
+48367160601/2,moby/moby,149457690339,"test (amd64, snapshotter) / integration-report",ubuntu-26.04,Success,27,0.006
+48367700342/2,containerd/containerd,148587844961,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1464,0.150
+48367700342/2,containerd/containerd,148587845308,"VM integration (almalinux-9, cgroupfs, runc)",ubuntu-24.04,Success,1730,0.174
+48367700342/2,containerd/containerd,148605215533,Report required job statuses,ubuntu-24.04,Success,2,0.006
+48373730383/2,vercel/next.js,148574546823,test unit windows (20) / build,windows-latest-8-core-oss,Success,940,0.672
+48373730383/2,vercel/next.js,148585834933,"thank you, next",ubuntu-latest,Failure,3,0.006
+48378556152/2,vercel/next.js,148591724056,test dev windows / build,windows-latest-8-core-oss,Success,425,0.336
+48378556152/2,vercel/next.js,148596862545,"thank you, next",ubuntu-latest,Failure,2,0.006
+48380156326/2,vercel/next.js,148594507476,build-native-windows / build,windows-latest-8-core-oss,Success,61,0.084
+48380156326/2,vercel/next.js,148595285895,test dev windows / build,windows-latest-8-core-oss,Success,665,0.504
+48380156326/2,vercel/next.js,148595286227,test prod windows / build,windows-latest-8-core-oss,Success,472,0.336
+48380156326/2,vercel/next.js,148595286310,test integration windows / build,windows-latest-8-core-oss,Failure,37,0.042
+48380156326/2,vercel/next.js,148595286329,test unit windows (22) / build,windows-latest-8-core-oss,Success,922,0.672
+48380156326/2,vercel/next.js,148595286454,test unit windows (24) / build,windows-latest-8-core-oss,Success,878,0.630
+48380156326/2,vercel/next.js,148595286653,test unit windows (20) / build,windows-latest-8-core-oss,Failure,52,0.042
+48380156326/2,vercel/next.js,148606181357,"thank you, next",ubuntu-latest,Failure,2,0.006
+48380156326/3,vercel/next.js,148613860076,test integration windows / build,windows-latest-8-core-oss,Failure,40,0.042
+48380156326/3,vercel/next.js,148614376971,"thank you, next",ubuntu-latest,Failure,5,0.006
+48382248921/2,vercel/next.js,148611457386,types and precompiled / build,ubuntu-latest-16-core-arm-oss,Failure,88,0.052
+48382248921/2,vercel/next.js,148611463105,test turbopack dev (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,88,0.052
+48382248921/2,vercel/next.js,148611463278,test turbopack dev (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,90,0.052
+48382248921/2,vercel/next.js,148611463434,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,83,0.052
+48382248921/2,vercel/next.js,148611463663,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Failure,93,0.052
+48382248921/2,vercel/next.js,148611464083,test dev (1/10) / build,ubuntu-latest-16-core-arm-oss,Failure,102,0.052
+48382248921/2,vercel/next.js,148611464105,test dev (9/10) / build,ubuntu-latest-16-core-arm-oss,Success,61,0.052
+48382248921/2,vercel/next.js,148611464283,test dev (4/10) / build,ubuntu-latest-16-core-arm-oss,Failure,78,0.052
+48382248921/2,vercel/next.js,148611464635,test dev (7/10) / build,ubuntu-latest-16-core-arm-oss,Failure,100,0.052
+48382248921/2,vercel/next.js,148611465288,test cache components dev (4/6) / build,ubuntu-latest-16-core-arm-oss,Failure,52,0.026
+48382248921/2,vercel/next.js,148611465437,test cache components dev (1/6) / build,ubuntu-latest-16-core-arm-oss,Failure,87,0.052
+48382248921/2,vercel/next.js,148611465525,test cache components dev (3/6) / build,ubuntu-latest-16-core-arm-oss,Failure,90,0.052
+48382248921/2,vercel/next.js,148611465922,test cache components prod (6/7) / build,ubuntu-latest-16-core-arm-oss,Failure,88,0.052
+48382248921/2,vercel/next.js,148611466133,test cache components prod (3/7) / build,ubuntu-latest-16-core-arm-oss,Failure,92,0.052
+48382248921/2,vercel/next.js,148611466185,test prod (10/10) / build,ubuntu-latest-16-core-arm-oss,Failure,111,0.052
+48382248921/2,vercel/next.js,148611466565,test prod (6/10) / build,ubuntu-latest-16-core-arm-oss,Failure,108,0.052
+48382248921/2,vercel/next.js,148623925035,"thank you, next",ubuntu-latest,Failure,3,0.006
+48383037278/2,vercel/next.js,148610030890,test cargo unit / build,ubuntu-latest-16-core-oss,Success,649,0.462
+48383037278/2,vercel/next.js,148610041400,types and precompiled / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610043187,test turbopack dev (1/7) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610043376,test turbopack dev (7/7) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610043935,test cache components dev (2/6) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610043947,test cache components dev (1/6) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610044388,test cache components dev (6/6) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610044697,test prod (1/10) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610045119,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610045177,test prod (8/10) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610045497,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610045895,test dev (3/10) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610045976,test dev (2/10) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610046144,test dev (5/10) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610046960,test cache components prod (2/7) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148610046968,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Cancelled,817,0.364
+48383037278/2,vercel/next.js,148619573560,"thank you, next",ubuntu-latest,Failure,4,0.006
+48383122545/2,vercel/next.js,148619580730,test dev windows / build,windows-latest-8-core-oss,Success,323,0.252
+48383122545/2,vercel/next.js,148623458700,"thank you, next",ubuntu-latest,Failure,4,0.006
+48383122545/3,vercel/next.js,148626098506,test unit windows (24) / build,windows-latest-8-core-oss,Success,853,0.630
+48383122545/3,vercel/next.js,148636156866,"thank you, next",ubuntu-latest,Failure,3,0.006
+48383122545/4,vercel/next.js,148645130885,test firefox and safari / build,ubuntu-latest-16-core-arm-oss,Success,246,0.130
+48383122545/4,vercel/next.js,148647961157,"thank you, next",ubuntu-latest,Failure,3,0.006
+48384289843/2,vercel/next.js,148621040157,test integration windows / build,windows-latest-8-core-oss,Success,398,0.294
+48384289843/2,vercel/next.js,148621040640,test unit windows (20) / build,windows-latest-8-core-oss,Success,726,0.546
+48384289843/2,vercel/next.js,148621041024,test unit windows (24) / build,windows-latest-8-core-oss,Success,648,0.462
+48384289843/2,vercel/next.js,148621041376,types and precompiled / build,ubuntu-latest-16-core-arm-oss,Failure,91,0.052
+48384289843/2,vercel/next.js,148621046174,test cache components prod (6/7) / build,ubuntu-latest-16-core-arm-oss,Failure,87,0.052
+48384289843/2,vercel/next.js,148621046349,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,95,0.052
+48384289843/2,vercel/next.js,148621046711,test cache components dev (6/6) / build,ubuntu-latest-16-core-arm-oss,Failure,91,0.052
+48384289843/2,vercel/next.js,148621046837,test cache components dev (1/6) / build,ubuntu-latest-16-core-arm-oss,Failure,94,0.052
+48384289843/2,vercel/next.js,148621047342,test cache components dev (3/6) / build,ubuntu-latest-16-core-arm-oss,Failure,62,0.052
+48384289843/2,vercel/next.js,148621047715,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,86,0.052
+48384289843/2,vercel/next.js,148621048817,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,99,0.052
+48384289843/2,vercel/next.js,148621049421,test turbopack dev (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,84,0.052
+48384289843/2,vercel/next.js,148621049803,test turbopack dev (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,86,0.052
+48384289843/2,vercel/next.js,148621049998,test dev (3/10) / build,ubuntu-latest-16-core-arm-oss,Failure,95,0.052
+48384289843/2,vercel/next.js,148621050030,test dev (6/10) / build,ubuntu-latest-16-core-arm-oss,Failure,58,0.026
+48384289843/2,vercel/next.js,148621050512,test turbopack dev (7/7) / build,ubuntu-latest-16-core-arm-oss,Failure,55,0.026
+48384289843/2,vercel/next.js,148621050650,test dev (4/10) / build,ubuntu-latest-16-core-arm-oss,Failure,82,0.052
+48384289843/2,vercel/next.js,148621051022,test prod (8/10) / build,ubuntu-latest-16-core-arm-oss,Failure,115,0.052
+48384289843/2,vercel/next.js,148621051090,test prod (9/10) / build,ubuntu-latest-16-core-arm-oss,Failure,100,0.052
+48384289843/2,vercel/next.js,148629663842,"thank you, next",ubuntu-latest,Failure,4,0.006
+48384948801/2,vercel/next.js,148722097959,build-native-windows / build,windows-latest-8-core-oss,Success,977,0.714
+48384948801/2,vercel/next.js,148722109039,test turbopack dev (1/7) / build,ubuntu-latest-16-core-arm-oss,Failure,88,0.052
+48384948801/2,vercel/next.js,148722109647,test turbopack dev (7/7) / build,ubuntu-latest-16-core-arm-oss,Failure,85,0.052
+48384948801/2,vercel/next.js,148722109845,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,174,0.078
+48384948801/2,vercel/next.js,148722109944,test turbopack production (6/7) / build,ubuntu-latest-16-core-arm-oss,Failure,90,0.052
+48384948801/2,vercel/next.js,148722110121,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Failure,85,0.052
+48384948801/2,vercel/next.js,148722110320,Test new and changed tests for flakes (prod) (1/5) / build,ubuntu-latest-16-core-arm-oss,Failure,117,0.052
+48384948801/2,vercel/next.js,148722110551,test prod (7/10) / build,ubuntu-latest-16-core-arm-oss,Failure,542,0.260
+48384948801/2,vercel/next.js,148722110865,test prod (9/10) / build,ubuntu-latest-16-core-arm-oss,Failure,113,0.052
+48384948801/2,vercel/next.js,148722111033,test prod (4/10) / build,ubuntu-latest-16-core-arm-oss,Failure,109,0.052
+48384948801/2,vercel/next.js,148722111462,test cache components prod (7/7) / build,ubuntu-latest-16-core-arm-oss,Failure,97,0.052
+48384948801/2,vercel/next.js,148722111482,test cache components prod (2/7) / build,ubuntu-latest-16-core-arm-oss,Failure,96,0.052
+48384948801/2,vercel/next.js,148722111790,test dev (2/10) / build,ubuntu-latest-16-core-arm-oss,Failure,95,0.052
+48384948801/2,vercel/next.js,148722112039,test cache components dev (6/6) / build,ubuntu-latest-16-core-arm-oss,Failure,84,0.052
+48384948801/2,vercel/next.js,148722112262,test dev (5/10) / build,ubuntu-latest-16-core-arm-oss,Failure,105,0.052
+48384948801/2,vercel/next.js,148722112354,test cache components dev (4/6) / build,ubuntu-latest-16-core-arm-oss,Failure,97,0.052
+48384948801/2,vercel/next.js,148732261909,test dev windows / build,windows-latest-8-core-oss,Success,559,0.420
+48384948801/2,vercel/next.js,148732262012,test integration windows / build,windows-latest-8-core-oss,Success,461,0.336
+48384948801/2,vercel/next.js,148732262146,test prod windows / build,windows-latest-8-core-oss,Success,519,0.378
+48384948801/2,vercel/next.js,148732262239,test unit windows (22) / build,windows-latest-8-core-oss,Success,755,0.546
+48384948801/2,vercel/next.js,148732262285,test unit windows (20) / build,windows-latest-8-core-oss,Success,877,0.630
+48384948801/2,vercel/next.js,148732262295,test unit windows (24) / build,windows-latest-8-core-oss,Success,796,0.588
+48384948801/2,vercel/next.js,148741039277,"thank you, next",ubuntu-latest,Failure,3,0.006
+48391098430/2,vercel/next.js,148644403755,test integration windows / build,windows-latest-8-core-oss,Success,468,0.336
+48391098430/2,vercel/next.js,148649737396,"thank you, next",ubuntu-latest,Failure,2,0.006
+48391098430/3,vercel/next.js,148650903527,test prod windows / build,windows-latest-8-core-oss,Success,621,0.462
+48391098430/3,vercel/next.js,148657970007,"thank you, next",ubuntu-latest,Failure,2,0.006
+48391098430/4,vercel/next.js,148659248424,test unit windows (24) / build,windows-latest-8-core-oss,Success,830,0.588
+48391098430/4,vercel/next.js,148668748817,"thank you, next",ubuntu-latest,Failure,2,0.006
+48392396899/2,vercel/next.js,148646128336,test integration windows / build,windows-latest-8-core-oss,Success,465,0.336
+48392396899/2,vercel/next.js,148651408394,"thank you, next",ubuntu-latest,Failure,6,0.006
+48392396899/3,vercel/next.js,148660005986,test dev windows / build,windows-latest-8-core-oss,Success,547,0.420
+48392396899/3,vercel/next.js,148666267518,"thank you, next",ubuntu-latest,Failure,3,0.006
+48393359148/2,microsoft/vscode,148632917308,Windows / Electron-Unit (electron),vscode-large-runners-windows-8-core,Cancelled,95,0.084
+48393359148/2,microsoft/vscode,148634054983,PR Gate,vscode-large-runners-ubuntu-8-core,Failure,3,0.022
+48399814859/2,vercel/next.js,148660668542,test unit (20) / build,ubuntu-latest-16-core-arm-oss,Failure,59,0.026
+48399814859/2,vercel/next.js,148660668734,test unit (22) / build,ubuntu-latest-16-core-arm-oss,Failure,53,0.026
+48399814859/2,vercel/next.js,148660668875,test unit (24) / build,ubuntu-latest-16-core-arm-oss,Failure,50,0.026
+48399814859/2,vercel/next.js,148660670352,test unit windows (20) / build,windows-latest-8-core-oss,Failure,373,0.294
+48399814859/2,vercel/next.js,148660670411,test unit windows (22) / build,windows-latest-8-core-oss,Failure,208,0.168
+48399814859/2,vercel/next.js,148660670590,test unit windows (24) / build,windows-latest-8-core-oss,Failure,343,0.252
+48399814859/2,vercel/next.js,148664935171,"thank you, next",ubuntu-latest,Failure,3,0.006
+48399898623/2,vercel/next.js,148675083516,lint / build,ubuntu-latest-16-core-arm-oss,Success,380,0.182
+48399898623/2,vercel/next.js,148679531937,"thank you, next",ubuntu-latest,Success,3,0.006
+48411968833/2,vercel/next.js,148703951964,test cache components prod (7/7) / build,ubuntu-latest-16-core-arm-oss,Success,87,0.052
+48411968833/2,vercel/next.js,148704990001,"thank you, next",ubuntu-latest,Success,4,0.006
+48411968833/2,vercel/next.js,148705066248,Docs Link Validation,,Success,,
+48413019173/2,vercel/next.js,148716936652,test unit windows (24) / build,windows-latest-8-core-oss,Failure,326,0.252
+48413019173/2,vercel/next.js,148716936728,test unit windows (20) / build,windows-latest-8-core-oss,Failure,169,0.126
+48413019173/2,vercel/next.js,148716936876,test unit windows (22) / build,windows-latest-8-core-oss,Failure,347,0.252
+48413019173/2,vercel/next.js,148716938010,test unit (20) / build,ubuntu-latest-16-core-arm-oss,Failure,52,0.026
+48413019173/2,vercel/next.js,148716938202,test unit (24) / build,ubuntu-latest-16-core-arm-oss,Failure,51,0.026
+48413019173/2,vercel/next.js,148716938225,test unit (22) / build,ubuntu-latest-16-core-arm-oss,Failure,50,0.026
+48413019173/2,vercel/next.js,148720706097,"thank you, next",ubuntu-latest,Failure,2,0.006
+48418630696/2,vercel/next.js,148745823002,test turbopack production (2/7) / build,ubuntu-latest-16-core-arm-oss,Success,442,0.208
+48418630696/2,vercel/next.js,148745824061,test unit (22) / build,ubuntu-latest-16-core-arm-oss,Failure,53,0.026
+48418630696/2,vercel/next.js,148745824224,test unit (20) / build,ubuntu-latest-16-core-arm-oss,Failure,51,0.026
+48418630696/2,vercel/next.js,148745824288,test unit (24) / build,ubuntu-latest-16-core-arm-oss,Failure,38,0.026
+48418630696/2,vercel/next.js,148745826197,test unit windows (24) / build,windows-latest-8-core-oss,Failure,350,0.252
+48418630696/2,vercel/next.js,148745826341,test unit windows (20) / build,windows-latest-8-core-oss,Failure,364,0.294
+48418630696/2,vercel/next.js,148745826433,test unit windows (22) / build,windows-latest-8-core-oss,Failure,368,0.294
+48418630696/2,vercel/next.js,148750251924,"thank you, next",ubuntu-latest,Failure,2,0.006
+48420038786/2,containerd/containerd,148749216735,E2E / Kubernetes Node,ubuntu-24.04,Success,2561,0.258
+48420038786/2,containerd/containerd,148772911474,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48436560361/2,vercel/next.js,148799395880,test cargo unit / build,ubuntu-latest-16-core-oss,Success,868,0.630
+48436560361/2,vercel/next.js,148806593466,"thank you, next",ubuntu-latest,Success,3,0.006
+48439072673/2,containerd/containerd,149356227577,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1849,0.186
+48439072673/2,containerd/containerd,149379000199,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48441264425/2,vercel/next.js,148804632527,test prod (5/7) / build,ubuntu-latest-16-core-oss,Success,826,0.588
+48441264425/2,vercel/next.js,148804633404,test integration (9/13) / build,ubuntu-latest-16-core-oss,Success,720,0.504
+48441264425/2,vercel/next.js,148804634019,test ppr dev (1/6) / build,ubuntu-latest-16-core-oss,Success,670,0.504
+48441264425/2,vercel/next.js,148811494768,"thank you, next",ubuntu-latest,Success,3,0.006
+48441264425/2,vercel/next.js,148811495319,Test new tests when deployed (2/5) / build,ubuntu-latest-16-core-oss,Success,78,0.084
+48441264425/2,vercel/next.js,148811495346,Test new tests when deployed (3/5) / build,ubuntu-latest-16-core-oss,Success,90,0.084
+48441264425/2,vercel/next.js,148811495438,Test new tests when deployed (1/5) / build,ubuntu-latest-16-core-oss,Success,77,0.084
+48441264425/2,vercel/next.js,148811495526,Test new tests when deployed (5/5) / build,ubuntu-latest-16-core-oss,Success,85,0.084
+48441264425/2,vercel/next.js,148811495611,Test new tests when deployed (4/5) / build,ubuntu-latest-16-core-oss,Success,80,0.084
+48441380037/2,vercel/next.js,148804654848,test dev (5/10) / build,ubuntu-latest-16-core-arm-oss,Success,115,0.052
+48441380037/2,vercel/next.js,148805799428,"thank you, next",ubuntu-latest,Success,2,0.006
+48444939975/2,apache/airflow,148832112751,Non-DB tests: providers / Non-DB-prov::3.11:Providers,ubuntu-22.04,Success,1201,0.126
+48444939975/2,apache/airflow,148841367602,CI passed,Own machine,Success,4,
+48478473081/2,vercel/next.js,148978701030,test cache components prod (7/7) / build,ubuntu-latest-16-core-arm-oss,Success,78,0.052
+48478473081/2,vercel/next.js,148979273188,"thank you, next",ubuntu-latest,Success,3,0.006
+48493764067/2,containerd/containerd,149573733813,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)",ubuntu-22.04,Success,1705,0.174
+48493764067/2,containerd/containerd,149573734864,"VM integration (almalinux-9, systemd, runc)",ubuntu-24.04,Success,1336,0.138
+48493764067/2,containerd/containerd,149590504385,Report required job statuses,ubuntu-24.04,Success,4,0.006
+48501314746/2,containerd/containerd,149620616495,E2E / Kubernetes Node,ubuntu-24.04,Failure,2639,0.264
+48501314746/2,containerd/containerd,149620618373,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Failure,413,0.042
+48501314746/2,containerd/containerd,149620618625,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1606,0.162
+48501314746/2,containerd/containerd,149643480573,Report required job statuses,ubuntu-24.04,Failure,2,0.006
+48503330179/2,apache/airflow,149075708784,Sqlite tests: core / DB-core:Sqlite:3.11:Core...Serialization,ubuntu-22.04,Success,926,0.096
+48503330179/2,apache/airflow,149095642218,CI passed,Own machine,Success,6,
+48508300081/2,moby/moby,149065359670,"smoke (binary-smoketest, linux/arm/v6)",ubuntu-26.04,Success,230,0.024
+48519537366/2,vercel/next.js,149072389455,test cache components prod (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,70,0.052
+48519537366/2,vercel/next.js,149073137486,"thank you, next",ubuntu-latest,Success,3,0.006
+48521451135/2,moby/moby,149470505262,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, iptables+firewalld)",ubuntu-26.04,Success,1948,0.198
+48521451135/2,moby/moby,149493242245,"test (amd64, snapshotter) / integration-report",ubuntu-26.04,Success,43,0.006
+48529358714/2,vercel/next.js,149105086540,build-native-windows / build,windows-latest-8-core-oss,Success,795,0.588
+48529358714/2,vercel/next.js,149105094751,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,107,0.052
+48529358714/2,vercel/next.js,149112913909,test dev windows / build,windows-latest-8-core-oss,Success,546,0.420
+48529358714/2,vercel/next.js,149112914077,test integration windows / build,windows-latest-8-core-oss,Success,451,0.336
+48529358714/2,vercel/next.js,149112914158,test prod windows / build,windows-latest-8-core-oss,Success,601,0.462
+48529358714/2,vercel/next.js,149112914167,test unit windows (24) / build,windows-latest-8-core-oss,Success,666,0.504
+48529358714/2,vercel/next.js,149112914404,test unit windows (22) / build,windows-latest-8-core-oss,Success,658,0.462
+48529358714/2,vercel/next.js,149112914442,test unit windows (20) / build,windows-latest-8-core-oss,Success,898,0.630
+48529358714/2,vercel/next.js,149121748897,"thank you, next",ubuntu-latest,Success,3,0.006
+48531384115/2,trinodb/trino,149121513800,test (plugin/trino-iceberg),ubuntu-latest,Success,1557,0.156
+48531384115/2,trinodb/trino,149136681894,build-success,ubuntu-latest,Success,4,0.006
+48534393632/2,vercel/next.js,149156582932,test cargo unit / build,ubuntu-latest-16-core-oss,Cancelled,864,0.630
+48534393632/2,vercel/next.js,149165426573,"thank you, next",ubuntu-latest,Failure,4,0.006
+48540158149/2,trinodb/trino,149173612326,test (testing/trino-tests),ubuntu-latest,Success,1435,0.144
+48540158149/2,trinodb/trino,149189199929,build-success,ubuntu-latest,Success,4,0.006
+48543126999/2,vercel/next.js,149161216657,test dev (8/10) / build,ubuntu-latest-16-core-arm-oss,Success,87,0.052
+48543126999/2,vercel/next.js,149162186161,"thank you, next",ubuntu-latest,Success,3,0.006
+48544848212/2,vercel/next.js,149158030152,test cargo unit / build,ubuntu-latest-16-core-oss,Success,728,0.546
+48544848212/2,vercel/next.js,149165522558,"thank you, next",ubuntu-latest,Success,4,0.006
+48546279468/2,apache/airflow,149176895642,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization,Own machine,Success,1962,
+48546279468/2,apache/airflow,149176897101,"Provider distributions tests / Compat 3.4.0:P3.11:-amazon,celer...standard",Own machine,Success,1985,
+48546279468/2,apache/airflow,149199087238,Summarize warnings,Own machine,Success,27,
+48546279468/2,apache/airflow,149199156898,CI passed,Own machine,Success,5,
+48546924020/2,python/cpython,149213007022,macOS / build and test (macos-26-intel),macos-26-intel,Success,2209,2.294
+48546924020/2,python/cpython,149213009922,Ubuntu / build and test (ubuntu-26.04),ubuntu-26.04,Success,557,0.060
+48546924020/2,python/cpython,149239536981,All required checks pass,ubuntu-latest,Success,4,0.006
+48547397316/2,vercel/next.js,149176976143,test cargo unit / build,ubuntu-latest-16-core-oss,Success,668,0.504
+48547397316/2,vercel/next.js,149184298681,"thank you, next",ubuntu-latest,Success,4,0.006
+48554118032/2,vercel/next.js,149201902263,fetch test timings,ubuntu-latest,Success,49,0.006
+48554118032/2,vercel/next.js,149202479091,test cache components prod (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,478,0.208
+48554118032/2,vercel/next.js,149202479106,test cache components prod (7/7) / build,ubuntu-latest-16-core-arm-oss,Success,387,0.182
+48554118032/2,vercel/next.js,149202479120,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,442,0.208
+48554118032/2,vercel/next.js,149202479331,test cache components prod (1/7) / build,ubuntu-latest-16-core-arm-oss,Success,436,0.208
+48554118032/2,vercel/next.js,149202479384,test cache components prod (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,402,0.182
+48554118032/2,vercel/next.js,149202479467,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,470,0.208
+48554118032/2,vercel/next.js,149202479594,test cache components dev (4/6) / build,ubuntu-latest-16-core-arm-oss,Success,486,0.234
+48554118032/2,vercel/next.js,149202479644,test cache components dev (3/6) / build,ubuntu-latest-16-core-arm-oss,Success,473,0.208
+48554118032/2,vercel/next.js,149202479652,test cache components dev (5/6) / build,ubuntu-latest-16-core-arm-oss,Success,514,0.234
+48554118032/2,vercel/next.js,149202479656,test cache components dev (6/6) / build,ubuntu-latest-16-core-arm-oss,Success,375,0.182
+48554118032/2,vercel/next.js,149202479673,test cache components dev (1/6) / build,ubuntu-latest-16-core-arm-oss,Success,433,0.208
+48554118032/2,vercel/next.js,149202479722,test cache components prod (2/7) / build,ubuntu-latest-16-core-arm-oss,Success,431,0.208
+48554118032/2,vercel/next.js,149202479735,test cache components dev (2/6) / build,ubuntu-latest-16-core-arm-oss,Success,498,0.234
+48554118032/2,vercel/next.js,149202479772,test turbopack production (7/7) / build,ubuntu-latest-16-core-arm-oss,Failure,544,0.260
+48554118032/2,vercel/next.js,149202479874,test turbopack production (2/7) / build,ubuntu-latest-16-core-arm-oss,Success,666,0.312
+48554118032/2,vercel/next.js,149202480034,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,664,0.312
+48554118032/2,vercel/next.js,149202480047,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Success,667,0.312
+48554118032/2,vercel/next.js,149202480076,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,790,0.364
+48554118032/2,vercel/next.js,149202480124,test turbopack production (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,424,0.208
+48554118032/2,vercel/next.js,149202480239,test turbopack dev (1/7) / build,ubuntu-latest-16-core-arm-oss,Success,664,0.312
+48554118032/2,vercel/next.js,149202480261,test turbopack dev (2/7) / build,ubuntu-latest-16-core-arm-oss,Failure,630,0.286
+48554118032/2,vercel/next.js,149202480262,test turbopack dev (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,688,0.312
+48554118032/2,vercel/next.js,149202480356,test turbopack dev (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,654,0.286
+48554118032/2,vercel/next.js,149202480501,test turbopack dev (7/7) / build,ubuntu-latest-16-core-arm-oss,Success,497,0.234
+48554118032/2,vercel/next.js,149202480560,test turbopack dev (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,422,0.208
+48554118032/2,vercel/next.js,149202480584,test turbopack dev (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,715,0.312
+48554118032/2,vercel/next.js,149202480838,test turbopack production (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,759,0.338
+48554118032/2,vercel/next.js,149211491759,"thank you, next",ubuntu-latest,Failure,2,0.006
+48557137689/2,vercel/next.js,149204073272,test cargo unit / build,ubuntu-latest-16-core-oss,Success,875,0.630
+48557137689/2,vercel/next.js,149214093844,"thank you, next",ubuntu-latest,Success,5,0.006
+48583319037/2,moby/moby,149317229321,"test (amd64, snapshotter) / docker-py",ubuntu-26.04,Success,547,0.060
+48584246437/2,moby/moby,149333867477,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04, userns)",ubuntu-26.04,Success,1630,0.168
+48584246437/2,moby/moby,149350177913,"test (amd64, graphdriver) / integration-report",ubuntu-26.04,Success,25,0.006
+48585847775/2,apache/airflow,149313192594,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Success,1097,
+48585847775/2,apache/airflow,149313192654,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,Own machine,Success,1140,
+48585847775/2,apache/airflow,149327888061,CI passed,Own machine,Success,5,
+48585855800/2,apache/airflow,149316624094,Provider distributions tests / Compat 3.4.0:P3.11:amazon...standard,Own machine,Success,1230,
+48585855800/2,apache/airflow,149332514587,CI passed,Own machine,Success,11,
+48586619047/2,apache/airflow,149893837631,CI image checks / Static checks,ubuntu-22.04,Cancelled,3026,0.306
+48586619047/2,apache/airflow,149921434959,CI passed (run cancelled),Own machine,Success,4,
+48586619047/2,apache/airflow,149921436400,Check for timed-out CI jobs,,Cancelled,,
+48586619047/2,apache/airflow,149921690459,Notify Slack,,Cancelled,,
+48586751330/2,python/cpython,149542274375,Address sanitizer (ubuntu-26.04),ubuntu-26.04,Success,1142,0.120
+48586751330/2,python/cpython,149554700109,All required checks pass,ubuntu-latest,Success,3,0.006
+48590964138/2,apache/airflow,149488438355,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...CLI,ubuntu-22.04,Success,1638,0.168
+48590964138/2,apache/airflow,149548673890,Summarize warnings,ubuntu-22.04,Success,125,0.018
+48590964138/2,apache/airflow,149548675707,CI passed,Own machine,Success,5,
+48599684671/2,containerd/containerd,149369407221,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1626,0.168
+48599684671/2,containerd/containerd,149389007215,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48606808788/2,moby/moby,149403046987,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless)",ubuntu-26.04,Success,1069,0.108
+48606808788/2,moby/moby,149415781207,"test (amd64, snapshotter) / integration-report",ubuntu-26.04,Success,56,0.006
+48611481880/2,microsoft/vscode,149532244489,Linux / Remote (integration),vscode-large-runners-ubuntu-8-core,Success,269,0.110
+48611481880/2,microsoft/vscode,149535288363,PR Gate,vscode-large-runners-ubuntu-8-core,Success,2,0.022
+48619308804/2,python/cpython,149548827643,Docs / Doctest,ubuntu-26.04,Success,408,0.042
+48619308804/2,python/cpython,149553298273,All required checks pass,ubuntu-latest,Success,5,0.006
+48620425299/2,python/cpython,149492795022,macOS / build and test (macos-26-intel),macos-26-intel,Cancelled,3634,3.782
+48620425299/2,python/cpython,149492796119,Ubuntu (free-threading) / build and test (ubuntu-26.04),ubuntu-26.04,Success,969,0.102
+48620425299/2,python/cpython,149492796154,"Ubuntu SSL tests / build and test (ubuntu-26.04, aws-lc, 5.15.0)",ubuntu-26.04,Success,156,0.018
+48620425299/2,python/cpython,149492796276,"Ubuntu SSL tests / build and test (ubuntu-26.04, openssl, 3.5.10)",ubuntu-26.04,Success,172,0.018
+48620425299/2,python/cpython,149533865416,All required checks pass,ubuntu-latest,Failure,5,0.006
+48639008412/2,vercel/next.js,149612239817,Test new and changed tests for flakes (dev) (3/5) / build,ubuntu-latest-16-core-arm-oss,Cancelled,50,0.026
+48639008412/2,vercel/next.js,149612759014,"thank you, next",ubuntu-latest,Failure,2,0.006
+48644590178/2,apache/airflow,149596352599,Basic tests / React UI tests,ubuntu-22.04,Success,350,0.036
+48644590178/2,apache/airflow,149604584415,CI passed,Own machine,Success,5,
+48644753618/2,vercel/next.js,149833425719,test cache components prod (1/7) / build,ubuntu-latest-16-core-arm-oss,Success,72,0.052
+48644753618/2,vercel/next.js,149834063121,"thank you, next",ubuntu-latest,Success,2,0.006
+48649737575/2,python/cpython,150066321770,macOS / build and test (macos-26-intel),macos-26-intel,Success,3272,3.410
+48649737575/2,python/cpython,150066322653,"Ubuntu SSL tests / build and test (ubuntu-26.04, openssl, 4.0.4)",ubuntu-26.04,Success,178,0.018
+48649737575/2,python/cpython,150066323017,Sanitizers / MSan,ubuntu-26.04,Success,922,0.096
+48649737575/2,python/cpython,150103113632,All required checks pass,ubuntu-latest,Success,3,0.006
+48659643182/2,apache/airflow,149585309656,CI image checks / Static checks,Own machine,Success,763,
+48659643182/2,apache/airflow,149585310541,MySQL tests: providers / DB-prov:MySQL:8.0:3.11:airbyte...zendesk,Own machine,Success,510,
+48659643182/2,apache/airflow,149585310878,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk,Own machine,Success,640,
+48659643182/2,apache/airflow,149585310906,Low dep tests: providers / prov:LowestDeps:15:3.11:airbyte...common.messag,Own machine,Success,818,
+48659643182/2,apache/airflow,149585312408,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",Own machine,Success,2402,
+48659643182/2,apache/airflow,149585312504,Special tests / Min SQLAlchemy test: core / DB-core:MinSQLAlchemy-Postgres:15:3.11:API...Serialization,Own machine,Success,2081,
+48659643182/2,apache/airflow,149585320818,Kubernetes tests / K8S System:CeleryExecutor-3.11-v1.31.12-false,Own machine,Success,628,
+48659643182/2,apache/airflow,149605362225,Summarize warnings,Own machine,Success,28,
+48659643182/2,apache/airflow,149608300225,CI passed,Own machine,Success,4,
+48662457090/2,vercel/next.js,149583402125,test dev (10/10) / build,ubuntu-latest-16-core-arm-oss,Success,113,0.052
+48662457090/2,vercel/next.js,149583402195,test dev (6/10) / build,ubuntu-latest-16-core-arm-oss,Success,63,0.052
+48662457090/2,vercel/next.js,149583402442,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,57,0.026
+48662457090/2,vercel/next.js,149583403019,test turbopack dev (7/7) / build,ubuntu-latest-16-core-arm-oss,Success,56,0.026
+48662457090/2,vercel/next.js,149583403057,test turbopack dev (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,57,0.026
+48662457090/2,vercel/next.js,149584562932,"thank you, next",ubuntu-latest,Success,3,0.006
+48662619198/2,apache/airflow,149593357687,CI image checks / Static checks,Own machine,Success,759,
+48662619198/2,apache/airflow,149593358681,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization,Own machine,Success,1397,
+48662619198/2,apache/airflow,149593359134,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard",Own machine,Success,2042,
+48662619198/2,apache/airflow,149606757884,Summarize warnings,Own machine,Success,27,
+48662619198/2,apache/airflow,149612607635,CI passed,Own machine,Success,5,
+48663651894/2,vercel/next.js,149580657805,test turbopack dev (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,50,0.026
+48663651894/2,vercel/next.js,149580659066,test dev windows / build,windows-latest-8-core-oss,Success,323,0.252
+48663651894/2,vercel/next.js,149580659412,test cache components dev (1/6) / build,ubuntu-latest-16-core-arm-oss,Success,53,0.026
+48663651894/2,vercel/next.js,149583843432,"thank you, next",ubuntu-latest,Success,3,0.006
+48667265391/2,moby/moby,149952642322,test-unit (amd64) / unit,ubuntu-26.04,Success,659,0.066
+48667265391/2,moby/moby,149952647180,"test (amd64, snapshotter) / integration (amd64, ubuntu-26.04, rootless-systemd)",ubuntu-26.04,Success,1195,0.120
+48667265391/2,moby/moby,149958366259,test-unit (amd64) / unit-report,ubuntu-26.04,Success,28,0.006
+48667265391/2,moby/moby,149963125855,"test (amd64, snapshotter) / integration-report",ubuntu-26.04,Success,41,0.006
+48674171514/2,vercel/next.js,149629125216,test cache components prod (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,100,0.052
+48674171514/2,vercel/next.js,149630227359,"thank you, next",ubuntu-latest,Success,3,0.006
+48684463787/2,vercel/next.js,149667628440,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Success,58,0.026
+48684463787/2,vercel/next.js,149671099176,"thank you, next",ubuntu-latest,Success,3,0.006
+48687971833/2,containerd/containerd,150059056456,E2E / Kubernetes Node,ubuntu-24.04,Failure,2355,0.240
+48687971833/2,containerd/containerd,150059059227,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1765,0.180
+48687971833/2,containerd/containerd,150085301031,Report required job statuses,ubuntu-24.04,Failure,4,0.006
+48734876609/2,apache/airflow,150041903143,MySQL tests: core / DB-core:MySQL:8.0:3.11:Core...Serialization,ubuntu-22.04,Success,818,0.084
+48734876609/2,apache/airflow,150062091958,Summarize warnings,ubuntu-22.04,Success,158,0.018
+48734876609/2,apache/airflow,150062095011,CI passed,Own machine,Success,6,
+48736537984/2,vercel/next.js,149835251297,test cargo unit / build,ubuntu-latest-16-core-oss,Success,672,0.504
+48736537984/2,vercel/next.js,149840775042,"thank you, next",ubuntu-latest,Success,2,0.006
+48737246295/2,apache/airflow,150041024586,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...CLI,ubuntu-22.04,Failure,1980,0.198
+48737246295/2,apache/airflow,150073795682,CI passed,Own machine,Failure,4,
+48737246295/3,apache/airflow,150094959134,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...CLI,ubuntu-22.04,Success,1786,0.180
+48737246295/3,apache/airflow,150133313876,CI passed,Own machine,Success,6,
+48740251523/2,vercel/next.js,149900905812,test cargo unit / build,ubuntu-latest-16-core-oss,Success,702,0.504
+48740251523/2,vercel/next.js,149907317611,"thank you, next",ubuntu-latest,Success,2,0.006
+48746800725/2,vercel/next.js,149864260807,test cargo unit / build,ubuntu-latest-16-core-oss,Success,867,0.630
+48746800725/2,vercel/next.js,149864270731,Test new and changed tests for flakes (dev) (4/5) / build,ubuntu-latest-16-core-arm-oss,Success,47,0.026
+48746800725/2,vercel/next.js,149864272319,test dev (8/10) / build,ubuntu-latest-16-core-arm-oss,Success,111,0.052
+48746800725/2,vercel/next.js,149872003020,"thank you, next",ubuntu-latest,Success,2,0.006
+48748333522/2,vercel/next.js,149867116734,test turbopack production (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,499,0.234
+48748333522/2,vercel/next.js,149871628406,"thank you, next",ubuntu-latest,Success,2,0.006
+48755935067/2,trinodb/trino,149928595163,test (plugin/trino-iceberg),ubuntu-latest,Success,1627,0.168
+48755935067/2,trinodb/trino,149943232602,build-success,ubuntu-latest,Success,3,0.006
+48755943959/2,vercel/next.js,149901373787,test cargo unit / build,ubuntu-latest-16-core-oss,Success,753,0.546
+48755943959/2,vercel/next.js,149901381144,test turbopack production (5/7) / build,ubuntu-latest-16-core-arm-oss,Success,61,0.052
+48755943959/2,vercel/next.js,149908256081,"thank you, next",ubuntu-latest,Success,2,0.006
+48762146889/2,vercel/next.js,149925944319,test integration windows / build,windows-latest-8-core-oss,Success,432,0.336
+48762146889/2,vercel/next.js,149929849557,"thank you, next",ubuntu-latest,Success,3,0.006
+48776958795/2,apache/airflow,149975822364,CI image checks / Static checks,Own machine,Failure,754,
+48776958795/2,apache/airflow,149975822652,Provider distributions tests / Providers wheel tests,Own machine,Success,807,
+48776958795/2,apache/airflow,149983335339,CI passed,Own machine,Failure,6,
+48778049410/2,vercel/next.js,149975071328,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,87,0.052
+48778049410/2,vercel/next.js,149975899391,"thank you, next",ubuntu-latest,Success,4,0.006
+48782983570/2,trinodb/trino,150094068984,test-other-modules,ubuntu-latest,Success,914,0.096
+48782983570/2,trinodb/trino,150104360505,build-success,ubuntu-latest,Success,3,0.006
+48786538894/2,apache/airflow,150521248883,CI image checks / Static checks,ubuntu-22.04,Success,688,0.072
+48786538894/2,apache/airflow,150524593295,Finalize tests / Update constraints,ubuntu-22.04,Success,16,0.006
+48786538894/2,apache/airflow,150524680079,CI passed,Own machine,Success,5,
+48790816694/2,microsoft/vscode,150011797937,Linux / CLI,vscode-large-runners-ubuntu-8-core-merge-queue,Success,139,0.066
+48790816694/2,microsoft/vscode,150013176694,PR Gate,vscode-large-runners-ubuntu-8-core-merge-queue,Success,2,0.022
+48791719422/2,trinodb/trino,150130531337,test (testing/trino-tests),ubuntu-latest,Success,1157,0.120
+48791719422/2,trinodb/trino,150143497219,build-success,ubuntu-latest,Success,3,0.006
+48804684517/2,trinodb/trino,150149669407,build-pt,ubuntu-latest,Success,390,0.042
+48804684517/2,trinodb/trino,150154003285,pt (SuiteTpcds),ubuntu-latest,Success,502,0.054
+48804684517/2,trinodb/trino,150154003323,pt (SuiteHudi),ubuntu-latest,Success,723,0.078
+48804684517/2,trinodb/trino,150154003346,pt (SuiteTpch),ubuntu-latest,Success,246,0.030
+48804684517/2,trinodb/trino,150154003348,pt (SuiteSqlCancel),ubuntu-latest,Success,160,0.018
+48804684517/2,trinodb/trino,150154003351,pt (SuiteHdfsImpersonation),ubuntu-latest,Success,501,0.054
+48804684517/2,trinodb/trino,150154003391,pt (SuiteHiveAlluxioCaching),ubuntu-latest,Success,175,0.018
+48804684517/2,trinodb/trino,150154003394,pt (SuiteHiveBasic),ubuntu-latest,Success,502,0.054
+48804684517/2,trinodb/trino,150154003408,pt (SuiteDeltaLakeFloci),ubuntu-latest,Success,175,0.018
+48804684517/2,trinodb/trino,150154003410,pt (SuiteDeltaLakeOss),ubuntu-latest,Success,1469,0.150
+48804684517/2,trinodb/trino,150154003416,pt (SuiteIcebergVariants),ubuntu-latest,Success,986,0.102
+48804684517/2,trinodb/trino,150154003417,pt (SuiteHiveStorageFormats),ubuntu-latest,Success,537,0.054
+48804684517/2,trinodb/trino,150154003419,pt (SuiteClients),ubuntu-latest,Success,210,0.024
+48804684517/2,trinodb/trino,150154003422,pt (SuiteDeltaLakeAlluxioCaching),ubuntu-latest,Success,238,0.024
+48804684517/2,trinodb/trino,150154003442,pt (SuiteTwoHives),ubuntu-latest,Success,244,0.030
+48804684517/2,trinodb/trino,150154003446,pt (SuiteParquet),ubuntu-latest,Success,470,0.048
+48804684517/2,trinodb/trino,150154003459,pt (SuiteHmsOnly),ubuntu-latest,Success,257,0.030
+48804684517/2,trinodb/trino,150154003462,pt (SuiteDeltaLakeHdfs),ubuntu-latest,Success,337,0.036
+48804684517/2,trinodb/trino,150154003474,pt (SuiteHive4),ubuntu-latest,Success,270,0.030
+48804684517/2,trinodb/trino,150154003494,pt (SuiteIceberg),ubuntu-latest,Success,1427,0.144
+48804684517/2,trinodb/trino,150154003495,pt (SuiteStorageFormatsDetailed),ubuntu-latest,Success,721,0.078
+48804684517/2,trinodb/trino,150154003508,pt (SuiteHiveTransactional),ubuntu-latest,Success,1346,0.138
+48804684517/2,trinodb/trino,150154003509,pt (SuiteHiveSpark),ubuntu-latest,Success,291,0.030
+48804684517/2,trinodb/trino,150154003519,pt (SuiteCompatibility),ubuntu-latest,Success,770,0.078
+48804684517/2,trinodb/trino,150154003561,pt (SuiteGcs),ubuntu-latest,Success,380,0.042
+48804684517/2,trinodb/trino,150154003592,pt (SuiteAllConnectorsSmoke),ubuntu-latest,Success,97,0.012
+48804684517/2,trinodb/trino,150154003619,pt (SuiteAuthorization),ubuntu-latest,Success,277,0.030
+48804684517/2,trinodb/trino,150170363024,build-success,ubuntu-latest,Success,3,0.006
+48805474038/2,vercel/next.js,150080551773,test unit windows (24) / build,windows-latest-8-core-oss,Success,329,0.252
+48805474038/2,vercel/next.js,150084294874,"thank you, next",ubuntu-latest,Success,2,0.006
+48806109499/2,vercel/next.js,150086187439,test next-swc wasi / build,ubuntu-latest-16-core-arm-oss,Success,195,0.104
+48806109499/2,vercel/next.js,150088577166,"thank you, next",ubuntu-latest,Success,3,0.006
+48810075676/2,vercel/next.js,150092835509,test unit windows (24) / build,windows-latest-8-core-oss,Success,391,0.294
+48810075676/2,vercel/next.js,150097284543,"thank you, next",ubuntu-latest,Success,2,0.006
+48824244455/2,apache/airflow,150146368456,CI image checks / Static checks,Own machine,Success,721,
+48824244455/2,apache/airflow,150146369068,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,Own machine,Success,2028,
+48824244455/2,apache/airflow,150146370364,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization,Own machine,Success,1468,
+48824244455/2,apache/airflow,150146370511,Low dep tests: providers / prov:LowestDeps:15:3.11:airbyte...common.messag,Own machine,Success,839,
+48824244455/2,apache/airflow,150146370538,Low dep tests: providers / prov:LowestDeps:15:3.11:common.sql...neo4j,Own machine,Success,650,
+48824244455/2,apache/airflow,150146370606,Low dep tests: providers / prov:LowestDeps:15:3.11:odbc...zendesk,Own machine,Success,669,
+48824244455/2,apache/airflow,150146370888,"Provider distributions tests / Compat 3.0.6:P3.11:-amazon,celer...standard",Own machine,Success,2068,
+48824244455/2,apache/airflow,150146370972,"Provider distributions tests / Compat 3.2.2:P3.11:-amazon,celer...standard",Own machine,Success,2242,
+48824244455/2,apache/airflow,150146371058,"Provider distributions tests / Compat 3.1.8:P3.11:-amazon,celer...standard",Own machine,Success,2135,
+48824244455/2,apache/airflow,150146371129,"Provider distributions tests / Compat 2.11.1:P3.11:-amazon,celer...standard",Own machine,Success,1628,
+48824244455/2,apache/airflow,150146371258,Special tests / Pendulum2 test: providers / prov:Pendulum2-Postgres:15:3.11:airbyte...zendesk,Own machine,Success,543,
+48824244455/2,apache/airflow,150146371273,Special tests / Latest Boto test: providers / prov:LatestBoto-Postgres:15:3.11:airbyte...zendesk,Own machine,Success,519,
+48824244455/2,apache/airflow,150146371385,Special tests / Quarantined test: core / Qrnt-core:Postgres:15:3.11:API...Serialization,Own machine,Success,221,
+48824244455/2,apache/airflow,150146371466,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization,Own machine,Success,1777,
+48824244455/2,apache/airflow,150146371803,Special tests / Min SQLAlchemy test: providers / DB-prov:MinSQLAlchemy-Postgres:15:3.11:airbyte...zendesk,Own machine,Success,464,
+48824244455/2,apache/airflow,150146371845,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization,Own machine,Success,1890,
+48824244455/2,apache/airflow,150146374243,Integration and System Tests / Integration: providers ydb,Own machine,Success,215,
+48824244455/2,apache/airflow,150169201894,Summarize warnings,Own machine,Success,29,
+48824244455/2,apache/airflow,150171563743,CI passed,Own machine,Success,4,
+48832382271/2,apache/airflow,150169397196,Postgres tests: core / DB-core:Postgres:15:3.11:API...Serialization,Own machine,Success,1908,
+48832382271/2,apache/airflow,150169397297,Sqlite tests: core / DB-core:Sqlite:3.11:API...Serialization,Own machine,Success,1553,
+48832382271/2,apache/airflow,150169397463,MySQL tests: core / DB-core:MySQL:8.0:3.11:API...Serialization,Own machine,Success,1964,
+48832382271/2,apache/airflow,150191059466,CI passed,Own machine,Success,5,
+48832593015/2,trinodb/trino,151677438205,build-pt,ubuntu-latest,Failure,250,0.030
+48832593015/2,trinodb/trino,151680249702,build-success,ubuntu-latest,Failure,2,0.006
+48832593015/3,trinodb/trino,151851316088,build-pt,ubuntu-latest,Success,340,0.036
+48832593015/3,trinodb/trino,151855719802,pt (SuiteSqlServer),ubuntu-latest,Success,134,0.018
+48832593015/3,trinodb/trino,151855719897,pt (SuiteTpcds),ubuntu-latest,Success,747,0.078
+48832593015/3,trinodb/trino,151855719916,pt (SuiteFunctions),ubuntu-latest,Success,103,0.012
+48832593015/3,trinodb/trino,151855719933,pt (SuiteBlackHole),ubuntu-latest,Success,104,0.012
+48832593015/3,trinodb/trino,151855719937,pt (SuiteMysql),ubuntu-latest,Success,201,0.024
+48832593015/3,trinodb/trino,151855719945,pt (SuiteLdap),ubuntu-latest,Success,343,0.036
+48832593015/3,trinodb/trino,151855719952,pt (SuiteKafka),ubuntu-latest,Success,860,0.090
+48832593015/3,trinodb/trino,151855719968,pt (SuiteHudi),ubuntu-latest,Success,562,0.060
+48832593015/3,trinodb/trino,151855719978,pt (SuiteAllConnectorsSmoke),ubuntu-latest,Success,152,0.018
+48832593015/3,trinodb/trino,151855719981,pt (SuiteIgnite),ubuntu-latest,Success,192,0.024
+48832593015/3,trinodb/trino,151855719983,pt (SuiteTpch),ubuntu-latest,Success,240,0.024
+48832593015/3,trinodb/trino,151855719988,pt (SuiteJdbcKerberos),ubuntu-latest,Success,190,0.024
+48832593015/3,trinodb/trino,151855719994,pt (SuiteFaultTolerant),ubuntu-latest,Success,131,0.018
+48832593015/3,trinodb/trino,151855719997,pt (SuiteRanger),ubuntu-latest,Success,113,0.012
+48832593015/3,trinodb/trino,151855720021,pt (SuiteOauth2),ubuntu-latest,Success,466,0.048
+48832593015/3,trinodb/trino,151855720028,pt (SuiteCassandra),ubuntu-latest,Success,197,0.024
+48832593015/3,trinodb/trino,151855720031,pt (SuiteTwoHives),ubuntu-latest,Success,261,0.030
+48832593015/3,trinodb/trino,151855720051,pt (SuiteClients),ubuntu-latest,Success,217,0.024
+48832593015/3,trinodb/trino,151855720065,pt (SuitePostgresql),ubuntu-latest,Success,233,0.024
+48832593015/3,trinodb/trino,151855720075,pt (SuiteLoki),ubuntu-latest,Success,96,0.012
+48832593015/3,trinodb/trino,151855720081,pt (SuiteHiveSpark),ubuntu-latest,Success,283,0.030
+48832593015/3,trinodb/trino,151855720082,pt (SuiteHdfsImpersonation),ubuntu-latest,Success,487,0.054
+48832593015/3,trinodb/trino,151855720092,pt (SuiteAuthorization),ubuntu-latest,Success,377,0.042
+48832593015/3,trinodb/trino,151855720094,pt (SuiteExasol),ubuntu-latest,Success,266,0.030
+48832593015/3,trinodb/trino,151855720100,pt (SuiteTls),ubuntu-latest,Success,169,0.018
+48832593015/3,trinodb/trino,151855720106,pt (SuiteHiveAlluxioCaching),ubuntu-latest,Success,237,0.024
+48832593015/3,trinodb/trino,151855720128,pt (SuiteSqlCancel),ubuntu-latest,Success,162,0.018
+48832593015/3,trinodb/trino,151855720137,pt (SuiteHiveStorageFormats),ubuntu-latest,Success,448,0.048
+48832593015/3,trinodb/trino,151855720138,pt (SuiteHiveBasic),ubuntu-latest,Success,468,0.048
+48832593015/3,trinodb/trino,151855720146,pt (SuiteIcebergVariants),ubuntu-latest,Success,1221,0.126
+48832593015/3,trinodb/trino,151855720157,pt (SuiteHive4),ubuntu-latest,Success,235,0.024
+48832593015/3,trinodb/trino,151855720160,pt (SuiteDeltaLakeFloci),ubuntu-latest,Success,175,0.018
+48832593015/3,trinodb/trino,151855720166,pt (SuiteClickhouse),ubuntu-latest,Success,129,0.018
+48832593015/3,trinodb/trino,151855720178,pt (SuiteCompatibility),ubuntu-latest,Success,598,0.060
+48832593015/3,trinodb/trino,151855720207,pt (SuiteGcs),ubuntu-latest,Success,387,0.042
+48832593015/3,trinodb/trino,151855720212,pt (SuiteParquet),ubuntu-latest,Success,425,0.048
+48832593015/3,trinodb/trino,151855720213,pt (SuiteDeltaLakeHdfs),ubuntu-latest,Success,210,0.024
+48832593015/3,trinodb/trino,151855720224,pt (SuiteHmsOnly),ubuntu-latest,Success,222,0.024
+48832593015/3,trinodb/trino,151855720232,pt (SuiteIceberg),ubuntu-latest,Success,1527,0.156
+48832593015/3,trinodb/trino,151855720279,pt (SuiteStorageFormatsDetailed),ubuntu-latest,Success,664,0.072
+48832593015/3,trinodb/trino,151855720475,pt (SuiteDeltaLakeAlluxioCaching),ubuntu-latest,Success,194,0.024
+48832593015/3,trinodb/trino,151855720685,pt (SuiteHiveTransactional),ubuntu-latest,Success,1318,0.132
+48832593015/3,trinodb/trino,151855720954,pt (SuiteDeltaLakeOss),ubuntu-latest,Success,1583,0.162
+48832593015/3,trinodb/trino,151875747998,build-success,ubuntu-latest,Success,3,0.006
+48834294041/2,apache/airflow,150174035182,Java SDK tests,Own machine,Failure,100,
+48834294041/2,apache/airflow,150174035617,Lang SDK serialization conformance (java),Own machine,Failure,113,
+48834294041/2,apache/airflow,150174035648,Java SDK docs,Own machine,Failure,150,
+48834294041/2,apache/airflow,150174037814,CI image checks / Static checks,Own machine,Failure,560,
+48834294041/2,apache/airflow,150174044967,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,Own machine,Failure,136,
+48834294041/2,apache/airflow,150180325709,CI passed,Own machine,Failure,6,
+48834641735/2,apache/airflow,150185895420,Special tests / Latest Boto test: core / core:LatestBoto-Postgres:15:3.11:API...Serialization,Own machine,Success,1763,
+48834641735/2,apache/airflow,150185895763,Special tests / Pendulum2 test: core / core:Pendulum2-Postgres:15:3.11:API...Serialization,Own machine,Success,1687,
+48834641735/2,apache/airflow,150205332232,Summarize warnings,Own machine,Success,27,
+48834641735/2,apache/airflow,150205333061,CI passed,Own machine,Success,5,
+48835342368/2,apache/airflow,150191694926,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-true,Own machine,Success,669,
+48835342368/2,apache/airflow,150191695136,Kubernetes tests / K8S System:LocalExecutor-3.11-v1.31.12-false,Own machine,Success,576,
+48835342368/2,apache/airflow,150199205779,CI passed,Own machine,Success,4,
+48836932803/2,apache/airflow,150183124890,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,Own machine,Success,569,
+48836932803/2,apache/airflow,150189599022,CI passed,Own machine,Success,4,
+48848528563/2,microsoft/vscode,150230987970,Linux / CLI,vscode-large-runners-ubuntu-8-core,Success,130,0.066
+48848528563/2,microsoft/vscode,150232429179,PR Gate,vscode-large-runners-ubuntu-8-core,Success,3,0.022
+48850691224/2,vercel/next.js,150230355539,build-native-windows / build,windows-latest-8-core-oss,Failure,59,0.042
+48850691224/2,vercel/next.js,150230366771,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Failure,95,0.052
+48850691224/2,vercel/next.js,150230366793,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,90,0.052
+48850691224/2,vercel/next.js,150230367358,test turbopack dev (2/7) / build,ubuntu-latest-16-core-arm-oss,Failure,88,0.052
+48850691224/2,vercel/next.js,150230367386,test turbopack dev (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,75,0.052
+48850691224/2,vercel/next.js,150230368393,test prod (4/10) / build,ubuntu-latest-16-core-arm-oss,Failure,111,0.052
+48850691224/2,vercel/next.js,150230368508,test prod (2/10) / build,ubuntu-latest-16-core-arm-oss,Failure,100,0.052
+48850691224/2,vercel/next.js,150230369443,test dev (6/10) / build,ubuntu-latest-16-core-arm-oss,Failure,101,0.052
+48850691224/2,vercel/next.js,150230369523,test dev (7/10) / build,ubuntu-latest-16-core-arm-oss,Failure,91,0.052
+48850691224/2,vercel/next.js,150230369607,test cache components dev (3/6) / build,ubuntu-latest-16-core-arm-oss,Failure,76,0.052
+48850691224/2,vercel/next.js,150230369960,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,99,0.052
+48850691224/2,vercel/next.js,150231605119,"thank you, next",ubuntu-latest,Failure,4,0.006
+48850691224/3,vercel/next.js,150273051799,build-native-windows / build,windows-latest-8-core-oss,Failure,65,0.084
+48850691224/3,vercel/next.js,150273066211,test turbopack dev (2/7) / build,ubuntu-latest-16-core-arm-oss,Failure,88,0.052
+48850691224/3,vercel/next.js,150273066388,test turbopack dev (5/7) / build,ubuntu-latest-16-core-arm-oss,Failure,84,0.052
+48850691224/3,vercel/next.js,150273066778,test prod (2/10) / build,ubuntu-latest-16-core-arm-oss,Failure,102,0.052
+48850691224/3,vercel/next.js,150273066957,test prod (4/10) / build,ubuntu-latest-16-core-arm-oss,Failure,114,0.052
+48850691224/3,vercel/next.js,150273067171,test dev (6/10) / build,ubuntu-latest-16-core-arm-oss,Failure,94,0.052
+48850691224/3,vercel/next.js,150273067331,test dev (7/10) / build,ubuntu-latest-16-core-arm-oss,Failure,91,0.052
+48850691224/3,vercel/next.js,150273068441,test turbopack production (3/7) / build,ubuntu-latest-16-core-arm-oss,Failure,92,0.052
+48850691224/3,vercel/next.js,150273068636,test turbopack production (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,107,0.052
+48850691224/3,vercel/next.js,150273069193,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Failure,107,0.052
+48850691224/3,vercel/next.js,150273069821,test cache components dev (3/6) / build,ubuntu-latest-16-core-arm-oss,Failure,99,0.052
+48850691224/3,vercel/next.js,150274328196,"thank you, next",ubuntu-latest,Failure,3,0.006
+48857774044/2,microsoft/vscode,150314383520,Windows / Electron (extension host),vscode-large-runners-windows-8-core-merge-queue,Success,740,0.546
+48857774044/2,microsoft/vscode,150321747277,PR Gate,vscode-large-runners-ubuntu-8-core-merge-queue,Success,3,0.022
+48858610084/2,vercel/next.js,150261207423,test unit windows (20) / build,windows-latest-8-core-oss,Success,212,0.168
+48858610084/2,vercel/next.js,150261209638,test prod (3/10) / build,ubuntu-latest-16-core-arm-oss,Success,67,0.052
+48858610084/2,vercel/next.js,150261210279,test turbopack production (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,60,0.026
+48858610084/2,vercel/next.js,150263450499,"thank you, next",ubuntu-latest,Success,4,0.006
+48879510302/2,containerd/containerd,150471455402,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1781,0.180
+48879510302/2,containerd/containerd,150471455529,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1550,0.156
+48879510302/2,containerd/containerd,150480772521,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48880503011/2,vercel/next.js,150340269207,test prod (6/10) / build,ubuntu-latest-16-core-arm-oss,Success,89,0.052
+48880503011/2,vercel/next.js,150341195956,"thank you, next",ubuntu-latest,Success,3,0.006
+48882210422/2,netty/netty,150426336026,verify-pr,ubuntu-22.04,Failure,112,0.012
+48882210422/2,netty/netty,150426336280,detect-affected,ubuntu-24.04,Success,13,0.006
+48882210422/3,netty/netty,152158545150,verify-pr,ubuntu-22.04,Success,501,0.054
+48882210422/3,netty/netty,152171973359,windows-x86_64-java11-boringssl,windows-2022,Success,2442,0.410
+48882210422/3,netty/netty,152171973394,macos-aarch64-java11-boringssl  build,macos-15,Success,2176,2.294
+48882210422/3,netty/netty,152171973405,linux-aarch64-verify-native,ubuntu-22.04,Success,2423,0.246
+48882210422/3,netty/netty,152171973408,macos-x86_64-java11-boringssl  build,macos-15-intel,Cancelled,21641,22.382
+48882210422/3,netty/netty,152171973768,linux-x86_64-java24 build,ubuntu-24.04,Success,3072,0.312
+48882210422/3,netty/netty,152171973831,linux-x86_64-java21 build,ubuntu-24.04,Success,3990,0.402
+48882210422/3,netty/netty,152171973850,linux-x86_64-java17 build,ubuntu-24.04,Success,3021,0.306
+48882210422/3,netty/netty,152171973858,linux-x86_64-java25 build,ubuntu-24.04,Success,3146,0.318
+48882210422/3,netty/netty,152171973864,linux-x86_64-java11 build,ubuntu-24.04,Success,3197,0.324
+48882210422/3,netty/netty,152171973881,linux-x86_64-java21-graal build,ubuntu-24.04,Success,3098,0.312
+48882210422/3,netty/netty,152171973897,linux-x86_64-java11-pooled build,ubuntu-24.04,Success,3445,0.348
+48882210422/3,netty/netty,152171973908,linux-x86_64-java11-boringssl build,ubuntu-24.04,Success,3115,0.312
+48882210422/3,netty/netty,152171973948,linux-x86_64-java11-awslc build,ubuntu-24.04,Failure,83,0.012
+48882210422/3,netty/netty,152171974046,linux-x86_64-java26 build,ubuntu-24.04,Success,2933,0.294
+48882210422/3,netty/netty,152171974539,linux-x86_64-java11-boringssl-jdk8-tests build,ubuntu-24.04,Success,2452,0.246
+48893734828/2,vercel/next.js,150375150726,"Test new and changed tests when deployed (adapter, 4/5) / build",ubuntu-latest-16-core-arm-oss,Success,41,0.026
+48893734828/2,vercel/next.js,150375150885,"Test new and changed tests when deployed (non-adapter, 2/5) / build",ubuntu-latest-16-core-arm-oss,Success,48,0.026
+48893734828/2,vercel/next.js,150375597101,"thank you, next",ubuntu-latest,Success,2,0.006
+48897249965/2,containerd/containerd,151444279637,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1627,0.168
+48897249965/2,containerd/containerd,151456117977,Report required job statuses,ubuntu-24.04,Success,2,0.006
+48897249965/3,containerd/containerd,151762443963,"VM integration (fedora-44, cgroupfs, crun)",ubuntu-24.04,Success,1440,0.144
+48897268345/2,containerd/containerd,151762106024,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",ubuntu-22.04,Success,1769,0.180
+48897268345/2,containerd/containerd,151762106440,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1572,0.162
+48897268345/2,containerd/containerd,151787023083,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48897297133/2,containerd/containerd,151761015398,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1759,0.180
+48897297133/2,containerd/containerd,151788640951,Report required job statuses,ubuntu-24.04,Success,2,0.006
+48897394683/2,containerd/containerd,151740469024,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",ubuntu-22.04,Success,1880,0.192
+48897394683/2,containerd/containerd,151740469252,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1470,0.150
+48897394683/2,containerd/containerd,151764770807,Report required job statuses,ubuntu-24.04,Success,3,0.006
+48905007438/2,microsoft/vscode,150419614292,Linux / Electron-Unit (electron),vscode-large-runners-ubuntu-8-core,Success,493,0.198
+48905007438/2,microsoft/vscode,150422945840,PR Gate,vscode-large-runners-ubuntu-8-core,Success,4,0.022
+48921811401/2,netty/netty,152158083562,macos-x86_64-java25-boringssl  build,macos-15-intel,Cancelled,18153,18.786
+48921811401/2,netty/netty,152158084084,linux-x86_64-java25 build,ubuntu-24.04,Failure,63,0.012
+48921811401/2,netty/netty,152158084119,linux-x86_64-java25-adaptive build,ubuntu-24.04,Failure,423,0.048
+48921811401/2,netty/netty,152158084272,linux-x86_64-java25-unsafe-buffer build,ubuntu-24.04,Failure,42,0.006
+48934126195/2,trinodb/trino,150526749811,artifact-checks,ubuntu-latest,Success,668,0.072
+48934126195/2,trinodb/trino,150530022392,build-success,ubuntu-latest,Success,3,0.006
+48935641793/2,trinodb/trino,150526855456,pt (SuiteAzure),ubuntu-latest,Success,1026,0.108
+48935641793/2,trinodb/trino,150531872006,build-success,ubuntu-latest,Success,4,0.006
+48936465451/2,apache/airflow,150521075958,Provider distributions tests / Providers wheel tests,Own machine,Success,835,
+48936465451/2,apache/airflow,150525230897,CI passed,Own machine,Success,4,
+48938179127/2,trinodb/trino,150526330289,"test (plugin/trino-hive, test-parquet)",ubuntu-latest,Success,571,0.060
+48938179127/2,trinodb/trino,150529145077,build-success,ubuntu-latest,Success,3,0.006
+48979069957/2,apache/airflow,150693138324,Low dep tests:core / core:LowestDeps:15:3.11:API...Serialization,Own machine,Success,1471,
+48979069957/2,apache/airflow,150701194163,Summarize warnings,Own machine,Success,27,
+48979069957/2,apache/airflow,150701195815,CI passed,Own machine,Success,4,
+48980963115/2,trinodb/trino,150847807489,artifact-checks,ubuntu-latest,Success,507,0.054
+48980963115/2,trinodb/trino,150850344911,build-success,ubuntu-latest,Success,3,0.006
+48989573583/2,moby/moby,150694727172,"test (amd64, graphdriver) / integration (amd64, ubuntu-26.04)",ubuntu-26.04,Success,1728,0.174
+48989573583/2,moby/moby,150704239242,"test (amd64, graphdriver) / integration-report",ubuntu-26.04,Success,31,0.006
+48997323995/2,trinodb/trino,150719165986,test (plugin/trino-cassandra),ubuntu-latest,Success,541,0.060
+48997323995/2,trinodb/trino,150722195467,build-success,ubuntu-latest,Success,2,0.006
+48998039821/2,apache/airflow,150760131822,Low dep tests:core / core:LowestDeps:15:3.11:API...CLI,ubuntu-22.04,Failure,1675,0.168
+48998039821/2,apache/airflow,150769433707,CI passed,Own machine,Failure,5,
+48999433984/2,netty/netty,151525038250,macos-x86_64-java11-boringssl  build,macos-15-intel,Cancelled,21638,22.382
+48999433984/2,netty/netty,151525040045,linux-x86_64-java11-awslc build,ubuntu-24.04,Success,1259,0.126
+49001584056/2,vercel/next.js,150730481031,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,68,0.052
+49001584056/2,vercel/next.js,150730880256,"thank you, next",ubuntu-latest,Success,2,0.006
+49022139124/2,trinodb/trino,151295585137,artifact-checks,ubuntu-latest,Success,705,0.072
+49022139124/2,trinodb/trino,151299525476,build-success,ubuntu-latest,Success,2,0.006
+49038358620/2,containerd/containerd,152118869442,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",ubuntu-24.04,Success,1624,0.168
+49038358620/2,containerd/containerd,152134193037,Report required job statuses,ubuntu-24.04,Success,3,0.006
+49042027339/2,vercel/next.js,150855599960,test turbopack production (6/7) / build,ubuntu-latest-16-core-arm-oss,Success,75,0.052
+49042027339/2,vercel/next.js,150856011185,"thank you, next",ubuntu-latest,Success,3,0.006
+49044262071/2,vercel/next.js,150868372188,test unit windows (20) / build,windows-latest-8-core-oss,Success,367,0.294
+49044262071/2,vercel/next.js,150870184360,"thank you, next",ubuntu-latest,Success,3,0.006
+49070891490/2,python/cpython,150960472938,Sanitizers / TSan (free-threading),ubuntu-26.04,Success,1503,0.156
+49070891490/2,python/cpython,150967189522,All required checks pass,ubuntu-latest,Success,3,0.006
+49076861560/2,vercel/next.js,150974801407,test cache components prod (4/7) / build,ubuntu-latest-16-core-arm-oss,Success,503,0.234
+49076861560/2,vercel/next.js,150974801462,test turbopack production (1/7) / build,ubuntu-latest-16-core-arm-oss,Success,142,0.078
+49076861560/2,vercel/next.js,150977120360,"thank you, next",ubuntu-latest,Success,3,0.006
+49077209385/2,trinodb/trino,150972029318,artifact-checks,ubuntu-latest,Success,562,0.060
+49077209385/2,trinodb/trino,150974569780,build-success,ubuntu-latest,Success,4,0.006
+49077356444/2,apache/airflow,150973563768,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Success,1333,
+49077356444/2,apache/airflow,150979688114,CI passed,Own machine,Success,5,
+49088313688/2,vercel/next.js,151182217648,test next-config-ts-native-ts dev (22) / build,ubuntu-latest-16-core-arm-oss,Success,91,0.052
+49088313688/2,vercel/next.js,151182218245,test dev (2/10) / build,ubuntu-latest-16-core-arm-oss,Success,503,0.234
+49088313688/2,vercel/next.js,151185112671,"thank you, next",ubuntu-latest,Success,4,0.006
+49090075806/2,apache/airflow,151052224846,"Postgres tests: providers / DB-prov:Postgres:18:3.14:-amazon,celer...standard",ubuntu-22.04,Success,895,0.090
+49090075806/2,apache/airflow,151056556753,CI passed,Own machine,Failure,5,
+49090075806/3,apache/airflow,151056739995,Low dep tests:core / core:LowestDeps:15:3.11:API...CLI,ubuntu-22.04,Success,1463,0.150
+49090075806/3,apache/airflow,151064098480,Summarize warnings,ubuntu-22.04,Success,128,0.018
+49090075806/3,apache/airflow,151064098608,Finalize tests / Update constraints,ubuntu-22.04,Success,15,0.006
+49090075806/3,apache/airflow,151064186579,CI passed,Own machine,Success,5,
+49101217137/2,python/cpython,151235573833,macOS / build and test (macos-26-intel),macos-26-intel,Success,1547,1.612
+49101217137/2,python/cpython,151244486989,All required checks pass,ubuntu-latest,Success,3,0.006
+49104830690/2,python/cpython,151205563757,"Windows (free-threading) / Build and test (arm64, tail-call)",windows-11-arm,Success,826,0.140
+49104830690/2,python/cpython,151210268540,All required checks pass,ubuntu-latest,Success,5,0.006
+49106679557/2,trinodb/trino,151070880148,build-pt,ubuntu-latest,Success,441,0.048
+49106679557/2,trinodb/trino,151073186456,pt (SuiteHive4),ubuntu-latest,Success,256,0.030
+49106679557/2,trinodb/trino,151073186472,pt (SuiteStorageFormatsDetailed),ubuntu-latest,Success,644,0.066
+49106679557/2,trinodb/trino,151073186474,pt (SuiteHiveStorageFormats),ubuntu-latest,Success,413,0.042
+49106679557/2,trinodb/trino,151073186475,pt (SuiteCompatibility),ubuntu-latest,Success,670,0.072
+49106679557/2,trinodb/trino,151073186484,pt (SuiteDeltaLakeHdfs),ubuntu-latest,Success,191,0.024
+49106679557/2,trinodb/trino,151073186485,pt (SuiteAuthorization),ubuntu-latest,Success,246,0.030
+49106679557/2,trinodb/trino,151073186487,pt (SuiteClients),ubuntu-latest,Success,230,0.024
+49106679557/2,trinodb/trino,151073186489,pt (SuiteHmsOnly),ubuntu-latest,Success,219,0.024
+49106679557/2,trinodb/trino,151073186491,pt (SuiteHiveBasic),ubuntu-latest,Success,453,0.048
+49106679557/2,trinodb/trino,151073186494,pt (SuiteHdfsImpersonation),ubuntu-latest,Success,903,0.096
+49106679557/2,trinodb/trino,151073186495,pt (SuiteHiveAlluxioCaching),ubuntu-latest,Success,164,0.018
+49106679557/2,trinodb/trino,151073186510,pt (SuiteTpcds),ubuntu-latest,Success,693,0.072
+49106679557/2,trinodb/trino,151073186521,pt (SuiteIceberg),ubuntu-latest,Success,1421,0.144
+49106679557/2,trinodb/trino,151073186524,pt (SuiteParquet),ubuntu-latest,Success,416,0.042
+49106679557/2,trinodb/trino,151073186525,pt (SuiteAllConnectorsSmoke),ubuntu-latest,Success,121,0.018
+49106679557/2,trinodb/trino,151073186530,pt (SuiteIcebergVariants),ubuntu-latest,Success,1021,0.108
+49106679557/2,trinodb/trino,151073186532,pt (SuiteTwoHives),ubuntu-latest,Success,236,0.024
+49106679557/2,trinodb/trino,151073186536,pt (SuiteGcs),ubuntu-latest,Success,369,0.042
+49106679557/2,trinodb/trino,151073186537,pt (SuiteTpch),ubuntu-latest,Success,313,0.036
+49106679557/2,trinodb/trino,151073186539,pt (SuiteHiveTransactional),ubuntu-latest,Success,1328,0.138
+49106679557/2,trinodb/trino,151073186545,pt (SuiteDeltaLakeAlluxioCaching),ubuntu-latest,Success,272,0.030
+49106679557/2,trinodb/trino,151073186553,pt (SuiteHiveSpark),ubuntu-latest,Success,299,0.030
+49106679557/2,trinodb/trino,151073186563,pt (SuiteDeltaLakeOss),ubuntu-latest,Success,1461,0.150
+49106679557/2,trinodb/trino,151073186586,pt (SuiteDeltaLakeFloci),ubuntu-latest,Success,222,0.024
+49106679557/2,trinodb/trino,151073186594,pt (SuiteHudi),ubuntu-latest,Success,485,0.054
+49106679557/2,trinodb/trino,151073186599,pt (SuiteSqlCancel),ubuntu-latest,Success,169,0.018
+49106679557/2,trinodb/trino,151080843123,build-success,ubuntu-latest,Success,2,0.006
+49144818556/2,apache/airflow,151246576116,Postgres tests: core / DB-core:Postgres:15:3.11:API...CLI,ubuntu-22.04,Cancelled,74,0.012
+49144818556/2,apache/airflow,151247018743,CI passed (run cancelled),Own machine,Success,5,
+49144818556/2,apache/airflow,151247019394,Check for timed-out CI jobs,,Cancelled,,
+49144818556/2,apache/airflow,151247019808,Summarize warnings,,Cancelled,,
+49144818556/2,apache/airflow,151247172861,Notify Slack,,Cancelled,,
+49150489922/2,trinodb/trino,151210644803,test-other-modules,ubuntu-latest,Success,777,0.078
+49150489922/2,trinodb/trino,151215000558,build-success,ubuntu-latest,Success,3,0.006
+49150826704/2,microsoft/vscode,152764421571,Windows / Electron-Unit (electron),vscode-large-runners-windows-8-core,Failure,358,0.252
+49150826704/2,microsoft/vscode,152764422033,Linux / Electron-Unit (electron),vscode-large-runners-ubuntu-8-core,Success,232,0.088
+49150826704/2,microsoft/vscode,152769021539,PR Gate,vscode-large-runners-ubuntu-8-core,Failure,3,0.022
+49150826704/3,microsoft/vscode,152770104553,Windows / Electron-Unit (electron),vscode-large-runners-windows-8-core,Success,339,0.252
+49150826704/3,microsoft/vscode,152774410622,PR Gate,vscode-large-runners-ubuntu-8-core,Success,4,0.022
+49155040461/2,python/cpython,151251429280,"Ubuntu SSL tests (FIPS) / build and test (ubuntu-26.04, openssl, 3.5.10)",ubuntu-26.04,Success,201,0.024
+49155040461/2,python/cpython,151252569629,All required checks pass,ubuntu-latest,Success,2,0.006
+49157399375/2,apache/airflow,151259787251,Dependency upgrade summary / Deps 3.14:constraints,ubuntu-22.04,Success,688,0.072
+49157399375/2,apache/airflow,151263730558,CI passed,Own machine,Success,5,
+49159095519/2,python/cpython,151521067771,"Ubuntu (installed) / build, install and test",ubuntu-26.04-arm,Success,289,0.025
+49159095519/2,python/cpython,151521068134,"Ubuntu SSL tests (FIPS) / build and test (ubuntu-26.04, openssl, 3.5.10)",ubuntu-26.04,Success,196,0.024
+49159095519/2,python/cpython,151523888103,All required checks pass,ubuntu-latest,Success,4,0.006
+49161935834/2,apache/airflow,151266574580,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Failure,543,
+49161935834/2,apache/airflow,151266574582,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Failure,537,
+49161935834/2,apache/airflow,151266574616,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Failure,544,
+49161935834/2,apache/airflow,151269810182,CI passed,Own machine,Failure,5,
+49161936893/2,apache/airflow,151266562750,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Failure,541,
+49161936893/2,apache/airflow,151266562764,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Failure,545,
+49161936893/2,apache/airflow,151266562803,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Failure,540,
+49161936893/2,apache/airflow,151269796185,CI passed,Own machine,Failure,5,
+49161937006/2,apache/airflow,151266550995,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Failure,544,
+49161937006/2,apache/airflow,151266551008,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Failure,534,
+49161937006/2,apache/airflow,151266551066,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Failure,549,
+49161937006/2,apache/airflow,151269816008,CI passed,Own machine,Failure,6,
+49161938989/2,apache/airflow,151266570381,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Failure,545,
+49161938989/2,apache/airflow,151266570392,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Failure,548,
+49161938989/2,apache/airflow,151266570442,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Failure,569,
+49161938989/2,apache/airflow,151269948640,CI passed,Own machine,Failure,5,
+49162985595/2,apache/airflow,151254233036,Provider distributions tests / Compat 2.11.1:P3.11:amazon...standard,Own machine,Failure,569,
+49162985595/2,apache/airflow,151254233045,Provider distributions tests / Compat 3.0.6:P3.11:amazon...standard,Own machine,Failure,547,
+49162985595/2,apache/airflow,151254233109,Provider distributions tests / Compat 3.1.8:P3.11:amazon...standard,Own machine,Failure,553,
+49162985595/2,apache/airflow,151257488661,CI passed,Own machine,Failure,5,
+49171785838/2,containerd/containerd,151286080728,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",ubuntu-24.04,Success,1591,0.162
+49171785838/2,containerd/containerd,151294814820,Report required job statuses,ubuntu-24.04,Success,2,0.006
+49172517901/2,trinodb/trino,151281908844,test (testing/trino-tests),ubuntu-latest,Success,1240,0.126
+49172517901/2,trinodb/trino,151288814038,build-success,ubuntu-latest,Success,3,0.006

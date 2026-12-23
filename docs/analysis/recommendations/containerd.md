@@ -1,26 +1,26 @@
 # containerd
 
-Pull request runs of [containerd/containerd](https://github.com/containerd/containerd) from June 1 to December 6, 2026.
+Pull request runs of [containerd/containerd](https://github.com/containerd/containerd) from June 1 to December 13, 2026.
 
 ## What to do
 
-- **Fix this job first: `E2E / Kubernetes Node`.** It ran again after 138 failures and passed 126 times on the same commit, the last time on December 3.
-- **Then fix this job: `Windows Integration (windows-2022, cgroupfs)`.** It ran again after 129 failures and passed 116 times on the same commit, the last time on December 3.
-- **Rerun the failed jobs once, automatically.** People typically wait 1.5 hours to rerun. Removing the wait costs about $1.84 per run.
+- **Fix this job first: `E2E / Kubernetes Node`.** It ran again after 144 failures and passed 130 times on the same commit, the last time on December 9.
+- **Then fix this job: `Windows Integration (windows-2022, cgroupfs)`.** It ran again after 131 failures and passed 118 times on the same commit, the last time on December 8.
+- **Rerun the failed jobs once, automatically.** People typically wait 1.5 hours to rerun. Removing the wait costs about $1.82 per run.
 
 ## Do reruns help?
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 3,470 |
-| Failed runs | 2,310 |
-| Failed runs that were rerun | 613 of 2,310 (26.5%) |
-| Turned green after a rerun | 549 of 613 (89.6%, 86.9–91.7%) |
-| First rerun succeeded | 457 of 613 (74.6%, 71.0–77.8%) |
-| Second rerun succeeded | 75 of 111 (67.6%, 58.4–75.6%) |
-| Green after a person reran it | 549 of 613 (89.6%) |
+| Workflow runs | 3,576 |
+| Failed runs | 2,364 |
+| Failed runs that were rerun | 636 of 2,364 (26.9%) |
+| Turned green after a rerun | 569 of 636 (89.5%, 86.8–91.6%) |
+| First rerun succeeded | 473 of 636 (74.4%, 70.8–77.6%) |
+| Second rerun succeeded | 78 of 114 (68.4%, 59.4–76.2%) |
+| Green after a person reran it | 569 of 636 (89.5%) |
 | Typical time to green | 2.4 h |
-| Middle half of runs | 54 min – 16.8 h |
+| Middle half of runs | 54 min – 16.9 h |
 | Typical wait before the successful rerun | 1.9 h |
 | Typical length of that rerun | 28 min |
 
@@ -42,16 +42,16 @@ These are list prices for November 2026, the last complete month of the data, an
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `E2E / Kubernetes Node` | 185 of 766 (24.2%) |
-| `Windows Integration (windows-2022, cgroupfs)` | 160 of 766 (20.9%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)` | 91 of 766 (11.9%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)` | 87 of 766 (11.4%) |
-| `VM integration (almalinux-8, cgroupfs, runc)` | 83 of 766 (10.8%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)` | 80 of 766 (10.4%) |
-| `VM integration (almalinux-8, systemd, runc)` | 71 of 766 (9.3%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)` | 69 of 766 (9.0%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)` | 68 of 766 (8.9%) |
-| `VM integration (almalinux-9, cgroupfs, runc)` | 64 of 766 (8.4%) |
+| `E2E / Kubernetes Node` | 193 of 793 (24.3%) |
+| `Windows Integration (windows-2022, cgroupfs)` | 163 of 793 (20.6%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)` | 94 of 793 (11.9%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)` | 90 of 793 (11.3%) |
+| `VM integration (almalinux-8, cgroupfs, runc)` | 85 of 793 (10.7%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)` | 83 of 793 (10.5%) |
+| `VM integration (almalinux-8, systemd, runc)` | 73 of 793 (9.2%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)` | 71 of 793 (9.0%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)` | 69 of 793 (8.7%) |
+| `VM integration (almalinux-9, cgroupfs, runc)` | 66 of 793 (8.3%) |
 
 ## Which jobs fail at random?
 
@@ -59,16 +59,16 @@ These jobs failed and then passed in a rerun of the same commit.
 
 | Job | Failed and ran again | Then passed |
 | --- | ---: | ---: |
-| `E2E / Kubernetes Node` | 138 | 126 (91%) |
-| `Windows Integration (windows-2022, cgroupfs)` | 129 | 116 (90%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)` | 65 | 59 (91%) |
+| `E2E / Kubernetes Node` | 144 | 130 (90%) |
+| `Windows Integration (windows-2022, cgroupfs)` | 131 | 118 (90%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)` | 67 | 61 (91%) |
 | `VM integration (almalinux-8, cgroupfs, runc)` | 60 | 58 (97%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)` | 59 | 54 (92%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)` | 55 | 49 (89%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)` | 61 | 56 (92%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)` | 57 | 51 (89%) |
 | `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)` | 50 | 45 (90%) |
 | `VM integration (almalinux-8, systemd, runc)` | 49 | 44 (90%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)` | 42 | 38 (90%) |
-| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, cgroupfs)` | 41 | 37 (90%) |
+| `Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)` | 47 | 41 (87%) |
+| `Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)` | 43 | 39 (91%) |
 
 ## Would automatic reruns pay off?
 
@@ -78,9 +78,9 @@ This compares one automatic rerun after every failure with what people did.
 | --- | ---: |
 | Runs green sooner per week | 16.9 |
 | Typical wait removed | 1.5 h |
-| Extra job hours per week | 75 |
+| Extra job hours per week | 74 |
 | Extra cost per week | $31 |
-| Cost per run, if the failures nobody reran never pass | $1.84 |
+| Cost per run, if the failures nobody reran never pass | $1.82 |
 | Cost per run, if they pass half as often as the others | $0.77 |
 | Cost per run, if they pass as often as the others | $0.49 |
 
