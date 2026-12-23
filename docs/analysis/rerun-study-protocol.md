@@ -93,7 +93,7 @@ The definition can be wrong in both directions:
 
 I wrote these rules on December 16, 2026. Before that, I had read a first sample of 743 logs, most of them from the last four weeks, to learn how each project writes its failures. That sample already showed that many random failures are not caused by tests, so I do not call these rules blind. I fixed them before reading the other logs.
 
-GitHub keeps logs for 90 days. I first saved the logs of the jobs that failed at random from September 18 to December 6, 2026. Since then, the [weekly refresh](../data-refresh.md) reads the logs of each new week, so the causes cover only the time from the middle of September. A case is one job in one run, and its cause comes from the log of its first failed attempt. Cases without a log are counted as such. All the PyTorch logs were already gone.
+GitHub keeps logs for 90 days. I first saved the logs of the jobs that failed at random up to December 6, 2026, as far back as GitHub still had them. Since then, the [weekly refresh](../data-refresh.md) reads the logs of each new week, so the causes cover only the time from the middle of September. A case is one job in one run, and its cause comes from the log of its first failed attempt. Cases without a log are counted as such. All the PyTorch logs were already gone.
 
 [`failure_causes.py`](../../rerun_study/failure_causes.py) gives each case the first cause that fits:
 
