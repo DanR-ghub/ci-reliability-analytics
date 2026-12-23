@@ -22,16 +22,18 @@ python/cpython,test_asyncio.test_free_threading,6,6,2026-12-01,2
 python/cpython,test_ctypes,5,5,2026-12-09,3
 python/cpython,test_shutil.TestArchives.test_tarfile_vs_tar,19,19,2026-12-02,1
 trinodb/trino,TestWorkerRestart.testStartDuringQuery,18,17,2026-11-25,1
-vercel/next.js,packages/next/src/lib/go-sdk.test.ts,8,8,2026-12-13,6
-vercel/next.js,test/development/app-dir/create-next-app-default/create-next-app-default.test.ts,6,6,2026-11-23,12
+vercel/next.js,packages/next/src/lib/go-sdk.test.ts,8,8,2026-12-13,7
+vercel/next.js,priority_runner::tests::test_waiting_tasks,16,16,2026-12-08,5
+vercel/next.js,scope_unbounded::tests::test_unbounded_with_abort_returns_partial_results,8,7,2026-12-11,9
+vercel/next.js,test/development/app-dir/create-next-app-default/create-next-app-default.test.ts,6,6,2026-11-23,14
 vercel/next.js,test/development/app-dir/dev-indicator/hide-button.test.ts,31,30,2026-12-10,2
-vercel/next.js,test/development/ondemand/ondemand.test.ts,5,5,2026-12-07,13
+vercel/next.js,test/development/ondemand/ondemand.test.ts,5,5,2026-12-07,15
 vercel/next.js,test/e2e/app-dir/cache-components-dynamic-imports/cache-components-dynamic-imports.test.ts,26,19,2026-11-25,3
-vercel/next.js,test/e2e/app-dir/external-browser-runtime/external-browser-runtime.test.ts,8,8,2026-11-19,7
-vercel/next.js,test/e2e/app-dir/native-go-config/native-go-config-diagnostics-proxy.test.ts,10,10,2026-12-13,5
+vercel/next.js,test/e2e/app-dir/external-browser-runtime/external-browser-runtime.test.ts,8,8,2026-11-19,8
+vercel/next.js,test/e2e/app-dir/native-go-config/native-go-config-diagnostics-proxy.test.ts,10,10,2026-12-13,6
 vercel/next.js,test/e2e/app-dir/next-dynamic-css/next-dynamic-css.test.ts,59,46,2026-11-23,1
-vercel/next.js,test/e2e/app-dir/segment-cache/prefetch-fallback-retry/prefetch-fallback-retry.test.ts,8,7,2026-12-11,8
-vercel/next.js,test/e2e/css-client-nav/css-client-nav.test.ts,7,7,2026-11-21,9
-vercel/next.js,test/production/create-next-app/examples.test.ts,6,6,2026-12-11,11
-vercel/next.js,turbo-tasks-backend::aggregation_churn aggregation_churn,6,6,2026-12-11,10
+vercel/next.js,test/e2e/app-dir/segment-cache/prefetch-fallback-retry/prefetch-fallback-retry.test.ts,8,7,2026-12-11,10
+vercel/next.js,test/e2e/css-client-nav/css-client-nav.test.ts,7,7,2026-11-21,11
+vercel/next.js,test/production/create-next-app/examples.test.ts,6,6,2026-12-11,13
+vercel/next.js,turbo-tasks-backend::aggregation_churn aggregation_churn,6,6,2026-12-11,12
 vercel/next.js,turbopack-go::live selected_declarations_follow_package_file_selection,19,19,2026-12-11,4
