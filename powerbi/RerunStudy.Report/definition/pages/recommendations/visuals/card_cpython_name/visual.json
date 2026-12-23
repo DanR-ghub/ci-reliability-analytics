@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_cpython_name",
   "position": {
-    "x": 47,
-    "y": 259,
+    "x": 865,
+    "y": 389,
     "z": 3210,
     "width": 250,
     "height": 26,
-    "tabOrder": 2601
+    "tabOrder": 3301
   },
   "visual": {
     "visualType": "actionButton",

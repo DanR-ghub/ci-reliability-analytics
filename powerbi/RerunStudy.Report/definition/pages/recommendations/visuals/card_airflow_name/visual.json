@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_airflow_name",
   "position": {
-    "x": 456,
-    "y": 354,
+    "x": 865,
+    "y": 562,
     "z": 3010,
     "width": 250,
     "height": 26,
-    "tabOrder": 3001
+    "tabOrder": 3401
   },
   "visual": {
     "visualType": "actionButton",

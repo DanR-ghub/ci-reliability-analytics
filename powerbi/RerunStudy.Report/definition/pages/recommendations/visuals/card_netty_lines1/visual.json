@@ -586,11 +586,11 @@
   },
   "name": "card_netty_lines1",
   "position": {
-    "x": 865,
-    "y": 599,
+    "x": 47,
+    "y": 606,
     "z": 3301,
     "width": 378,
-    "height": 98,
-    "tabOrder": 3403
+    "height": 91,
+    "tabOrder": 2803
   }
 }

@@ -3,11 +3,11 @@
   "name": "card_moby_name",
   "position": {
     "x": 456,
-    "y": 521,
+    "y": 351,
     "z": 2910,
     "width": 250,
     "height": 26,
-    "tabOrder": 3101
+    "tabOrder": 3001
   },
   "visual": {
     "visualType": "actionButton",
