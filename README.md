@@ -6,7 +6,7 @@
 
 Python collects the runs from the GitHub API every week, SQL and dbt turn them into tested tables in DuckDB, and a Power BI report, a website, and a study show the results.
 
-**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html)) · **[Download the Power BI report](https://github.com/DanR-ghub/ci-reliability-analytics/raw/main/powerbi/RerunStudy.pbix)** ([template with the latest data](powerbi/RerunStudy.pbit))
+**[Open the report in your browser](https://danr-ghub.github.io/ci-reliability-analytics/)** · **[Read the full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html)** ([po polsku](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html)) · **[Download the Power BI report](https://github.com/DanR-ghub/ci-reliability-analytics/raw/main/powerbi/RerunStudy.pbix)** ([template with the latest data](https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/powerbi/RerunStudy.pbit))
 
 | 58–89% | 27 min to 3.4 h | $885 |
 | --- | --- | --- |
