@@ -92,6 +92,10 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             nodes = [node for batch in pool.map(count_jobs, range(0, len(ids), 50)) for node in batch]
         jobs = {node["databaseId"]: node["checkSuite"]["checkRuns"]["totalCount"] for node in nodes if node}
+        # Single runs can be deleted. If most are missing, GitHub did not answer for the project.
+        if len(jobs) < len(ids) / 2:
+            raise RuntimeError(f"{repository}: GitHub has only {len(jobs):,} of {len(ids):,} failed runs. "
+                               "Nothing was saved.")
         found = {run_id for run_id in ids if jobs.get(run_id) == 0}
         print(f"{repository}: {len(found):,} of {len(ids):,} failed runs never started a job", flush=True)
         if len(jobs) < len(ids):

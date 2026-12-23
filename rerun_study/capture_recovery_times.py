@@ -51,6 +51,9 @@ def main():
         failed, green = ends[(*key, 1)], ends[(*key, pair["green_attempt"])]
         if failed is not None and green is not None:
             known.append({**pair, "failed_at": utc(failed), "green_at": utc(green)})
+    if len(known) < len(pairs) / 2:
+        raise RuntimeError(f"GitHub has only {len(known):,} of {len(pairs):,} runs that turned green. "
+                           "Nothing was saved.")
     write_helper(folders, "recovery_times", known)
     print(f"Wrote the recovery times of {len(known):,} runs to {len(folders)} folders")
     if len(known) < len(pairs):

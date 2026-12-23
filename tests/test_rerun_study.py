@@ -228,6 +228,20 @@ class RerunStudyTests(unittest.TestCase):
         rows = self.capture(capture_unstarted_runs, [{"run_id": 7}, {"run_id": 8}, {"run_id": 9}], request=request)
         self.assertEqual([row["run_id"] for row in rows], [7])
 
+    def test_the_collection_stops_if_most_runs_of_a_project_are_missing(self):
+        class Gone:
+            def attempt(self, source, run_id, number):
+                raise RuntimeError("GitHub API request failed (HTTP 404)")
+
+        def request(url, body=None):
+            return {"data": {"nodes": [None, None, None]}} if body else {"id": 1}
+
+        runs = [{"run_id": run_id, "green_attempt": 2} for run_id in (7, 8, 9)]
+        with self.assertRaisesRegex(RuntimeError, "o/r: GitHub has only 0 of 3 failed runs"):
+            self.capture(capture_unstarted_runs, runs, request=request)
+        with self.assertRaisesRegex(RuntimeError, "only 0 of 3 runs that turned green"):
+            self.capture(capture_recovery_times, runs, PatientActions=lambda token: Gone())
+
     def test_a_deleted_run_gets_no_recovery_time(self):
         class Actions:
             def attempt(self, source, run_id, number):

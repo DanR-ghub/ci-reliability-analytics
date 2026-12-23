@@ -50,7 +50,7 @@ I considered downloading the last month every week and appending only the rows n
 
 The database loads only files recorded in `data/manifest.csv`, so [`write_manifest.py`](../scripts/write_manifest.py) runs after each step that adds files.
 
-Any error stops the run, and the workflow opens no pull request, so a failed collection changes nothing. The next Monday tries the same weeks again. A run or a log that GitHub has deleted is not an error.
+Any error stops the run, and the workflow opens no pull request, so a failed collection changes nothing. The next Monday tries the same weeks again. A few runs or logs that GitHub has deleted are not an error, but the collection stops if most runs of a project are missing.
 
 The workflow commits as DanR-ghub to the branch `data-refresh` and opens a pull request to `main`. If last week's pull request is still open, the new run rebuilds the branch from `main` with all weeks that `main` does not have yet, and updates the same pull request. So there is never more than one.
 
