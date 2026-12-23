@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Own Machine Hours'"
+                  "Value": "'Job hours on own machines'"
                 }
               }
             }

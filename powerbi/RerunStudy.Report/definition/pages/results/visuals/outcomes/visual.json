@@ -662,7 +662,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Outcomes'"
+                  "Value": "'Failed runs, reruns, recovery, and time to green, by project'"
                 }
               }
             }

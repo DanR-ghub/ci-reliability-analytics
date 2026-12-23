@@ -420,7 +420,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reruns'"
+                  "Value": "'Reruns of the selected run'"
                 }
               }
             }

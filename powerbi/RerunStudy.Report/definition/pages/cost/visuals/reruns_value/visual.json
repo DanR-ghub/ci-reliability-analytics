@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rerun Attempts'"
+                  "Value": "'Reruns'"
                 }
               }
             }

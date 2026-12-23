@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Workflow Runs'"
+                  "Value": "'Workflow runs'"
                 }
               }
             }

@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recovered Runs'"
+                  "Value": "'Turned green after a rerun'"
                 }
               }
             }

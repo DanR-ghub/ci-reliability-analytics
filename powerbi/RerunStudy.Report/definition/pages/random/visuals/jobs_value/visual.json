@@ -285,7 +285,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Random Jobs'"
+                  "Value": "'Jobs that failed at random'"
                 }
               }
             }
