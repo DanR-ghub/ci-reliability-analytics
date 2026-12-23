@@ -1,4 +1,5 @@
--- What each project should do, in the order to do it. Every recommendation needs at least 25 cases behind it.
+-- What each project should do, in the order to do it. Every rule needs at least 25 cases. A project that no rule fits
+-- still gets a place to start: the job with the most random failures lately.
 with fix_jobs as (
     select
         *,
@@ -33,6 +34,31 @@ main_causes as (
     qualify failures >= 25 and failures >= 0.5 * with_log
 ),
 
+-- The test to fix when tests are the main cause, but none failed in 5 runs of the last four weeks. It failed in at least
+-- 5 runs of all the logs, and in at least 3 pull requests of the last four weeks, so it still fails.
+lasting_tests as (
+    select
+        repository,
+        test,
+        count(distinct run_id) as failed_runs,
+        count(distinct pull_request) as pull_requests,
+        max(created_at) as last_failure
+    from (select *, unnest(tests) as test from {{ ref('rerun_random_failure_causes') }})
+    group by repository, test
+    having count(distinct run_id) >= 5 and count(distinct pull_request) filter (where recent) >= 3
+    qualify row_number() over (
+        partition by repository
+        order by count(distinct run_id) filter (where recent) desc, count(distinct run_id) desc, max(created_at) desc, test
+    ) = 1
+),
+
+first_logs as (
+    select repository, min(created_at) as first_log
+    from {{ ref('rerun_random_failure_causes') }}
+    where cause <> 'no log'
+    group by repository
+),
+
 -- 95% Wilson intervals for the first and the second rerun.
 success as (
     select
@@ -65,8 +91,33 @@ bot_success as (
         (rate + 1.9208 / reruns) / (1 + 3.8416 / reruns) as center,
         1.96 * sqrt(rate * (1 - rate) / reruns + 0.9604 / reruns ** 2) / (1 + 3.8416 / reruns) as margin
     from bot_reruns
-)
+),
 
+-- The same intervals for the bot reruns after a failed build and after a failed test.
+bot_kinds as (
+    select
+        *,
+        successful_reruns / reruns as rate,
+        (rate + 1.9208 / reruns) / (1 + 3.8416 / reruns) as center,
+        1.96 * sqrt(rate * (1 - rate) / reruns + 0.9604 / reruns ** 2) / (1 + 3.8416 / reruns) as margin
+    from {{ ref('rerun_bot_reruns_by_failed_jobs') }}
+    where reruns >= 25
+),
+
+builds_fail_again as (
+    select
+        b.repository,
+        b.reruns,
+        b.successful_reruns,
+        b.failed_hours,
+        t.reruns as test_reruns,
+        t.successful_reruns as successful_test_reruns
+    from bot_kinds as b
+    join bot_kinds as t using (repository)
+    where b.failed_jobs = 'builds' and t.failed_jobs = 'tests' and b.center + b.margin < t.center - t.margin
+),
+
+rules as (
 -- One or two jobs get a recommendation each. With three or more, the random failures are spread over many tests, so
 -- the jobs share one recommendation.
 select
@@ -93,16 +144,15 @@ group by repository
 union all
 
 -- No job fails at random often enough to fix it first, so the advice follows the main cause of the random failures.
--- Without one, the tests that fail at random have to be found across jobs. Only Airflow loses machines this often, and
--- its logs name AWS Spot machines, so the advice names them too. The numbers cover the last four weeks.
+-- Only Airflow loses machines this often, and its logs name AWS Spot machines, so the advice names them too. The
+-- numbers cover the last four weeks, except for a test that needed all the logs to be named.
 select
     s.repository,
     5,
     case
         when c.cause = 'machine' then 'Move long jobs off Spot machines'
         when c.cause = 'download' then 'Make downloads more reliable'
-        when c.cause = 'test' and t.test is not null then 'Fix this test first: ' || t.test
-        else 'Find the tests that fail at random'
+        else 'Fix this test first: ' || coalesce(t.test, l.test)
     end,
     case
         when c.cause = 'machine' then format(
@@ -110,15 +160,19 @@ select
         when c.cause = 'download' then format(
             '{:,} of {:,} random failures came from a download or another server, not from a test.',
             c.failures, c.with_log)
-        when c.cause = 'test' and t.test is not null then format(
+        when t.test is not null then format(
             'It failed in {:,} runs of {:,} pull requests.', t.failed_runs, t.pull_requests)
         else format(
-            'In the last four weeks, {:,} jobs failed at random {:,} times.', s.jobs, s.recent_random_failures)
+            'It failed in {:,} runs of {:,} pull requests since {}, the last time on {}.', l.failed_runs, l.pull_requests,
+            strftime(timezone('UTC', g.first_log), '%B %-d'), strftime(timezone('UTC', l.last_failure), '%B %-d'))
     end
 from spread as s
-left join main_causes as c using (repository)
+join main_causes as c using (repository)
+join first_logs as g using (repository)
 left join {{ ref('rerun_random_failure_tests') }} as t on t.repository = s.repository and t.rank = 1
+left join lasting_tests as l on l.repository = s.repository
 where s.recent_random_failures >= 25
+    and (c.cause in ('machine', 'download') or (c.cause = 'test' and coalesce(t.test, l.test) is not null))
 
 union all
 
@@ -147,12 +201,58 @@ where f.rerun_number = 1 and s.rerun_number = 2 and s.reruns >= 25
 
 union all
 
--- Bots rerun every failure. If most of their reruns fail again, they rerun failures that are not random.
+-- Bots rerun every failure. If most of their reruns fail again, they rerun failures that are not random. If a rerun helps
+-- after a failed test much more often than after a failed build, the advice says which ones to stop.
+select
+    s.repository,
+    30,
+    case when k.repository is null then 'Limit the reruns that bots start' else 'Let bots rerun tests, but not builds' end,
+    case
+        when k.repository is null then format(
+            '{:,} of {:,} reruns that a bot started failed again, and took {:,} job hours.',
+            s.failed_reruns, s.reruns, round(s.failed_hours)::bigint)
+        else format(
+            '{:,} of {:,} bot reruns succeeded after a failed test, but only {:,} of {:,} after a failed build. '
+            || 'The build reruns that failed again took {:,} job hours.',
+            k.successful_test_reruns, k.test_reruns, k.successful_reruns, k.reruns, round(k.failed_hours)::bigint)
+    end
+from bot_success as s
+left join builds_fail_again as k using (repository)
+where s.reruns >= 25 and s.center + s.margin < 0.5
+),
+
+-- Where to start when the random failures are spread over many jobs and the logs give no advice, or when no rule fits
+-- the project at all: the job with the most random failures in its last four weeks, or before them if it had none.
+start_jobs as (
+    select
+        j.*,
+        p.window_end,
+        sum(j.recent_random_failures) over (partition by j.repository) as recent_in_project,
+        sum(j.random_failures) over (partition by j.repository) as in_project
+    from {{ ref('rerun_random_failure_jobs') }} as j
+    join {{ ref('int_rerun_periods') }} as p using (repository)
+    where j.random_failures > 0
+    qualify row_number() over (
+        partition by j.repository order by j.recent_random_failures desc, j.random_failures desc, j.job_group
+    ) = 1
+)
+
+select * from rules
+
+union all
+
 select
     repository,
-    30,
-    'Limit the reruns that bots start',
-    format('{:,} of {:,} reruns that a bot started failed again, and took {:,} job hours.',
-        failed_reruns, reruns, round(failed_hours)::bigint)
-from bot_success
-where reruns >= 25 and center + margin < 0.5
+    40,
+    'Start with this job: ' || job_group || case when shards > 1 then ' (all shards)' else '' end,
+    case
+        when recent_random_failures > 0 then format(
+            'It had {:,} of the {:,} random failures in the four weeks to {}.', recent_random_failures,
+            recent_in_project, strftime(timezone('UTC', window_end) - interval 1 day, '%B %-d'))
+        else format(
+            'It had {:,} of the {:,} random failures, the last one on {}.', random_failures, in_project,
+            strftime(timezone('UTC', last_random_failure), '%B %-d'))
+    end
+from start_jobs
+where repository not in (select repository from rules where priority <= 5)
+    and (recent_in_project >= 25 or repository not in (select repository from rules))

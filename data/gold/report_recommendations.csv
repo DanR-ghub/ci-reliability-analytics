@@ -6,13 +6,13 @@ containerd/containerd,1,Fix this job first: E2E / Kubernetes Node,"It ran again 
 containerd/containerd,2,"Then fix this job: Windows Integration (windows-2022, cgroupfs)","It ran again after 131 failures and passed 118 times on the same commit, the last time on December 8."
 containerd/containerd,10,"Rerun the failed jobs once, automatically",People typically wait 1.5 hours to rerun. Removing the wait costs about $1.82 per run.
 microsoft/vscode,1,Fix this job first: Linux / Electron-Smoke (all shards),"It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4."
-moby/moby,5,Find the tests that fail at random,"In the last four weeks, 32 jobs failed at random 46 times."
+moby/moby,5,Fix this test first: TestRemoveDeadContainersOnDaemonRestart,"It failed in 28 runs of 28 pull requests since September 17, the last time on December 12."
 moby/moby,10,"Rerun the failed jobs once, automatically",People typically wait 1.7 hours to rerun. Removing the wait costs about $1.52 per run.
 netty/netty,5,Make downloads more reliable,"37 of 46 random failures came from a download or another server, not from a test."
 python/cpython,1,Fix this job first: Sanitizers / TSan (free-threading),"It ran again after 168 failures and passed 140 times on the same commit, the last time on December 13."
 python/cpython,20,Check the failure before a second rerun,"42 of 98 second reruns succeeded, compared with 791 of 1,026 first ones."
-pytorch/pytorch,5,Find the tests that fail at random,"In the last four weeks, 32 jobs failed at random 68 times."
-pytorch/pytorch,30,Limit the reruns that bots start,"265 of 369 reruns that a bot started failed again, and took 594 job hours."
+pytorch/pytorch,30,"Let bots rerun tests, but not builds","65 of 93 bot reruns succeeded after a failed test, but only 34 of 222 after a failed build. The build reruns that failed again took 292 job hours."
+pytorch/pytorch,40,"Start with this job: linux-jammy-py3.10-clang21-asan / test (default, mt-l-x86iavx512-16-128) (all shards)",It had 11 of the 68 random failures in the four weeks to September 20.
 trinodb/trino,5,Fix this test first: TestWorkerRestart.testStartDuringQuery,It failed in 18 runs of 17 pull requests.
 trinodb/trino,20,Check the failure before a second rerun,"31 of 50 second reruns succeeded, compared with 560 of 686 first ones."
 vercel/next.js,1,Fix these jobs first: test prod / build; test dev / build; test turbopack dev / build; test turbopack production / build,"Together, their shards ran again after 4,226 failures and passed 3,196 times on the same commit."

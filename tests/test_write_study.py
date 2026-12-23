@@ -130,6 +130,27 @@ class FieldTests(unittest.TestCase):
                 "pl", "Rerun the failed jobs once, automatically",
                 "People typically wait 1.7 hours to rerun. Removing the wait costs about $1.56 per run."))
 
+    def test_the_advice_for_bots_tests_and_jobs_to_start_with_reads_in_polish(self):
+        for english, polish in [
+            (("Let bots rerun tests, but not builds",
+              "65 of 93 bot reruns succeeded after a failed test, but only 34 of 1,222 after a failed build. "
+              "The build reruns that failed again took 292 job hours."),
+             ("Niech boty ponawiają testy, ale nie buildy",
+              "Udane ponowienia przez boty: 65 z 93 po awarii testu, ale tylko 34 z 1222 po awarii buildu. "
+              "Ponowienia buildów, które znowu padły, zajęły 292 h pracy jobów.")),
+            (("Fix this test first: TestOne",
+              "It failed in 28 runs of 27 pull requests since September 17, the last time on December 12."),
+             ("Najpierw napraw ten test: TestOne",
+              "Padł w 28 przebiegach z 27 pull requestów od 17 września, ostatnio 12 grudnia.")),
+            (("Start with this job: linux / test (all shards)",
+              "It had 11 of the 68 random failures in the four weeks to September 20."),
+             ("Zacznij od tego joba: linux / test (wszystkie shardy)",
+              "Miał 11 z 68 losowych awarii w czterech tygodniach do 20 września.")),
+            (("Start with this job: build", "It had 9 of the 20 random failures, the last one on May 3."),
+             ("Zacznij od tego joba: build", "Miał 9 z 20 losowych awarii, ostatnią 3 maja.")),
+        ]:
+            self.assertEqual(polish, write_study.translate_recommendation("pl", *english))
+
     def test_a_recommendation_without_a_polish_text_stops_the_build(self):
         with self.assertRaisesRegex(ValueError, "No Polish text"):
             write_study.translate_recommendation("pl", "Pin the toolchain", "It changed twice.")

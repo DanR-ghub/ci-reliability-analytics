@@ -719,7 +719,7 @@ function advice(data) {
   return `
 <section id="recommendations" aria-labelledby="advice-title">
 <h2 id="advice-title">What should each project do?</h2>
-<p>The same rules apply to every project. A recommendation needs at least 25 cases behind it, and it uses all the data.</p>
+<p>The same rules apply to every project. Every rule needs at least 25 cases and uses all the data. A project that no rule fits gets a job to start with.</p>
 <div class="cards" style="--columns: ${columns.length}">${columns.map((column) => `<div class="card-column">${column.map((card) => card.html).join("")}</div>`).join("")}</div>
 </section>`;
 }
