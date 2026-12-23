@@ -13,8 +13,8 @@ Pull request runs of [angular/angular](https://github.com/angular/angular) from 
 | Workflow runs | 12,103 |
 | Failed runs | 2,437 |
 | Failed runs that were rerun | 199 of 2,437 (8.2%) |
-| Turned green after a rerun | 116 of 199 (58.3%, 51.3–64.9%) |
-| First rerun succeeded | 101 of 199 (50.8%, 43.9–57.6%) |
+| Turned green after a rerun | 116 of 199 (58.3%, 49.7–66.4%) |
+| First rerun succeeded | 101 of 199 (50.8%, 41.2–60.3%) |
 | Second rerun succeeded | 14 of 31 (45.2%, 29.2–62.2%) |
 | Green after a person reran it | 116 of 199 (58.3%) |
 | Typical time to green | 30 min |
@@ -22,7 +22,7 @@ Pull request runs of [angular/angular](https://github.com/angular/angular) from 
 | Typical wait before the successful rerun | 22 min |
 | Typical length of that rerun | 6 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

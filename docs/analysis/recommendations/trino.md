@@ -7,6 +7,8 @@ Pull request runs of [trinodb/trino](https://github.com/trinodb/trino) from June
 - **Check the failure before a second rerun.** 31 of 50 second reruns succeeded, compared with 560 of 686 first ones.
 - **Start with this job: `build-pt`.** It had 11 of the 81 random failures in the four weeks to December 13.
 
+The second rerun succeeds less often than the first, and their 95% intervals do not overlap, so the rule gives the advice. But the difference can also be chance: with the runs up to December 13, 2026, it was not confirmed after an [adjustment for many comparisons](../rerun-study-protocol.md#many-comparisons) (p = 0.076).
+
 I give no recommendation for tests that failed at random often in the last four weeks of the data, but not in the last week. They may be fixed, renamed, removed, or only quiet for now. Their failures also do not count when I choose a job to fix or to start with.
 
 | Test | Failed runs | Pull requests | Last failed |
@@ -20,8 +22,8 @@ I give no recommendation for tests that failed at random often in the last four 
 | Workflow runs | 10,103 |
 | Failed runs | 2,941 |
 | Failed runs that were rerun | 686 of 2,941 (23.3%) |
-| Turned green after a rerun | 594 of 686 (86.6%, 83.8–88.9%) |
-| First rerun succeeded | 560 of 686 (81.6%, 78.6–84.4%) |
+| Turned green after a rerun | 594 of 686 (86.6%, 83.0–89.5%) |
+| First rerun succeeded | 560 of 686 (81.6%, 77.7–85.0%) |
 | Second rerun succeeded | 31 of 50 (62.0%, 48.2–74.1%) |
 | Green after a person reran it | 594 of 686 (86.6%) |
 | Typical time to green | 53 min |
@@ -29,7 +31,7 @@ I give no recommendation for tests that failed at random often in the last four 
 | Typical wait before the successful rerun | 28 min |
 | Typical length of that rerun | 19 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

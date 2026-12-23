@@ -34,7 +34,7 @@ def dataset(runs):
     return {
         "start": "2026-01-01", "days": 60,
         "projects": [{"repository": f"a/{name}", "name": name, "slug": name, "first": 0, "last": 59, "allJobsRead": True,
-                      "sample": ""} for name in ("one", "two")],
+                      "fewerRuns": 1, "sample": ""} for name in ("one", "two")],
         "dailyRuns": [[0, 0, 100], [0, 40, 50], [1, 0, 10]],
         "failed": {key: [run[key] for run in runs] for key in keys},
         "jobs": ["build", "test"], "cases": {"run": [], "job": [], "passed": []}, "partialReruns": [],
@@ -45,9 +45,22 @@ def dataset(runs):
 @unittest.skipUnless(NODE, "Node.js is needed for the browser report")
 class BrowserReportTests(unittest.TestCase):
     def test_interval_matches_the_power_bi_report(self):
-        # Trino, CPython, and PyTorch as the Results page shows them.
-        self.assertEqual(["82–92%", "83–90%", "23–38%"],
-                         run("console.log(JSON.stringify([app.wilson(125, 142), app.wilson(257, 295), app.wilson(44, 146)]))"))
+        # VS Code, CPython, and PyTorch as the Results page shows them. Runs that fail together widen an interval, so the
+        # last one is PyTorch as if all its runs were independent.
+        self.assertEqual(["81–84%", "79–87%", "24–46%", "30–39%"], run("""
+            console.log(JSON.stringify([app.interval(2353, 2857, 1), app.interval(859, 1026, 3.2715),
+                                        app.interval(146, 429, 6.4017), app.interval(146, 429, 1)]))"""))
+
+    def test_the_tables_use_the_interval_of_the_project(self):
+        # 25 of 50 runs of one week turned green. With 4 times fewer runs, the interval is that of 12.5 runs.
+        runs = [failed_run(0, 5, rerun=1, recovered=i % 2, started_by="P", seconds=60) for i in range(50)]
+        for fewer, expected in ((1, "37–63%"), (4, "26–74%")):
+            data = dataset(runs)
+            data["projects"][0]["fewerRuns"] = fewer
+            page = run(f"""
+                const data = {json.dumps(data)};
+                console.log(JSON.stringify(app.renderReport(data, app.initialState(data))))""")
+            self.assertIn(f'<td class="num">{expected}</td>', page.split('id="results-by-project"')[1].split("</table>")[0])
 
     def test_filters_count_only_the_runs_in_the_period_and_project(self):
         runs = [failed_run(0, 1, rerun=1, recovered=1, started_by="P", seconds=600),

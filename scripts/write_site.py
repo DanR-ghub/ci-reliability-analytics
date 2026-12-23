@@ -101,12 +101,14 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 # The site reads the report tables from data/gold, the same CSV files as the Power BI report.
 PROJECT_ROWS = """
     select repository, project, first_day as window_start, last_day as window_end, cost_month, has_cost_month,
-        all_jobs_read, listed_runs, runs_on_github
+        all_jobs_read, listed_runs, runs_on_github, recovery_times_fewer_runs
     from report_projects
     order by repository
 """
 # All runs by day, for the number of workflow runs.
 DAILY_RUNS = "select repository, day, runs from report_daily_runs order by all"
+# The intervals of the recovery, straight from the database, to check the ones that the page computes.
+INTERVALS = "select repository, low, high from analytics.rerun_rate_intervals where share = 'recovery'"
 # One row for each failed run. Costs, hours, and reruns count only in the last complete month of each project.
 FAILED_RUNS = """
     select repository, run_id, created_at::date as day, in_cost_period, rerun, recovered, seconds_to_green,
@@ -322,7 +324,8 @@ def export(db):
         "costMonth": f"{projects[0]['cost_month']:%B %Y}",
         "projects": [{"repository": p["repository"], "name": p["project"], "slug": name(p["repository"]),
                       "first": day(p["window_start"]), "last": day(p["window_end"]), "allJobsRead": p["all_jobs_read"],
-                      "hasCostMonth": p["has_cost_month"], "sample": sample(p)} for p in projects],
+                      "hasCostMonth": p["has_cost_month"], "fewerRuns": p["recovery_times_fewer_runs"], "sample": sample(p)}
+                     for p in projects],
         "dailyRuns": [[index[r["repository"]], day(r["day"]), r["runs"]] for r in rows(db, DAILY_RUNS)],
         "failed": {**columns(failed, ["project", "day", "in_cost_period", "rerun", "recovered", "seconds_to_green",
                                       "started_by", "first", "second", "reruns", "usd", "priced_seconds", "own_seconds"]),
@@ -356,7 +359,7 @@ def node(data_path, *mode):
                           encoding="utf-8").stdout
 
 
-def check(data_path, projects, repeated):
+def check(data_path, projects, repeated, intervals):
     """Stop if the numbers that the page computes differ from rerun-study.sql, which matches the Power BI report.
 
     The SQL rounds shares to six decimals and the rest to three, so the check allows half of the last digit.
@@ -367,6 +370,10 @@ def check(data_path, projects, repeated):
         jobs = [[r["job_name"], r["repeated_in"], r["partial_reruns"]] for r in repeated if r["repository"] == project["repository"]]
         if own.pop("repeated_jobs", None) != jobs:
             raise ValueError(f"{project['repository']}: the page shows other repeated jobs than the SQL")
+        interval = own.pop("recovery_interval", (0, 0))
+        if any(abs(value - expected) > 1e-4 for value, expected in zip(interval, intervals[project["repository"]])):
+            raise ValueError(f"{project['repository']}: the page shows the interval {interval}, the SQL gives "
+                             f"{intervals[project['repository']]}")
         for key, expected in project.items():
             value = own.get(key)
             if expected is None or value is None or isinstance(expected, str):
@@ -462,6 +469,7 @@ def main():
         db.execute("set timezone = 'UTC'")
         projects = rows(db, (ROOT / "powerbi/validation/rerun-study.sql").read_text(encoding="utf-8"))
         trend = rows(db, (ROOT / "powerbi/validation/rerun-trend.sql").read_text(encoding="utf-8"))
+        intervals = {repository: bounds for repository, *bounds in db.execute(INTERVALS).fetchall()}
         gold.execute("set timezone = 'UTC'")
         read_report_tables(gold, args.data)
         study, pending, fields = write_study.build(gold, db, projects)
@@ -475,7 +483,7 @@ def main():
     (out / "runs").mkdir(parents=True, exist_ok=True)
     data_path = out / "data.json"
     data_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    check(data_path, projects, repeated)
+    check(data_path, projects, repeated, intervals)
     check_months(data_path, trend)
     # The main findings stand under the title of the report, above the box about Power BI.
     body = node(data_path)

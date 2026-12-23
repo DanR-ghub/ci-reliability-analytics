@@ -18,9 +18,9 @@ The numbers cover a random sample of 16,186 of the 51,636 runs. PyTorch is not u
 | Workflow runs | 16,186 |
 | Failed runs | 2,327 |
 | Failed runs that were rerun | 429 of 2,327 (18.4%) |
-| Turned green after a rerun | 146 of 429 (34.0%, 29.7–38.6%) |
-| First rerun succeeded | 130 of 429 (30.3%, 26.1–34.8%) |
-| Second rerun succeeded | 12 of 42 (28.6%, 17.2–43.6%) |
+| Turned green after a rerun | 146 of 429 (34.0%, 23.8–46.0%) |
+| First rerun succeeded | 130 of 429 (30.3%, 22.5–39.5%) |
+| Second rerun succeeded | 12 of 42 (28.6%, 10.7–57.2%) |
 | Green after a person reran it | 30 of 60 (50.0%) |
 | Green after a bot reran it | 116 of 369 (31.4%) |
 | Typical time to green | 47 min |
@@ -28,7 +28,7 @@ The numbers cover a random sample of 16,186 of the 51,636 runs. PyTorch is not u
 | Typical wait before the successful rerun | under 1 min |
 | Typical length of that rerun | 36 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

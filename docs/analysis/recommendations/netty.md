@@ -15,9 +15,9 @@ Pull request runs of [netty/netty](https://github.com/netty/netty) from February
 | Workflow runs | 4,231 |
 | Failed runs | 1,866 |
 | Failed runs that were rerun | 303 of 1,866 (16.2%) |
-| Turned green after a rerun | 197 of 303 (65.0%, 59.5–70.2%) |
-| First rerun succeeded | 177 of 303 (58.4%, 52.8–63.8%) |
-| Second rerun succeeded | 18 of 33 (54.5%, 38.0–70.2%) |
+| Turned green after a rerun | 197 of 303 (65.0%, 56.6–72.6%) |
+| First rerun succeeded | 177 of 303 (58.4%, 50.8–65.6%) |
+| Second rerun succeeded | 18 of 33 (54.5%, 33.8–73.8%) |
 | Green after a person reran it | 194 of 297 (65.3%) |
 | Green after a bot reran it | 3 of 6 |
 | Typical time to green | 3.4 h |
@@ -25,7 +25,7 @@ Pull request runs of [netty/netty](https://github.com/netty/netty) from February
 | Typical wait before the successful rerun | 2.5 h |
 | Typical length of that rerun | 47 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

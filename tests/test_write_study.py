@@ -22,13 +22,15 @@ def figure(chart, table):
 
 
 class NumberTests(unittest.TestCase):
-    def test_interval_matches_the_power_bi_report(self):
-        # Trino on the Results page shows 82–92%.
+    def test_the_interval_of_independent_runs(self):
+        # 125 of 142 runs of Trino in the original window.
         low, high = write_study.wilson(125, 142)
         self.assertEqual((82, 92), (round(low * 100), round(high * 100)))
 
-    def test_no_interval_below_25_runs(self):
-        self.assertEqual((None, None), write_study.wilson(10, 24))
+    def test_p_values_read_in_both_languages(self):
+        en, pl = write_study.Formats("en"), write_study.Formats("pl")
+        self.assertEqual(["0.076", "1.000", "&lt;0.001"], [en.p_value(p) for p in (0.0764749, 1.0, 0.00078)])
+        self.assertEqual(["0,076", "&lt;0,001"], [pl.p_value(p) for p in (0.0764749, 0.00078)])
 
     def test_numbers_follow_the_language(self):
         en, pl = write_study.Formats("en"), write_study.Formats("pl")
@@ -95,26 +97,27 @@ class FieldTests(unittest.TestCase):
             self.check("{{ runs }} runs", {"runs": 3}, {"pairs": 20})
 
     def test_the_text_types_no_number_by_hand(self):
-        # Only the issue number and the confidence level of the intervals are written out.
+        # Only the issue numbers and the confidence level of the intervals are written out.
         for language in write_study.LANGUAGES:
-            self.assertEqual(["#78", "95%"], write_study.stray_digits(language), language)
+            self.assertEqual(["#102", "#78", "95%"], write_study.stray_digits(language), language)
 
     def test_numbers_written_as_words_were_read(self):
         # Each of these was read: the design of the study (ten projects, six months, the three projects of the
-        # first study, the last four weeks of a rule, a test quiet for one to two weeks), the two errors, what I found
-        # on a given day (three problems, three ways to estimate), a number checked twice (by dbt and by SQL), and
-        # definitions such as "more than half of the time". A number that the data can change, such as "three days" or "a third of its runs",
+        # first study, the last four weeks of a rule, a test quiet for one to two weeks, two months or two projects that
+        # are compared), the two errors in the main results and the third one, what I found on a given day (three
+        # problems, three ways to estimate), a number checked twice (by dbt and by SQL), and definitions such as "more
+        # than half of the time". A number that the data can change, such as "three days" or "a third of its runs",
         # belongs in a field instead.
-        self.assertEqual(["four weeks", "half", "half of", "six months", "ten comparisons", "ten open-source",
-                          "ten projects", "ten well-known", "three problems", "three projects", "three things",
-                          "three ways", "twice", "twice can", "twice i", "two apart", "two errors", "two had",
-                          "two mistakes", "two months", "two parts", "two rates", "two weeks"],
+        self.assertEqual(["four weeks", "half", "half of", "six months", "ten open-source",
+                          "ten projects", "ten well-known", "third one", "three problems", "three projects",
+                          "three things", "three ways", "twice", "twice can", "two 95", "two apart", "two errors", "two had",
+                          "two mistakes", "two months", "two parts", "two projects", "two rates", "two weeks"],
                          write_study.stray_number_words("en"))
         # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
         self.assertEqual(["czterech tygodni", "czterech tygodniach", "dwa błędy", "dwa odsetki", "dwa pierwsze", "dwa razy", "dwie części",
-                          "dwoma błędami", "dwoma kolejnymi", "dwóch", "dwóch błędów", "dziesięciu projektach",
-                          "dziesięciu projektów", "dziesięć porównań", "dziesięć projektów", "dziesięć znanych",
-                          "kilka otwartych", "kilka pytań", "kilku innych", "kilku minutach", "połowy", "połowę",
+                          "dwoma błędami", "dwóch", "dwóch błędów", "dziesięciu projektach",
+                          "dziesięciu projektów", "dziesięć projektów", "dziesięć znanych",
+                          "kilka otwartych", "kilku innych", "kilku minutach", "połowy", "połowę",
                           "połowę czasu", "połowę tych", "sześć miesięcy", "trzech projektach", "trzech projektów", "trzy problemy", "trzy projekty",
                           "trzy pytania", "trzy sposoby"],
                          write_study.stray_number_words("pl"))

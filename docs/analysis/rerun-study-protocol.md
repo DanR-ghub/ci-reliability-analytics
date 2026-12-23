@@ -37,7 +37,7 @@ Angular and Netty had only 41 and 33 failed runs that were rerun. On December 4,
 
 On December 6, 2026, I extended the other projects back to June 1, so that the trend over time covers about six months ([#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78)). Before reading any outcome, I counted the runs GitHub still lists in each week. It lists every week from June 1 completely, so their window is now `[2026-06-01T00:00:00Z, 2026-11-23T00:00:00Z)`. Each earlier window counts attempts that started within 7 days after it ends, like every week. GitHub also lists the PyTorch runs from June 1 to July 26 completely, so I drew a random sample of the same share as before, 6,186 of its 19,734 runs. The PyTorch window is now `[2026-06-01T00:00:00Z, 2026-09-21T00:00:00Z)`. Costs then still covered the last 56 days of each project. [Cost](#cost-repeated-jobs-and-second-reruns) says how I changed that on December 7.
 
-Before reading the new weeks, I also fixed how I would compare them with the original window ([the rules](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927)). A difference counts if both periods have at least 25 runs behind the share, the 95% Newcombe interval of the difference excludes zero, and the difference is at least 10 percentage points. Ten projects mean ten comparisons for each question, and I do not adjust the threshold for that. [Runs from June 1](rerun-study-results.md#runs-from-june-1) shows every result.
+Before reading the new weeks, I also fixed how I would compare them with the original window ([the rules](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927)). A difference counts if both periods have at least 25 runs behind the share, the 95% Newcombe interval of the difference excludes zero, and the difference is at least 10 percentage points. Ten projects mean ten comparisons for each question, and these rules do not adjust the threshold for that. [Runs from June 1](rerun-study-results.md#runs-from-june-1) shows every result. On December 23, 2026, I put [adjusted values](#many-comparisons) next to the results, which stay as these rules gave them.
 
 Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns started by people and by bots separately.
 
@@ -49,7 +49,7 @@ Bots start some of the reruns, mainly in PyTorch and Airflow. I report reruns st
 | Rerun rate | Failed runs that were rerun | Failed runs |
 | Recovery after failure | Failed runs with a later successful attempt | Failed runs |
 
-A failed run is one whose first attempt concluded with `failure` and started at least one job. I added the second condition on December 4, 2026, after [finding runs without jobs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). On December 5, 2026, I added a third: not every failed job of the first attempt is in the seed [`ci_gates.csv`](../../dbt/seeds/ci_gates.csv) of jobs that stop CI on purpose ([PyTorch runs that asked for no CI](rerun-study-results.md#pytorch-runs-that-asked-for-no-ci)). Each Run ID counts once. I report every workflow separately with its counts and 95% Wilson intervals. A zero denominator leaves the rate blank.
+A failed run is one whose first attempt concluded with `failure` and started at least one job. I added the second condition on December 4, 2026, after [finding runs without jobs](rerun-study-results.md#a-quarter-of-the-failed-runs-never-started). On December 5, 2026, I added a third: not every failed job of the first attempt is in the seed [`ci_gates.csv`](../../dbt/seeds/ci_gates.csv) of jobs that stop CI on purpose ([PyTorch runs that asked for no CI](rerun-study-results.md#pytorch-runs-that-asked-for-no-ci)). Each Run ID counts once. I report every workflow separately with its counts and [95% intervals](#how-certain-the-rates-are). A zero denominator leaves the rate blank.
 
 I also sum the execution time of jobs that started in rerun attempts of failed runs. I collect job listings for those attempts only. The duration rules follow the [cohort protocol](rerun-cohort-v0.2.md#job-time-and-elapsed-recovery).
 
@@ -75,7 +75,7 @@ I added these measures on December 3, 2026, while the job data was still being c
   On the same day, I changed which month a week belongs to: from the month of its Monday to the month of its Thursday, which holds most of its days, as the weeks of ISO 8601 do. With the Monday rule, November would be complete only on December 14, because its last week ran to December 6. The change moves a week into the next month when it starts on the last Monday to Wednesday of a month. It applies to the costs and to the [trend over time](trends-over-time.md). The comparisons fixed in #78 keep their own periods, so their results do not change.
 - **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
   On December 4, 2026, I added [jobs that fail at random](#jobs-that-fail-at-random) to answer that question.
-- **Second reruns** are compared with first reruns using 95% Wilson intervals. Only VS Code and Next.js have many of them, so the other workflows will have wide intervals.
+- **Second reruns** are compared with first reruns using [95% intervals](#how-certain-the-rates-are). Only VS Code and Next.js have many of them, so the other workflows have wide intervals.
 
 ## Jobs that fail at random
 
@@ -114,11 +114,25 @@ A test that fails because a server does not answer counts as a test, because the
 
 On the same day, after I had seen the list of tests, I changed how two kinds of containerd tests are named. `TestCRISuite` only starts the Kubernetes tests and fails with any of them, so I count the tests inside it instead. I also remove the labels at the end of their names, such as `[NodeConformance]`. No cause and no recommendation changed.
 
-**How I check the rules.** I read 11 random logs of each project that are not in the first sample, decide the cause myself, and only then compare it with the rules. If fewer than 90% agree, I correct the rules and check them on another new sample.
+### How I check the rules
+
+I read 11 random logs of each project that are not in the first sample, decide the cause myself, and only then compare it with the rules. If fewer than 90% agree, I correct the rules and check them on another new sample.
 
 The first check, on December 16, 2026, read 88 logs, and 74 agreed (84%). In 12 of the other 14 cases the rules said "unknown" where I could see the cause, and in two they took a failed preparation step for a test. I corrected the rules with these logs before drawing the second sample. In the second check, on the same day, 82 of 88 new logs agreed (93%), so I kept the rules as they were. Five of the six differences were again "unknown" where I could see the cause. I checked only the cause this way, not every test name. Angular had no logs outside the first sample, so its rules are not checked on new logs.
 
-**What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. If the cause is a test, I recommend the test from the list above that failed in the most runs, if it also failed in the last week of the data. If there is none, I recommend a test that failed in at least 5 runs of all the logs, in at least 3 pull requests of the last four weeks, and at least once in the last week. Without such a cause or test, or without logs, the project gets a [job to start with](#recommendations).
+On December 23, 2026, I checked the rules again, because the recommendations now depend on the names of the tests. I decided each cause and each name before I looked at the answer of the rules.
+
+- **Names of tests:** 10 random logs of each project in which the rules named a test. All 90 names or lists of names were right.
+- **Unknown causes:** 20 random logs of VS Code and Next.js that the rules called unknown. In 12 of them, I could see the cause, mostly a failed download. So I corrected the rules, read 40 other unknown logs, corrected the rules again, and read 40 more. The rules agreed with me in 26 and then in 29 of them. These are the logs that the old rules could not read, so they are harder than most.
+- **All logs:** 90 random logs that I had not read before, whatever their cause. The rules agreed with me in 86 (96%), and the old rules would have agreed in 84.
+
+Two of the four differences in the last sample had one reason. In `Compile & Hygiene` of VS Code, the system had killed a program with exit code 137, mostly ESLint, but the rules said "download". One test of this job looks for a missing file on purpose and passes, and its message, "Could not resolve", looked like a failed download. I corrected this after the sample, so I did not check the correction on new random logs. Instead, I looked at every case that it changed: 110, all in this job, and all with the exit code.
+
+Then I read every saved log again, and saved 117 logs of the week from December 7 for this. 278 of the 6,198 cases keep their first cause, because I had not saved their logs. The main cause of each project in the last four weeks and all the recommendations stayed the same. The [study](https://danr-ghub.github.io/ci-reliability-analytics/study.html#wrong-causes) shows the causes before and after.
+
+### What the causes change in the recommendations
+
+Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. If the cause is a test, I recommend the test from the list above that failed in the most runs, if it also failed in the last week of the data. If there is none, I recommend a test that failed in at least 5 runs of all the logs, in at least 3 pull requests of the last four weeks, and at least once in the last week. Without such a cause or test, or without logs, the project gets a [job to start with](#recommendations).
 
 ## Predicting whether a rerun helps
 
@@ -174,24 +188,87 @@ The cost uses the same ratio and the GitHub list prices from above. Work on a pr
 
 ## How certain the rates are
 
-The 95% Wilson interval of a share treats every run as independent. That is not quite true: a broken server or a bad change makes many runs fail in the same week. On December 23, 2026, I calculated the intervals again with whole weeks as the independent units, from how much each week differs from the average ([query](../../dbt/analyses/intervals_by_week.sql)). The numbers cover the data up to December 13, 2026.
+A 95% Wilson interval treats every run as independent. That is not quite true: a broken server or a bad change makes many runs fail in the same week, so they say less than independent runs. Until December 23, 2026, the reports did not allow for that. Now an interval is wider if the weeks of the project differ more than chance explains. The rates did not change.
 
-| Project | Recovery | Interval in the reports | Interval by weeks | Times as wide |
-| --- | ---: | ---: | ---: | ---: |
-| PyTorch | 34.0% | 29.7–38.6% | 22.7–45.4% | 2.5 |
-| CPython | 83.7% | 81.3–85.9% | 79.6–87.8% | 1.8 |
-| Next.js | 77.4% | 75.8–79.0% | 74.8–80.0% | 1.6 |
-| Netty | 65.0% | 59.5–70.2% | 56.9–73.1% | 1.5 |
-| Airflow | 65.0% | 61.8–68.0% | 61.0–69.0% | 1.3 |
-| containerd | 89.5% | 86.8–91.6% | 86.4–92.6% | 1.3 |
-| Trino | 86.6% | 83.8–88.9% | 83.4–89.8% | 1.3 |
-| Angular | 58.3% | 51.3–64.9% | 49.9–66.7% | 1.2 |
-| Moby | 87.1% | 84.1–89.6% | 83.9–90.2% | 1.1 |
-| VS Code | 82.4% | 80.9–83.7% | 81.0–83.7% | 1.0 |
+The model [`rerun_rate_intervals`](../../dbt/models/marts/rerun/rerun_rate_intervals.sql) calculates the intervals in three steps:
 
-The reports still show the Wilson intervals, so read them as the least uncertainty a rate has. A small difference between two projects or two months can be chance even if their intervals do not overlap.
+1. It measures how far each week is from the average of the project, and how uncertain the share would be if each week, and not each run, were an independent result.
+2. It divides this variance by the one for independent runs. The result says how many times fewer independent runs would be as certain, and it is never under 1.
+3. It gives the Wilson interval for that many fewer runs.
 
-In these data, the recommendations that compare rates hold with the wider intervals too. In Airflow, CPython, Trino, and Next.js, the second rerun still succeeds less often than the first. Trino is the closest: 49.8–74.2% for the second rerun and 78.0–85.3% for the first. In PyTorch, the reruns that bots start still succeed less than half of the time (17.8–38.5%), and less often after a failed build (7.9–22.7%) than after a failed test (61.4–78.4%).
+In PyTorch, for example, 429 failed runs were rerun, but they are only as certain as about 67 independent ones. The numbers cover the data up to December 13, 2026:
+
+| Project | Recovery | If runs were independent | Interval in the reports | Weeks | Times fewer runs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PyTorch | 34.0% | 29.7–38.6% | 23.8–46.0% | 16 | 6.4 |
+| CPython | 83.7% | 81.3–85.9% | 79.2–87.4% | 28 | 3.3 |
+| Next.js | 77.4% | 75.8–79.0% | 74.7–79.9% | 28 | 2.7 |
+| Netty | 65.0% | 59.5–70.2% | 56.6–72.6% | 43 | 2.3 |
+| Airflow | 65.0% | 61.8–68.0% | 60.9–68.9% | 28 | 1.7 |
+| containerd | 89.5% | 86.8–91.6% | 86.0–92.2% | 28 | 1.7 |
+| Trino | 86.6% | 83.8–88.9% | 83.0–89.5% | 28 | 1.6 |
+| Angular | 58.3% | 51.3–64.9% | 49.7–66.4% | 42 | 1.5 |
+| Moby | 87.1% | 84.1–89.6% | 83.6–89.9% | 28 | 1.3 |
+| VS Code | 82.4% | 80.9–83.7% | 80.9–83.7% | 28 | 1.0 |
+
+Each share has its own factor: the recovery, the first reruns, the second reruns, and the reruns of bots. A month has only four or five weeks, too few to show how much they differ, so the intervals of the months use the factor of the project over all its weeks. So do the reports when you filter the dates.
+
+The recommendations use the wider intervals too, and none of them changed. Trino was the closest: 48.2–74.1% for the second rerun and 77.7–85.0% for the first. In PyTorch, the reruns that bots start still succeed less than half of the time (19.1–39.4%), and less often after a failed build (9.4–24.1%) than after a failed test (59.9–78.3%).
+
+The factor is an estimate too, from 16 to 43 weeks for each project. On the [invented results](#test-on-invented-results) below, the wider interval held the true share in 93% to 96% of the cases, depending on how much the runs of a week had in common. The old one held it in 95% when they had nothing in common, but only in 58.5% when they were strongly alike.
+
+## Many comparisons
+
+A study that compares many things finds some differences by chance alone. Until December 23, 2026, I called two shares different if their 95% intervals did not overlap, or followed the [rules of #78](#window-and-eligibility), and I did not adjust either for the number of comparisons. On that day, I adjusted all 227 comparisons of the study. I published [the method](https://github.com/DanR-ghub/ci-reliability-analytics/issues/102#issuecomment-8004095530) before I calculated any adjusted result. I already knew the results without the adjustment, so this was not a blind plan. It only means that I could not pick the adjustment with the nicest answer.
+
+**Families.** Each question has its own family of comparisons and is adjusted on its own. The comparisons use the runs created before December 14, 2026. Both sides need at least 25 runs, and December is left out of the months, because it was not complete.
+
+| Family | Question | Comparisons | Differences before | Confirmed now |
+| --- | --- | ---: | ---: | ---: |
+| `rerun-rate-months` | Did the rerun rate change from one month to the next? | 56 | 16 | 1 |
+| `recovery-months` | Did the recovery change from one month to the next? | 40 | 6 | 0 |
+| `recovery-new-weeks` | Is the recovery different in the new weeks than in the original window (#78)? | 10 | 0 | 0 |
+| `rerun-rate-summer` | Is the rerun rate different in the summer than in the original window (#78)? | 9 | 0 | 0 |
+| `recovery-summer` | Is the recovery different in the summer than in the original window (#78)? | 9 | 1 | 0 |
+| `rerun-rate-projects` | Which projects have a different rerun rate? | 45 | 40 | 29 |
+| `recovery-projects` | Which projects have a different recovery? | 45 | 36 | 29 |
+| `second-rerun` | Does a second rerun succeed less often than the first? | 9 | 4 | 3 |
+| `bot-reruns` | Do the results behind the advice about bots hold? | 4 | 3 | 2 |
+
+PyTorch is not in `second-rerun`, because bots start most of its reruns, and not in the two summer families, because its original window covers most of the summer.
+
+**Adjustment.** I use the method of Holm at 5% in each family. It limits the chance of even one false difference in a family, and the comparisons do not have to be independent. They are not: May is compared with both April and June, and every project with nine others. The false discovery rate would confirm more differences, but it accepts that some of them are false. There are nine families, so one false difference somewhere in the study is still possible.
+
+**Weeks.** The standard error of a difference comes from how much the weeks differ, and it is never smaller than for independent runs.
+
+- **Two months of a project:** I pool the spread of the weeks around their own month over the whole project. The degrees of freedom are the weeks minus the months.
+- **The other comparisons:** I use how much each week moves the difference. The degrees of freedom are the effective number of weeks minus one, from the group that has fewer of them. That number is the square of all runs divided by the sum of the squared runs of each week, so one large week cannot count as several. Every comparison has at least five.
+
+All p-values are two-sided and come from Student's t.
+
+**Result.** Before the adjustment, 106 of the 227 comparisons showed a difference. 64 of them are confirmed, and no new one appeared. Of the 22 changes between two months, one is: the rerun rate of Angular fell from 16% in February to 4% in March. The seed [`rate_comparisons.csv`](../../dbt/seeds/rate_comparisons.csv) has every comparison with its family, and the [study](https://danr-ghub.github.io/ci-reliability-analytics/study.html#comparisons) explains the results.
+
+**What happens with a difference that is not confirmed.** It stays in the study and in the notes, marked as possibly chance. The results of [#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78) stay as they were registered, with the adjusted value next to them. The recommendations still follow [their own rules](#recommendations), which compare the intervals above, because they must also work every week on new data. If a recommendation rests on a difference that is not confirmed, its project page says so. That is the case only for the second rerun in Trino.
+
+**Checks.** I calculated everything a second time with separate code, and all 227 comparisons agreed. The weekly refresh does not repeat the adjustment, because testing again every week until something is confirmed would bring the false differences back.
+
+### Test on invented results
+
+Before I used the method, I tested it with [`check_comparisons.py`](../../rerun_study/check_comparisons.py). It keeps the real number of runs in each week and draws the results at random, 4,000 times, so I know what is true in them. I repeated it for four cases, from runs of a week that have nothing in common to runs that are strongly alike. The table shows the lowest and the highest value of the four cases.
+
+| Family | At least one false difference, if nothing is different | Real differences of 20 percentage points that it finds |
+| --- | ---: | ---: |
+| `rerun-rate-months` | 0.6–6.7% | 3–96% |
+| `recovery-months` | 0.4–6.7% | 4–46% |
+| `recovery-new-weeks` | 0.0–0.6% | 9–73% |
+| `rerun-rate-summer` | 0.1–0.8% | 14–100% |
+| `recovery-summer` | 0.0–0.9% | 9–73% |
+| `rerun-rate-projects` | 0.3–3.4% | 88–100% |
+| `recovery-projects` | 0.4–3.0% | 66–100% |
+| `second-rerun` | 2.3–4.9% | 34–61% |
+| `bot-reruns` | 0.2–2.4% | 26–68% |
+
+False differences are about as rare as they should be. The price is that the method misses many real ones, above all between two months. When the weeks differ clearly, it finds only 3% to 18% of the real changes of 20 points there. So "not confirmed" does not mean "no change".
 
 ## Recommendations
 
@@ -204,6 +281,8 @@ On December 22, 2026, I replaced the advice to find the tests that fail at rando
 On December 23, 2026, I added the condition that a recommended test also failed in the last two weeks of the data, because the advice for Trino named a test that the project had already fixed ([why](rerun-study-results.md#a-test-that-had-stopped-failing)). For the same reason, the failures of tests that have stopped no longer count when I choose the job to start with. I chose the two weeks after I had seen the data.
 
 Later that day, I shortened the two weeks to one and used the same check for the jobs to fix, because the advice for VS Code named a job whose failures came mostly from tests that had stopped ([why](rerun-study-results.md#a-job-that-failed-because-of-stopped-tests)). A test has stopped if it is in the list of tests above but did not fail at random in the last week of the data. A failure comes from stopped tests if its log names only such tests. I also added that 25 random failures in the last four weeks are enough for a job to fix. Without that, the first job of Next.js would have dropped out, although it still failed at random 73 times. I chose the week and the 25 after I had seen what they give.
+
+On the same day, the 95% intervals in these rules became [wider](#how-certain-the-rates-are) for projects whose weeks differ a lot, and I corrected the [causes of the failures](#how-i-check-the-rules). Neither changed a recommendation.
 
 | Recommendation | When I give it |
 | --- | --- |

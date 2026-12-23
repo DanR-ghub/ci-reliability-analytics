@@ -34,7 +34,7 @@ The job that fails at random most often changes from month to month. From June t
 | Failed runs | 8,176 |
 | Failed runs that were rerun | 2,857 of 8,176 (34.9%) |
 | Turned green after a rerun | 2,353 of 2,857 (82.4%, 80.9–83.7%) |
-| First rerun succeeded | 2,084 of 2,857 (72.9%, 71.3–74.5%) |
+| First rerun succeeded | 2,084 of 2,857 (72.9%, 70.6–75.2%) |
 | Second rerun succeeded | 222 of 331 (67.1%, 61.8–71.9%) |
 | Green after a person reran it | 2,336 of 2,837 (82.3%) |
 | Green after a bot reran it | 17 of 20 |
@@ -43,7 +43,7 @@ The job that fails at random most often changes from month to month. From June t
 | Typical wait before the successful rerun | 10 min |
 | Typical length of that rerun | 13 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

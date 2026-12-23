@@ -14,8 +14,8 @@ Pull request runs of [moby/moby](https://github.com/moby/moby) from June 1 to De
 | Workflow runs | 3,244 |
 | Failed runs | 1,352 |
 | Failed runs that were rerun | 565 of 1,352 (41.8%) |
-| Turned green after a rerun | 492 of 565 (87.1%, 84.1–89.6%) |
-| First rerun succeeded | 443 of 565 (78.4%, 74.8–81.6%) |
+| Turned green after a rerun | 492 of 565 (87.1%, 83.6–89.9%) |
+| First rerun succeeded | 443 of 565 (78.4%, 74.2–82.1%) |
 | Second rerun succeeded | 44 of 63 (69.8%, 57.6–79.8%) |
 | Green after a person reran it | 492 of 565 (87.1%) |
 | Typical time to green | 2.3 h |
@@ -23,7 +23,7 @@ Pull request runs of [moby/moby](https://github.com/moby/moby) from June 1 to De
 | Typical wait before the successful rerun | 1.9 h |
 | Typical length of that rerun | 22 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

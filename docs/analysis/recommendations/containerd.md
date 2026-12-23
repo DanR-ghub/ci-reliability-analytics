@@ -15,16 +15,16 @@ Pull request runs of [containerd/containerd](https://github.com/containerd/conta
 | Workflow runs | 3,576 |
 | Failed runs | 2,364 |
 | Failed runs that were rerun | 636 of 2,364 (26.9%) |
-| Turned green after a rerun | 569 of 636 (89.5%, 86.8–91.6%) |
-| First rerun succeeded | 473 of 636 (74.4%, 70.8–77.6%) |
-| Second rerun succeeded | 78 of 114 (68.4%, 59.4–76.2%) |
+| Turned green after a rerun | 569 of 636 (89.5%, 86.0–92.2%) |
+| First rerun succeeded | 473 of 636 (74.4%, 68.5–79.5%) |
+| Second rerun succeeded | 78 of 114 (68.4%, 58.9–76.6%) |
 | Green after a person reran it | 569 of 636 (89.5%) |
 | Typical time to green | 2.4 h |
 | Middle half of runs | 54 min – 16.9 h |
 | Typical wait before the successful rerun | 1.9 h |
 | Typical length of that rerun | 28 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 
