@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The two lower charts hide small groups: under 25 second reruns, or under 10 runs rerun by people or by bots.'"
+                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The lower charts hide groups under 25 second reruns or 10 runs by people or by bots. The left one also hides PyTorch: bots start most of its reruns.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The two lower charts hide small groups: under 25 second reruns, or under 10 runs rerun by people or by bots.'"
+                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The lower charts hide groups under 25 second reruns or 10 runs by people or by bots. The left one also hides PyTorch: bots start most of its reruns.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The two lower charts hide small groups: under 25 second reruns, or under 10 runs rerun by people or by bots.'"
+                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The lower charts hide groups under 25 second reruns or 10 runs by people or by bots. The left one also hides PyTorch: bots start most of its reruns.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The two lower charts hide small groups: under 25 second reruns, or under 10 runs rerun by people or by bots.'"
+                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The lower charts hide groups under 25 second reruns or 10 runs by people or by bots. The left one also hides PyTorch: bots start most of its reruns.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The two lower charts hide small groups: under 25 second reruns, or under 10 runs rerun by people or by bots.'"
+                  "Value": "'Angular and Netty start on Feb 9, the others on Jun 1. The lower charts hide groups under 25 second reruns or 10 runs by people or by bots. The left one also hides PyTorch: bots start most of its reruns.'"
                 }
               }
             }
