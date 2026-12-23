@@ -4,8 +4,10 @@ Pull request runs of [trinodb/trino](https://github.com/trinodb/trino) from June
 
 ## What to do
 
-- **Fix this test first: `TestWorkerRestart.testStartDuringQuery`.** It failed in 18 runs of 17 pull requests.
 - **Check the failure before a second rerun.** 31 of 50 second reruns succeeded, compared with 560 of 686 first ones.
+- **Start with this job: `build-pt`.** It had 11 of the 81 random failures in the four weeks to December 13.
+
+`TestWorkerRestart.testStartDuringQuery` failed at random in 18 runs of 17 pull requests in the last four weeks of the data, but not once after November 25. It may be fixed, renamed, or removed, so I give no recommendation for it and leave out its failures when I choose the job to start with.
 
 ## Do reruns help?
 

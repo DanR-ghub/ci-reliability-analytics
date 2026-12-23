@@ -100,6 +100,10 @@
     "value": 0.636,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#do-reruns-help"
   },
+  "log_days": {
+    "value": 90,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#why-jobs-fail-at-random"
+  },
   "logs_read": {
     "value": 16,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/analysis/rerun-study-results.md#which-jobs-fail-at-random"
@@ -548,6 +552,22 @@
   "concrete_day": {
     "value": "2026-12-22",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#recommendations"
+  },
+  "stopped_day": {
+    "value": "2026-12-23",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-test-that-had-stopped-failing"
+  },
+  "stopped_test": {
+    "value": "TestWorkerRestart.testStartDuringQuery",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-test-that-had-stopped-failing"
+  },
+  "stopped_runs": {
+    "value": 18,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-test-that-had-stopped-failing"
+  },
+  "stopped_last": {
+    "value": "2026-11-25",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-test-that-had-stopped-failing"
   },
   "rules_day": {
     "value": "2026-12-08",

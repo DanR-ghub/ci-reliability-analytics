@@ -140,7 +140,7 @@ RECOMMENDATIONS = "select repository, recommendation, reason from report_recomme
 # Why jobs failed at random in the last four weeks, and the tests that failed most often, as in Power BI.
 FAILURE_CAUSES = "select repository, position, failures from report_failure_causes order by repository, position"
 FAILING_TESTS = """
-    select repository, test, failed_runs, pull_requests
+    select repository, test, failed_runs, pull_requests, last_day
     from report_failing_tests
     where rank <= 10
     order by repository, rank
@@ -337,7 +337,9 @@ def export(db):
         # [project, cause, failures], with the causes in the order of report_failure_causes: Test, Download or other
         # server, Lost machine, Time limit, Unknown, No log.
         "causes": [[index[r["repository"]], r["position"] - 1, r["failures"]] for r in rows(db, FAILURE_CAUSES)],
-        "failingTests": [[index[r["repository"]], r["test"], r["failed_runs"], r["pull_requests"]] for r in rows(db, FAILING_TESTS)],
+        # [project, test, failed runs, pull requests, day of the last failure]
+        "failingTests": [[index[r["repository"]], r["test"], r["failed_runs"], r["pull_requests"], day(r["last_day"])]
+                         for r in rows(db, FAILING_TESTS)],
         "notes": [{"project": index[n["repository"]], "day": day(n["day"]), "month": f"{n['month']:%Y-%m}", "note": n["note"],
                    "link": n["link"]} for n in rows(db, TREND_NOTES)],
         "numbers": NUMBERS,

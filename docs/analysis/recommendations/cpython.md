@@ -7,7 +7,7 @@ Pull request runs of [python/cpython](https://github.com/python/cpython) from Ju
 - **Fix this job first: `Sanitizers / TSan (free-threading)`.** It ran again after 168 failures and passed 140 times on the same commit, the last time on December 13.
 - **Check the failure before a second rerun.** 42 of 98 second reruns succeeded, compared with 791 of 1,026 first ones.
 
-`macOS / build and test (macos-26-intel)` failed at random 134 times, but only 9 times in the last four weeks of the data, the last time on December 13. It may be fixed, renamed, or removed, so I give no recommendation for it.
+`macOS / build and test (macos-26-intel)` failed at random 134 times, but only 9 times in the last four weeks of the data, less than half as often as usual, so I give no recommendation for it. It last failed at random on December 13.
 
 ## Do reruns help?
 

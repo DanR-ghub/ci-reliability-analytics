@@ -135,7 +135,8 @@ class BrowserReportTests(unittest.TestCase):
     def test_failing_tests_show_the_top_test_of_each_project_or_ten_of_one(self):
         runs = [failed_run(0, 1, rerun=1), failed_run(1, 2, rerun=1)]
         data = dataset(runs)
-        data["failingTests"] = [[0, "first", 9, 4], [0, "second", 7, 3], [1, "other", 8, 5]]
+        # [project, test, failed runs, pull requests, day of the last failure]
+        data["failingTests"] = [[0, "first", 9, 4, 0], [0, "second", 7, 3, 1], [1, "other", 8, 5, 2]]
         html = run(f"""
             const data = {json.dumps(data)};
             const all = app.renderReport(data, app.initialState(data));
@@ -147,6 +148,10 @@ class BrowserReportTests(unittest.TestCase):
         self.assertIn(">first<", html[0])
         self.assertIn(">other<", html[0])
         self.assertNotIn(">second<", html[0])
+        # The data starts on January 1, so the first test last failed on its first day.
+        self.assertIn("<td>Jan 1</td>", html[0])
+        self.assertNotIn("<td>Jan 2</td>", html[0])
+        self.assertIn("<td>Jan 2</td>", html[1])
         self.assertIn(">second<", html[1])
         self.assertNotIn(">other<", html[1])
         self.assertIn("No test failed at random in 5 runs of 3 pull requests", html[2])

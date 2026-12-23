@@ -611,22 +611,23 @@ function causes(data, state, focus) {
 }
 
 // The test that failed at random most often in each project, or the top ten of one project, as in Power BI.
-function failingTests(data, state, focus) {
+function failingTests(data, state, focus, when) {
   const chosen = state.project || focus;
-  const rows = (data.failingTests ?? []).map(([project, test, failed, pulls]) => ({ p: data.projects[project], test, failed, pulls }))
+  const rows = (data.failingTests ?? []).map(([project, test, failed, pulls, last]) => ({ p: data.projects[project], test, failed, pulls, last }))
     .filter(({ p }) => !state.project || p.repository === state.project);
   const shown = chosen
     ? rows.filter(({ p }) => p.repository === chosen)
     : rows.filter((row, i) => !i || rows[i - 1].p !== row.p).sort((a, b) => b.failed - a.failed || a.p.name.localeCompare(b.p.name));
   const hint = chosen ? "" : " Select a project for its top ten.";
-  return table("Tests that failed at random most often in the last four weeks", ["Project", "Test", "Failed runs", "Pull requests"],
-    shown.map(({ p, test, failed, pulls }) => ({ project: p.repository, cells: [escape(p.name), `<code class="wrap">${escape(test)}</code>`, number(failed), number(pulls)] })),
+  return table("Tests that failed at random most often in the last four weeks", ["Project", "Test", "Failed runs", "Pull requests", "Last failed"],
+    shown.map(({ p, test, failed, pulls, last }) => ({ project: p.repository,
+      cells: [escape(p.name), `<code class="wrap">${escape(test)}</code>`, number(failed), number(pulls), when.label(last)] })),
     { numeric: [2, 3], focus: state.project ? "" : focus,
       empty: "No test failed at random in 5 runs of 3 pull requests in the last four weeks.",
-      note: `<p class="note">Runs in which the test failed and the job later passed on the same commit. A test is listed after 5 runs of 3 pull requests. Next.js names the file of the test.${hint}</p>` });
+      note: `<p class="note">Runs in which the test failed and the job later passed on the same commit. A test is listed after 5 runs of 3 pull requests, and the recommendations name it only if it also failed in the last two weeks of the data. Next.js names the file of the test.${hint}</p>` });
 }
 
-function random(data, state, projects, focus) {
+function random(data, state, projects, focus, when) {
   const order = projects.filter((p) => p.randomShare !== null).sort(by("randomShare"));
   const noLogs = data.projects.filter((p, index) => (!state.project || p.repository === state.project) &&
     (data.causes ?? []).some(([project]) => project === index) && (data.causes ?? []).every(([project, c]) => project !== index || c >= CAUSES.length));
@@ -641,7 +642,7 @@ function random(data, state, projects, focus) {
 </div>
 <div class="panel">${table("Random failures by project", ["Project", "Job failures that ran again", "Passed on the same commit", "Share"], order.map((p) => ({ project: p.repository, cells: [escape(p.name), number(p.failuresRunAgain), number(p.passedLater), percent(p.randomShare, 0)] })), { numeric: [1, 2, 3], focus })}</div>
 <div class="panel">${table("Job with the most random failures in each project", ["Project", "Job", "Failed and ran again", "Then passed"], order.map((p) => ({ project: p.repository, cells: [escape(p.name), `<code>${escape(p.topJob.name)}</code>`, number(p.topJob.failed), number(p.topJob.passed)] })), { numeric: [2, 3], focus })}</div>
-<div class="panel">${failingTests(data, state, focus)}</div>
+<div class="panel">${failingTests(data, state, focus, when)}</div>
 <p class="note">The causes and the tests come from the logs of the last four weeks of each project, so the date filter does not change them. A share of the causes counts only the failures whose log could still be read.${escape(noLogsText)}</p>
 </section>`;
 }
@@ -704,7 +705,7 @@ function guessHeight(items) {
   return 88 + items.reduce((total, r) => total + 14 + 21 * lines(`${r.recommendation}.`, 34) + 20 * lines(r.reason, 40), 0);
 }
 
-// The recommendations use all the data, so this page has no filters and always shows every project.
+// The filters do not change the recommendations, so this page has none and always shows every project.
 function advice(data) {
   const rank = importance(data);
   const cards = data.projects.map((p) => {
@@ -719,8 +720,9 @@ function advice(data) {
   return `
 <section id="recommendations" aria-labelledby="advice-title">
 <h2 id="advice-title">What should each project do?</h2>
-<p>The same rules apply to every project. Every rule needs at least 25 cases and uses all the data. A project that no rule fits gets a job to start with.</p>
+<p>The same rules apply to every project, and each card lists its recommendations in the order to do them. Each needs at least 25 cases behind it, except for the job to start with.</p>
 <div class="cards" style="--columns: ${columns.length}">${columns.map((column) => `<div class="card-column">${column.map((card) => card.html).join("")}</div>`).join("")}</div>
+<p class="note">Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.</p>
 </section>`;
 }
 
@@ -762,10 +764,11 @@ function evidence(data, state, projects, when) {
 
 export function renderReport(data, state) {
   const projects = compute(data, state);
+  const when = dates(data);
   const focus = projects.some((p) => p.repository === state.focus) ? state.focus : "";
   if (!projects.length) return `<p class="empty big">No failed runs match the filters. <button type="button" class="more" data-clear data-key="clear">Clear filters</button></p>`;
-  return results(projects, focus) + costs(data, projects, focus) + overTime(data, state, focus) + random(data, state, projects, focus) + advice(data) +
-    evidence(data, { ...state, focus }, projects, dates(data));
+  return results(projects, focus) + costs(data, projects, focus) + overTime(data, state, focus) + random(data, state, projects, focus, when) + advice(data) +
+    evidence(data, { ...state, focus }, projects, when);
 }
 
 function filters(data, state) {
