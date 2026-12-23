@@ -360,7 +360,7 @@ The recommendations of the other eight projects stay the same. The next day, I [
 
 ### A test that had stopped failing
 
-**What I found.** On December 23, 2026, I checked the advice again. Trino was asked to fix `TestWorkerRestart.testStartDuringQuery`, because it had failed at random in 18 runs in the four weeks to December 13. But all of these failures came before November 26, so the test may already be fixed. The rule looked at the last four weeks and not at the last failure.
+**What I found.** On December 23, 2026, I checked the advice again. Trino was asked to fix `TestWorkerRestart.testStartDuringQuery`, because it had failed at random in 18 runs in the four weeks to December 13. But Trino had [fixed it](https://github.com/trinodb/trino/pull/32274) on November 25, and it had not failed since. The rule looked at the last four weeks and not at the last failure.
 
 The same test hid behind a job. `test (testing/trino-tests)` had the most random failures in these four weeks, 23, but 18 of them came from this test.
 

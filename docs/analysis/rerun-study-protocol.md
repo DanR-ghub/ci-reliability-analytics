@@ -179,7 +179,7 @@ On December 8, 2026, I checked every recommendation against the newest weeks and
 
 On December 22, 2026, I replaced the advice to find the tests that fail at random, because it named nothing to fix. Its place took the job to start with, the wider rule for naming a test, and the rule that tells builds from tests in the reruns of bots ([why](rerun-study-results.md#concrete-advice-for-every-project)). I wrote these rules after I had seen what they give for Moby and PyTorch.
 
-On December 23, 2026, I added the condition that a recommended test also failed in the last two weeks of the data, because the advice for Trino named a test that had stopped failing ([why](rerun-study-results.md#a-test-that-had-stopped-failing)). For the same reason, the failures of tests that have stopped no longer count when I choose the job to start with. I chose the two weeks after I had seen the data.
+On December 23, 2026, I added the condition that a recommended test also failed in the last two weeks of the data, because the advice for Trino named a test that the project had already fixed ([why](rerun-study-results.md#a-test-that-had-stopped-failing)). For the same reason, the failures of tests that have stopped no longer count when I choose the job to start with. I chose the two weeks after I had seen the data. A test fixed in the last two weeks can still be named.
 
 | Recommendation | When I give it |
 | --- | --- |
