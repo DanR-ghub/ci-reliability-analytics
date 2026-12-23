@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from http.client import IncompleteRead
@@ -5,6 +6,7 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -12,6 +14,7 @@ sys.path.insert(0, str(ROOT / "rerun_study"))
 
 from capture_data import (PatientActions, draw_sample, earlier_window, finished_weeks, first_start, last_end, list_runs,
                           read_attempts, rerun_attempts_after_failure, resume)
+import capture_unstarted_runs
 from check_data import review
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
@@ -137,7 +140,6 @@ class RerunStudyTests(unittest.TestCase):
             self.assertEqual(PatientActions(sleep=waits.append).get("https://api.github.com/repos/o/r"), ({}, ""))
         self.assertEqual(waits, [905, 30])
 
-
     def test_reads_a_log_without_sending_the_token_to_the_storage(self):
         class Response(BytesIO):
             def __init__(self, body=b"", **headers):
@@ -179,6 +181,33 @@ class RerunStudyTests(unittest.TestCase):
         actions = GitHubActions(opener=Opener(), sleep=waits.append)
         self.assertEqual(actions.get("https://api.github.com/repos/o/r/actions/runs"), ({}, ""))
         self.assertEqual(waits, [1, 2])
+
+    def ask_for_unstarted_runs(self, *answers):
+        """The result of a request and the waits before it, with these answers from GitHub."""
+        answers = [answer if isinstance(answer, Exception) else BytesIO(json.dumps(answer).encode()) for answer in answers]
+        waits = []
+        with (patch.object(capture_unstarted_runs, "urlopen", side_effect=answers),
+              patch.object(capture_unstarted_runs.time, "sleep", waits.append),
+              patch.dict("os.environ", GITHUB_TOKEN="test")):
+            try:
+                return capture_unstarted_runs.request("https://api.github.com/graphql", {}), waits
+            except RuntimeError as error:
+                return str(error), waits
+
+    def test_a_deleted_run_does_not_stop_the_search_for_unstarted_runs(self):
+        answer = {"data": {"nodes": [{"databaseId": 1}, None]}, "errors": [{"type": "NOT_FOUND", "message": "No node"}]}
+        self.assertEqual(self.ask_for_unstarted_runs(answer), (answer, []))
+        limited = {"data": None, "errors": [{"type": "FORBIDDEN", "message": "Not allowed"}]}
+        self.assertEqual(self.ask_for_unstarted_runs(limited), ("GitHub could not answer: Not allowed", []))
+
+    def test_only_temporary_errors_are_tried_again(self):
+        def http(code):
+            return HTTPError("https://api.github.com/graphql", code, "error", {}, None)
+
+        result, waits = self.ask_for_unstarted_runs(http(401))
+        self.assertIn("401", result)
+        self.assertEqual(waits, [])
+        self.assertEqual(self.ask_for_unstarted_runs(http(502), http(403), TimeoutError(), {}), ({}, [5, 10, 20]))
 
 
 if __name__ == "__main__":

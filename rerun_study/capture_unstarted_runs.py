@@ -1,7 +1,8 @@
 """Find failed runs in which no job ever started. GitHub reports them as failures, but nothing ran in them.
 
 It reads only the folders in data/raw that have no unstarted_runs.jsonl.gz yet, and writes one such file to each.
-Collect it first: the other helper files depend on which runs failed.
+Collect it first: the other helper files depend on which runs failed. A run that GitHub has deleted since it was
+listed stays a failed run, because nobody can tell any more whether a job started.
 """
 
 import argparse
@@ -37,17 +38,26 @@ JOBS = """
 """
 
 
+def temporary(error):
+    """Whether the same request can work later: a rate limit, a server error, or a lost connection."""
+    return not isinstance(error, HTTPError) or error.code in (403, 429) or error.code >= 500
+
+
 def request(url, body=None):
     headers = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "User-Agent": "ci-reliability-analytics"}
     for attempt in range(6):
         try:
             with urlopen(Request(url, json.dumps(body).encode() if body else None, headers), timeout=60) as response:
                 result = json.load(response)
-            if "errors" in result:
-                raise RuntimeError(f"GitHub could not answer: {result['errors'][0]['message']}")
+            # GitHub names each deleted run in an error and still answers for the others.
+            errors = [item for item in result.get("errors", ()) if item.get("type") != "NOT_FOUND"]
+            if errors:
+                raise RuntimeError(f"GitHub could not answer: {errors[0]['message']}")
             return result
         except (HTTPError, URLError, TimeoutError) as error:
             reason = error
+            if not temporary(error):
+                break
         time.sleep(5 * 2**attempt)
     raise RuntimeError(f"GitHub request failed: {reason}")
 
@@ -81,9 +91,11 @@ def main():
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             nodes = [node for batch in pool.map(count_jobs, range(0, len(ids), 50)) for node in batch]
-        jobs = {node["databaseId"]: node["checkSuite"]["checkRuns"]["totalCount"] for node in nodes}
-        found = {run_id for run_id in ids if jobs[run_id] == 0}
+        jobs = {node["databaseId"]: node["checkSuite"]["checkRuns"]["totalCount"] for node in nodes if node}
+        found = {run_id for run_id in ids if jobs.get(run_id) == 0}
         print(f"{repository}: {len(found):,} of {len(ids):,} failed runs never started a job", flush=True)
+        if len(jobs) < len(ids):
+            print(f"{repository}: GitHub no longer has {len(ids) - len(jobs):,} of these runs", flush=True)
         unstarted += [run for run in runs if run["repository"] == repository and run["run_id"] in found]
     write_helper(folders, "unstarted_runs", unstarted)
 
