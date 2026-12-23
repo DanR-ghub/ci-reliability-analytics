@@ -33,7 +33,7 @@ When you open the template, keep the address in `DataFolder` and select **Load**
 | Rerun rate | Share of failed runs that were rerun. |
 | Recovery | Share of rerun failures in which a later attempt succeeded. |
 | Time to green | Median time from the end of the failed run to the end of the first successful rerun. It is an estimate, because GitHub does not publish when an attempt ended. |
-| 95% interval | Wilson interval for recovery. It is wide for small samples. |
+| 95% interval | Wilson interval for recovery. It is wide for small samples. It treats every run as independent, so it [can be too narrow](analysis/rerun-study-protocol.md#how-certain-the-rates-are). |
 | Estimated cost | Covers the last complete month of the data, the same calendar month for every project, so the costs can be compared. A box to the right of the numbers on the Cost page names the month, and moves on by itself when the next month is complete. PyTorch has no costs, because its data ends earlier. Job time in reruns of failed runs, rounded up to full minutes per job, at [GitHub list prices](https://docs.github.com/en/billing/reference/actions-runner-pricing) from December 3, 2026. The projects may pay less or nothing. |
 | Per green run | Estimated cost of all reruns, divided by the failed runs that turned green. It is too low for a project that also uses its own machines, such as VS Code and Airflow. I added it after seeing the results. |
 | Own hours | Job time on machines without a GitHub list price. It is not part of the cost. 0 means a project ran no rerun jobs on its own machines, and an empty cell means it has no data for the month. |
@@ -53,7 +53,7 @@ The [study protocol](analysis/rerun-study-protocol.md) has the full rules, and t
 
 ## Check the numbers
 
-[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page, and [rerun-causes.sql](../powerbi/validation/rerun-causes.sql) and [rerun-causes.dax](../powerbi/validation/rerun-causes.dax) for the causes and tests of the random failures.
+[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. The queries count weeks and months in UTC, so they give the same numbers in every time zone. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page, and [rerun-causes.sql](../powerbi/validation/rerun-causes.sql) and [rerun-causes.dax](../powerbi/validation/rerun-causes.dax) for the causes and tests of the random failures.
 
 ## Rebuild the data
 

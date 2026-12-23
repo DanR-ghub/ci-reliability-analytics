@@ -420,7 +420,7 @@ def collect(gold, analytics, results):
     values["recommendations"] = records(gold, """
         select r.repository, p.project, r.recommendation, r.reason
         from report_recommendations as r join report_projects as p using (repository)
-        order by p.project, r.recommendation""")
+        order by lower(p.project), r.priority""")
     # Why jobs failed at random in the last four weeks of each project, from their logs.
     causes = {}
     for row in records(gold, "select repository, cause, failures from report_failure_causes"):

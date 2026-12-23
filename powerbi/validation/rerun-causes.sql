@@ -13,8 +13,8 @@ with cases as (
     left join rerun_input.failure_causes as s on s.repository = f.repository and s.job_id = f.failed_job_id
     where f.passed
         and f.median_seconds >= 60
-        and r.created_at >= (
-            select max(c.window_end) - interval 28 day from rerun_input.cohorts as c where c.repository = f.repository
+        and timezone('UTC', r.created_at) >= (
+            select timezone('UTC', max(c.window_end)) - interval 28 day from rerun_input.cohorts as c where c.repository = f.repository
         )
 ),
 

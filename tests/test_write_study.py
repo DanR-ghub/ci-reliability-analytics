@@ -1,7 +1,10 @@
+import csv
 import re
 import sys
 import unittest
 from datetime import date
+from html import escape
+from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +111,7 @@ class FieldTests(unittest.TestCase):
                           "two mistakes", "two months", "two parts", "two rates", "two weeks"],
                          write_study.stray_number_words("en"))
         # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
-        self.assertEqual(["czterech tygodni", "czterech tygodniach", "dwa błędy", "dwa pierwsze", "dwa razy", "dwie części",
+        self.assertEqual(["czterech tygodni", "czterech tygodniach", "dwa błędy", "dwa odsetki", "dwa pierwsze", "dwa razy", "dwie części",
                           "dwoma błędami", "dwoma kolejnymi", "dwóch", "dwóch błędów", "dziesięciu projektach",
                           "dziesięciu projektów", "dziesięć porównań", "dziesięć projektów", "dziesięć znanych",
                           "kilka otwartych", "kilka pytań", "kilku innych", "kilku minutach", "połowy", "połowę",
@@ -223,6 +226,30 @@ class WriteUpTests(unittest.TestCase):
             self.assertEqual(sorted(write_study.FIGURES), charts.check_figures(html), language)
             positions = [html.index(f'id="fig-{name}"') for name in write_study.FIGURES]
             self.assertEqual(sorted(positions), positions, language)
+
+    def test_the_control_queries_give_the_same_numbers_in_every_time_zone(self):
+        import duckdb
+
+        for name in ("rerun-study", "rerun-trend", "rerun-causes"):
+            query = (ROOT / f"powerbi/validation/{name}.sql").read_text(encoding="utf-8")
+            results = []
+            for zone in ("UTC", "Europe/Warsaw", "America/Los_Angeles"):
+                with duckdb.connect(str(DATABASE), read_only=True) as db:
+                    db.execute(f"set timezone = '{zone}'")
+                    results.append(db.execute(query).fetchall())
+            self.assertEqual(results[0], results[1], name)
+            self.assertEqual(results[0], results[2], name)
+
+    def test_the_advice_is_in_the_order_of_the_rules(self):
+        with (ROOT / "data/gold/report_recommendations.csv").open(encoding="utf-8", newline="") as file:
+            rules = sorted(csv.DictReader(file), key=lambda row: (row["repository"], int(row["priority"])))
+        table = self.pages["en"].split('id="tab-recommendations"')[1].split("</table>")[0]
+        for repository, rows in groupby(rules, key=lambda row: row["repository"]):
+            positions = [table.index(escape(row["reason"])) for row in rows]
+            self.assertEqual(sorted(positions), positions, repository)
+        projects = re.findall(r'<th scope="row">([^<]*)</th>', table)
+        self.assertEqual(sorted(projects, key=str.lower), projects)
+        self.assertEqual(len(rules), len(projects))
 
     def test_contents_list_every_section(self):
         for language, html in self.pages.items():

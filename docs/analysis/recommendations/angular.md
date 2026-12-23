@@ -72,9 +72,9 @@ This compares one automatic rerun after every failure with what people did.
 | Runs green sooner per week | 2.3 |
 | Typical wait removed | 18 min |
 | Extra job hours per week | 6 |
-| Extra cost per week | $2.23 |
-| Cost per run, if the failures nobody reran never pass | $0.97 |
-| Cost per run, if they pass half as often as the others | $0.15 |
-| Cost per run, if they pass as often as the others | $0.08 |
+| Extra cost per week | $2.77 |
+| Cost per run, if the failures nobody reran never pass | $1.21 |
+| Cost per run, if they pass half as often as the others | $0.18 |
+| Cost per run, if they pass as often as the others | $0.10 |
 
 The [study results](../rerun-study-results.md) compare all projects, and the [protocol](../rerun-study-protocol.md) explains how I calculated the numbers.

@@ -1,6 +1,7 @@
 """Read when the failed and the first successful attempt ended for every run that a rerun turned green.
 
 It reads only the folders in data/raw that have no recovery_times.jsonl.gz yet, and writes one such file to each.
+A run that GitHub has deleted since it was listed gets no row, so its time to green stays unknown.
 """
 
 import argparse
@@ -44,11 +45,19 @@ def main():
 
     keys = [(pair["repository"], pair["run_id"], number) for pair in pairs for number in (1, pair["green_attempt"])]
     ends = resume(ROOT / "data/local/recovery-times.jsonl", keys, read_end)
+    known = []
     for pair in pairs:
         key = (pair["repository"], pair["run_id"])
-        pair.update(failed_at=utc(ends[(*key, 1)]), green_at=utc(ends[(*key, pair["green_attempt"])]))
-    write_helper(folders, "recovery_times", pairs)
-    print(f"Wrote the recovery times of {len(pairs):,} runs to {len(folders)} folders")
+        failed, green = ends[(*key, 1)], ends[(*key, pair["green_attempt"])]
+        if failed is not None and green is not None:
+            known.append({**pair, "failed_at": utc(failed), "green_at": utc(green)})
+    if len(known) < len(pairs) / 2:
+        raise RuntimeError(f"GitHub has only {len(known):,} of {len(pairs):,} runs that turned green. "
+                           "Nothing was saved.")
+    write_helper(folders, "recovery_times", known)
+    print(f"Wrote the recovery times of {len(known):,} runs to {len(folders)} folders")
+    if len(known) < len(pairs):
+        print(f"GitHub no longer has {len(pairs) - len(known):,} other runs that turned green")
 
 
 if __name__ == "__main__":
