@@ -195,4 +195,4 @@ A project's recommendations come in this order: jobs to fix or the main cause, t
 
 A rule gives no advice where the numbers are too small or too close to call.
 
-The rule for jobs to fix has a limit: it still counts the failures of tests that have stopped. In the data up to December 13, 2026, that is 66 of the 139 random failures of `test prod / build` in Next.js in the last four weeks. Without them it would have 73, about as many as the rule needs, so a job can be recommended partly for a test that is already fixed.
+The rule for jobs to fix has a limit: it still counts the failures of tests that have stopped. In the data up to December 13, 2026, only such tests failed in 66 of the 139 random failures of `test prod / build` in Next.js in the last four weeks, and in 11 of the 35 of `Linux / Electron-Smoke` in VS Code. Without them, both jobs would fall just short of the rule: 73 random failures where it needs 78, and 24 where it needs 28.
