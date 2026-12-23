@@ -50,6 +50,23 @@ table 'Failing Tests'
 		summarizeBy: none
 		sourceColumn: Pull Requests
 
+	/// Day of the last run in which the test failed at random, in UTC.
+	column 'Last Day'
+		dataType: dateTime
+		isHidden
+		formatString: mmm d, yyyy
+		lineageTag: 1820684f-8b8f-51fd-88ce-f2c696dd34c4
+		summarizeBy: none
+		sourceColumn: Last Day
+
+	/// The last day in English, such as Dec 7, whatever the language of Windows. It sorts by Last Day.
+	column 'Last Day Label'
+		dataType: string
+		lineageTag: 2e02debc-9aad-52fa-9783-e96251279c05
+		summarizeBy: none
+		sourceColumn: Last Day Label
+		sortByColumn: 'Last Day'
+
 	column Rank
 		dataType: int64
 		isHidden
@@ -63,9 +80,10 @@ table 'Failing Tests'
 		source =
 				let
 					Source = ReadReportTable("report_failing_tests"),
-					Columns = Table.SelectColumns(Source, {"repository", "test", "failed_runs", "pull_requests", "rank"}),
-					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"test", type text}, {"failed_runs", Int64.Type}, {"pull_requests", Int64.Type}, {"rank", Int64.Type}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"test", "Test"}, {"failed_runs", "Failed Runs"}, {"pull_requests", "Pull Requests"}, {"rank", "Rank"}})
+					Columns = Table.SelectColumns(Source, {"repository", "test", "failed_runs", "pull_requests", "last_day", "rank"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"test", type text}, {"failed_runs", Int64.Type}, {"pull_requests", Int64.Type}, {"last_day", type date}, {"rank", Int64.Type}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"test", "Test"}, {"failed_runs", "Failed Runs"}, {"pull_requests", "Pull Requests"}, {"last_day", "Last Day"}, {"rank", "Rank"}}),
+					Labeled = Table.AddColumn(Renamed, "Last Day Label", each Date.ToText([Last Day], [Format = "MMM d", Culture = "en-US"]), type text)
 				in
-					Renamed
+					Labeled
 

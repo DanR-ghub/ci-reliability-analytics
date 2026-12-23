@@ -48,7 +48,8 @@ select
     nullif(count(t.test), 0) as named_tests,
     arg_max(t.test, (t.runs, t.pull_requests, t.last_failure)) as top_test,
     max(t.runs) as top_test_runs,
-    arg_max(t.pull_requests, (t.runs, t.pull_requests, t.last_failure)) as top_test_pull_requests
+    arg_max(t.pull_requests, (t.runs, t.pull_requests, t.last_failure)) as top_test_pull_requests,
+    arg_max(timezone('UTC', t.last_failure)::date, (t.runs, t.pull_requests, t.last_failure)) as top_test_last_day
 from causes as c
 left join tests as t using (repository)
 group by all

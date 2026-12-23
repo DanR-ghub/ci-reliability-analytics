@@ -76,6 +76,22 @@
               "nativeQueryRef": "Test Pull Requests",
               "active": true,
               "displayName": "Pull requests"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Failing Tests"
+                    }
+                  },
+                  "Property": "Last Day Label"
+                }
+              },
+              "queryRef": "Failing Tests.Last Day Label",
+              "nativeQueryRef": "Last Day Label",
+              "active": true,
+              "displayName": "Last failed"
             }
           ]
         }
@@ -365,6 +381,20 @@
           "selector": {
             "metadata": "Failing Tests.Test Pull Requests"
           }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Failing Tests.Last Day Label"
+          }
         }
       ],
       "columnWidth": [
@@ -373,7 +403,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "114D"
+                  "Value": "74D"
                 }
               }
             }
@@ -387,7 +417,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "316D"
+                  "Value": "354D"
                 }
               }
             }
@@ -401,7 +431,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "71D"
+                  "Value": "46D"
                 }
               }
             }
@@ -415,13 +445,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "83D"
+                  "Value": "58D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "Failing Tests.Test Pull Requests"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "48D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Failing Tests.Last Day Label"
           }
         }
       ]

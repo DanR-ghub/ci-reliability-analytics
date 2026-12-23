@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_pytorch",
   "position": {
-    "x": 35,
-    "y": 260,
+    "x": 444,
+    "y": 133,
     "z": 2800,
     "width": 392,
-    "height": 144,
-    "tabOrder": 2600
+    "height": 200,
+    "tabOrder": 2900
   },
   "visual": {
     "visualType": "shape",

@@ -7,7 +7,7 @@
     "z": 3000,
     "width": 1208,
     "height": 18,
-    "tabOrder": 3000
+    "tabOrder": 3500
   },
   "visual": {
     "visualType": "actionButton",
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.'"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.'"
                 }
               }
             },
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.'"
                 }
               }
             },
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.'"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks.'"
+                  "Value": "'Costs are estimates at GitHub list prices from December 3, 2026, over all weeks of the data. The causes and the tests of random failures cover the last four weeks, unless a card gives other dates.'"
                 }
               }
             }
