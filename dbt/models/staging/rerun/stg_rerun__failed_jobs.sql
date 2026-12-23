@@ -1,4 +1,4 @@
--- Failed jobs of a sample of failed runs that nobody reran.
+-- Jobs that failed in the first attempt of every failed run that was rerun, and of a random sample of the others.
 select
     repository,
     run_id,

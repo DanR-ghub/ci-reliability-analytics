@@ -6,7 +6,7 @@ This study replaces the [three-workflow cohort](three-workflow-rerun-cohort-56d.
 
 ## Sample
 
-I looked at pull request runs from September 15–17, 2026 in 40 well-known repositories across four language groups. Those days fall outside the study window. For each workflow I counted the failed runs that were rerun and left the rerun outcomes unread. I kept the two repositories with the highest count for a single workflow in each group.
+I looked at pull request runs from September 15–17, 2026 in 40 well-known repositories across four language groups. Those days were outside the window that I had planned then, but they are inside the [longer windows](#window-and-eligibility) that I chose later. For each workflow I counted the failed runs that were rerun and left the rerun outcomes unread. I kept the two repositories with the highest count for a single workflow in each group.
 
 | Group | Repository | Workflow | ID | Failed runs rerun in 3 days |
 | --- | --- | --- | ---: | ---: |
@@ -195,4 +195,4 @@ A project's recommendations come in this order: jobs to fix or the main cause, t
 
 A rule gives no advice where the numbers are too small or too close to call.
 
-The rule for jobs to fix has a limit: it still counts the failures of tests that have stopped. In the data up to December 13, 2026, only such tests failed in 66 of the 139 random failures of `test prod / build` in Next.js in the last four weeks, and in 11 of the 35 of `Linux / Electron-Smoke` in VS Code. Without them, both jobs would fall just short of the rule: 73 random failures where it needs 78, and 24 where it needs 28.
+The rule for jobs to fix has a limit: it still counts the failures of tests that have stopped. In the data up to December 13, 2026, only such tests failed in 66 of the 139 random failures of `test prod / build` in Next.js in the last four weeks, and in 11 of the 35 of `Linux / Electron-Smoke` in VS Code. Without them, both jobs would fall just short of the rule: 73 random failures where it needs 78, and 24 where it needs 28. `Linux / Electron-Smoke` did not fail at random after December 4. In the same four weeks, two other jobs in VS Code failed at random more often, `Linux / Remote (integration)` 88 times and `Linux / Electron (extension host)` 63 times, but each has less than 10% of all the random failures in the project, so the rule leaves them out.

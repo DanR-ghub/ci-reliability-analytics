@@ -842,7 +842,7 @@ function writeState(data, state) {
 }
 
 // One page at a time, like the pages of the Power BI report. The address keeps the page, so Back and links work.
-// Without JavaScript all five stay on one long page.
+// Without JavaScript they all stay on one long page.
 function pages() {
   const root = document.documentElement;
   const links = [...document.querySelectorAll(".side a[data-page]")];

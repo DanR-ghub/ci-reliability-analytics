@@ -14,9 +14,10 @@ All projects go through the same scripts, so they are measured the same way.
 | 4. Runs without jobs | [capture_unstarted_runs.py](capture_unstarted_runs.py) | Finds the failed runs in which no job ever started. Build the database with `--allow-incomplete` before and after it. |
 | 5. Times | [capture_recovery_times.py](capture_recovery_times.py) | Reads when the failed and the successful attempt ended, for every run that turned green. Run it after building the database. |
 | 6. Failed jobs | [capture_failed_jobs.py](capture_failed_jobs.py) | Reads which jobs failed in the first attempt of every failed run that was rerun, and of a random sample of the others. Run it after building the database. |
-| 7. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
-| 8. Predict | [predict_reruns.py](predict_reruns.py) | Tests whether the failure itself can tell if a rerun will help. |
-| 9. Compare | [compare_periods.py](compare_periods.py) | Compares the runs from June 1 with the original window, by the rules fixed in [#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927) before reading them. |
+| 7. Causes | [capture_failure_causes.py](capture_failure_causes.py) | Reads the logs of the jobs that failed at random and keeps the cause and the names of the failed tests, not the logs. Run it after building the database with the failed jobs. |
+| 8. Check | [check_data.py](check_data.py) | Flags small samples, reruns started by bots, and days without data. |
+| 9. Predict | [predict_reruns.py](predict_reruns.py) | Tests whether the failure itself can tell if a rerun will help. |
+| 10. Compare | [compare_periods.py](compare_periods.py) | Compares the runs from June 1 with the original window, by the rules fixed in [#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927) before reading them. |
 
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
@@ -28,6 +29,9 @@ python scripts/write_manifest.py
 python scripts/run_rerun_kpis.py --allow-incomplete --output data/local/rerun-study.duckdb
 python rerun_study/capture_recovery_times.py
 python rerun_study/capture_failed_jobs.py
+python scripts/write_manifest.py
+python scripts/run_rerun_kpis.py --allow-incomplete --output data/local/rerun-study.duckdb
+python rerun_study/capture_failure_causes.py
 python scripts/write_manifest.py
 python scripts/run_rerun_kpis.py --output data/local/rerun-study.duckdb
 python rerun_study/check_data.py

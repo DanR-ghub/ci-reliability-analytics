@@ -4,7 +4,7 @@ The weekly refresh adds a week to each project every Monday, so the reports can 
 
 ## Months, not weeks
 
-A week has too few runs. Angular and Netty rerun a median of 4 to 5 failed runs a week, and every one of their 41 weeks has fewer than 25. A month has about four times as many, and the large projects have several hundred.
+A week has too few runs. Angular and Netty rerun a median of 4 to 5 failed runs a week, and every one of their weeks so far has fewer than 25. A month has about four times as many, and the large projects have several hundred.
 
 A week runs from Monday to Sunday in UTC and belongs to the month of its Thursday, which holds most of its days, as the weeks of ISO 8601 do. So no week is split between two months. Until December 7, 2026, a week belonged to the month of its Monday. I changed it so that a month is complete as soon as its last week has been collected: November 2026 ends on Sunday, November 29, and not with the week to December 6 ([protocol](rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns)). The model [`report_months`](../../dbt/models/marts/report/report_months.sql) counts the weeks that the data covers in each month and gives each month a status:
 
@@ -18,7 +18,7 @@ Both reports show only the complete months. Until December 17, 2026, they also s
 
 ## Months with too few runs
 
-A share or an average needs at least 25 runs behind it, the same rule as for the 95% intervals in the rest of the report: 25 failed runs for the rerun rate, 25 rerun failures for the recovery, and 25 runs that turned green for the cost per green run. A month with fewer has no interval and is gray in the tables. The browser report keeps it in the chart as a small open dot that no line reaches, because hiding it would hide 9 of the 10 months of recovery for Angular.
+A share or an average needs at least 25 runs behind it, the same rule as for the 95% intervals in the rest of the report: 25 failed runs for the rerun rate, 25 rerun failures for the recovery, and 25 runs that turned green for the cost per green run. A month with fewer has no interval and is gray in the tables. The browser report keeps it in the chart as a small open dot that no line reaches, because hiding it would hide every month of recovery for Angular.
 
 In the browser report, the scale of the cost fits the months with enough runs, so that one month with 15 green runs cannot squeeze the others. A month with too few runs above the scale shows as a triangle at the top.
 

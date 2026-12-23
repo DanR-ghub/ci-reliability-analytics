@@ -53,7 +53,7 @@ The [study protocol](analysis/rerun-study-protocol.md) has the full rules, and t
 
 ## Check the numbers
 
-[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page.
+[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page, and [rerun-causes.sql](../powerbi/validation/rerun-causes.sql) and [rerun-causes.dax](../powerbi/validation/rerun-causes.dax) for the causes and tests of the random failures.
 
 ## Rebuild the data
 
