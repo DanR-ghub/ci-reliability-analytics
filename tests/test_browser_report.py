@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -64,6 +65,17 @@ class BrowserReportTests(unittest.TestCase):
         self.assertEqual([["a/one", 150, 3, 2, 1, 10], ["a/two", 10, 1, 1, 1, 2]], everything)
         self.assertEqual([["a/one", 100, 2, 2, 1, 10], ["a/two", 10, 1, 1, 1, 2]], january)
         self.assertEqual([["a/two", 10, 1, 1, 1, 2]], two)
+
+    def test_an_unknown_time_to_green_does_not_count_as_zero(self):
+        runs = [failed_run(0, day, rerun=1, recovered=1, started_by="P", seconds=seconds)
+                for day, seconds in enumerate((600, None, 1200))]
+        minutes, page = run(f"""
+            const data = {json.dumps(dataset(runs))};
+            const state = app.initialState(data);
+            console.log(JSON.stringify([app.compute(data, state)[0].minutesToGreen, app.renderReport(data, state)]))""")
+        self.assertEqual(15, minutes)
+        times = re.findall(r"<td[^>]*>Turned green</td><td[^>]*>(.*?)</td>", page)
+        self.assertEqual(["20 min", "–", "10 min"], [re.sub("<[^>]+>", "", time) for time in times])
 
     def test_small_groups_are_hidden_as_in_the_power_bi_report(self):
         # 24 second reruns are too few to compare with the first rerun, and 9 bot reruns too few to compare with people.

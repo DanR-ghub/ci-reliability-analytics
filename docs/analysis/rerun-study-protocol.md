@@ -191,7 +191,7 @@ The 95% Wilson interval of a share treats every run as independent. That is not 
 
 The reports still show the Wilson intervals, so read them as the least uncertainty a rate has. A small difference between two projects or two months can be chance even if their intervals do not overlap.
 
-The recommendations that compare rates hold with the wider intervals too. In Airflow, CPython, Trino, and Next.js, the second rerun still succeeds less often than the first. Trino is the closest: 49.8–74.2% for the second rerun and 78.0–85.3% for the first. In PyTorch, the reruns that bots start still succeed less than half of the time (17.8–38.5%), and less often after a failed build (7.9–22.7%) than after a failed test (61.4–78.4%).
+In these data, the recommendations that compare rates hold with the wider intervals too. In Airflow, CPython, Trino, and Next.js, the second rerun still succeeds less often than the first. Trino is the closest: 49.8–74.2% for the second rerun and 78.0–85.3% for the first. In PyTorch, the reruns that bots start still succeed less than half of the time (17.8–38.5%), and less often after a failed build (7.9–22.7%) than after a failed test (61.4–78.4%).
 
 ## Recommendations
 

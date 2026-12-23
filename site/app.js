@@ -151,7 +151,8 @@ export function compute(data, state) {
       p.rerun++;
       if (f.recovered[i]) {
         p.green++;
-        p.times.push(f.seconds_to_green[i]);
+        // The time is unknown if GitHub deleted the run before it was read.
+        if (f.seconds_to_green[i] !== null) p.times.push(f.seconds_to_green[i]);
       }
       if (f.started_by[i] === "P") {
         p.people++;
@@ -744,7 +745,7 @@ function evidence(data, state, projects, when) {
       project: "",
       cells: [escape(p.name), `<a href="https://github.com/${p.repository}/actions/runs/${f.run_id[i]}">${f.run_id[i]}<span class="sr">, open on GitHub</span> ↗</a>`,
         when.date(f.day[i]).toISOString().slice(0, 10), starter[f.started_by[i]] ?? dash, number(f.reruns[i]),
-        f.recovered[i] ? "Turned green" : "Still failed", f.recovered[i] ? duration(f.seconds_to_green[i] / 60) : dash],
+        f.recovered[i] ? "Turned green" : "Still failed", f.seconds_to_green[i] !== null ? duration(f.seconds_to_green[i] / 60) : dash],
     };
   });
   const more = runs.length > state.show

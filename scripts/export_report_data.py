@@ -25,10 +25,12 @@ def export(db, folder=GOLD):
         "select table_name from duckdb_tables() where schema_name = 'report' order by table_name").fetchall()]
     if not tables:
         raise ValueError("The database has no report tables. Build it with scripts/run_rerun_kpis.py")
-    missing = db.execute(
-        "select count(*) from report.report_failed_runs where recovered and seconds_to_green is null").fetchone()[0]
+    # A single run can lack its time to green, because GitHub deleted it. A whole folder without times was not read yet.
+    missing = [row[0] for row in db.execute("""
+        select regexp_replace(path, '/[^/]+$', '') as folder from rerun_input.raw_files group by folder
+        having not bool_or(path like '%/recovery_times.jsonl.gz') order by folder""").fetchall()]
     if missing:
-        raise ValueError("Run rerun_study/capture_recovery_times.py first. Some recovered runs have no time to green.")
+        raise ValueError(f"Run rerun_study/capture_recovery_times.py first. No times to green in {', '.join(missing)}")
     for old in folder.glob("*.csv"):
         if old.stem not in tables:
             old.unlink()

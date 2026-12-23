@@ -1,12 +1,15 @@
 import json
 import sys
 import unittest
+from contextlib import redirect_stdout
 from http.client import IncompleteRead
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from urllib.error import HTTPError
+
+import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -14,8 +17,10 @@ sys.path.insert(0, str(ROOT / "rerun_study"))
 
 from capture_data import (PatientActions, draw_sample, earlier_window, finished_weeks, first_start, last_end, list_runs,
                           read_attempts, rerun_attempts_after_failure, resume)
+import capture_recovery_times
 import capture_unstarted_runs
 from check_data import review
+from export_report_data import export
 from github_actions_api import GitHubActions
 from ingest_github import parse_utc
 from raw_files import write_batch
@@ -184,7 +189,8 @@ class RerunStudyTests(unittest.TestCase):
 
     def ask_for_unstarted_runs(self, *answers):
         """The result of a request and the waits before it, with these answers from GitHub."""
-        answers = [answer if isinstance(answer, Exception) else BytesIO(json.dumps(answer).encode()) for answer in answers]
+        answers = [answer if isinstance(answer, Exception) else BytesIO(json.dumps(answer).encode())
+                   for answer in answers]
         waits = []
         with (patch.object(capture_unstarted_runs, "urlopen", side_effect=answers),
               patch.object(capture_unstarted_runs.time, "sleep", waits.append),
@@ -199,6 +205,55 @@ class RerunStudyTests(unittest.TestCase):
         self.assertEqual(self.ask_for_unstarted_runs(answer), (answer, []))
         limited = {"data": None, "errors": [{"type": "FORBIDDEN", "message": "Not allowed"}]}
         self.assertEqual(self.ask_for_unstarted_runs(limited), ("GitHub could not answer: Not allowed", []))
+
+    def capture(self, script, runs, **github):
+        """The rows that a script writes for these runs, with a stand-in for the database and for GitHub."""
+        written = []
+        runs = [{"repository": "o/r", "window": "week", **run} for run in runs]
+        with (TemporaryDirectory() as folder, patch.object(script, "ROOT", Path(folder)),
+              patch.object(script, "folders_without", return_value={"week": Path(folder)}),
+              patch.object(script, "window_rows", return_value=runs), patch.object(script.duckdb, "connect"),
+              patch.object(script, "write_helper", lambda folders, table, rows: written.extend(rows)),
+              patch.multiple(script, **github), patch.object(sys, "argv", ["capture"]), redirect_stdout(StringIO())):
+            (Path(folder) / "data/local").mkdir(parents=True)
+            script.main()
+        return written
+
+    def test_a_deleted_run_stays_a_failed_run(self):
+        def request(url, body=None):
+            nodes = [{"databaseId": 7, "checkSuite": {"checkRuns": {"totalCount": 0}}}, None,
+                     {"databaseId": 9, "checkSuite": {"checkRuns": {"totalCount": 3}}}]
+            return {"data": {"nodes": nodes}} if body else {"id": 1}
+
+        rows = self.capture(capture_unstarted_runs, [{"run_id": 7}, {"run_id": 8}, {"run_id": 9}], request=request)
+        self.assertEqual([row["run_id"] for row in rows], [7])
+
+    def test_a_deleted_run_gets_no_recovery_time(self):
+        class Actions:
+            def attempt(self, source, run_id, number):
+                if run_id == 8:
+                    raise RuntimeError("GitHub API request failed (HTTP 404)")
+                return {"updated_at": f"2026-11-01T1{number}:00:00Z"}
+
+        runs = [{"run_id": run_id, "green_attempt": 2} for run_id in (7, 8)]
+        rows = self.capture(capture_recovery_times, runs, PatientActions=lambda token: Actions())
+        self.assertEqual([(row["run_id"], row["failed_at"], row["green_at"]) for row in rows],
+                         [(7, "2026-11-01T11:00:00Z", "2026-11-01T12:00:00Z")])
+
+    def test_the_report_needs_the_recovery_times_of_every_folder_but_not_of_every_run(self):
+        with TemporaryDirectory() as folder, duckdb.connect() as db:
+            db.execute("""
+                create schema rerun_input; create schema report;
+                create table rerun_input.raw_files as select unnest([
+                    'raw/a/week/runs.jsonl.gz', 'raw/a/week/recovery_times.jsonl.gz', 'raw/b/week/runs.jsonl.gz'
+                ]) as path;
+                create table report.report_failed_runs as
+                    select 7 as run_id, true as recovered, null::int as seconds_to_green;
+            """)
+            with self.assertRaisesRegex(ValueError, "No times to green in raw/b/week$"):
+                export(db, Path(folder))
+            db.execute("insert into rerun_input.raw_files values ('raw/b/week/recovery_times.jsonl.gz')")
+            self.assertEqual({"report_failed_runs": 1}, export(db, Path(folder)))
 
     def test_only_temporary_errors_are_tried_again(self):
         def http(code):

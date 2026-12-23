@@ -247,6 +247,9 @@ class WriteUpTests(unittest.TestCase):
         for repository, rows in groupby(rules, key=lambda row: row["repository"]):
             positions = [table.index(escape(row["reason"])) for row in rows]
             self.assertEqual(sorted(positions), positions, repository)
+        projects = re.findall(r'<th scope="row">([^<]*)</th>', table)
+        self.assertEqual(sorted(projects, key=str.lower), projects)
+        self.assertEqual(len(rules), len(projects))
 
     def test_contents_list_every_section(self):
         for language, html in self.pages.items():
