@@ -37,6 +37,8 @@ These numbers cover the runs from June 1 to December 13, 2026. Angular and Netty
 </tr>
 </table>
 
+The pictures show the data up to December 13, 2026. The reports are updated every week.
+
 - [The full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html): the question, the data, the method, the results, and the errors I found in my own data, also [in Polish](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.html) and as a PDF in [English](https://danr-ghub.github.io/ci-reliability-analytics/study.pdf) and [Polish](https://danr-ghub.github.io/ci-reliability-analytics/pl/study.pdf)
 - [What each project should do](docs/analysis/rerun-study-results.md#what-should-each-project-do)
 - [Study results](docs/analysis/rerun-study-results.md): the record of the original results up to November 22, 2026, and of what I corrected later
