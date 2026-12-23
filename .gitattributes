@@ -3,3 +3,9 @@ data/manifest.csv text eol=lf
 *.json.gz binary
 *.jsonl.gz binary
 data/gold/*.csv text eol=lf
+
+# The language bar on GitHub: leave out the pages that scripts write, and count SQL and the Power BI model, which
+# GitHub treats as data by default. The templates of the pages in scripts/study still count.
+site/**/*.html linguist-generated
+*.sql linguist-detectable
+*.tmdl linguist-detectable
