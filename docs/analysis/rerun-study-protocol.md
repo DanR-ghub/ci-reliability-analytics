@@ -6,7 +6,7 @@ This study replaces the [three-workflow cohort](three-workflow-rerun-cohort-56d.
 
 ## Sample
 
-I looked at pull request runs from September 15–17, 2026 in 40 well-known repositories across four language groups. Those days fall outside the study window. For each workflow I counted the failed runs that were rerun and left the rerun outcomes unread. I kept the two repositories with the highest count for a single workflow in each group.
+I looked at pull request runs from September 15–17, 2026 in 40 well-known repositories across four language groups. Those days were outside the window that I had planned then, but they are inside the [longer windows](#window-and-eligibility) that I chose later. For each workflow I counted the failed runs that were rerun and left the rerun outcomes unread. I kept the two repositories with the highest count for a single workflow in each group.
 
 | Group | Repository | Workflow | ID | Failed runs rerun in 3 days |
 | --- | --- | --- | ---: | ---: |
@@ -93,7 +93,7 @@ The definition can be wrong in both directions:
 
 I wrote these rules on December 16, 2026. Before that, I had read a first sample of 743 logs, most of them from the last four weeks, to learn how each project writes its failures. That sample already showed that many random failures are not caused by tests, so I do not call these rules blind. I fixed them before reading the other logs.
 
-GitHub keeps logs for 90 days. I saved the logs of the jobs that failed at random from September 18 to December 6, 2026, and the causes cover only that time. A case is one job in one run, and its cause comes from the log of its first failed attempt. Cases without a log are counted as such. All the PyTorch logs were already gone.
+GitHub keeps logs for 90 days. I first saved the logs of the jobs that failed at random up to December 6, 2026, as far back as GitHub still had them. Since then, the [weekly refresh](../data-refresh.md) reads the logs of each new week, so the causes cover only the time from the middle of September. A case is one job in one run, and its cause comes from the log of its first failed attempt. Cases without a log are counted as such. All the PyTorch logs were already gone.
 
 [`failure_causes.py`](../../rerun_study/failure_causes.py) gives each case the first cause that fits:
 
@@ -109,7 +109,7 @@ A test that fails because a server does not answer counts as a test, because the
 
 **Which tests count.** CPython and Next.js run failed tests again in the same job, so only the tests that failed in the end count. Next.js names them by file. If more than 10 tests fail in one log, one problem broke them together. The case still counts as a test failure, but I do not count its tests one by one.
 
-**When I name a test.** A test is named if it failed in at least 5 runs of at least 3 pull requests in the last four weeks. Without the second condition, a test that is broken in one pull request could look random. I added the four weeks on December 16, 2026, after the first count, because two of the tests that had failed most often had not failed since the beginning of November.
+**When I name a test.** The reports list a test if it failed in at least 5 runs of at least 3 pull requests in the last four weeks. Without the second condition, a test that is broken in one pull request could look random. I added the four weeks on December 16, 2026, after the first count, because two of the tests that had failed most often had not failed since the beginning of November. The reports also show the day of the last failure, and a [recommendation](#recommendations) names a test only if it also failed in the last two weeks of the data.
 
 On the same day, after I had seen the list of tests, I changed how two kinds of containerd tests are named. `TestCRISuite` only starts the Kubernetes tests and fails with any of them, so I count the tests inside it instead. I also remove the labels at the end of their names, such as `[NodeConformance]`. No cause and no recommendation changed.
 
@@ -117,7 +117,7 @@ On the same day, after I had seen the list of tests, I changed how two kinds of 
 
 The first check, on December 16, 2026, read 88 logs, and 74 agreed (84%). In 12 of the other 14 cases the rules said "unknown" where I could see the cause, and in two they took a failed preparation step for a test. I corrected the rules with these logs before drawing the second sample. In the second check, on the same day, 82 of 88 new logs agreed (93%), so I kept the rules as they were. Five of the six differences were again "unknown" where I could see the cause. I checked only the cause this way, not every test name. Angular had no logs outside the first sample, so its rules are not checked on new logs.
 
-**What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. If the cause is a test but no test meets the condition above, I name a test that failed in at least 5 runs of all the logs and in at least 3 pull requests of the last four weeks. Without such a cause, or without logs, the project gets a [job to start with](#recommendations).
+**What they change in the recommendations.** Projects with no job to fix get the advice that fits the cause of most of their random failures in the last four weeks. The cause needs at least 25 cases and at least half of the cases that have a log. If the cause is a test, I recommend the test from the list above that failed in the most runs, if it also failed in the last two weeks of the data. If there is none, I recommend a test that failed in at least 5 runs of all the logs, in at least 3 pull requests of the last four weeks, and at least once in the last two weeks. Without such a cause or test, or without logs, the project gets a [job to start with](#recommendations).
 
 ## Predicting whether a rerun helps
 
@@ -179,16 +179,20 @@ On December 8, 2026, I checked every recommendation against the newest weeks and
 
 On December 22, 2026, I replaced the advice to find the tests that fail at random, because it named nothing to fix. Its place took the job to start with, the wider rule for naming a test, and the rule that tells builds from tests in the reruns of bots ([why](rerun-study-results.md#concrete-advice-for-every-project)). I wrote these rules after I had seen what they give for Moby and PyTorch.
 
+On December 23, 2026, I added the condition that a recommended test also failed in the last two weeks of the data, because the advice for Trino named a test that the project had already fixed ([why](rerun-study-results.md#a-test-that-had-stopped-failing)). For the same reason, the failures of tests that have stopped no longer count when I choose the job to start with. I chose the two weeks after I had seen the data. A test fixed in the last two weeks can still be named.
+
 | Recommendation | When I give it |
 | --- | --- |
 | Fix this job first | The job has at least 25 random failures and at least 10% of all of them in the project, and it still fails at random: its last four weeks have at least half the random failures of an average four weeks. The shards of a job, such as `test prod (3/10)`, count as one job. Every job that qualifies gets a recommendation, the one with the most random failures first. With three or more, they share one recommendation. |
-| Fix this test first, move long jobs off Spot machines, or make downloads more reliable | No job qualifies for the rule above, the project's jobs failed at random at least 25 times in the last four weeks, and the logs show a [main cause](#why-jobs-fail-at-random). |
+| Fix this test first, move long jobs off Spot machines, or make downloads more reliable | No job qualifies for the rule above, the project's jobs failed at random at least 25 times in the last four weeks, and the logs show a [main cause](#why-jobs-fail-at-random). If the cause is a test, one test must also have failed often enough, and at least once in the last two weeks. |
 | Check the failure before a second rerun | The second rerun succeeds less often than the first, and their 95% intervals do not overlap. |
 | Rerun the failed jobs once, automatically | People typically wait at least an hour, and removing the wait costs at most $2 per run, even if none of the failures nobody reran would pass. |
 | Limit the reruns that bots start | Most reruns that bots start fail again: with at least 25 of them, the 95% interval of their success is below 50%. |
 | Let bots rerun tests, but not builds | The rule above holds, and the first bot reruns after a failed build succeed less often than those after a failed test. Each group needs at least 25 reruns, and their 95% intervals must not overlap. A run in which both a build and a test failed counts in neither group. The names of the jobs tell a build from a test. This advice replaces the one above. |
-| Start with this job | The random failures are spread over many jobs, as above, but the logs show no main cause, no test can be named, or no log is left. It names the job with the most random failures in the last four weeks of the data. A project that no other rule fits gets it too, even with fewer than 25 cases, so every project has something to start with. Jobs with a median time under a minute are left out, and the shards of a job count as one job. |
+| Start with this job | The random failures are spread over many jobs, as above, but the logs show no main cause, no test can be recommended, or no log is left. It names the job with the most random failures in the last four weeks of the data, without the failures of tests that have not failed in the last two weeks. The reason under it counts all of the job's failures. A project that no other rule fits gets it too, even with fewer than 25 cases, so every project has something to start with. Jobs with a median time under a minute are left out, and the shards of a job count as one job. |
 
 A project's recommendations come in this order: jobs to fix or the main cause, the automatic rerun, the second rerun, bots, and the job to start with. Costs in the recommendations are GitHub list prices from December 3, 2026, over all weeks of the data.
 
 A rule gives no advice where the numbers are too small or too close to call.
+
+The rule for jobs to fix has a limit: it still counts the failures of tests that have stopped. In the data up to December 13, 2026, only such tests failed in 66 of the 139 random failures of `test prod / build` in Next.js in the last four weeks, and in 11 of the 35 of `Linux / Electron-Smoke` in VS Code. Without them, both jobs would fall just short of the rule: 73 random failures where it needs 78, and 24 where it needs 28. `Linux / Electron-Smoke` did not fail at random after December 4. In the same four weeks, two other jobs in VS Code failed at random more often, `Linux / Remote (integration)` 88 times and `Linux / Electron (extension host)` 63 times, but each has less than 10% of all the random failures in the project, so the rule leaves them out.

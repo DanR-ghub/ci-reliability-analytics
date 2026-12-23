@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "card_pytorch_name",
   "position": {
-    "x": 47,
-    "y": 267,
+    "x": 456,
+    "y": 140,
     "z": 2810,
     "width": 250,
     "height": 26,
-    "tabOrder": 2601
+    "tabOrder": 2901
   },
   "visual": {
     "visualType": "actionButton",

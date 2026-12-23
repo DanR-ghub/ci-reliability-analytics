@@ -3,10 +3,10 @@
   "name": "card_netty",
   "position": {
     "x": 853,
-    "y": 593,
+    "y": 587,
     "z": 3300,
     "width": 392,
-    "height": 105,
+    "height": 111,
     "tabOrder": 3400
   },
   "visual": {

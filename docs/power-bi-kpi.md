@@ -21,7 +21,7 @@ When you open the template, keep the address in `DataFolder` and select **Load**
 | Results | How many failed runs were rerun and turned green in each project. Whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns, and the jobs that start again most often. |
 | Over time | Two charts from the month in which every project has data: one line per project of the rerun rate, the recovery, or the cost per green run by month, and the estimated cost of reruns in each complete month. On the cost chart, a dot at $0 is a month I counted whose reruns had no GitHub price, such as PyTorch in June 2026, when all of them ran on its own machines. The tooltip gives the exact cost and the hours on own machines. Below them, a table of every complete month and notes on the changes in the projects' CI. The slicer next to the project picks the measure of the first chart. [Results over time](analysis/trends-over-time.md) explains the months and the notes. |
-| Random failures | How often job failures pass on the same commit in each project, why jobs failed at random in the last four weeks, read from their logs, and the jobs and tests that fail at random most often. A test is listed after 5 runs of 3 pull requests. The causes and tests do not follow the date filter, and PyTorch has no causes, because GitHub had deleted its logs. |
+| Random failures | How often job failures pass on the same commit in each project, why jobs failed at random in the last four weeks, read from their logs, and the jobs and tests that fail at random most often. A test is listed after 5 runs of 3 pull requests, with the day of its last failure, because the recommendations name a test only if it also failed in the last two weeks of the data. The causes and tests do not follow the date filter, and PyTorch has no causes, because GitHub had deleted its logs. |
 | Recommendations | One card per project with its recommendations in the order to do them, each in bold with the reason under it, and a link to the [page with its numbers](analysis/recommendations). A card scrolls if a refresh gives it more recommendations than fit. |
 | Run evidence | Every failed run that was rerun, with the original failure, its reruns, its jobs, and a link to GitHub. |
 
@@ -53,7 +53,7 @@ The [study protocol](analysis/rerun-study-protocol.md) has the full rules, and t
 
 ## Check the numbers
 
-[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page.
+[rerun-study.sql](../powerbi/validation/rerun-study.sql) calculates every project's numbers in DuckDB. [rerun-study.dax](../powerbi/validation/rerun-study.dax) reads the same numbers from the report in DAX query view. The two results must match. [rerun-trend.sql](../powerbi/validation/rerun-trend.sql) and [rerun-trend.dax](../powerbi/validation/rerun-trend.dax) do the same for every project and month of the Over time page, and [rerun-causes.sql](../powerbi/validation/rerun-causes.sql) and [rerun-causes.dax](../powerbi/validation/rerun-causes.dax) for the causes and tests of the random failures.
 
 ## Rebuild the data
 

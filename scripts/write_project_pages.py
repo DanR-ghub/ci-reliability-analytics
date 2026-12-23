@@ -128,17 +128,33 @@ def advice(text):
     return f"{action}: " + ", ".join(code(job) for job in jobs.split("; ")) if colon else text
 
 
-def stopped(job):
-    """Say why a job with many random failures gets no recommendation."""
+def times(count):
+    return "once" if count == 1 else f"{count} times"
+
+
+def stopped(job, end):
+    """Say why a job with many random failures gets no recommendation. end is the end of the data."""
     last = job["last_random_failure"]
     recent = job["recent_random_failures"]
-    return (f"{code(job['job_group'])} failed at random {job['random_failures']} times, but "
-            + (f"only {recent} times" if recent else "not once")
-            + f" in the last four weeks of the data, the last time on {last:%B} {last.day}. It may be fixed, renamed, "
-            "or removed, so I give no recommendation for it.")
+    text = (f"{code(job['job_group'])} failed at random {times(job['random_failures'])}, but "
+            + (f"only {times(recent)}" if recent else "not once") + " in the last four weeks of the data")
+    if last >= end - timedelta(days=14):
+        return (f"{text}, less than half as often as usual, so I give no recommendation for it. It last failed at random "
+                f"on {last:%B} {last.day}.")
+    return (f"{text}, the last time on {last:%B} {last.day}. It may be fixed, renamed, or removed, so I give no "
+            "recommendation for it.")
 
 
-def page(project, details, recommendations, stopped_jobs, repeated_jobs, random_jobs):
+def stopped_test(test, start):
+    """Say why a test that failed at random often in the last four weeks gets no recommendation."""
+    last = test["last_failure"]
+    return (f"{code(test['test'])} failed at random in {test['failed_runs']} runs of {test['pull_requests']} pull requests in "
+            f"the last four weeks of the data, but not once after {last:%B} {last.day}. It may be fixed, renamed, or removed, "
+            "so I give no recommendation for it"
+            + (" and leave out its failures when I choose the job to start with." if start else "."))
+
+
+def page(project, details, recommendations, stopped_jobs, stopped_tests, repeated_jobs, random_jobs):
     repository = project["repository"]
     failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
     first, last = details["window_start"], details["window_end"] - timedelta(days=1)
@@ -151,7 +167,9 @@ def page(project, details, recommendations, stopped_jobs, repeated_jobs, random_
         "## What to do",
         "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)
         or "No rule gives a recommendation for this project.",
-        *[stopped(job) for job in stopped_jobs],
+        *[stopped(job, details["window_end"]) for job in stopped_jobs],
+        *[stopped_test(test, any(item["recommendation"].startswith("Start with") for item in recommendations))
+          for test in stopped_tests],
         *([NOTES[repository]] if repository in NOTES else []),
         "## Do reruns help?",
         table(["Measure", "Result"], [
@@ -227,6 +245,10 @@ def main():
         recommendations = rows(db, "select * from analytics.rerun_recommendations order by repository, priority")
         stopped_jobs = rows(db, "select * from analytics.rerun_fix_job_candidates where not still_failing "
                                 "order by repository, random_failures desc, job_group")
+        # The advice names a test only in the projects without a job to fix, so only they need the reason.
+        stopped_tests = rows(db, "select * from analytics.rerun_random_failure_tests where not still_failing "
+                                 "and repository not in (select repository from analytics.rerun_fix_job_candidates "
+                                 "where still_failing) order by repository, rank")
         jobs = {repository: [rows(db, query, [repository]) for query in (REPEATED_JOBS, RANDOM_JOBS)] for repository in details}
 
     PAGES.mkdir(exist_ok=True)
@@ -236,7 +258,8 @@ def main():
         own = [item for item in recommendations if item["repository"] == repository]
         name = repository.split("/")[1] + ".md"
         old = [job for job in stopped_jobs if job["repository"] == repository]
-        (PAGES / name).write_text(page(project, details[repository], own, old, *jobs[repository]), encoding="utf-8",
+        old_tests = [test for test in stopped_tests if test["repository"] == repository]
+        (PAGES / name).write_text(page(project, details[repository], own, old, old_tests, *jobs[repository]), encoding="utf-8",
                                   newline="\n")
         link = f"[{PROJECTS[repository]}](recommendations/{name})"
         summary += [f"| {link} | {advice(item['recommendation'])} | {item['reason']} |" for item in own]

@@ -29,7 +29,7 @@ Every Monday, [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the s
   <img src="images/code-map-light.svg" alt="Map of the code in five steps. 1, collect: capture_data.py, capture_unstarted_runs.py, capture_recovery_times.py, and capture_failed_jobs.py in rerun_study, which share github_actions_api.py, ingest_github.py, and raw_files.py. 2, record: write_manifest.py records the SHA-256 digest of each file in data/raw. 3, build: run_rerun_kpis.py checks the digests and runs dbt, which builds the bronze, silver, and gold layers in DuckDB. 4, export: export_report_data.py writes data/gold. 5, publish: the Power BI report reads data/gold and is refreshed by hand, write_site.py writes the browser report and calls write_study.py for the full study, print_study.mjs prints its PDF when the site is published, and write_project_pages.py reads the analytics tables and writes a page for each project.">
 </picture>
 
-The scripts in `rerun_study/` that are not on the map read the database once, outside the weekly refresh. They choose the projects, count the weeks, check the data, compare periods, and test the prediction model. The pilot and the TypeScript experiment have their own pages: [local pipeline](local-pipeline.md) and [cache experiment](experiments/typescript-go-build-cache-results.md).
+One script of the weekly refresh is not on the map: after the jobs that failed at random are known, [`capture_failure_causes.py`](../rerun_study/capture_failure_causes.py) reads their logs ([Weekly data refresh](data-refresh.md)). The other scripts in `rerun_study/` that are not on the map read the database once, outside the weekly refresh. They choose the projects, count the weeks, check the data, compare periods, and test the prediction model. The pilot and the TypeScript experiment have their own pages: [local pipeline](local-pipeline.md) and [cache experiment](experiments/typescript-go-build-cache-results.md).
 
 ## Layers
 
@@ -117,8 +117,9 @@ The raw files keep only the fields the study uses:
 - Runs: ID, event, status, result, creation time, start time, number of the latest attempt, and whether a bot started it.
 - Attempts: ID, status, result, start time, and whether a bot started it.
 - Jobs: ID, name, runner labels, status, result, start and end time.
+- Causes of random failures: the job, its run and pull request, the cause, and the names of the tests that failed. The logs themselves are not kept.
 
-The API returns many more fields, such as the commit message, the branch, and the login of the person who started the run. Leaving them out keeps the files small, 10 MB for all of them, and keeps names of people out of the repository. The cost is that a new question that needs another field means collecting the data again.
+The API returns many more fields, such as the commit message, the branch, and the login of the person who started the run. Leaving them out keeps the files small, and keeps names of people out of the repository. The cost is that a new question that needs another field means collecting the data again.
 
 ### Manifest
 
@@ -132,7 +133,7 @@ The pipeline loads the manifest into `rerun_input.raw_files`, and `dbt source fr
 
 ### Why the raw files are in git
 
-All raw files together take about 10 MB. In git:
+All raw files together took about 20 MB in December 2026. In git:
 
 - anyone who clones the repository can rebuild every number, without a cloud account or a key;
 - a pull request shows when the data changed, and the manifest shows what changed;
@@ -176,7 +177,7 @@ Before, a script compressed the rows of each table, encoded them as Base64 text,
 | Read it | In any editor or on GitHub | Only with a tool, such as DuckDB or pandas |
 | A pull request shows | Each changed row | That a binary file changed |
 | Column types | None. Power Query sets them in a step. | Kept in the file |
-| Size | 6.7 MB for all tables | Smaller |
+| Size | About 18 MB for all tables in December 2026 | Smaller |
 
 I chose CSV, because the files are in git and small, and seeing what changed in a pull request matters more than the size. Typing the columns in Power Query is one step per table, and the CSV format above leaves no doubt about how to read a value. If the files grow too big for git, Parquet in object storage is the next step, together with the raw files.
 

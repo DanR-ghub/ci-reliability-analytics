@@ -20,7 +20,7 @@ The study covers pull request runs from ten projects. The original window of the
 
 ## What should each project do?
 
-This table and the project pages use all the data and are rebuilt every week ([Weekly data refresh](../data-refresh.md)).
+This table and the project pages are rebuilt every week ([Weekly data refresh](../data-refresh.md)).
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
@@ -39,11 +39,11 @@ This table and the project pages use all the data and are rebuilt every week ([W
 | [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 115 of 312 second reruns succeeded, compared with 1,868 of 2,636 first ones. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Let bots rerun tests, but not builds | 65 of 93 bot reruns succeeded after a failed test, but only 34 of 222 after a failed build. The build reruns that failed again took 292 job hours. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Start with this job: `linux-jammy-py3.10-clang21-asan / test (default, mt-l-x86iavx512-16-128) (all shards)` | It had 11 of the 68 random failures in the four weeks to September 20. |
-| [Trino](recommendations/trino.md) | Fix this test first: `TestWorkerRestart.testStartDuringQuery` | It failed in 18 runs of 17 pull requests. |
 | [Trino](recommendations/trino.md) | Check the failure before a second rerun | 31 of 50 second reruns succeeded, compared with 560 of 686 first ones. |
+| [Trino](recommendations/trino.md) | Start with this job: `build-pt` | It had 11 of the 81 random failures in the four weeks to December 13. |
 | [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 485 failures and passed 390 times on the same commit, the last time on December 4. |
 
-Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each rule needs at least 25 cases. A project that no rule fits gets a job to start with.
+Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each needs at least 25 cases, except for the job to start with.
 
 > **The sections below are a record, and I do not update their numbers.** They show the results of the original window up to November 22, 2026, and what I changed and corrected later. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) takes many of its fixed numbers from here and shows the current results next to them.
 
@@ -356,7 +356,21 @@ Tests did better in every month from June to September. The build reruns that fa
 | Moby | Find the tests that fail at random | Fix `TestRemoveDeadContainersOnDaemonRestart` first |
 | PyTorch | Find the tests that fail at random, and limit the reruns that bots start | Let bots rerun tests, but not builds, and start with `linux-jammy-py3.10-clang21-asan / test` |
 
-The recommendations of the other eight projects stay the same.
+The recommendations of the other eight projects stay the same. The next day, I [added a condition](#a-test-that-had-stopped-failing) for the tests.
+
+### A test that had stopped failing
+
+**What I found.** On December 23, 2026, I checked the advice again. Trino was asked to fix `TestWorkerRestart.testStartDuringQuery`, because it had failed at random in 18 runs in the four weeks to December 13. But Trino had [fixed it](https://github.com/trinodb/trino/pull/32274) on November 25, and it had not failed at random since. The rule looked at the last four weeks and not at the last failure.
+
+The same test hid behind a job. `test (testing/trino-tests)` had the most random failures in these four weeks, 23, but 18 of them came from this test.
+
+**What I changed.** The [rules](rerun-study-protocol.md#recommendations) now recommend a test only if it also failed in the last two weeks of the data. The failures of tests that have stopped no longer count when I choose the job to start with. The tables of tests in the reports still list them, now with the day of the last failure. A dbt test fails if the advice names a test that has stopped. I chose the two weeks after seeing the data.
+
+| Project | Before | Now |
+| --- | --- | --- |
+| Trino | Fix `TestWorkerRestart.testStartDuringQuery` first | Start with `build-pt` |
+
+The recommendations of the other nine projects stay the same.
 
 ## Rebuild the results
 

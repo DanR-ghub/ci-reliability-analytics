@@ -9,7 +9,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 | Results | How many failed runs were rerun and turned green in each project, whether a second rerun helps, and who started the reruns. |
 | Cost of reruns | The estimated cost of reruns at GitHub list prices, the job hours on the projects' own machines, and the jobs that start again most often. |
 | Over time | Two charts from the month in which every project has data, as in Power BI: one line per project of the rerun rate, the recovery, or the cost per green run by month, and the estimated cost of reruns in each complete month. Below them, notes on the changes in the projects' CI and a table of every complete month. [Results over time](analysis/trends-over-time.md) explains it. |
-| Random failures | How often job failures passed on the same commit, why jobs failed at random in the last four weeks, the job with the most random failures in each project, and the tests that failed at random most often. As in Power BI, the causes and tests do not follow the date filter. |
+| Random failures | How often job failures passed on the same commit, why jobs failed at random in the last four weeks, the job with the most random failures in each project, and the tests that failed at random most often, with the day of their last failure. As in Power BI, the causes and tests do not follow the date filter. |
 | Recommendations | What each project should do, and a link to the page with its numbers. The projects of Microsoft, Meta, and Google open the columns of cards, and the columns end at about the same height. In each column the more important project comes first: a job to fix first, then more recommendations, then more failed runs. |
 | Run evidence | The failed runs that were rerun, newest first, with a link to each run on GitHub. One page for each project lists all of its runs. |
 
@@ -21,7 +21,7 @@ The [browser report](https://danr-ghub.github.io/ci-reliability-analytics/) show
 - **The same rules for small groups.** The charts hide second reruns under 25, and fewer than 10 runs rerun by people or by bots, also after filtering. The jobs that start again most often need 100 partial reruns. The table shows the top job of each project, or the top ten of a selected or highlighted project.
 - **A link to share.** The address keeps the page, the filters, and the highlighted project.
 
-Some things are only in the Power BI report: the reruns and jobs of each run, and drill-through between pages. The recommendations come from all the data, so their page has no filters and always shows every project.
+Some things are only in the Power BI report: the reruns and jobs of each run, and drill-through between pages. The filters do not change the recommendations, so their page has none and always shows every project.
 
 ## Why GitHub Pages
 
@@ -29,7 +29,7 @@ I needed a free way to publish the results that anyone can open from a link.
 
 - **GitHub Pages** is free for public repositories and serves the files from this repository. Each change goes through the same pull request and check as the rest of the code.
 - **Power BI Publish to web** needs a Power BI work or school account, and an administrator has to allow public embed codes. I do not want the report to depend on a tenant setting.
-- **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The browser can filter 40,288 failed runs by itself, so static files are enough.
+- **A Python dashboard**, for example Streamlit, needs a server that runs all the time. The browser can filter more than 40,000 failed runs by itself, so static files are enough.
 
 The page loads no files from other servers. Without JavaScript it still shows the full report for all projects on one long page, only without the filters.
 
@@ -70,11 +70,11 @@ The [Site checks workflow](../.github/workflows/site-checks.yml) runs on every p
 | Links | [lychee](https://lychee.cli.rs/) | A link to a file or a heading that does not exist, in the site or in any Markdown file. Links to this repository on GitHub are checked against the files of the pull request. |
 | Size | [`test_site_size.py`](../tests/test_site_size.py) | More than 500 KB for the first view, or more than 100 KB for a project page, compressed as GitHub Pages sends them. |
 
-Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to runs on GitHub, about 9,600 on the project pages, one for each failed run that was rerun, because their IDs come from the data, which the pipeline checks.
+Links to other websites are checked every Tuesday, not in pull requests, so that a site that is down for a moment does not fail my change. That check skips the links to runs on GitHub, more than 10,000 on the project pages, one for each failed run that was rerun, because their IDs come from the data, which the pipeline checks.
 
 When I added the checks, axe found no problems on any page. To be sure that the check works at all, I added an image without a description and text with too little contrast to a page, and axe reported both.
 
-The first view sends 337 KB today, and the weekly refresh adds about 10 KB a week. In December 2026 it came close to the first limit of 400 KB. I stored the run IDs and row numbers as differences, which saved 54 KB, and raised the limit to 500 KB, which leaves about 16 weeks. Before then the report should load the data in parts, for example the run IDs and the jobs only when a page needs them.
+The first view sent about 350 KB in the middle of December 2026, and the weekly refresh adds about 10 KB a week. Earlier that month it came close to the first limit of 400 KB. I stored the run IDs and row numbers as differences, which saved 54 KB, and raised the limit to 500 KB, which leaves about 15 weeks. Before then the report should load the data in parts, for example the run IDs and the jobs only when a page needs them.
 
 Playwright, axe-core, and their dependencies are pinned in [`package-lock.json`](../package-lock.json), lychee by its version in the workflow, and every action by its commit. To run the browser checks locally:
 

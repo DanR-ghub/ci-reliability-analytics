@@ -34,8 +34,16 @@ main_causes as (
     qualify failures >= 25 and failures >= 0.5 * with_log
 ),
 
--- The test to fix when tests are the main cause, but none failed in 5 runs of the last four weeks. It failed in at least
--- 5 runs of all the logs, and in at least 3 pull requests of the last four weeks, so it still fails.
+-- The test that failed in the most runs of the last four weeks, if it still fails.
+frequent_tests as (
+    select *
+    from {{ ref('rerun_random_failure_tests') }}
+    where still_failing
+    qualify row_number() over (partition by repository order by rank) = 1
+),
+
+-- The test to fix when tests are the main cause, but no test above still fails. It failed in at least 5 runs of all the
+-- logs, in at least 3 pull requests of the last four weeks, and at least once in the last two weeks.
 lasting_tests as (
     select
         repository,
@@ -44,8 +52,10 @@ lasting_tests as (
         count(distinct pull_request) as pull_requests,
         max(created_at) as last_failure
     from (select *, unnest(tests) as test from {{ ref('rerun_random_failure_causes') }})
+    join {{ ref('int_rerun_periods') }} as p using (repository)
     group by repository, test
     having count(distinct run_id) >= 5 and count(distinct pull_request) filter (where recent) >= 3
+        and max(created_at) >= any_value(p.window_end) - interval 14 day
     qualify row_number() over (
         partition by repository
         order by count(distinct run_id) filter (where recent) desc, count(distinct run_id) desc, max(created_at) desc, test
@@ -161,7 +171,9 @@ select
             '{:,} of {:,} random failures came from a download or another server, not from a test.',
             c.failures, c.with_log)
         when t.test is not null then format(
-            'It failed in {:,} runs of {:,} pull requests.', t.failed_runs, t.pull_requests)
+            'It failed in {:,} runs of {:,} pull requests in the four weeks to {}, the last time on {}.', t.failed_runs,
+            t.pull_requests, strftime(timezone('UTC', p.window_end) - interval 1 day, '%B %-d'),
+            strftime(timezone('UTC', t.last_failure), '%B %-d'))
         else format(
             'It failed in {:,} runs of {:,} pull requests since {}, the last time on {}.', l.failed_runs, l.pull_requests,
             strftime(timezone('UTC', g.first_log), '%B %-d'), strftime(timezone('UTC', l.last_failure), '%B %-d'))
@@ -169,7 +181,8 @@ select
 from spread as s
 join main_causes as c using (repository)
 join first_logs as g using (repository)
-left join {{ ref('rerun_random_failure_tests') }} as t on t.repository = s.repository and t.rank = 1
+join {{ ref('int_rerun_periods') }} as p using (repository)
+left join frequent_tests as t on t.repository = s.repository
 left join lasting_tests as l on l.repository = s.repository
 where s.recent_random_failures >= 25
     and (c.cause in ('machine', 'download') or (c.cause = 'test' and coalesce(t.test, l.test) is not null))
@@ -223,6 +236,7 @@ where s.reruns >= 25 and s.center + s.margin < 0.5
 
 -- Where to start when the random failures are spread over many jobs and the logs give no advice, or when no rule fits
 -- the project at all: the job with the most random failures in its last four weeks, or before them if it had none.
+-- Failures of tests that have stopped failing since do not count for the choice, but the sentence gives all of them.
 start_jobs as (
     select
         j.*,
@@ -233,7 +247,8 @@ start_jobs as (
     join {{ ref('int_rerun_periods') }} as p using (repository)
     where j.random_failures > 0
     qualify row_number() over (
-        partition by j.repository order by j.recent_random_failures desc, j.random_failures desc, j.job_group
+        partition by j.repository
+        order by j.recent_without_stopped_tests desc, j.recent_random_failures desc, j.random_failures desc, j.job_group
     ) = 1
 )
 

@@ -131,8 +131,8 @@ REASONS_PL = [
      "Po {0} awariach uruchomiono go ponownie i przeszedł na tym samym commicie {1}, ostatnio {2}."),
     (rf"Together, their shards ran again after {COUNT} failures and passed {COUNT} times on the same commit\.",
      "Ich shardy uruchomiono ponownie łącznie po {0} awariach i przeszły na tym samym commicie {1}."),
-    (rf"It failed in {COUNT} runs of {COUNT} pull requests\.",
-     "Padł w {0} przebiegach z {1} pull requestów."),
+    (rf"It failed in {COUNT} runs of {COUNT} pull requests in the four weeks to {DAY}, the last time on {DAY}\.",
+     "Padł w {0} przebiegach z {1} pull requestów w czterech tygodniach do {2}, ostatnio {3}."),
     (rf"The machine was lost in {COUNT} of {COUNT} random failures\.",
      "Utracono maszynę w {0} z {1} losowych awarii."),
     (rf"{COUNT} of {COUNT} random failures came from a download or another server, not from a test\.",
@@ -431,6 +431,9 @@ def collect(gold, analytics, results):
         p.cause_missing = own.get("No log", 0)
         p.cause_counts = [own.get(cause, 0) for cause in CAUSES]
         p.main_cause = max(CAUSES, key=lambda cause: own.get(cause, 0)) if p.cause_logs else None
+    # How many random failures have a log that the rules could read, in all the data.
+    values |= records(analytics, "select count(*) as all_random, count(*) filter (where cause <> 'no log') as read_logs "
+                                 "from analytics.rerun_random_failure_causes")[0]
     values["gate_months"] = records(gold, """
         select month,
             sum(rerun_runs) filter (where first_result = 'failure') as rerun,
@@ -525,6 +528,7 @@ def claims(v, fixed):
         (all(p.rate_started > p.rate_reported for p in P.values() if p.unstarted),
          "leaving out the runs that never started raises every rerun rate"),
         (P["pytorch"].bot_recovery < P["pytorch"].person_recovery, "a person's rerun helps more often in PyTorch"),
+        (P["pytorch"].name in v["bot_test_projects"], "the advice lets the PyTorch bots rerun tests, but not builds"),
         (P["airflow"].bot_recovery > P["airflow"].person_recovery, "a bot's rerun helps more often in Airflow"),
         (all(abs(p.first_success - p.second_success) < 0.1 for p in seconds),
          "outside the projects with the second-rerun advice, the first and second reruns succeed about as often"),

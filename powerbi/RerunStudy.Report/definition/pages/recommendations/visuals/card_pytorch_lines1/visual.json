@@ -586,11 +586,11 @@
   },
   "name": "card_pytorch_lines1",
   "position": {
-    "x": 47,
-    "y": 272,
+    "x": 456,
+    "y": 145,
     "z": 2801,
     "width": 378,
-    "height": 131,
-    "tabOrder": 2603
+    "height": 187,
+    "tabOrder": 2903
   }
 }
