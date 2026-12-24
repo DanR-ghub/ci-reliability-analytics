@@ -19,17 +19,19 @@ const duration = (value) =>
   value < 1 ? "under 1 min" : value < 60 ? `${value.toFixed(0)} min` : `${(value / 60).toFixed(1)} h`;
 const dash = "–";
 
-// The same 95% interval as the Recovery Interval measure in Power BI.
-function bounds(count, total) {
+// The same 95% interval as the Recovery Interval measure in Power BI. Runs of the same week often fail together, so the
+// interval is as wide as for `fewer` times fewer runs: fewerRuns of the project, from all its weeks.
+export function bounds(count, runs, fewer) {
+  const total = runs / fewer;
   const z = 1.959963984540054;
-  const rate = count / total;
+  const rate = count / runs;
   const centre = (rate + z ** 2 / (2 * total)) / (1 + z ** 2 / total);
   const half = (z * Math.sqrt((rate * (1 - rate)) / total + z ** 2 / (4 * total ** 2))) / (1 + z ** 2 / total);
   return [centre - half, centre + half];
 }
 
-export function wilson(count, total) {
-  const [low, high] = bounds(count, total);
+export function interval(count, runs, fewer) {
+  const [low, high] = bounds(count, runs, fewer);
   return `${(low * 100).toFixed(0)}–${(high * 100).toFixed(0)}%`;
 }
 
@@ -282,7 +284,9 @@ function bars(title, items, series, { colors = ["s0", "s1"], top = null, focus =
     return `<li><button type="button" class="row${state}" data-project="${escape(project)}" data-key="${key}:${escape(project)}" ` +
       `aria-pressed="${project === focus}"><span class="label">${name(label)}</span><span class="marks">${marks}</span></button></li>`;
   });
-  const body = items.length ? `<ul class="bars">${rows.join("")}</ul>` : `<p class="empty">${empty || "No project has enough data with these filters."}</p>`;
+  // A percent sign is wider than a digit, so the longest value gets one more.
+  const room = Math.max(0, ...items.flatMap(({ texts }) => texts.map((text) => text.length))) + 1;
+  const body = items.length ? `<ul class="bars" style="--room:${room}ch">${rows.join("")}</ul>` : `<p class="empty">${empty || "No project has enough data with these filters."}</p>`;
   return `<figure class="chart"><figcaption><h3>${title}</h3>${legend}</figcaption>${body}</figure>`;
 }
 
@@ -295,7 +299,7 @@ function results(projects, focus) {
   const rows = order.map((p) => ({
     project: p.repository,
     cells: [escape(p.name), number(p.failed), number(p.rerun), percent(p.rerunRate), number(p.green),
-      p.recovery === null ? dash : percent(p.recovery), p.rerun ? wilson(p.green, p.rerun) : dash,
+      p.recovery === null ? dash : percent(p.recovery), p.rerun ? interval(p.green, p.rerun, p.fewerRuns) : dash,
       p.minutesToGreen === null ? dash : minutes(p.minutesToGreen)],
   }));
   const shown = (key) => order.filter((p) => p[key] !== null);
@@ -310,7 +314,7 @@ ${tiles([["Workflow runs", number(sum(chosen, "workflowRuns"))], ["Failed runs",
 <div class="panel">${bars("Does a second rerun help?", [...shown("firstSuccess")].sort(by("firstSuccess")).map((p) => ({ project: p.repository, label: p.name, values: [p.firstSuccess, p.secondSuccess], texts: [percent(p.firstSuccess, 0), percent(p.secondSuccess, 0)] })), ["First rerun succeeded", "Second rerun succeeded"], { top: 1, focus, empty: "No project has 25 second reruns with these filters." })}</div>
 <div class="panel">${bars("Who started the rerun?", [...shown("afterPerson")].sort(by("afterPerson")).map((p) => ({ project: p.repository, label: p.name, values: [p.afterPerson, p.afterBot], texts: [percent(p.afterPerson, 0), percent(p.afterBot, 0)] })), ["Green after a person reran it", "Green after a bot reran it"], { colors: ["s0", "s2"], top: 1, focus, empty: "No project has 10 runs rerun by people and 10 by bots with these filters." })}${starters(projects)}</div>
 </div>
-<p class="note">Recovery is the share of rerun failures that later turned green. Time to green is the median time from the end of the failed run to the end of the first successful rerun. The second and third charts leave out small groups: under 25 second reruns, under 10 runs rerun by people or by bots, or projects where bots start at least half of the reruns.</p>
+<p class="note">Recovery is the share of rerun failures that later turned green. Its 95% interval is wider in projects where runs of the same week often fail together. Time to green is the median time from the end of the failed run to the end of the first successful rerun. The second and third charts leave out small groups: under 25 second reruns, under 10 runs rerun by people or by bots, or projects where bots start at least half of the reruns.</p>
 </section>`;
 }
 
@@ -521,7 +525,7 @@ function overTime(data, state, focus) {
     cells: [escape(p.name), m.label, weeksText(m), number(m.failed),
       m.rerunRate === null ? dash : few(m.failed, percent(m.rerunRate)),
       m.recovery === null ? dash : few(m.rerun, percent(m.recovery)),
-      m.rerun >= ENOUGH ? wilson(m.green, m.rerun) : dash, cents(m.usd),
+      m.rerun >= ENOUGH ? interval(m.green, m.rerun, p.fewerRuns) : dash, cents(m.usd),
       m.costPerGreenRun === null ? dash : few(m.green, cents(m.costPerGreenRun))],
   })));
   const source = (link) => (link.includes("/pull/") ? "Pull request" : link.includes("/commit/") ? "Commit" : "Workflow history");
@@ -541,7 +545,7 @@ function overTime(data, state, focus) {
 </div>` : `<p class="empty">The charts start in ${startLabel}, when every project has data. The table below lists the earlier months.</p>`}</div>
 ${list ? `<div class="panel"><h3>What changed in the projects’ CI</h3><ol class="trend-notes">${list}</ol></div>` : ""}
 <div class="panel">${table("Results by month", ["Project", "Month", "Weeks", "Failed runs", "Rerun rate", "Recovery", "95% interval", "Cost", "Per green run"], rows, { numeric: [3, 4, 5, 6, 7, 8], focus, rows: 10 })}</div>
-<p class="note">The charts start in ${startLabel}, when every project has data, and the table also lists the complete months before it. A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The charts count the cost of every month, not only of the cost month, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
+<p class="note">The charts start in ${startLabel}, when every project has data, and the table also lists the complete months before it. A share or an average needs 25 runs behind it: the rerun rate 25 failed runs, recovery 25 rerun failures, and the cost per green run 25 runs that turned green. The 95% interval is that of the recovery, and it is wider in projects where runs of the same week often fail together. A month with fewer is a small dot in the chart and gray in the table, and above the scale it shows as a triangle at the top. The charts count the cost of every month, not only of the cost month, at <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing">GitHub list prices</a>. The date filter picks months, and the project filter picks the lines.</p>
 </section>`;
 }
 

@@ -37,13 +37,15 @@ table Runs
 		formatString: 0.0%
 		lineageTag: 160a39e6-0d4c-5a28-842a-eff1e7208fdd
 
-	/// 95% Wilson interval for Recovery Rate.
+	/// 95% interval for the Recovery Rate of one project. Empty for several projects together.
+	/// The interval is as wide as for fewer runs, because runs of the same week often fail together.
 	measure 'Recovery Interval' =
 			VAR k = [Recovered Runs]
-			VAR n = [Rerun Runs]
+			VAR total = [Rerun Runs]
+			VAR n = DIVIDE(total, [Recovery Times Fewer Runs])
 			RETURN IF(n > 0,
 			    VAR z = 1.959963984540054
-			    VAR p = k / n
+			    VAR p = k / total
 			    VAR centre = (p + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)
 			    VAR half = z * SQRT(p * (1 - p) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
 			    RETURN FORMAT((centre - half) * 100, "0", "en-US") & "–" & FORMAT((centre + half) * 100, "0", "en-US") & "%")

@@ -52,6 +52,24 @@ test("the filters and the highlight change the report and the address", async ({
   await expect(page).toHaveURL(/index\.html$/);
 });
 
+test("the length of every bar matches its value", async ({ page }) => {
+  for (const id of ["results", "cost", "random"]) {
+    await open(page, `index.html#${id}`);
+    const charts = await page.locator(".bars:visible:has(.fill)").evaluateAll((lists) => lists.map((list) => ({
+      // The length of a full bar, from each bar long enough to measure. The longest bars must not shrink to make room.
+      full: [...list.querySelectorAll(".fill")].filter((fill) => parseFloat(fill.style.width) > 20)
+        .map((fill) => fill.getBoundingClientRect().width / parseFloat(fill.style.width) * 100),
+      outside: [...list.querySelectorAll(".value")]
+        .filter((value) => value.getBoundingClientRect().right > list.getBoundingClientRect().right + 0.5).length,
+    })));
+    expect(charts.length).toBeGreaterThan(0);
+    for (const { full, outside } of charts) {
+      expect(Math.max(...full) / Math.min(...full)).toBeLessThan(1.02);
+      expect(outside).toBe(0);
+    }
+  }
+});
+
 test("the recommendations show every project and have no filters", async ({ page }) => {
   await open(page, "index.html?project=netty%2Fnetty&focus=netty%2Fnetty#recommendations");
   await expect(page.locator("#filters")).toBeHidden();
@@ -232,6 +250,29 @@ test("the Polish study has no accessibility problems in either theme and links b
   await expect(page.locator("nav.toc a").last()).toHaveClass(/study-link/);
   await page.locator("nav.toc a.study-link").click();
   await expect(page).toHaveURL(/\/index\.html$/);
+});
+
+test("the numbers on the axes of the study do not cover each other", async ({ page }) => {
+  for (const address of ["study.html", "pl/study.html"]) {
+    await page.goto(address);
+    const covered = await page.locator(".hchart").evaluateAll((charts) => charts.filter((chart) => {
+      const places = [...chart.querySelectorAll(".ticks span")].map((tick) => tick.getBoundingClientRect());
+      return places.some((place, i) => i > 0 && place.left < places[i - 1].right);
+    }).map((chart) => chart.closest("figure").id));
+    expect(covered, address).toEqual([]);
+  }
+});
+
+test("every table of the study fits on the printed page", async ({ page }) => {
+  // The width between the margins of an A4 page in style.css, 180 mm, at 96 pixels an inch.
+  await page.setViewportSize({ width: 680, height: 960 });
+  await page.emulateMedia({ media: "print" });
+  for (const address of ["study.html", "pl/study.html"]) {
+    await page.goto(address);
+    const cut = await page.locator(".paper figure.table .scroll").evaluateAll((tables) => tables
+      .filter((table) => table.scrollWidth > table.clientWidth).map((table) => table.closest("figure").id));
+    expect(cut, address).toEqual([]);
+  }
 });
 
 test.describe("without JavaScript", () => {

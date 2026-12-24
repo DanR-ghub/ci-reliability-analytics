@@ -46,6 +46,12 @@ table Projects
 			RETURN IF(Company <> "", Company)
 		lineageTag: e9741035-9285-5e19-819e-663b76bc2fb4
 
+	/// How many times fewer independent runs would be as certain about the recovery of the project. Empty for several projects.
+	measure 'Recovery Times Fewer Runs' = IF(HASONEVALUE(Projects[Repository]), MAX(Projects[Recovery Fewer Runs]))
+		isHidden
+		formatString: 0.00
+		lineageTag: 4c8e1f37-2b96-4d0a-9f51-7a3d6e2c8b04
+
 	column Repository
 		dataType: string
 		lineageTag: b244ec45-2fbf-55a7-94e0-b3a9f66f6610
@@ -115,14 +121,23 @@ table Projects
 		summarizeBy: none
 		sourceColumn: Has Cost Month
 
+	/// How many times fewer independent runs would be as certain about the recovery, from how much the weeks of the project differ.
+	column 'Recovery Fewer Runs'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 91d5b7e2-60ac-4f3e-8c17-d2f4a9063b58
+		summarizeBy: none
+		sourceColumn: Recovery Fewer Runs
+
 	partition Projects = m
 		mode: import
 		source =
 				let
 					Source = ReadReportTable("report_projects"),
-					Columns = Table.SelectColumns(Source, {"repository", "project", "first_day", "last_day", "cost_month", "has_cost_month", "listed_runs", "all_jobs_read"}),
-					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"first_day", type date}, {"last_day", type date}, {"cost_month", type date}, {"has_cost_month", type logical}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}}, "en-US"),
-					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"first_day", "First Day"}, {"last_day", "Last Day"}, {"cost_month", "Cost Month"}, {"has_cost_month", "Has Cost Month"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}})
+					Columns = Table.SelectColumns(Source, {"repository", "project", "first_day", "last_day", "cost_month", "has_cost_month", "listed_runs", "all_jobs_read", "recovery_times_fewer_runs"}),
+					Typed = Table.TransformColumnTypes(Columns, {{"repository", type text}, {"project", type text}, {"first_day", type date}, {"last_day", type date}, {"cost_month", type date}, {"has_cost_month", type logical}, {"listed_runs", Int64.Type}, {"all_jobs_read", type logical}, {"recovery_times_fewer_runs", type number}}, "en-US"),
+					Renamed = Table.RenameColumns(Typed, {{"repository", "Repository"}, {"project", "Project"}, {"first_day", "First Day"}, {"last_day", "Last Day"}, {"cost_month", "Cost Month"}, {"has_cost_month", "Has Cost Month"}, {"listed_runs", "Listed Runs"}, {"all_jobs_read", "All Jobs Read"}, {"recovery_times_fewer_runs", "Recovery Fewer Runs"}})
 				in
 					Renamed
 

@@ -385,8 +385,9 @@ section > .panel, section > .grid { margin-top: 16px; }
 .label { text-align: right; font-size: 0.9rem; line-height: 1.25; }
 .owner { display: block; font-size: 0.78rem; color: var(--muted); }
 .marks { display: grid; gap: 2px; }
-.bar { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.fill { display: block; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; }
+/* The value next to the longest bar has its own room, --room. Without it, the longest bars would shrink to the same length. */
+.bar { display: flex; align-items: center; gap: 6px; padding-right: calc(var(--room) + 6px); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.fill { display: block; flex: none; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; }
 .value { white-space: nowrap; }
 .s0 { background: var(--s0); }
 .s1 { background: var(--s1); }
@@ -785,9 +786,14 @@ footer .rights { font-size: 0.82rem; }
   .study main { padding: 0; }
   .paper { max-width: none; font-size: 10.5pt; line-height: 1.5; }
   .paper h2 { margin-top: 1.6em; }
-  .paper h2, .paper h3, .paper h4, .paper figcaption { break-after: avoid; }
+  .paper h2, .paper h3, .paper h4, .paper figcaption, .paper dt { break-after: avoid; }
   .paper p, .paper li { orphans: 3; widows: 3; }
   .paper figure, .paper .box, .paper .timeline li, .paper tr { break-inside: avoid; }
   .paper figure, .paper .box { box-shadow: none; }
+  /* Paper does not scroll, so a table takes smaller print and long row names take two lines, but a count stays whole. */
+  .paper figure table { font-size: 8.5pt; }
+  .paper figure th, .paper figure td { padding: 5px 6px; }
+  .paper figure tbody th { white-space: normal; }
+  .paper figure td .muted { white-space: nowrap; }
   .paper a { color: inherit; }
 }

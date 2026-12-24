@@ -109,6 +109,7 @@ python scripts/refresh_data.py --now 2026-12-14T00:00:00Z
 ## What it does not update
 
 - **PyTorch.** GitHub lists none of its pull request runs for whole weeks, for example 0 runs from October 5 to 11, 2026. The collection stops at an empty week, so PyTorch stays the sample of June 1 to September 20, 2026.
+- **The adjustment for many comparisons.** I calculated the [227 comparisons](analysis/rerun-study-protocol.md#many-comparisons) once, for the runs up to December 13, 2026, and keep them in [`rate_comparisons.csv`](../dbt/seeds/rate_comparisons.csv). The 95% intervals and the recommendations that use them do change every week.
 - **The record of the original study.** The [study protocol](analysis/rerun-study-protocol.md) and the [study results](analysis/rerun-study-results.md#do-reruns-help) after the recommendation table describe the data up to November 22, 2026, on purpose. The notes on the trend over time stay as they are until I add new ones.
 
 ## Size

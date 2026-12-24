@@ -537,18 +537,6 @@
     "value": 6186,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/rerun-study-protocol.md#window-and-eligibility"
   },
-  "trend_projects": {
-    "value": 8,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
-  },
-  "trend_pairs": {
-    "value": 21,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
-  },
-  "trend_day": {
-    "value": "2026-11-22",
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a175a19257d3e50c8f55e5a7f712256b845de0c7/docs/analysis/trends-over-time.md#notes-on-larger-changes"
-  },
   "concrete_day": {
     "value": "2026-12-22",
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#recommendations"
@@ -601,24 +589,84 @@
     "value": "2026-10-25",
     "source": "https://github.com/apache/airflow/pull/74889"
   },
-  "week_last_day": {
+  "adjusted_day": {
+    "value": "2026-12-23",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#many-comparisons"
+  },
+  "compared_last_day": {
     "value": "2026-12-13",
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#many-comparisons"
   },
-  "week_wider_projects": {
-    "value": 9,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  "family_error": {
+    "value": 0.05,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#many-comparisons"
   },
-  "week_times_wider": {
-    "value": 2.5,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  "missed_points": {
+    "value": 0.2,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#many-comparisons"
   },
-  "week_low": {
-    "value": 0.227,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  "missed_low": {
+    "value": 0.03,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#many-comparisons"
   },
-  "week_high": {
-    "value": 0.454,
-    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are"
+  "missed_high": {
+    "value": 0.18,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#many-comparisons"
+  },
+  "causes_day": {
+    "value": "2026-12-23",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-i-check-the-rules"
+  },
+  "killed_downloads": {
+    "value": 110,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-i-check-the-rules"
+  },
+  "log_sample": {
+    "value": 90,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-i-check-the-rules"
+  },
+  "log_sample_agreed": {
+    "value": 86,
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-i-check-the-rules"
+  },
+  "corrected_causes": {
+    "value": [
+      {
+        "cause": "Test",
+        "before": 3115,
+        "after": 3236,
+        "vscode_before": 860,
+        "vscode_after": 895
+      },
+      {
+        "cause": "Download or other server",
+        "before": 1418,
+        "after": 1507,
+        "vscode_before": 209,
+        "vscode_after": 152
+      },
+      {
+        "cause": "Lost machine",
+        "before": 613,
+        "after": 724,
+        "vscode_before": 1,
+        "vscode_after": 112
+      },
+      {
+        "cause": "Time limit",
+        "before": 250,
+        "after": 281,
+        "vscode_before": 191,
+        "vscode_after": 216
+      },
+      {
+        "cause": "Unknown",
+        "before": 802,
+        "after": 450,
+        "vscode_before": 412,
+        "vscode_after": 298
+      }
+    ],
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-i-check-the-rules"
   }
 }

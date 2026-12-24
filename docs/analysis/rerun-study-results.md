@@ -10,7 +10,7 @@ These are the numbers up to December 13, 2026, and they are rebuilt every week. 
 
 The study covers pull request runs from ten projects. The original window of the study covers 56 days, or 41 weeks for Angular and Netty, which rerun fewer runs. The [protocol](rerun-study-protocol.md) defines the measures, and [How I chose and checked the data](../../rerun_study/README.md) explains the sample.
 
-**I corrected two errors in this data in December 2026.** I had counted runs in which no job ever started, and PyTorch runs that a job stopped on purpose, as failed. Later I added the runs from June 1 and changed the rules of the recommendations. [What I corrected and changed](#what-i-corrected-and-changed) lists every step.
+**In December 2026, I corrected two errors in this data that changed the main results.** I had counted runs in which no job ever started, and PyTorch runs that a job stopped on purpose, as failed. Later I added the runs from June 1 and changed the rules of the recommendations. [What I corrected and changed](#what-i-corrected-and-changed) lists every step.
 
 ## What should each project do?
 
@@ -51,6 +51,9 @@ Each project has its own page with all of its numbers. The same [rules](rerun-st
 | December 8 | [New recommendation rules](#new-recommendation-rules): the shards of a job count as one job, every job with many random failures is named, and it must still fail at random. | The recommendations of nine projects changed, and every project had one again. |
 | December 22 | [Concrete advice for every project](#concrete-advice-for-every-project), instead of asking to find the tests that fail at random. | The recommendations of Moby and PyTorch changed. |
 | December 23 | A recommended test must [still fail](#a-test-that-had-stopped-failing), and failures that come only from [tests that have stopped](#a-job-that-failed-because-of-stopped-tests) no longer count for a job. | The recommendations of Trino and VS Code changed. |
+| December 23 | **Error:** the logs of 110 failures in VS Code [showed a killed program](rerun-study-protocol.md#how-i-check-the-rules), and I had counted them as downloads. The rules also called too many failures unknown. | The cause changed in 471 of the 6,198 failures with a log. The unknown ones fell from 12.9% to 7.3%. No recommendation changed. |
+| December 23 | The 95% intervals [allow for runs of the same week](rerun-study-protocol.md#how-certain-the-rates-are) that fail together. | They are wider in nine projects, the most in PyTorch. The rates and the recommendations did not change. |
+| December 23 | I [adjusted the comparisons](rerun-study-protocol.md#many-comparisons) for their number. | 64 of 106 differences are confirmed, but only 1 of 22 between two months. The others can be chance. |
 | December 23 | I added the missing prices of [two kinds of GitHub machines](rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns). | The reruns of June cost $10 more in CPython, and four months in Angular cost $4 more together. |
 
 ## Do reruns help?
@@ -265,7 +268,9 @@ The other six recommendations stay the same.
 
 **New problems in the data.** GitHub listed every new week completely. Of the 29,533 new runs that GitHub reports as failed, 4,485 never started a job, and they do not count as failed runs, as in the original window. No new run was stopped by a CI gate, because the PyTorch gate started on September 15. 11 new runs are left out by the eligibility rules, for example because they had not finished when I read them.
 
-Ten projects mean ten comparisons for each question, and I did not adjust the threshold for that. The new weeks also give more months for the [trend over time](trends-over-time.md#notes-on-larger-changes), where eight projects had a change between two months that chance does not explain.
+Ten projects mean ten comparisons for each question, and I did not adjust the threshold for that. The new weeks also give more months for the [trend over time](trends-over-time.md#notes-on-larger-changes), where eight projects had a change between two months that looked larger than chance.
+
+**Added on December 23, 2026.** The results above stay as the rules of #78 gave them. After the [adjustment for many comparisons](rerun-study-protocol.md#many-comparisons), none of them is confirmed. The higher recovery of containerd in the summer has an adjusted p-value of 0.415, so it can also be chance. For the new weeks, the values are 0.553 in containerd and 1 in Moby and CPython.
 
 ## A quarter of the failed runs never started
 

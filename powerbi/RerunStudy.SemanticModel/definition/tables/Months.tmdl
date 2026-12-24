@@ -42,13 +42,15 @@ table Months
 		formatString: 0.0%
 		lineageTag: cb12f8a0-77f6-51e9-afe0-901a012d0289
 
-	/// 95% Wilson interval for Month Recovery. Empty under 25 rerun failures, as in the browser report.
+	/// 95% interval for the Month Recovery of one project. Empty under 25 rerun failures, as in the browser report.
+	/// The interval is as wide as for fewer runs, because runs of the same week often fail together. The project's weeks give one number for all its months.
 	measure 'Month Recovery Interval' =
 			VAR k = [Month Green Runs]
-			VAR n = [Month Rerun Runs]
-			RETURN IF(n >= 25,
+			VAR total = [Month Rerun Runs]
+			VAR n = DIVIDE(total, [Recovery Times Fewer Runs])
+			RETURN IF(total >= 25 && n > 0,
 			    VAR z = 1.959963984540054
-			    VAR p = k / n
+			    VAR p = k / total
 			    VAR centre = (p + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)
 			    VAR half = z * SQRT(p * (1 - p) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
 			    RETURN FORMAT((centre - half) * 100, "0", "en-US") & "–" & FORMAT((centre + half) * 100, "0", "en-US") & "%")

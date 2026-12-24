@@ -16,16 +16,16 @@ Pull request runs of [python/cpython](https://github.com/python/cpython) from Ju
 | Workflow runs | 20,653 |
 | Failed runs | 3,943 |
 | Failed runs that were rerun | 1,026 of 3,943 (26.0%) |
-| Turned green after a rerun | 859 of 1,026 (83.7%, 81.3–85.9%) |
-| First rerun succeeded | 791 of 1,026 (77.1%, 74.4–79.6%) |
-| Second rerun succeeded | 42 of 98 (42.9%, 33.5–52.7%) |
+| Turned green after a rerun | 859 of 1,026 (83.7%, 79.2–87.4%) |
+| First rerun succeeded | 791 of 1,026 (77.1%, 71.3–82.0%) |
+| Second rerun succeeded | 42 of 98 (42.9%, 30.9–55.7%) |
 | Green after a person reran it | 859 of 1,026 (83.7%) |
 | Typical time to green | 1.3 h |
 | Middle half of runs | 34 min – 10.0 h |
 | Typical wait before the successful rerun | 58 min |
 | Typical length of that rerun | 20 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

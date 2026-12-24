@@ -42,9 +42,13 @@ Z = 1.959963984540054
 # The figures and tables in the order of the text. Their numbers follow from it.
 FIGURES = ["recovery", "first_study", "funnel", "rerun_rate", "second", "waiting", "cost", "automatic", "periods",
            "unstarted", "gate"]
-TABLES = ["sample", "random_jobs", "causes", "prediction", "months", "unstarted", "recommendations"]
+TABLES = ["sample", "random_jobs", "causes", "corrected_causes", "prediction", "months", "families", "compared", "unstarted",
+          "recommendations"]
 # The causes of random failures, in the order of report_failure_causes. "No log" is left out of the shares.
 CAUSES = ["Test", "Download or other server", "Lost machine", "Time limit", "Unknown"]
+# The families of comparisons of the seed rate_comparisons, in the order of their table.
+FAMILIES = ["rerun-rate-months", "recovery-months", "rerun-rate-projects", "recovery-projects", "recovery-new-weeks",
+            "rerun-rate-summer", "recovery-summer", "second-rerun", "bot-reruns"]
 MONTH_NAMES = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
            "November", "December"],
@@ -74,6 +78,25 @@ LABELS = {
         "top_share": "Share of the job", "original": "Original window", "all_data": "All the data",
         "with_log": "With a log", "causes": CAUSES,
         "too_few": "fewer than 25 reruns",
+        "cause": "Cause", "causes_before": "All projects before", "causes_after": "All projects now",
+        "vscode_before": "VS Code before", "vscode_after": "VS Code now",
+        "question": "Question", "comparisons": "Comparisons", "held_before": "Differences before",
+        "holds": "Confirmed now", "compared": "Compared", "first_share": "First share", "second_share": "Second share",
+        "p_value": "p‑value", "adjusted": "Adjusted p‑value",
+        "confirmed": "Confirmed", "yes": "yes", "no": "no",
+        "pairs": {"second rerun": "First and second rerun", "reruns by bots": "Half and the reruns by bots",
+                  "tests": "Reruns by bots after a failed build and after a failed test",
+                  "bot": "First rerun by a person and by a bot"},
+        "families": {
+            "rerun-rate-months": "Did the rerun rate change from one month to the next?",
+            "recovery-months": "Did the recovery change from one month to the next?",
+            "rerun-rate-projects": "Which projects have a different rerun rate?",
+            "recovery-projects": "Which projects have a different recovery?",
+            "recovery-new-weeks": "Is the recovery different in the new weeks?",
+            "rerun-rate-summer": "Is the rerun rate different in the summer?",
+            "recovery-summer": "Is the recovery different in the summer?",
+            "second-rerun": "Does a second rerun succeed less often than the first?",
+            "bot-reruns": "Do the results about the reruns of bots hold?"},
         "test_runs": "Test runs", "simple_rule": "Simple rule", "model": "Model", "difference": "Difference",
         "advice": "Recommendation", "why": "Why", "month": "Month", "with_gate": "With the gate runs",
         "without_gate": "Without them", "first_study": "first study",
@@ -101,6 +124,25 @@ LABELS = {
         "with_log": "Z logiem", "causes": ["Test", "Pobieranie lub inny serwer", "Utracona maszyna", "Limit czasu",
                                            "Nieznana"],
         "too_few": "mniej niż 25 ponowień",
+        "cause": "Przyczyna", "causes_before": "Wszystkie projekty przed", "causes_after": "Wszystkie projekty teraz",
+        "vscode_before": "VS Code przed", "vscode_after": "VS Code teraz",
+        "question": "Pytanie", "comparisons": "Porównania", "held_before": "Różnice przed poprawką",
+        "holds": "Potwierdzone teraz", "compared": "Porównanie", "first_share": "Pierwszy odsetek",
+        "second_share": "Drugi odsetek", "p_value": "Wartość p", "adjusted": "Poprawiona wartość p",
+        "confirmed": "Potwierdzona", "yes": "tak", "no": "nie",
+        "pairs": {"second rerun": "Pierwsze i drugie ponowienie", "reruns by bots": "Połowa i ponowienia przez boty",
+                  "tests": "Ponowienia przez boty po awarii buildu i po awarii testu",
+                  "bot": "Pierwsze ponowienie przez człowieka i przez bota"},
+        "families": {
+            "rerun-rate-months": "Czy odsetek ponowień zmienił się z miesiąca na miesiąc?",
+            "recovery-months": "Czy skuteczność zmieniła się z miesiąca na miesiąc?",
+            "rerun-rate-projects": "Które projekty mają inny odsetek ponowień?",
+            "recovery-projects": "Które projekty mają inną skuteczność?",
+            "recovery-new-weeks": "Czy w nowych tygodniach skuteczność jest inna?",
+            "rerun-rate-summer": "Czy latem odsetek ponowień jest inny?",
+            "recovery-summer": "Czy latem skuteczność jest inna?",
+            "second-rerun": "Czy drugie ponowienie udaje się rzadziej niż pierwsze?",
+            "bot-reruns": "Czy wyniki o ponowieniach przez boty się utrzymują?"},
         "test_runs": "Ponowienia testowe", "simple_rule": "Prosta reguła", "model": "Model", "difference": "Różnica",
         "advice": "Rekomendacja", "why": "Dlaczego", "month": "Miesiąc", "with_gate": "Z przebiegami bramki",
         "without_gate": "Bez nich", "first_study": "pierwsze badanie",
@@ -186,6 +228,10 @@ class Formats:
             return "–"
         return f"{self.number(low * 100, digits)}–{self.number(high * 100, digits)}%"
 
+    def p_value(self, value):
+        """0.012, or <0.001 for smaller ones."""
+        return Markup("&lt;" + self.number(0.001, 3)) if value < 0.001 else self.number(value, 3)
+
     def usd(self, value, digits=2):
         if value is None:
             return "–"
@@ -256,9 +302,8 @@ class Formats:
 
 
 def wilson(successes, trials):
-    """The 95% Wilson interval of a share, the same as in the reports. None below 25 trials."""
-    if not trials or trials < 25:
-        return None, None
+    """The 95% Wilson interval of a share if all runs were independent. The intervals of the ten projects are wider: they
+    come from rerun_rate_intervals, which allows for runs of the same week that fail together."""
     p = successes / trials
     centre = (p + Z**2 / (2 * trials)) / (1 + Z**2 / trials)
     half = Z * sqrt(p * (1 - p) / trials + Z**2 / (4 * trials**2)) / (1 + Z**2 / trials)
@@ -337,6 +382,8 @@ def collect(gold, analytics, results):
         from analytics.rerun_automatic_reruns where assumption = 'never pass'""")}
     # The jobs that failed at random, with the shards of a job counted as one job, as in the recommendations.
     random_jobs = {row["repository"]: row for row in records(analytics, RANDOM_JOBS)}
+    intervals = {row["repository"]: row for row in records(analytics, "select repository, low, high "
+                                                           "from analytics.rerun_rate_intervals where share = 'recovery'")}
     corrections = records(gold, """
         select repository, first_result, sum(runs) as runs, sum(rerun_runs) as rerun_runs,
             sum(recovered_runs) as recovered_runs
@@ -346,7 +393,7 @@ def collect(gold, analytics, results):
     for repository, project in projects.items():
         result = by_result[repository]
         failed, rerun, green = result["failed_runs"], result["rerun_runs"], result["recovered_runs"]
-        low, high = wilson(green, rerun)
+        interval, plain = intervals[repository], wilson(green, rerun)
         person = starters.get(repository, {}).get("person", {"rerun_runs": 0, "recovered_runs": 0})
         bot = starters.get(repository, {}).get("bot", {"rerun_runs": 0, "recovered_runs": 0})
         count = numbers[repository]
@@ -363,7 +410,8 @@ def collect(gold, analytics, results):
             all_jobs_read=project["all_jobs_read"], listed_runs=project["listed_runs"],
             runs_on_github=project["runs_on_github"], has_cost=project["has_cost_month"],
             runs=result["workflow_runs"], failed=failed, rerun=rerun, green=green,
-            rate=ratio(rerun, failed), recovery=ratio(green, rerun), low=low, high=high,
+            rate=ratio(rerun, failed), recovery=ratio(green, rerun), low=interval["low"], high=interval["high"],
+            plain_low=plain[0], plain_high=plain[1],
             person_rerun=person["rerun_runs"], person_green=person["recovered_runs"],
             bot_rerun=bot["rerun_runs"], bot_green=bot["recovered_runs"],
             bot_share=ratio(bot["rerun_runs"], bot["rerun_runs"] + person["rerun_runs"]),
@@ -434,6 +482,8 @@ def collect(gold, analytics, results):
     # How many random failures have a log that the rules could read, in all the data.
     values |= records(analytics, "select count(*) as all_random, count(*) filter (where cause <> 'no log') as read_logs "
                                  "from analytics.rerun_random_failure_causes")[0]
+    # The comparisons of the study with their adjusted p-values, calculated once with the runs before December 14, 2026.
+    values["comparisons"] = records(analytics, "select * from staging.rate_comparisons")
     values["gate_months"] = records(gold, """
         select month,
             sum(rerun_runs) filter (where first_result = 'failure') as rerun,
@@ -495,7 +545,24 @@ def claims(v, fixed):
     v["cause_main"] = {cause: [p.name for p in logged if p.main_cause == cause] for cause in CAUSES}
     v["no_logs"] = [p.name for p in v["projects"] if p.cause_missing and not p.cause_logs]
     v["few_causes"] = [p.name for p in logged if p.cause_logs < 25]
-    seconds = [p for p in P.values() if p.second_reruns >= 25 and p.name not in v["second_projects"]]
+    # The chart of second reruns leaves out the projects where bots start most reruns, as in the reports.
+    shown = [p for p in P.values() if p.second_reruns >= 25]
+    v["second_shown"] = [p for p in shown if p.bot_share < 0.5]
+    v["second_by_bots"] = sorted(p.name for p in shown if p.bot_share >= 0.5)
+    seconds = [p for p in v["second_shown"] if p.name not in v["second_projects"]]
+    # The comparisons are fixed, so these numbers change only if the method does. The advice follows the newest weeks.
+    comparisons = v["comparisons"]
+    name = lambda repository: next(p.name for p in P.values() if p.repository == repository)
+    family = lambda *names: [c for c in comparisons if c["family"] in names]
+    count = lambda rows: (sum(c["held_before"] for c in rows), sum(c["holds"] for c in rows))
+    v["held_before"], v["held_now"] = count(comparisons)
+    v["months_before"], v["months_now"] = count(family("rerun-rate-months", "recovery-months"))
+    v["pairs_before"], v["pairs_now"] = count(family("rerun-rate-projects", "recovery-projects"))
+    v["month_change"] = next(c for c in family("rerun-rate-months") if c["holds"])
+    v["second_unconfirmed"] = [name(c["project"]) for c in family("second-rerun")
+                               if not c["holds"] and name(c["project"]) in v["second_projects"]]
+    v["new_weeks"] = {c["project"].split("/")[1]: c for c in family("recovery-new-weeks")}
+    v["summer_containerd"] = next(c for c in family("recovery-summer") if c["project"] == "containerd/containerd")
     weekly = sorted((p for p in P.values() if p.auto_usd is not None), key=lambda p: -p.auto_usd)
     month = lambda repository, number: next(m for m in v["months"]
                                             if m["repository"] == repository and m["month"].month == number)
@@ -536,6 +603,14 @@ def claims(v, fixed):
         (all(any(r["project"] == p.name for r in v["recommendations"]) for p in P.values()),
          "every project gets a recommendation"),
         (min(summer) > max(autumn), "containerd turned more failures green in each summer month than in October and November"),
+        ([c["family"] for c in comparisons if c["family"].endswith("-months") and c["holds"]] == ["rerun-rate-months"]
+         and v["month_change"]["project"] == "angular/angular" and v["month_change"]["difference"] < 0,
+         "only the fall of the Angular rerun rate is confirmed among the changes between months"),
+        (not any(c["holds"] for c in family("recovery-new-weeks", "rerun-rate-summer", "recovery-summer")),
+         "no comparison of #78 is confirmed after the adjustment"),
+        (not any(c["holds"] for c in family("bot-reruns") if (c["first"], c["second"]) == ("person", "bot")),
+         "no difference between the reruns of people and of bots is confirmed"),
+        (all(c["held_before"] for c in comparisons if c["holds"]), "every confirmed difference also held before"),
         (v["unpriced"] == ["PyTorch (Meta)"], "only PyTorch has no cost month"),
         (started == {"angular/angular", "netty/netty"} and P["angular"].first_day == P["netty"].first_day,
          "only Angular and Netty start on another day than the other projects"),
@@ -626,7 +701,7 @@ class Document:
                  ("Docker Compose", F["first_compose_green"], F["first_compose_rerun"])]
         rows = []
         for name, green, rerun in first:
-            low, high = wilson(green, rerun) if rerun >= 25 else _wilson_any(green, rerun)
+            low, high = wilson(green, rerun)
             rows.append((f"{name} ({L['first_study']})", green / rerun, low, high, green, rerun))
         for p in sorted(self.values["projects"], key=lambda p: -p.rerun)[:3]:
             rows.append((p.name, p.recovery, p.low, p.high, p.green, p.rerun))
@@ -644,8 +719,11 @@ class Document:
         steps = [(L["funnel_runs"], v["total_runs"]), (L["funnel_reported"], v["total_reported"]),
                  (L["funnel_failed"], v["total_failed"]), (L["funnel_rerun"], v["total_rerun"]),
                  (L["funnel_green"], v["total_green"])]
-        step = 20000
-        ticks = [(value, f.number(value)) for value in range(0, (v["total_runs"] // step + 1) * step + 1, step)]
+        # A round step that leaves at most five numbers on the axis, because the runs grow every week and longer rows of
+        # numbers cover each other.
+        step = next(size * 10 ** power for power in range(1, 9) for size in (1, 2, 5)
+                    if v["total_runs"] <= 4 * size * 10 ** power)
+        ticks = [(value, f.number(value)) for value in range(0, v["total_runs"] + step, step)]
         chart = charts.bars([(label, count, f.number(count)) for label, count in steps], ticks[-1][0], ticks, L["count"])
         table = charts.data_table([L["stage"], L["count"]], [[label, (f.number(count), count)] for label, count in steps],
                                   L["data"])
@@ -663,7 +741,7 @@ class Document:
 
     def _second(self):
         f, L = self.fmt, self.label
-        rows = [p for p in sorted(self.values["projects"], key=lambda p: -p.second_reruns) if p.second_reruns >= 25]
+        rows = sorted(self.values["second_shown"], key=lambda p: -p.second_reruns)
         chart = charts.dumbbells([(p.name, p.first_success, p.second_success,
                                    f"{f.share(p.first_success, 0)} → {f.share(p.second_success, 0)}") for p in rows],
                                  1.0, self._percent_ticks(), L["share"])
@@ -776,6 +854,40 @@ class Document:
         body = [[escape(p.name), f.number(p.cause_logs), *(f.share(n / p.cause_logs, 0) for n in p.cause_counts)] for p in rows]
         return [L["project"], L["with_log"], *L["causes"]], body, {1, 2, 3, 4, 5, 6}
 
+    def _table_corrected_causes(self):
+        f, L = self.fmt, self.label
+        rows = self.fixed["corrected_causes"]
+        columns = ("before", "after", "vscode_before", "vscode_after")
+        total = {column: sum(row[column] for row in rows) for column in columns}
+        body = [[L["causes"][CAUSES.index(row["cause"])],
+                 *(f"{f.share(row[c] / total[c])} <span class=\"muted\">{f.number(row[c])}</span>" for c in columns)] for row in rows]
+        return [L["cause"], L["causes_before"], L["causes_after"], L["vscode_before"], L["vscode_after"]], body, {1, 2, 3, 4}
+
+    def _table_families(self):
+        """The families of comparisons, with the differences found before the adjustment and confirmed after it."""
+        f, L = self.fmt, self.label
+        body = []
+        for family in FAMILIES:
+            rows = [c for c in self.values["comparisons"] if c["family"] == family]
+            body.append([L["families"][family], *(f.number(n) for n in (
+                len(rows), sum(c["held_before"] for c in rows), sum(c["holds"] for c in rows)))])
+        return [L["question"], L["comparisons"], L["held_before"], L["holds"]], body, {1, 2, 3}
+
+    def _table_compared(self):
+        """Every comparison behind the advice on second reruns and on bots, confirmed or not."""
+        f, L = self.fmt, self.label
+        names = {p.repository: p.name for p in self.values["projects"]}
+        rows = [c for family in ("second-rerun", "bot-reruns") for c in sorted(
+            (c for c in self.values["comparisons"] if c["family"] == family), key=lambda c: c["p_value"])]
+        share = lambda green, runs: f"{f.share(green / runs, 0)} <span class=\"muted\">{f.of(green, runs)}</span>"
+        # The reruns by bots are compared with half of them, so the first share has no runs.
+        body = [[escape(names[c["project"]]), L["pairs"][c["second"]],
+                 c["first"] if c["first_runs"] is None else share(c["first_successes"], c["first_runs"]),
+                 share(c["second_successes"], c["second_runs"]), f.p_value(c["p_value"]), f.p_value(c["adjusted_p_value"]),
+                 L["yes" if c["holds"] else "no"]] for c in rows]
+        head = [L["project"], L["compared"], L["first_share"], L["second_share"], L["p_value"], L["adjusted"], L["confirmed"]]
+        return head, body, {2, 3, 4, 5}
+
     def _table_months(self):
         """The recovery of each project by month. A month with fewer than 25 rerun failures is shown in gray."""
         f, L = self.fmt, self.label
@@ -856,14 +968,6 @@ def translate_recommendation(language, recommendation, reason):
     return advice, why
 
 
-def _wilson_any(successes, trials):
-    """The Wilson interval also below 25 trials, only to show how wide it is in the first study."""
-    p = successes / trials
-    centre = (p + Z**2 / (2 * trials)) / (1 + Z**2 / trials)
-    half = Z * sqrt(p * (1 - p) / trials + Z**2 / (4 * trials**2)) / (1 + Z**2 / trials)
-    return centre - half, centre + half
-
-
 def environment(language):
     fmt = Formats(language)
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(STUDY), undefined=jinja2.StrictUndefined,
@@ -873,6 +977,7 @@ def environment(language):
                        long_month=fmt.long_month)
     env.filters["words"] = fmt.words
     env.filters["points"] = fmt.points
+    env.filters["p"] = fmt.p_value
     env.filters["listing"] = fmt.listing
     env.globals.update(of=fmt.of, interval=fmt.interval, days=fmt.days)
     return env, fmt

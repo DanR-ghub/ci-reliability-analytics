@@ -18,12 +18,13 @@ AFTER = 1_500
 MACHINE = re.compile(
     r"AWS interrupted the EC2 Spot|runner has received a shutdown signal|lost communication with the server"
     r"|Failed to launch runner|The hosted runner encountered an error")
-KILLED = re.compile(r"exit(?:ed with)? code 137\b")
+KILLED = re.compile(r"exit(?:ed with)? code 137\b|\bexited with 137\b")
+# A name in quotes after "Could not resolve" is a file that a build could not find, not a download.
 DOWNLOAD = re.compile(
-    r"Could not (?:resolve|collect|transfer)|[Cc]onnection (?:reset|refused|timed out|closed)|ETIMEDOUT|ECONNRESET"
+    r"Could not (?:resolve(?! \")|collect|transfer)|[Cc]onnection (?:reset|refused|timed out|closed)|ETIMEDOUT|ECONNRESET"
     r"|UND_ERR_|SocketTimeoutException|SSLError|Max retries exceeded|max retries|stream error: stream ID"
-    r"|i/o timeout|no healthy upstream|status code: 5\d\d|HTTP (?:Error |response code: |status )?5\d\d"
-    r"|\b50[0234]:? (?:Bad|Service|Gateway|Internal)|Response code (?:5\d\d|618)|returned error: (?:429|[56]\d\d)"
+    r"|i/o timeout|no healthy upstream|status code:? (?:429|5\d\d)|HTTP (?:Error |response code: |status )?(?:429|5\d\d)"
+    r"|\b50[0234]:? (?:Bad|Service|Gateway|Internal)|Response code (?:403|429|5\d\d|618)|returned error: (?:429|[56]\d\d)"
     r"|error sending request|request error while|answered with HTTP|Unexpected HTTP response|unexpected status"
     r"|anonymous token|toomanyrequests|quota exhausted|Failed to fetch|[Ff]ailed to (?:download|copy|resolve)"
     r"|Downloading from \S+ failed|Unable to (?:fetch|download)|download the requested|Can't get Docker image"
@@ -33,9 +34,13 @@ DOWNLOAD = re.compile(
     r"|429: Too Many Requests|writing layer blob|failed to reserve cache|there is no version of|Internet unreachable"
     r"|> Could not find \S+:\S+:\S+|FileNotFoundException: https?://|process \"/bin/sh -c curl|from daemon: (?:Head|Get) "
     r"|['\"]gh['\"], ['\"]api['\"]|\(EPERM\): pnpm install"
-    r"|EXECUTOR_LIFECYCLE_SCRIPT_FAILED|cypress postinstall|install: `node install\.js` exited")
-TIMEOUT = re.compile(r"has timed out after \d+|exceeded the maximum execution time|^Timeout reached|^\| TimeoutError"
-                     r"|was not published within|timed out after \d+ retries"
+    r"|EXECUTOR_LIFECYCLE_SCRIPT_FAILED|cypress postinstall|install: `node install\.js` exited"
+    r"|npm (?:ERR!|error) code (?:E404|E5\d\d|EIDLETIMEOUT)|curl: \(\d+\) |429: This request was rate-limited"
+    r"|ERR_PNPM_(?:NO_MATURE_MATCHING_VERSION|MINIMUM_RELEASE_AGE_VIOLATION)|Failed to \w+Artifact: "
+    r"|Could not download the |: Premature EOF|unable to access 'https?://"
+    r"|Error when performing the request to https?://")
+TIMEOUT = re.compile(r"has timed out after \d+|exceeded the maximum execution time|^Timeout reached|^\s*\| TimeoutError"
+                     r"|was not published within|ContainerLaunchException: Timed out waiting|timed out after \d+ (?:retries|seconds)"
                      r"|^Some tasks were terminated on timeout", re.M)
 
 
@@ -47,6 +52,8 @@ def clean(log):
 
 def _go(text):
     names = set(re.findall(r"^\s*--- FAIL: (\S+) \(", text, re.M)) | set(re.findall(r"^=== FAIL: \S+ (\S+) \(", text, re.M))
+    # A test that writes to its log after it has ended stops all the others.
+    names |= set(re.findall(r"^panic: Log in goroutine after (\S+) has completed", text, re.M))
     # A test fails when one of its parts fails, so only the part is named.
     return {name for name in names if not any(other.startswith(name + "/") for other in names)}
 
@@ -89,7 +96,7 @@ def _unittest(text):
 def _trino_product(text):
     """Trino's product tests print the stack trace of each failure. Its last test line names the test."""
     names = set()
-    for block in re.split(r"^\[FAILURE\] ", text, flags=re.M)[1:]:
+    for block in re.split(r"^\[(?:FAILURE|ERROR)\] ", text, flags=re.M)[1:]:
         lines = re.findall(r"^\s+at io\.trino\.tests\.product\.[\w.]*?(Test\w+\.test\w+)\(", block[:20_000], re.M)
         if lines:
             names.add(lines[-1])
@@ -119,6 +126,19 @@ def _nextest(text):
     return set(last)
 
 
+def _cargo(text):
+    # A test that stops the whole program has no result. Its name is on the last line.
+    return set(re.findall(r"^test (\S+) \.\.\. FAILED$", text, re.M)) | set(
+        re.findall(r"^note: test exited abnormally.*\ntest (\S+) \.\.\.\s*$", text, re.M))
+
+
+def _playwright(text):
+    """Playwright runs failed tests again. The tests that it lists as flaky passed in the end."""
+    return {re.sub(r":\d+:\d+ › ", " › ", name) for part in re.findall(
+        r"^(?:##\[notice\])?  \d+ failed\n((?: {4}(?:\[[^]\n]+\] › )?\S+:\d+:\d+ › .+\n)+)", text, re.M)
+        for name in re.findall(r"^ {4}(?:\[[^]\n]+\] › )?(.+?) *$", part, re.M)}
+
+
 def _mocha(text):
     names = set()
     for block in re.findall(r"^ +\d+ failing\n(.*?)(?=\n##\[|\Z)", text, re.M | re.S):
@@ -141,7 +161,8 @@ def _mocha(text):
 
 def failed_tests(text):
     """The names of the tests that failed in the end, sorted."""
-    readers = (_go, _ginkgo, _maven, _pytest, _unittest, _trino_product, _bazel, _jest, _vitest, _nextest, _mocha)
+    readers = (_go, _ginkgo, _maven, _pytest, _unittest, _trino_product, _bazel, _jest, _vitest, _nextest, _cargo,
+               _playwright, _mocha)
     names = set().union(*(reader(text) for reader in readers))
     if _ginkgo(text):
         # Ginkgo runs inside one Go test, such as TestCRISuite, which fails with any of its tests.

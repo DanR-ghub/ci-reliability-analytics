@@ -32,11 +32,38 @@ Power BI cannot mark single months on a line, so its chart leaves a gap in the l
 
 ## Notes on larger changes
 
-I looked for the months in which a result changes more than chance explains: two months in a row, each with at least 25 runs, whose 95% intervals do not overlap. With the runs up to November 22, eight projects had 21 such pairs of months, for the rerun rate or the recovery. Ten projects, two measures, and up to nine pairs of months make many comparisons, so some of these changes are chance. The intervals also treat runs of the same week as independent, so they [can be too narrow](rerun-study-protocol.md#how-certain-the-rates-are).
+I looked for the months in which a result seems to change more than chance explains: two months in a row, each with at least 25 runs, whose 95% intervals do not overlap. With the runs up to November 22, eight projects had 21 such pairs of months, for the rerun rate or the recovery. Ten projects, two measures, and up to nine pairs of months make many comparisons, so some of these changes are chance. The intervals that I used here also treated the runs of a week as independent, so they were [too narrow](rerun-study-protocol.md#how-certain-the-rates-are).
 
 On December 23, 2026, I looked again with the runs up to December 13. November is now complete, and I left out December, which is still in progress. The same eight projects have 22 such pairs. The new one is the rerun rate of Netty, which rose again in November.
 
-The rule that puts a week in a month matters too. With the Monday rule that I used until December 7, the changes in Moby and the rise in Angular from March to April passed the test, and the changes in CPython, in Trino from July to August and from October to November, in Netty from March to April, and in the PyTorch rerun rate from August to September did not. Moving one week to the next month is enough to cross the line, which is one more sign that a single change between two months can be chance.
+**Only one of the 22 changes is confirmed.** On the same day, I [adjusted them for many comparisons](rerun-study-protocol.md#many-comparisons) and for runs of the same week that fail together. Only the fall of the rerun rate in Angular from February to March still holds. Each of the others can be chance, even where a change in the project's CI fits it. That does not mean that nothing changed, because the method misses many real changes between two months. I keep the notes, because they describe what the projects did, and mark the changes as possibly chance.
+
+| Project | Share | Months | From | To | p-value | Adjusted p-value | Confirmed |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| Angular | Rerun rate | February to March | 16% (48 of 299) | 4% (12 of 315) | under 0.001 | 0.012 | yes |
+| Trino | Recovery | June to July | 94% (131 of 140) | 79% (99 of 126) | 0.002 | 0.077 | no |
+| Netty | Rerun rate | September to October | 19% (35 of 180) | 6% (20 of 342) | 0.003 | 0.191 | no |
+| Trino | Recovery | October to November | 82% (73 of 89) | 97% (68 of 70) | 0.007 | 0.284 | no |
+| Netty | Recovery | February to March | 46% (21 of 46) | 76% (38 of 50) | 0.016 | 0.620 | no |
+| CPython | Rerun rate | August to September | 30% (139 of 462) | 21% (95 of 449) | 0.021 | 1.000 | no |
+| Trino | Rerun rate | July to August | 26% (126 of 493) | 18% (122 of 662) | 0.025 | 1.000 | no |
+| Next.js | Rerun rate | August to September | 29% (443 of 1,521) | 21% (417 of 1,975) | 0.029 | 1.000 | no |
+| Netty | Rerun rate | October to November | 6% (20 of 342) | 14% (25 of 174) | 0.041 | 1.000 | no |
+| Netty | Rerun rate | March to April | 30% (50 of 165) | 15% (23 of 152) | 0.043 | 1.000 | no |
+| Airflow | Rerun rate | October to November | 13% (237 of 1,821) | 26% (133 of 507) | 0.079 | 1.000 | no |
+| Next.js | Rerun rate | September to October | 21% (417 of 1,975) | 27% (400 of 1,487) | 0.103 | 1.000 | no |
+| PyTorch | Recovery | June to July | 22% (28 of 125) | 42% (76 of 181) | 0.108 | 1.000 | no |
+| PyTorch | Recovery | August to September | 23% (18 of 78) | 53% (24 of 45) | 0.122 | 1.000 | no |
+| VS Code | Rerun rate | June to July | 39% (401 of 1,029) | 28% (288 of 1,012) | 0.152 | 1.000 | no |
+| VS Code | Rerun rate | August to September | 30% (356 of 1,174) | 39% (619 of 1,572) | 0.161 | 1.000 | no |
+| PyTorch | Recovery | July to August | 42% (76 of 181) | 23% (18 of 78) | 0.181 | 1.000 | no |
+| PyTorch | Rerun rate | July to August | 25% (181 of 726) | 17% (78 of 467) | 0.217 | 1.000 | no |
+| VS Code | Rerun rate | October to November | 38% (803 of 2,118) | 30% (293 of 967) | 0.238 | 1.000 | no |
+| PyTorch | Rerun rate | June to July | 18% (125 of 695) | 25% (181 of 726) | 0.241 | 1.000 | no |
+| PyTorch | Rerun rate | August to September | 17% (78 of 467) | 10% (45 of 439) | 0.294 | 1.000 | no |
+| Airflow | Rerun rate | September to October | 9% (99 of 1,089) | 13% (237 of 1,821) | 0.419 | 1.000 | no |
+
+The rule that puts a week in a month matters too. With the Monday rule that I used until December 7, the changes in Moby and the rise in Angular from March to April passed the test, and the changes in CPython, in Trino from July to August and from October to November, in Netty from March to April, and in the PyTorch rerun rate from August to September did not. Moving one week to the next month is enough to cross the line, which is one more sign that a single change between two months can be chance. The table above uses the Thursday rule.
 
 For each change, I read the history of the project's workflow file through the GitHub API, the jobs that failed in the reruns, and the machines the jobs ran on. The seed [`trend_notes.csv`](../../dbt/seeds/trend_notes.csv) keeps a note for each change that I could tie to a change in the project's CI, or that needs a warning, with a link to the pull request or commit. The reports show it on the chart and below it.
 
@@ -73,4 +100,4 @@ The Airflow change affects the cost: from October 25, many of its jobs run on ma
 
 [rerun-trend.sql](../../powerbi/validation/rerun-trend.sql) calculates every number of the trend from the analytics tables in DuckDB, without `report_months`. [`write_site.py`](../../scripts/write_site.py) stops if the browser report shows a different number, and [rerun-trend.dax](../../powerbi/validation/rerun-trend.dax) reads the same numbers from the Power BI report. The dbt test [`months_add_up_to_projects`](../../dbt/tests/months_add_up_to_projects.sql) checks that the months of each project add up to the whole project.
 
-The notes are written by hand, so their numbers can fall behind the data. Some of them did: after the rule for the weeks changed on December 7 and new weeks arrived, the notes still had the old numbers. I corrected them on December 23, 2026. Since then, the dbt test [`trend_notes_match_the_data`](../../dbt/tests/trend_notes_match_the_data.sql) calculates the numbers of each note again and fails if one of them differs.
+The notes are written by hand, so their numbers can fall behind the data. Some of them did: after the rule for the weeks changed on December 7 and new weeks arrived, the notes still had the old numbers. I corrected them on December 23, 2026. Since then, the dbt test [`trend_notes_match_the_data`](../../dbt/tests/trend_notes_match_the_data.sql) calculates the numbers of each note again and fails if one of them differs. If a note names a change between two months that is not confirmed, the test also fails if the note does not say that it can be chance.

@@ -14,9 +14,9 @@ Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from Ju
 | Workflow runs | 30,576 |
 | Failed runs | 9,616 |
 | Failed runs that were rerun | 2,636 of 9,616 (27.4%) |
-| Turned green after a rerun | 2,041 of 2,636 (77.4%, 75.8–79.0%) |
-| First rerun succeeded | 1,868 of 2,636 (70.9%, 69.1–72.6%) |
-| Second rerun succeeded | 115 of 312 (36.9%, 31.7–42.3%) |
+| Turned green after a rerun | 2,041 of 2,636 (77.4%, 74.7–79.9%) |
+| First rerun succeeded | 1,868 of 2,636 (70.9%, 68.0–73.5%) |
+| Second rerun succeeded | 115 of 312 (36.9%, 28.4–46.2%) |
 | Green after a person reran it | 2,040 of 2,635 (77.4%) |
 | Green after a bot reran it | 1 of 1 |
 | Typical time to green | 31 min |
@@ -24,7 +24,7 @@ Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from Ju
 | Typical wait before the successful rerun | 22 min |
 | Typical length of that rerun | 5 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

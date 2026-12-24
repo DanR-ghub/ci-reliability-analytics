@@ -14,9 +14,9 @@ Pull request runs of [apache/airflow](https://github.com/apache/airflow) from Ju
 | Workflow runs | 37,143 |
 | Failed runs | 7,533 |
 | Failed runs that were rerun | 914 of 7,533 (12.1%) |
-| Turned green after a rerun | 594 of 914 (65.0%, 61.8–68.0%) |
-| First rerun succeeded | 569 of 914 (62.3%, 59.1–65.3%) |
-| Second rerun succeeded | 18 of 72 (25.0%, 16.4–36.1%) |
+| Turned green after a rerun | 594 of 914 (65.0%, 60.9–68.9%) |
+| First rerun succeeded | 569 of 914 (62.3%, 58.5–65.9%) |
+| Second rerun succeeded | 18 of 72 (25.0%, 14.2–40.2%) |
 | Green after a person reran it | 459 of 726 (63.2%) |
 | Green after a bot reran it | 135 of 188 (71.8%) |
 | Typical time to green | 1.1 h |
@@ -24,7 +24,7 @@ Pull request runs of [apache/airflow](https://github.com/apache/airflow) from Ju
 | Typical wait before the successful rerun | 29 min |
 | Typical length of that rerun | 26 min |
 
-The ranges are 95% intervals.
+The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
 
 ## What do reruns cost?
 

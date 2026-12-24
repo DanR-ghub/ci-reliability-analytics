@@ -42,5 +42,23 @@ class StoppedTests(unittest.TestCase):
         self.assertEqual([], pages.stopped_tests([]))
 
 
+class Certainty(unittest.TestCase):
+    def test_the_interval_comes_from_the_model(self):
+        # 31 of 50 second reruns of Trino.
+        interval = {"successes": 31, "runs": 50, "low": 0.4815, "high": 0.7414}
+        self.assertEqual("31 of 50 (62.0%, 48.1–74.1%)", pages.with_interval(31, 50, interval))
+        self.assertEqual("9 of 24", pages.with_interval(9, 24, None))
+        with self.assertRaisesRegex(ValueError, "the page shows 32 of 50"):
+            pages.with_interval(32, 50, interval)
+
+    def test_the_advice_on_second_reruns_says_if_the_difference_can_be_chance(self):
+        advice = [{"recommendation": "Check the failure before a second rerun"}]
+        chance, real = ({"holds": holds, "adjusted_p_value": p} for holds, p in ((False, 0.0764749), (True, 0.0008)))
+        self.assertIn("can also be chance", pages.not_confirmed(advice, chance)[0])
+        self.assertIn("(p = 0.076)", pages.not_confirmed(advice, chance)[0])
+        for recommendations, comparison in ((advice, real), ([], chance), (advice, None)):
+            self.assertEqual([], pages.not_confirmed(recommendations, comparison))
+
+
 if __name__ == "__main__":
     unittest.main()

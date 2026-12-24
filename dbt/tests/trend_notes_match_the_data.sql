@@ -145,9 +145,48 @@ expected(repository, day, words) as (
         case when cuda_week > 0.5 * august_cuda then 'Most came in the week of August 24'
             else 'Most did not come in one week' end
     from pytorch
+),
+
+-- The changes from one month to the next that the notes describe, with the measure that changed.
+month_changes(repository, day, family, first, second) as (
+    values
+        ('angular/angular', date '2026-02-23', 'rerun-rate-months', date '2026-02-01', date '2026-03-01'),
+        ('microsoft/vscode', date '2026-10-16', 'rerun-rate-months', date '2026-10-01', date '2026-11-01'),
+        ('netty/netty', date '2026-09-18', 'rerun-rate-months', date '2026-09-01', date '2026-10-01'),
+        ('netty/netty', date '2026-09-18', 'rerun-rate-months', date '2026-10-01', date '2026-11-01'),
+        ('pytorch/pytorch', date '2026-06-16', 'recovery-months', date '2026-06-01', date '2026-07-01'),
+        ('pytorch/pytorch', date '2026-08-25', 'recovery-months', date '2026-08-01', date '2026-09-01')
+),
+
+-- A note must name every change that did not hold after the adjustment for many comparisons, as one that can be chance.
+chance as (
+    select
+        m.repository,
+        m.day,
+        count(*) filter (where c.holds is null) as missing,
+        count(*) filter (where not c.holds) as not_held,
+        format('The study compares many months, so the {} {} can also be chance.',
+            if(not_held = 1, 'change', 'changes'),
+            string_agg(format('from {} to {}', strftime(m.first, '%B'), strftime(m.second, '%B')), ' and ' order by m.first)
+                filter (where not c.holds)) as words
+    from month_changes as m
+    left join {{ ref('rate_comparisons') }} as c
+        on c.family = m.family and c.project = m.repository
+        and c.first = strftime(m.first, '%Y-%m') and c.second = strftime(m.second, '%Y-%m')
+    group by m.repository, m.day
 )
 
 select n.repository, n.day, e.words
 from {{ ref('report_trend_notes') }} as n
 left join expected as e on e.repository = n.repository and e.day = n.day
 where e.words is null or not contains(n.note, e.words)
+
+union all
+
+-- Also a note that says so without a comparison that did not hold.
+select n.repository, n.day, coalesce(c.words, 'No comparison of months for this note')
+from {{ ref('report_trend_notes') }} as n
+left join chance as c on c.repository = n.repository and c.day = n.day
+where c.missing > 0
+    or contains(n.note, 'can also be chance') <> (coalesce(c.not_held, 0) > 0)
+    or (c.not_held > 0 and not contains(n.note, c.words))

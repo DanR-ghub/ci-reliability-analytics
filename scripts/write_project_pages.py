@@ -103,14 +103,13 @@ def duration(minutes):
     return f"{minutes:.0f} min" if minutes < 60 else f"{minutes / 60:.1f} h"
 
 
-def with_interval(count, total):
-    """Add the 95% Wilson interval if the group is large enough."""
+def with_interval(count, total, interval):
+    """Add the 95% interval of the share from rerun_rate_intervals if the group is large enough."""
     if not total or total < 25:
         return part(count, total)
-    rate, scale = count / total, 1 + 3.8416 / total
-    margin = 1.96 * (rate * (1 - rate) / total + 0.9604 / total**2) ** 0.5
-    center = rate + 1.9208 / total
-    return f"{count:,} of {total:,} ({rate:.1%}, {100 * (center - margin) / scale:.1f}–{(center + margin) / scale:.1%})"
+    if (interval["successes"], interval["runs"]) != (count, total):
+        raise ValueError(f"The interval is for {interval['successes']} of {interval['runs']}, but the page shows {count} of {total}")
+    return f"{count:,} of {total:,} ({count / total:.1%}, {100 * interval['low']:.1f}–{interval['high']:.1%})"
 
 
 def table(head, body):
@@ -162,7 +161,17 @@ def stopped_tests(tests):
     ] if tests else []
 
 
-def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_jobs, random_jobs):
+def not_confirmed(recommendations, comparison):
+    """Say if the difference behind the advice on second reruns can also be chance."""
+    if not comparison or comparison["holds"] or not any(
+            item["recommendation"] == "Check the failure before a second rerun" for item in recommendations):
+        return []
+    return ["The second rerun succeeds less often than the first, and their 95% intervals do not overlap, so the rule gives "
+            "the advice. But the difference can also be chance: with the runs up to December 13, 2026, it was not confirmed after "
+            f"an [adjustment for many comparisons](../rerun-study-protocol.md#many-comparisons) (p = {comparison['adjusted_p_value']:.3f})."]
+
+
+def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_jobs, random_jobs, intervals, comparison):
     repository = project["repository"]
     failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
     first, last = details["window_start"], details["window_end"] - timedelta(days=1)
@@ -175,6 +184,7 @@ def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_
         "## What to do",
         "\n".join(f"- **{advice(item['recommendation'])}.** {item['reason']}" for item in recommendations)
         or "No rule gives a recommendation for this project.",
+        *not_confirmed(recommendations, comparison),
         *[stopped(job, details["window_start"], details["window_end"]) for job in stopped_jobs],
         *stopped_tests(quiet_tests),
         *([NOTES[repository]] if repository in NOTES else []),
@@ -183,9 +193,11 @@ def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_
             ["Workflow runs", f"{project['workflow_runs']:,}"],
             ["Failed runs", f"{failed:,}"],
             ["Failed runs that were rerun", part(rerun, failed)],
-            ["Turned green after a rerun", with_interval(green, rerun)],
-            ["First rerun succeeded", with_interval(details["first_successes"], details["first_reruns"])],
-            ["Second rerun succeeded", with_interval(details["second_successes"], details["second_reruns"])],
+            ["Turned green after a rerun", with_interval(green, rerun, intervals["recovery"])],
+            ["First rerun succeeded", with_interval(details["first_successes"], details["first_reruns"],
+                                                     intervals["first rerun"])],
+            ["Second rerun succeeded", with_interval(details["second_successes"], details["second_reruns"],
+                                                      intervals.get("second rerun"))],
             ["Green after a person reran it", part(details["people_recovered"], details["people"])],
             *([["Green after a bot reran it", part(details["bots_recovered"], details["bots"])]] if details["bots"] else []),
             ["Typical time to green", duration(project["minutes_to_green"])],
@@ -193,7 +205,8 @@ def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_
             ["Typical wait before the successful rerun", duration(details["waited"] / 60)],
             ["Typical length of that rerun", duration(details["ran"] / 60)],
         ]),
-        "The ranges are 95% intervals.",
+        "The ranges are 95% intervals. They are wider where runs of the same week often fail together "
+        "([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).",
         "## What do reruns cost?",
         *([f"These are list prices for {details['cost_month']:%B %Y}, the last complete month of the data, and not what "
            "the project paid.",
@@ -256,6 +269,9 @@ def main():
         quiet_tests = rows(db, "select * from analytics.rerun_random_failure_tests where not still_failing "
                                "and repository not in (select repository from analytics.rerun_fix_job_candidates "
                                "where still_failing) order by repository, rank")
+        intervals = {(row["repository"], row["share"]): row for row in rows(db, "select * from analytics.rerun_rate_intervals")}
+        comparisons = {row["project"]: row for row in rows(
+            db, "select * from staging.rate_comparisons where family = 'second-rerun'")}
         jobs = {repository: [rows(db, query, [repository]) for query in (REPEATED_JOBS, RANDOM_JOBS)] for repository in details}
 
     PAGES.mkdir(exist_ok=True)
@@ -266,8 +282,9 @@ def main():
         name = repository.split("/")[1] + ".md"
         old = [job for job in stopped_jobs if job["repository"] == repository]
         old_tests = [test for test in quiet_tests if test["repository"] == repository]
-        (PAGES / name).write_text(page(project, details[repository], own, old, old_tests, *jobs[repository]), encoding="utf-8",
-                                  newline="\n")
+        shares = {share: row for (project_of, share), row in intervals.items() if project_of == repository}
+        text = page(project, details[repository], own, old, old_tests, *jobs[repository], shares, comparisons.get(repository))
+        (PAGES / name).write_text(text, encoding="utf-8", newline="\n")
         link = f"[{PROJECTS[repository]}](recommendations/{name})"
         summary += [f"| {link} | {advice(item['recommendation'])} | {item['reason']} |" for item in own]
 
