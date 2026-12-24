@@ -155,6 +155,7 @@
 {% if second_unconfirmed %}<p>W {{ second_unconfirmed|listing }} różnica może też być przypadkiem: <a href="#comparisons">poprawka na wiele porównań</a> jej nie potwierdza. Rada zostaje, bo jej reguła wymaga tylko, żeby oba przedziały 95% się nie nakładały.</p>
 {% endif %}
 {% call figure("second") %}Odsetek pierwszych ponowień, które się udały, i drugich ponowień po pierwszym, które znowu się nie powiodło.{% endcall %}
+<p>We wszystkich dziesięciu projektach razem każde kolejne ponowienie udawało się rzadziej: {{ (by_rerun_number[0][0] / by_rerun_number[0][1])|pct(0) }} pierwszych, {{ (by_rerun_number[1][0] / by_rerun_number[1][1])|pct(0) }} drugich i {{ (by_rerun_number[2][0] / by_rerun_number[2][1])|pct(0) }} trzecich, za każdym razem po ponowieniach, z których żadne się nie powiodło.</p>
 
 <h3 id="time-to-green">Ile trwa, zanim przebieg jest zielony?</h3>
 <p class="answer"><strong>Zwykle od {{ fastest.minutes_to_green|dur }} w {{ fastest.name }} do {{ slowest[-1].minutes_to_green|dur }} w {{ slowest[-1].name }}, a większość tego czasu to czekanie.</strong> W {{ slowest|listing }}, najwolniejszych projektach, większość czasu mija, zanim ktoś uruchomi ponowienie, które się uda. W Moby {{ P.moby.waited_most|pct(0) }} zielonych przebiegów spędziło na czekaniu ponad połowę czasu.</p>
@@ -225,6 +226,16 @@
 <p>{{ ref("compared") }} pokazuje porównania, które stoją za radami o drugim ponowieniu i o botach. Komplet porównań jest w <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/dbt/seeds/rate_comparisons.csv">jednym pliku</a>.</p>
 {% call table("compared") %}Drugie ponowienia wobec pierwszych i ponowienia uruchamiane przez boty, przed poprawką i po niej. Różnica jest potwierdzona, jeśli jej poprawiona wartość p jest mniejsza niż {{ F.family_error|num(2) }}.{% endcall %}
 <p class="limits">Niepotwierdzona różnica nie oznacza, że nic się nie zmieniło. Na wymyślonych wynikach, w których tygodnie wyraźnie się różnią, metoda znalazła tylko od {{ F.missed_low|pct(0) }} do {{ F.missed_high|pct(0) }} prawdziwych zmian o {{ (F.missed_points * 100)|num }} punktów procentowych między miesiącami. Porównania policzyłem raz, {{ F.adjusted_day|day }}, więc cotygodniowe odświeżanie zmienia odsetki i ich przedziały, ale nie te wyniki.</p>
+
+<h3 id="other-studies">Jak wyniki wypadają na tle innych badań?</h3>
+<p class="answer"><strong>W pull requestach innych projektów w Javie ponowienia pomagały dużo rzadziej, więc moje wyniki nie opisują projektów w ogóle.</strong> Te badania znalazłem dopiero wtedy, gdy moje wyniki były już opublikowane, więc pytanie, dane i reguły mojego badania nie pochodzą z nich. {{ ref("studies") }} pokazuje, co w nich zmierzono. Nie liczą dokładnie tego samego, więc mała różnica niewiele znaczy.</p>
+{% call table("studies") %}Wyniki innych badań obok moich. Dwa pierwsze wiersze policzyłem ponownie z danych, które opublikowali ich autorzy, a pozostałe liczby pochodzą z prac.{% endcall %}
+<p>Najbliższe jest badanie Huang i Lin o ponowieniach w {{ F.huang_projects|num }} projektach w Javie z {{ F.huang_year }} roku. Według pracy udało się {{ (F.huang_published[0] / F.huang_published[1])|pct(0) }} ponowień. Ta liczba obejmuje też przebiegi, które wcale nie zaczęły się od awarii, na przykład {{ F.huang_recount.waited_for_approval|num }} takich, które tylko czekały na zgodę. Dlatego policzyłem te dane ponownie i zostawiłem tylko przebiegi, których pierwsza próba się nie powiodła (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#comparison-with-other-studies">jak</a>).</p>
+{% call box("discovery", "Gdzie indziej pull requesty rzadziej przechodziły na zielono", "not-typical") %}
+<p>Wśród wszystkich rodzajów przebiegów na zielono nadal przeszło {{ (F.huang_recount.failed_first[0] / F.huang_recount.failed_first[1])|pct(0) }} z nich, blisko moich {{ (total_green / total_rerun)|pct(0) }}. Ja badam jednak tylko pull requesty, a w nich było to {{ (F.huang_recount.pull_requests[0] / F.huang_recount.pull_requests[1])|pct(0) }} w {{ F.huang_recount.pull_request_projects|num }} projektach. Z tych liczb nie wynika, dlaczego. Tamte przebiegi są z {{ F.huang_year }} roku i tylko z projektów w Javie, a ja wybrałem znane projekty z wieloma ponowieniami, w których ludzie być może lepiej wiedzą, które awarie warto ponowić.</p>
+<p class="changed"><strong>Co to zmieniło:</strong> żadnej liczby, ale <a href="#limits">ograniczenia</a> mówią teraz, że inny projekt nie powinien spodziewać się takiego samego wyniku.</p>
+{% endcall %}
+<p>Inne wyniki są podobne. W danych Huang i Lin też każde kolejne ponowienie udawało się rzadziej: {{ (F.huang_recount.by_rerun_number[0][0] / F.huang_recount.by_rerun_number[0][1])|pct(0) }}, {{ (F.huang_recount.by_rerun_number[1][0] / F.huang_recount.by_rerun_number[1][1])|pct(0) }} i {{ (F.huang_recount.by_rerun_number[2][0] / F.huang_recount.by_rerun_number[2][1])|pct(0) }}, choć część tego spadku bierze się z projektów, w których ponowienia w ogóle pomagają rzadziej. Testy powodują {{ cause_shares["Test"]|pct(0) }} losowych awarii, których log mogłem przeczytać, i są też główną przyczyną w obu badaniach projektów w Javie. W firmie może być inaczej: w TELUS testy to tylko {{ (F.telus_tests[0] / F.telus_tests[1])|pct(0) }}, a na pierwszym miejscu są złe zmienne środowiskowe ({{ (F.telus_variables[0] / F.telus_variables[1])|pct(0) }}).</p>
 </section>
 
 <section aria-labelledby="errors">
@@ -295,7 +306,7 @@
 <h2 id="limits">Ograniczenia</h2>
 <ul>
 <li><strong>Ludzie wybierają, co ponowić.</strong> Skuteczność opisuje awarie, które ktoś postanowił ponowić. Badanie, które ponawiałoby awarie losowo, odpowiadałoby na inne pytanie.</li>
-<li><strong>Dziesięć znanych projektów</strong> to nie wszystkie projekty. Wybrałem je, bo mają wiele ponowień.</li>
+<li><strong>Dziesięć znanych projektów</strong> to nie wszystkie projekty. Wybrałem je, bo mają wiele ponowień. W pull requestach {{ F.huang_recount.pull_request_projects|num }} projektów w Javie ponowienia pomagały rzadziej, więc inny projekt nie powinien spodziewać się takiej samej skuteczności (<a href="#other-studies">Inne badania</a>).</li>
 <li><strong>Tylko przebiegi pull requestów.</strong> Przebiegi na gałęzi głównej albo w kolejkach scalania mogą zachowywać się inaczej.</li>
 <li><strong>Ceny z cennika.</strong> Koszty obejmują jeden miesiąc, pomijają własne maszyny projektów i nie uwzględniają żadnych rabatów.</li>
 <li><strong>Szacowane czasy.</strong> GitHub nie publikuje, kiedy próba się skończyła.</li>

@@ -106,12 +106,13 @@ class FieldTests(unittest.TestCase):
         # first study, the last four weeks of a rule, a test quiet for one to two weeks, two months or two projects that
         # are compared), the two errors in the main results and the third one, what I found on a given day (three
         # problems, three ways to estimate), a number checked twice (by dbt and by SQL), and definitions such as "more
-        # than half of the time". A number that the data can change, such as "three days" or "a third of its runs",
-        # belongs in a field instead.
+        # than half of the time" or the third rerun. The two rows and the two studies are in the table of other studies.
+        # A number that the data can change, such as "three days" or "a third of its runs", belongs in a field instead.
         self.assertEqual(["four weeks", "half", "half of", "six months", "ten open-source",
-                          "ten projects", "ten well-known", "third one", "three problems", "three projects",
+                          "ten projects", "ten well-known", "third", "third one", "three problems", "three projects",
                           "three things", "three ways", "twice", "twice can", "two 95", "two apart", "two errors", "two had",
-                          "two mistakes", "two months", "two parts", "two projects", "two rates", "two weeks"],
+                          "two mistakes", "two months", "two parts", "two projects", "two rates", "two rows", "two studies",
+                          "two weeks"],
                          write_study.stray_number_words("en"))
         # The same in Polish, plus vague words such as "kilka" (a few) and "dwa razy" (twice).
         self.assertEqual(["czterech tygodni", "czterech tygodniach", "dwa błędy", "dwa odsetki", "dwa pierwsze", "dwa razy", "dwie części",
