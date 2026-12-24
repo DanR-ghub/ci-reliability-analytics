@@ -76,6 +76,7 @@ I added these measures on December 3, 2026, while the job data was still being c
 - **Repeated jobs** come from reruns that kept at least one job from the previous attempt. A full rerun starts every job and says nothing about which one failed. Jobs that depend on a failed job also start again, so a high share does not prove that a job is unstable.
   On December 4, 2026, I added [jobs that fail at random](#jobs-that-fail-at-random) to answer that question.
 - **Second reruns** are compared with first reruns using [95% intervals](#how-certain-the-rates-are). Only VS Code and Next.js have many of them, so the other workflows have wide intervals.
+  On December 24, 2026, I also counted the third rerun, after two that both failed, to [compare it with another study](#comparison-with-other-studies). It is counted for all projects together, because most projects have too few of them.
 
 ## Jobs that fail at random
 
@@ -321,3 +322,38 @@ Every project goes through the same SQL, the same thresholds, and the same formu
 | Cost of automatic reruns | In Airflow, three ways to estimate it differ almost four times. | Its page shows no such cost. |
 | Advice for lost machines | Its text names Spot machines, because those are what Airflow loses. | If machines were the main cause in another project, I would have to check this text first. |
 | Notes by hand | The page of VS Code has a note on how its jobs changed, and the notes on the [trend](trends-over-time.md) cover the changes I could explain. | They explain numbers and change none. |
+
+## Comparison with other studies
+
+I found these studies only when my own results were already published, and compared the results on December 24, 2026. So the question, the sample, and the measures of this study do not come from them. The [study](https://danr-ghub.github.io/ci-reliability-analytics/study.html#other-studies) shows the comparison. I read every number in the paper itself, and [`fixed.json`](../../scripts/study/fixed.json) names the table or section it comes from.
+
+**Which studies.** I looked for studies that measured how often a rerun of a failed CI run succeeds, or what causes failures that go away without a change in the code.
+
+| Study | Data | What differs from this study |
+| --- | --- | --- |
+| [Huang and Lin, 2026](https://jiangnanpro.github.io/assets/pdf/3795771.pdf) (doi 10.1145/3795771) | Reruns in GitHub Actions in 3,320 Java projects in 2023 | They count every run with more than one attempt, on all branches and for all events. The causes come from the 100 cases with the most failed reruns, not from a random sample. |
+| [Ge and Zhang, 2026](https://arxiv.org/abs/2602.02307), preprint | GitHub Actions in 1,960 Java projects, September 2023 to August 2024 | A failure is flaky if the same job passed in another attempt of the same run. The causes come from patterns in the logs. I use only the share of tests. |
+| [Maipradit et al., 2023](https://arxiv.org/abs/2308.10078) | Code reviews of OpenStack, August 2012 to June 2022 | They count versions of a change whose CI failed and was started again, and compare the first result with the last. |
+| [Durieux et al., 2020](https://arxiv.org/abs/2003.11772) | Builds on Travis CI, late 2019 | They report 46.77%, once of the restarted builds and once of those that had failed. |
+| [Aïdasso et al., 2025](https://arxiv.org/abs/2501.04976) | Jobs of 80 projects at TELUS, a company, February 2018 to July 2024 | A category comes from patterns in the logs. One of 46 is a flaky test. |
+
+I did not compare the share of failures that are rerun or the time until a rerun, because these studies define them too differently.
+
+**The data of Huang and Lin, counted again.** Of their 17,034 cases, 12,537 (74%) ended in a success. Their count covers runs whose first attempt did not fail: 5,693 only waited for approval, and for 2,949 the file has no attempts. The authors [published the data](https://github.com/jiangnanpro/Reruns-of-GHA-workflow), so I kept only the runs whose first attempt failed, and counted each once. [`recount_huang_lin.py`](../../rerun_study/recount_huang_lin.py) does this. A run counts as green if any later attempt succeeded.
+
+| Runs | Projects | Failed first and rerun | Turned green | Share |
+| --- | ---: | ---: | ---: | ---: |
+| All | 1,139 | 7,577 | 5,616 | 74% |
+| Pull requests only | 338 | 931 | 489 | 53% |
+
+| Rerun, after reruns that all failed | Reruns | Succeeded | Share | Share with the projects of the third reruns |
+| --- | ---: | ---: | ---: | ---: |
+| First | 7,577 | 4,437 | 59% | 46% |
+| Second | 1,563 | 688 | 44% | 33% |
+| Third | 620 | 201 | 32% | 32% |
+
+The last column shows what the first and second reruns would have if they came from the same projects, in the same proportions, as the third ones. The fall is smaller there, so a part of it comes from projects where reruns help less often in general.
+
+I used `data/dataframes/dataframe_job_rerun_distinct_with_conclusion.csv.gz` at commit `080aa9edd5f54c4e9dc5675ea75bc0f545c37ff3`, with the SHA-256 `d91f6179d8cabdbbc94130b96eacdcaf49155a8f159d42a3bd751708238939d4`. The file is not in this repository, because it is not mine.
+
+**Limits.** Their file does not say whether a job started. In this study, a run that never started a job does not count as failed, so in their data such runs can be among the failed ones. I did not test whether the differences between the studies could be chance. The studies cover other projects, years, and CI services, so I cannot say which of these explains a difference.

@@ -10,6 +10,7 @@ with expected as (
     union all
     select repository, if(rerun_number = 1, 'first rerun', 'second rerun'), sum(reruns), sum(successful_reruns)
     from {{ ref('rerun_success_by_number') }}
+    where rerun_number <= 2
     group by all
 
     union all

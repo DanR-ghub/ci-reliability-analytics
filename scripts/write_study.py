@@ -42,7 +42,8 @@ Z = 1.959963984540054
 # The figures and tables in the order of the text. Their numbers follow from it.
 FIGURES = ["recovery", "first_study", "funnel", "rerun_rate", "second", "waiting", "cost", "automatic", "periods",
            "unstarted", "gate"]
-TABLES = ["sample", "random_jobs", "causes", "corrected_causes", "prediction", "months", "families", "compared", "unstarted",
+TABLES = ["sample", "random_jobs", "causes", "corrected_causes", "prediction", "months", "families", "compared", "studies",
+          "unstarted",
           "recommendations"]
 # The causes of random failures, in the order of report_failure_causes. "No log" is left out of the shares.
 CAUSES = ["Test", "Download or other server", "Lost machine", "Time limit", "Unknown"]
@@ -97,6 +98,15 @@ LABELS = {
             "recovery-summer": "Is the recovery different in the summer?",
             "second-rerun": "Does a second rerun succeed less often than the first?",
             "bot-reruns": "Do the results about the reruns of bots hold?"},
+        "study": "Study", "data_covered": "Data", "counted": "What is counted", "their_result": "Their result", "here": "Here",
+        "and_others": "{} et al., {}", "and": "{} and {}, {}", "preprint": "preprint",
+        "covered": {"huang": "GitHub Actions, Java projects, 2023", "openstack": "OpenStack, 2012–2022",
+                    "travis": "Travis CI, late 2019", "causes": "The 100 cases with the most failed reruns",
+                    "ge": "GitHub Actions, Java projects, 2023–2024", "telus": "TELUS, a company, 2018–2024"},
+        "measures": {"green": "Failed runs that a rerun turned green", "pull_requests": "Only the pull request runs",
+                     "openstack": "Failed versions of a change whose last repeat passed",
+                     "travis": "Restarted builds that went from failing to passing",
+                     "tests": "Random failures caused by a test"},
         "test_runs": "Test runs", "simple_rule": "Simple rule", "model": "Model", "difference": "Difference",
         "advice": "Recommendation", "why": "Why", "month": "Month", "with_gate": "With the gate runs",
         "without_gate": "Without them", "first_study": "first study",
@@ -143,6 +153,15 @@ LABELS = {
             "recovery-summer": "Czy latem skuteczność jest inna?",
             "second-rerun": "Czy drugie ponowienie udaje się rzadziej niż pierwsze?",
             "bot-reruns": "Czy wyniki o ponowieniach przez boty się utrzymują?"},
+        "study": "Badanie", "data_covered": "Dane", "counted": "Co jest liczone", "their_result": "Ich wynik", "here": "Tutaj",
+        "and_others": "{} i in., {}", "and": "{} i {}, {}", "preprint": "preprint",
+        "covered": {"huang": "GitHub Actions, projekty w Javie, 2023", "openstack": "OpenStack, 2012–2022",
+                    "travis": "Travis CI, koniec 2019", "causes": "100 przypadków z największą liczbą nieudanych ponowień",
+                    "ge": "GitHub Actions, projekty w Javie, 2023–2024", "telus": "Firma TELUS, 2018–2024"},
+        "measures": {"green": "Nieudane przebiegi, które ponowienie zmieniło w zielone", "pull_requests": "Tylko przebiegi pull requestów",
+                     "openstack": "Nieudane wersje zmiany, których ostatnie powtórzenie przeszło",
+                     "travis": "Ponowione buildy, które z nieudanych stały się udane",
+                     "tests": "Losowe awarie spowodowane przez test"},
         "test_runs": "Ponowienia testowe", "simple_rule": "Prosta reguła", "model": "Model", "difference": "Różnica",
         "advice": "Rekomendacja", "why": "Dlaczego", "month": "Miesiąc", "with_gate": "Z przebiegami bramki",
         "without_gate": "Bez nich", "first_study": "pierwsze badanie",
@@ -482,6 +501,10 @@ def collect(gold, analytics, results):
     # How many random failures have a log that the rules could read, in all the data.
     values |= records(analytics, "select count(*) as all_random, count(*) filter (where cause <> 'no log') as read_logs "
                                  "from analytics.rerun_random_failure_causes")[0]
+    # The first three reruns of all projects together, each after reruns that all failed: [successes, reruns].
+    values["by_rerun_number"] = [[int(row["successes"]), int(row["reruns"])] for row in records(analytics, """
+        select rerun_number, sum(successful_reruns) as successes, sum(reruns) as reruns
+        from analytics.rerun_success_by_number group by rerun_number order by rerun_number""")]
     # The comparisons of the study with their adjusted p-values, calculated once with the runs before December 14, 2026.
     values["comparisons"] = records(analytics, "select * from staging.rate_comparisons")
     values["gate_months"] = records(gold, """
@@ -564,6 +587,9 @@ def claims(v, fixed):
     v["new_weeks"] = {c["project"].split("/")[1]: c for c in family("recovery-new-weeks")}
     v["summer_containerd"] = next(c for c in family("recovery-summer") if c["project"] == "containerd/containerd")
     weekly = sorted((p for p in P.values() if p.auto_usd is not None), key=lambda p: -p.auto_usd)
+    recount = fixed["huang_recount"]
+    all_elsewhere, pull_requests_elsewhere = (recount[name][0] / recount[name][1] for name in ("failed_first", "pull_requests"))
+    falls = lambda numbers: all(a[0] / a[1] > b[0] / b[1] for a, b in zip(numbers, numbers[1:]))
     month = lambda repository, number: next(m for m in v["months"]
                                             if m["repository"] == repository and m["month"].month == number)
     summer = [ratio(month("containerd/containerd", n)["recovered_runs"], month("containerd/containerd", n)["rerun_runs"])
@@ -611,6 +637,10 @@ def claims(v, fixed):
         (not any(c["holds"] for c in family("bot-reruns") if (c["first"], c["second"]) == ("person", "bot")),
          "no difference between the reruns of people and of bots is confirmed"),
         (all(c["held_before"] for c in comparisons if c["holds"]), "every confirmed difference also held before"),
+        (v["total_green"] / v["total_rerun"] > pull_requests_elsewhere + 0.1,
+         "in the pull requests of other Java projects, reruns helped much less often"),
+        (abs(v["total_green"] / v["total_rerun"] - all_elsewhere) < 0.1, "over all kinds of runs, their share is close to mine"),
+        (falls(v["by_rerun_number"]) and falls(recount["by_rerun_number"]), "each further rerun succeeded less often"),
         (v["unpriced"] == ["PyTorch (Meta)"], "only PyTorch has no cost month"),
         (started == {"angular/angular", "netty/netty"} and P["angular"].first_day == P["netty"].first_day,
          "only Angular and Netty start on another day than the other projects"),
@@ -913,6 +943,34 @@ class Document:
         body = [[escape(r["project"]), f.number(r["test"]), f.number(r["rule"], 3), f.number(r["model"], 3),
                  f"{'+' if r['gain'] > 0 else ''}{f.number(r['gain'], 3)}"] for r in self.fixed["prediction_projects"]]
         return [L["project"], L["test_runs"], L["simple_rule"], L["model"], L["difference"]], body, {1, 2, 3, 4}
+
+    def _table_studies(self):
+        """The results of other studies next to the ones of this study, with a link to each paper."""
+        f, L, v, F = self.fmt, self.label, self.values, self.fixed
+        raw = json.loads((STUDY / "fixed.json").read_text(encoding="utf-8"))
+        # The counts stay on one line under the share.
+        count = lambda green, runs: f.of(green, runs).replace(" ", "&nbsp;")
+        share = lambda green, runs: f"{f.share(green / runs, 0)}<br><span class=\"muted\">{count(green, runs)}</span>"
+        paper = lambda name, title: f'<a href="{escape(raw[name]["source"])}">{escape(title)}</a>'
+        huang = paper("huang_published", L["and"].format("Huang", "Lin", 2026))
+        ge = f'{paper("ge_tests", L["and"].format("Ge", "Zhang", 2026))} <span class="muted">{L["preprint"]}</span>'
+        recovery = share(v["total_green"], v["total_rerun"])
+        logs = v["cause_logs"]
+        tests = share(sum(p.cause_counts[CAUSES.index("Test")] for p in v["projects"] if p.cause_logs), logs)
+        recount = F["huang_recount"]
+        rows = [
+            (huang, "huang", "green", share(*recount["failed_first"]), recovery),
+            (huang, "huang", "pull_requests", share(*recount["pull_requests"]), recovery),
+            (paper("openstack_passed", L["and_others"].format("Maipradit", 2023)), "openstack", "openstack",
+             share(*F["openstack_passed"]), recovery),
+            (paper("travis_passed", L["and_others"].format("Durieux", 2020)), "travis", "travis",
+             f.share(F["travis_passed"], 0), recovery),
+            (huang, "causes", "tests", share(*F["huang_tests"]), tests),
+            (ge, "ge", "tests", f.share(F["ge_tests"], 0), tests),
+            (paper("telus_tests", L["and_others"].format("Aïdasso", 2025)), "telus", "tests", share(*F["telus_tests"]), tests),
+        ]
+        body = [[study, L["covered"][data], L["measures"][measure], theirs, here] for study, data, measure, theirs, here in rows]
+        return [L["study"], L["data_covered"], L["counted"], L["their_result"], L["here"]], body, {3, 4}
 
     def _table_unstarted(self):
         f, L = self.fmt, self.label

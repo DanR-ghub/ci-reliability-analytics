@@ -153,6 +153,7 @@
 {% if second_unconfirmed %}<p>In {{ second_unconfirmed|listing }}, the difference can also be chance: it is not confirmed after the <a href="#comparisons">adjustment for many comparisons</a>. The advice stays, because its rule asks only that the two 95% intervals do not overlap.</p>
 {% endif %}
 {% call figure("second") %}Share of the first reruns that succeeded, and of the second reruns after a first one that failed again.{% endcall %}
+<p>In all ten projects together, each further rerun succeeded less often: {{ (by_rerun_number[0][0] / by_rerun_number[0][1])|pct(0) }} of the first reruns, {{ (by_rerun_number[1][0] / by_rerun_number[1][1])|pct(0) }} of the second, and {{ (by_rerun_number[2][0] / by_rerun_number[2][1])|pct(0) }} of the third, each time after reruns that had all failed.</p>
 
 <h3 id="time-to-green">How long until the run is green?</h3>
 <p class="answer"><strong>From {{ fastest.minutes_to_green|dur }} in {{ fastest.name }} to {{ slowest[-1].minutes_to_green|dur }} in {{ slowest[-1].name }}, typically, and most of it is waiting.</strong> In {{ slowest|listing }}, the slowest projects, most of the time passes before anyone starts the rerun that succeeds. In Moby, {{ P.moby.waited_most|pct(0) }} of the green runs spent more than half of the time waiting.</p>
@@ -223,6 +224,16 @@
 <p>{{ ref("compared") }} shows the comparisons behind the advice on second reruns and on bots. All {{ comparisons|length }} are in <a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/dbt/seeds/rate_comparisons.csv">one file</a>.</p>
 {% call table("compared") %}Second reruns against first ones, and the reruns that bots start, before and after the adjustment. A difference is confirmed if its adjusted p-value is under {{ F.family_error|num(2) }}.{% endcall %}
 <p class="limits">Not confirmed does not mean that nothing changed. On invented results in which the weeks differ clearly, the method found only {{ F.missed_low|pct(0) }} to {{ F.missed_high|pct(0) }} of the real changes of {{ (F.missed_points * 100)|num }} percentage points between two months. I made the comparisons once, on {{ F.adjusted_day|day }}, so the weekly refresh changes the rates and their intervals, but not these results.</p>
+
+<h3 id="other-studies">How do the results compare with other studies?</h3>
+<p class="answer"><strong>In the pull requests of other Java projects, reruns helped much less often, so my results do not describe projects in general.</strong> I found these studies only when my own results were already published, so the question, the data, and the rules of my study do not come from them. {{ ref("studies") }} shows what they measured. They do not count exactly the same thing, so a small difference means little.</p>
+{% call table("studies") %}The results of other studies next to mine. I counted the first two rows again from data that the authors published; the others are the numbers from the papers.{% endcall %}
+<p>The closest study is by Huang and Lin, who read the reruns of {{ F.huang_projects|num }} Java projects in {{ F.huang_year }}. They report that {{ (F.huang_published[0] / F.huang_published[1])|pct(0) }} of the reruns succeeded. This also counts runs that did not fail first, for example {{ F.huang_recount.waited_for_approval|num }} that only waited for approval. So I counted their data again and kept only the runs whose first attempt failed (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#comparison-with-other-studies">how</a>).</p>
+{% call box("discovery", "Pull requests elsewhere turned green less often", "not-typical") %}
+<p>Over all kinds of runs, {{ (F.huang_recount.failed_first[0] / F.huang_recount.failed_first[1])|pct(0) }} of these still turned green, close to my {{ (total_green / total_rerun)|pct(0) }}. But I study only pull requests, and there it was {{ (F.huang_recount.pull_requests[0] / F.huang_recount.pull_requests[1])|pct(0) }} in {{ F.huang_recount.pull_request_projects|num }} projects. These numbers cannot tell why. Their runs are from {{ F.huang_year }} and only from Java projects, while I chose well-known projects with many reruns, where people may know better which failures are worth another try.</p>
+<p class="changed"><strong>What it changed:</strong> no number, but the <a href="#limits">limits</a> now say that another project should not expect the same result.</p>
+{% endcall %}
+<p>Other results are alike. In the data of Huang and Lin, each further rerun succeeded less often too: {{ (F.huang_recount.by_rerun_number[0][0] / F.huang_recount.by_rerun_number[0][1])|pct(0) }}, {{ (F.huang_recount.by_rerun_number[1][0] / F.huang_recount.by_rerun_number[1][1])|pct(0) }}, and {{ (F.huang_recount.by_rerun_number[2][0] / F.huang_recount.by_rerun_number[2][1])|pct(0) }}, though a part of this fall comes from projects where reruns help less often in general. Tests cause {{ cause_shares["Test"]|pct(0) }} of the random failures whose log I could read, and they are also the main cause in the two studies of Java projects. A company can look different: at TELUS, tests cause only {{ (F.telus_tests[0] / F.telus_tests[1])|pct(0) }}, and wrong environment variables come first with {{ (F.telus_variables[0] / F.telus_variables[1])|pct(0) }}.</p>
 </section>
 
 <section aria-labelledby="errors">
@@ -293,7 +304,7 @@
 <h2 id="limits">Limits</h2>
 <ul>
 <li><strong>People choose what to rerun.</strong> The recovery describes the failures that someone chose to rerun. A study that reran failures at random would answer a different question.</li>
-<li><strong>Ten well-known projects</strong> are not all projects. They were chosen for having many reruns.</li>
+<li><strong>Ten well-known projects</strong> are not all projects. They were chosen for having many reruns. In the pull requests of {{ F.huang_recount.pull_request_projects|num }} Java projects, reruns helped less often, so another project should not expect the same recovery (<a href="#other-studies">Other studies</a>).</li>
 <li><strong>Only pull request runs.</strong> Runs on the main branch or in merge queues may behave differently.</li>
 <li><strong>List prices.</strong> The costs cover one month, leave out the projects' own machines, and ignore any discounts.</li>
 <li><strong>Estimated times.</strong> GitHub does not publish when an attempt ended.</li>

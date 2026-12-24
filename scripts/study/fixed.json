@@ -1,5 +1,5 @@
 {
-  "_about": "Numbers of finished stages of the study that a data refresh does not change. Each has the document, pull request, or commit it comes from.",
+  "_about": "Numbers of finished stages of the study that a data refresh does not change. Each has the document, pull request, or commit it comes from. The numbers of other studies also have the place in the paper.",
   "survey_repositories": {
     "value": 20,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/a17a0d75583938bafc46ca7782e44b94fe962791/docs/pilot/source-survey.md#scope-and-method"
@@ -668,5 +668,66 @@
       }
     ],
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-i-check-the-rules"
+  },
+  "huang_projects": {
+    "value": 3320,
+    "source": "https://jiangnanpro.github.io/assets/pdf/3795771.pdf",
+    "place": "Section 3.2, Table 1"
+  },
+  "huang_year": {
+    "value": 2023,
+    "source": "https://jiangnanpro.github.io/assets/pdf/3795771.pdf",
+    "place": "Section 3.2"
+  },
+  "huang_published": {
+    "value": [12537, 17034],
+    "source": "https://jiangnanpro.github.io/assets/pdf/3795771.pdf",
+    "place": "Table 3, job reruns"
+  },
+  "huang_recount": {
+    "value": {
+      "waited_for_approval": 5693,
+      "unknown_attempts": 2949,
+      "failed_first": [5616, 7577],
+      "pull_requests": [489, 931],
+      "pull_request_projects": 338,
+      "by_rerun_number": [
+        [4437, 7577],
+        [688, 1563],
+        [201, 620]
+      ]
+    },
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#comparison-with-other-studies",
+    "place": "rerun_study/recount_huang_lin.py"
+  },
+  "huang_tests": {
+    "value": [42, 100],
+    "source": "https://jiangnanpro.github.io/assets/pdf/3795771.pdf",
+    "place": "Section 5.3.1, Figure 8"
+  },
+  "ge_tests": {
+    "value": 0.6499,
+    "source": "https://arxiv.org/abs/2602.02307",
+    "place": "Section 4.2"
+  },
+  "openstack_passed": {
+    "value": [15482, 36783],
+    "source": "https://arxiv.org/abs/2308.10078",
+    "place": "Table II"
+  },
+  "travis_passed": {
+    "value": 0.4677,
+    "source": "https://arxiv.org/abs/2003.11772",
+    "place": "Section 4.1, Figure 3"
+  },
+  "telus_tests": {
+    "value": [179, 4511],
+    "source": "https://arxiv.org/abs/2501.04976",
+    "place": "Table III, flaky_test"
+  },
+  "telus_variables": {
+    "value": [673, 4511],
+    "source": "https://arxiv.org/abs/2501.04976",
+    "place": "Table III, misconfigured_env_variable"
   }
 }
