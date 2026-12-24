@@ -599,7 +599,11 @@ td code { font-size: 0.85rem; white-space: normal; overflow-wrap: anywhere; }
   .top:has(.section) { grid-template-columns: auto 1fr; }
   .top .section { margin-right: 0; font-size: 1.1rem; }
 }
-@media (max-width: 640px) { .top .section { display: none; } }
+@media (max-width: 640px) {
+  /* Without the name of the page, the brand takes the free space again and not the language switch. */
+  .top:has(.section) { grid-template-columns: 1fr; }
+  .top .section { display: none; }
+}
 .paper { max-width: 46rem; padding: 0 0 24px; font: 1.06rem/1.65 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; }
 .paper h1, .paper h2, .paper h3, .paper h4, .paper figure, .paper .box-kind, .paper .author, .paper .byline, .paper .kicker,
 .paper .timeline time, .paper .tag, .paper dt, .paper table { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
