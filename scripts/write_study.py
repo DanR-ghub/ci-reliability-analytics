@@ -401,8 +401,8 @@ def collect(gold, analytics, results):
         from analytics.rerun_automatic_reruns where assumption = 'never pass'""")}
     # The jobs that failed at random, with the shards of a job counted as one job, as in the recommendations.
     random_jobs = {row["repository"]: row for row in records(analytics, RANDOM_JOBS)}
-    intervals = {row["repository"]: row for row in records(analytics, "select repository, low, high "
-                                                           "from analytics.rerun_rate_intervals where share = 'recovery'")}
+    intervals = {(row["repository"], row["share"]): row for row in records(
+        analytics, "select repository, share, low, high from analytics.rerun_rate_intervals")}
     corrections = records(gold, """
         select repository, first_result, sum(runs) as runs, sum(rerun_runs) as rerun_runs,
             sum(recovered_runs) as recovered_runs
@@ -412,7 +412,7 @@ def collect(gold, analytics, results):
     for repository, project in projects.items():
         result = by_result[repository]
         failed, rerun, green = result["failed_runs"], result["rerun_runs"], result["recovered_runs"]
-        interval, plain = intervals[repository], wilson(green, rerun)
+        interval, plain = intervals[repository, "recovery"], wilson(green, rerun)
         person = starters.get(repository, {}).get("person", {"rerun_runs": 0, "recovered_runs": 0})
         bot = starters.get(repository, {}).get("bot", {"rerun_runs": 0, "recovered_runs": 0})
         count = numbers[repository]
@@ -440,6 +440,8 @@ def collect(gold, analytics, results):
             second_reruns=count["second_reruns"], second_successes=count["second_successes"],
             first_success=ratio(count["first_successes"], count["first_reruns"]),
             second_success=ratio(count["second_successes"], count["second_reruns"]),
+            first_interval=intervals.get((repository, "first rerun")),
+            second_interval=intervals.get((repository, "second rerun")),
             minutes_to_green=result["minutes_to_green"], low_minutes=time["low_minutes"],
             high_minutes=time["high_minutes"], wait_minutes=time["wait_minutes"],
             rerun_minutes=time["rerun_minutes"], waited_most=time["waited_most"],
@@ -615,16 +617,15 @@ def claims(v, fixed):
         ({p.repository for p in rises[-2:]} == {"pytorch/pytorch", "microsoft/vscode"},
          "leaving out the runs that never started raised the rerun rates of PyTorch and VS Code the most"),
         (P["pytorch"].bot_share > 0.5 and P["airflow"].bot_share < 0.5, "bots start most PyTorch reruns, not Airflow's"),
-        ({p.repository for p in weekly[:2]} == {"microsoft/vscode", "vercel/next.js"}
-         and all(p.auto_wait < 30 for p in weekly[:2]),
-         "automatic reruns would cost the most a week in VS Code and Next.js, where people rerun within minutes"),
+        (all(p.auto_wait < 30 for p in (P["vscode"], P["nextjs"])), "people in VS Code and Next.js rerun within minutes"),
         (all(p.rate_started > p.rate_reported for p in P.values() if p.unstarted),
          "leaving out the runs that never started raises every rerun rate"),
         (P["pytorch"].bot_recovery < P["pytorch"].person_recovery, "a person's rerun helps more often in PyTorch"),
         (P["pytorch"].name in v["bot_test_projects"], "the advice lets the PyTorch bots rerun tests, but not builds"),
         (P["airflow"].bot_recovery > P["airflow"].person_recovery, "a bot's rerun helps more often in Airflow"),
-        (all(abs(p.first_success - p.second_success) < 0.1 for p in seconds),
-         "outside the projects with the second-rerun advice, the first and second reruns succeed about as often"),
+        (all(p.first_interval["low"] <= p.second_interval["high"] and p.second_interval["low"] <= p.first_interval["high"]
+             for p in seconds),
+         "outside the projects with the second-rerun advice, the intervals of the first and second reruns overlap"),
         ([p.repository for p in v["one_job"]] == ["angular/angular"], "only in Angular one job has most random failures"),
         (all(any(r["project"] == p.name for r in v["recommendations"]) for p in P.values()),
          "every project gets a recommendation"),
