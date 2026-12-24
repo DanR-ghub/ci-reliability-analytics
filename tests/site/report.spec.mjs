@@ -236,6 +236,19 @@ test("the language switch opens the same section of the study in Polish and back
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
+test("the language switch stays small and next to the theme switch at every width", async ({ page }) => {
+  for (const address of ["study.html", "pl/study.html"]) {
+    await page.goto(address);
+    for (const width of [360, 412, 480, 600, 640, 641, 768, 900, 901, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const [language, theme] = await Promise.all([".lang", ".theme"].map((name) => page.locator(name).boundingBox()));
+      expect(language.width, `${address} at ${width}`).toBeLessThan(60);
+      expect(theme.x - language.x - language.width, `${address} at ${width}`).toBeLessThanOrEqual(16);
+      expect(language.x + language.width, `${address} at ${width}`).toBeLessThanOrEqual(theme.x);
+    }
+  }
+});
+
 test("the Polish study has no accessibility problems in either theme and links back to the report", async ({ page, isMobile }) => {
   await page.goto("pl/study.html");
   for (const link of await page.locator("nav.toc a[href^='#']").all()) {
