@@ -20,6 +20,7 @@ All projects go through the same scripts, so they are measured the same way.
 | 10. Compare | [compare_periods.py](compare_periods.py) | Compares the runs from June 1 with the original window, by the rules fixed in [#78](https://github.com/DanR-ghub/ci-reliability-analytics/issues/78#issuecomment-7456087927) before reading them. |
 | 11. Test the adjustment | [check_comparisons.py](check_comparisons.py) | Tests the [adjustment for many comparisons](../docs/analysis/rerun-study-protocol.md#many-comparisons) on invented results, where I know what is true. |
 | 12. Adjust | [adjust_comparisons.py](adjust_comparisons.py) | Compares the shares of projects, months, and reruns, adjusts each family of comparisons, and writes [rate_comparisons.csv](../dbt/seeds/rate_comparisons.csv). The method is in [compare_rates.py](compare_rates.py), and [comparison_weeks.py](comparison_weeks.py) reads the weeks for both scripts. |
+| 13. Compare with another study | [recount_huang_lin.py](recount_huang_lin.py) | Counts the reruns in the [published data of Huang and Lin](https://github.com/jiangnanpro/Reruns-of-GHA-workflow) again, only for the runs whose first attempt failed. It needs their file, which is not in this repository ([what I found](../docs/analysis/rerun-study-protocol.md#comparison-with-other-studies)). |
 
 ```console
 python rerun_study/screen_projects.py angular/angular:pr.yml
@@ -44,7 +45,7 @@ python rerun_study/adjust_comparisons.py
 
 To collect an earlier window, I ran `python rerun_study/capture_data.py --since 2026-06-01T00:00:00Z` and then the steps from `write_manifest.py` on. `compare_periods.py` also needs a second database, which `run_rerun_kpis.py` builds from every folder in `data/raw` except the ones that start on June 1. `adjust_comparisons.py` writes a file that dbt loads, so build the database again after it. It uses only the runs created before December 14, 2026.
 
-The collectors write files only to the folders that do not have them yet. All of these except `run_rerun_kpis.py`, `write_manifest.py`, `check_data.py`, `predict_reruns.py`, `compare_periods.py`, `check_comparisons.py`, and `adjust_comparisons.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories. [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the collection steps in this order every week, see [Weekly data refresh](../docs/data-refresh.md).
+The collectors write files only to the folders that do not have them yet. All of these except `run_rerun_kpis.py`, `write_manifest.py`, `check_data.py`, `predict_reruns.py`, `compare_periods.py`, `check_comparisons.py`, `adjust_comparisons.py`, and `recount_huang_lin.py` read the GitHub API. Set `GITHUB_TOKEN` to a token with read access to public repositories. [`scripts/refresh_data.py`](../scripts/refresh_data.py) runs the collection steps in this order every week, see [Weekly data refresh](../docs/data-refresh.md).
 
 ## From three projects to ten
 
