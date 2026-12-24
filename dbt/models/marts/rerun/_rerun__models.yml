@@ -238,6 +238,9 @@ models:
         description: 1 for the first rerun of the run, 2 for the second, and so on.
       - name: previous_conclusion
         description: Result of the attempt before this rerun.
+      - name: failed_before
+        description: True if every rerun of the run before this one failed. Always true for the first rerun.
+        data_tests: [not_null]
       - name: first_rerun_by_bot
         description: True if a bot started the first rerun of the run.
 
@@ -266,7 +269,7 @@ models:
         description: Of those, runs that a rerun turned green.
 
   - name: rerun_success_by_number
-    description: Success of the first rerun, and of the second one when the first rerun also failed.
+    description: Success of the first rerun, and of the second and third ones when every rerun before them failed.
     data_tests:
       - unique:
           column_name: "concat_ws('|', repository, workflow_id, rerun_number)"
@@ -278,14 +281,14 @@ models:
         description: "{{ doc('workflow_id') }}"
         data_tests: [not_null]
       - name: rerun_number
-        description: 1 for the first rerun, 2 for the second.
+        description: 1 for the first rerun, 2 for the second, 3 for the third.
         data_tests:
           - accepted_values:
               arguments:
-                values: [1, 2]
+                values: [1, 2, 3]
                 quote: false
       - name: reruns
-        description: Reruns after a failed attempt.
+        description: Reruns after failed attempts only.
       - name: successful_reruns
         description: Of those, reruns that succeeded.
 
