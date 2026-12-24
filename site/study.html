@@ -101,8 +101,12 @@
 <li><div><strong>Six months of data.</strong> Every project from June 1, 2026, with the comparisons fixed before I read the new weeks. <a class="tag discovery" href="#over-time">Discovery</a></div></li>
 <li><div><strong>The recommendations checked again.</strong> Against the newest weeks, which changed their rules. <a class="tag decision" href="#new-rules">Decision</a></div></li>
 <li><div><strong>This write-up.</strong> The whole study on one page, built from the same data as the report.</div></li>
-<li class="milestone now"><a href="https://github.com/DanR-ghub/ci-reliability-analytics/milestone/4">Milestone 4 · v0.4.0</a><span>finishing with this write-up</span></li>
+<li class="milestone"><a href="https://github.com/DanR-ghub/ci-reliability-analytics/releases/tag/v0.4.0">Milestone 4 · v0.4.0</a></li>
+<li><div><strong>No paid service.</strong> I planned to run the pipeline in Microsoft Fabric, worked out the cost, and stayed with free tools. A Power BI template loads the latest data when it is opened. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decision</a></div></li>
+<li><div><strong>Why jobs fail at random.</strong> Every week, rules read the logs of the random failures before GitHub deletes them. <a class="tag discovery" href="#causes">Discovery</a></div></li>
+<li><div><strong>Advice that names what to fix.</strong> A test or a job to start with, and no longer a test that has stopped failing. <a class="tag decision" href="#concrete-advice">Decision</a> <a class="tag error" href="#stopped-tests">Error</a></div></li>
 <li><div><strong>Which differences could be chance.</strong> Wider intervals, an adjustment for many comparisons, and another check of the causes. <a class="tag discovery" href="#few-changes">Discovery</a> <a class="tag error" href="#wrong-causes">Error</a></div></li>
+<li class="milestone now"><a href="https://github.com/DanR-ghub/ci-reliability-analytics/milestone/5">Milestone 5 · v0.5.0</a><span>in progress</span></li>
 <li class="later" aria-label="More to come"><div>…</div></li>
 </ol>
 
@@ -303,10 +307,13 @@
 
 <section aria-labelledby="next">
 <h2 id="next">What comes next</h2>
+<p>In the next milestone, <a href="https://github.com/DanR-ghub/ci-reliability-analytics/milestone/7">v0.6.0</a>, I want to find out what happened to the tests that failed at random:</p>
 <ul>
-<li>More projects and the other kinds of runs, such as merge queues.</li>
-<li>Naming the tests behind the jobs to fix. The logs often show which tests fail in them, but the advice names a test only in a project with no job to fix.</li>
+<li><strong>What stopped failing, and why.</strong> Some of these tests have been quiet for weeks. The data cannot say whether a project fixed them, skipped them, or removed them. I will look up the reason in the history of each project and check whether the job around the test fails less often since then.</li>
+<li><strong>The test behind the job.</strong> The logs often show which tests fail in the jobs to fix, but the advice names a test only in a project with no job to fix.</li>
+<li><strong>The end of the PyTorch sample.</strong> I will either find a complete way to list the runs after September 20, 2026 or explain why there is none.</li>
 </ul>
+<p>More projects and the other kinds of runs, such as merge queues, would show how far the results reach, but I have not planned them.</p>
 <p>The six months leave some questions open:</p>
 <ul>
 <li>Whether containerd really turned fewer rerun failures green in the autumn than in the summer. The difference can also be chance.</li>

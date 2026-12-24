@@ -101,8 +101,12 @@
 <li><div><strong>Sześć miesięcy danych.</strong> Każdy projekt od 1 czerwca 2026, z porównaniami ustalonymi, zanim przeczytałem nowe tygodnie. <a class="tag discovery" href="#over-time">Odkrycie</a></div></li>
 <li><div><strong>Rekomendacje sprawdzone ponownie.</strong> Na najnowszych tygodniach, co zmieniło ich reguły. <a class="tag decision" href="#new-rules">Decyzja</a></div></li>
 <li><div><strong>To opracowanie.</strong> Całe badanie na jednej stronie, zbudowane z tych samych danych co raport.</div></li>
-<li class="milestone now"><a href="https://github.com/DanR-ghub/ci-reliability-analytics/milestone/4">Kamień milowy 4 · v0.4.0</a><span>kończy się tym opracowaniem</span></li>
+<li class="milestone"><a href="https://github.com/DanR-ghub/ci-reliability-analytics/releases/tag/v0.4.0">Kamień milowy 4 · v0.4.0</a></li>
+<li><div><strong>Bez płatnej usługi.</strong> Planowałem uruchomić potok danych w Microsoft Fabric, policzyłem koszt i zostałem przy darmowych narzędziach. Szablon Power BI wczytuje najnowsze dane po otwarciu. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decyzja</a></div></li>
+<li><div><strong>Dlaczego joby padają losowo.</strong> Co tydzień reguły czytają logi losowych awarii, zanim GitHub je usunie. <a class="tag discovery" href="#causes">Odkrycie</a></div></li>
+<li><div><strong>Rady, które mówią, co naprawić.</strong> Test albo job na początek i już nie test, który przestał padać. <a class="tag decision" href="#concrete-advice">Decyzja</a> <a class="tag error" href="#stopped-tests">Błąd</a></div></li>
 <li><div><strong>Które różnice mogą być przypadkiem.</strong> Szersze przedziały, poprawka na wiele porównań i ponowne sprawdzenie przyczyn. <a class="tag discovery" href="#few-changes">Odkrycie</a> <a class="tag error" href="#wrong-causes">Błąd</a></div></li>
+<li class="milestone now"><a href="https://github.com/DanR-ghub/ci-reliability-analytics/milestone/5">Kamień milowy 5 · v0.5.0</a><span>w toku</span></li>
 <li class="later" aria-label="Ciąg dalszy nastąpi"><div>…</div></li>
 </ol>
 
@@ -303,10 +307,13 @@
 
 <section aria-labelledby="next">
 <h2 id="next">Co dalej</h2>
+<p>W następnym kamieniu milowym, <a href="https://github.com/DanR-ghub/ci-reliability-analytics/milestone/7">v0.6.0</a>, chcę sprawdzić, co się stało z testami, które padały losowo:</p>
 <ul>
-<li>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania.</li>
-<li>Wskazanie testów, które stoją za jobami do naprawy. Logi często pokazują, które testy w nich padają, ale rada wskazuje test tylko w projekcie bez joba do naprawy.</li>
+<li><strong>Co przestało padać i dlaczego.</strong> Część tych testów milczy od tygodni. Dane nie mówią, czy projekt je naprawił, pominął czy usunął. Poszukam powodu w historii każdego projektu i sprawdzę, czy job z tym testem pada od tego czasu rzadziej.</li>
+<li><strong>Test, który stoi za jobem.</strong> Logi często pokazują, które testy padają w jobach do naprawy, ale rada wskazuje test tylko w projekcie bez joba do naprawy.</li>
+<li><strong>Koniec próby PyTorch.</strong> Albo znajdę pełny sposób na wypisanie przebiegów po 20 września 2026, albo wyjaśnię, dlaczego go nie ma.</li>
 </ul>
+<p>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania, pokazałyby, jak daleko sięgają wyniki, ale na razie ich nie planuję.</p>
 <p>Sześć miesięcy zostawia kilka otwartych pytań:</p>
 <ul>
 <li>Czy w containerd jesienią naprawdę przechodziło na zielono mniej ponowionych awarii niż latem. Ta różnica może też być przypadkiem.</li>

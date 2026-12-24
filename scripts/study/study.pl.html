@@ -51,7 +51,7 @@
 <section aria-labelledby="road">
 <h2 id="road">Jak doszło do tego badania</h2>
 {% macro milestone(n, now=false) -%}
-<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Kamień milowy {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>kończy się tym opracowaniem</span>{% endif %}</li>
+<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Kamień milowy {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>w toku</span>{% endif %}</li>
 {%- endmacro %}
 <p>Badanie nie zaczęło się od dziesięciu projektów. Zaczęło się od pytania i pilotażu, a każdy krok zmieniał następny. Kroki poniżej prowadzą od pomysłu przez kamienie milowe projektu, z których każdy jest wydaniem na GitHubie. Znaczniki prowadzą do momentów, w których zmieniłem plan, odkryłem coś w danych albo znalazłem własny błąd.</p>
 <ol class="timeline">
@@ -72,8 +72,12 @@
 <li><div><strong>Sześć miesięcy danych.</strong> Każdy projekt od {{ F.backfill_start|day }}, z porównaniami ustalonymi, zanim przeczytałem nowe tygodnie. <a class="tag discovery" href="#over-time">Odkrycie</a></div></li>
 <li><div><strong>Rekomendacje sprawdzone ponownie.</strong> Na najnowszych tygodniach, co zmieniło ich reguły. <a class="tag decision" href="#new-rules">Decyzja</a></div></li>
 <li><div><strong>To opracowanie.</strong> Całe badanie na jednej stronie, zbudowane z tych samych danych co raport.</div></li>
-{{ milestone(4, now=true) }}
+{{ milestone(4) }}
+<li><div><strong>Bez płatnej usługi.</strong> Planowałem uruchomić potok danych w Microsoft Fabric, policzyłem koszt i zostałem przy darmowych narzędziach. Szablon Power BI wczytuje najnowsze dane po otwarciu. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decyzja</a></div></li>
+<li><div><strong>Dlaczego joby padają losowo.</strong> Co tydzień reguły czytają logi losowych awarii, zanim GitHub je usunie. <a class="tag discovery" href="#causes">Odkrycie</a></div></li>
+<li><div><strong>Rady, które mówią, co naprawić.</strong> Test albo job na początek i już nie test, który przestał padać. <a class="tag decision" href="#concrete-advice">Decyzja</a> <a class="tag error" href="#stopped-tests">Błąd</a></div></li>
 <li><div><strong>Które różnice mogą być przypadkiem.</strong> Szersze przedziały, poprawka na wiele porównań i ponowne sprawdzenie przyczyn. <a class="tag discovery" href="#few-changes">Odkrycie</a> <a class="tag error" href="#wrong-causes">Błąd</a></div></li>
+{{ milestone(5, now=true) }}
 <li class="later" aria-label="Ciąg dalszy nastąpi"><div>…</div></li>
 </ol>
 
@@ -320,10 +324,13 @@
 
 <section aria-labelledby="next">
 <h2 id="next">Co dalej</h2>
+<p>W następnym kamieniu milowym, <a href="{{ F.milestones[5].url }}">{{ F.milestones[5].tag }}</a>, chcę sprawdzić, co się stało z testami, które padały losowo:</p>
 <ul>
-<li>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania.</li>
-<li>Wskazanie testów, które stoją za jobami do naprawy. Logi często pokazują, które testy w nich padają, ale rada wskazuje test tylko w projekcie bez joba do naprawy.</li>
+<li><strong>Co przestało padać i dlaczego.</strong> Część tych testów milczy od tygodni. Dane nie mówią, czy projekt je naprawił, pominął czy usunął. Poszukam powodu w historii każdego projektu i sprawdzę, czy job z tym testem pada od tego czasu rzadziej.</li>
+<li><strong>Test, który stoi za jobem.</strong> Logi często pokazują, które testy padają w jobach do naprawy, ale rada wskazuje test tylko w projekcie bez joba do naprawy.</li>
+<li><strong>Koniec próby PyTorch.</strong> Albo znajdę pełny sposób na wypisanie przebiegów po {{ P.pytorch.last_day|day }}, albo wyjaśnię, dlaczego go nie ma.</li>
 </ul>
+<p>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania, pokazałyby, jak daleko sięgają wyniki, ale na razie ich nie planuję.</p>
 <p>Sześć miesięcy zostawia kilka otwartych pytań:</p>
 <ul>
 <li>Czy w containerd jesienią naprawdę przechodziło na zielono mniej ponowionych awarii niż latem. Ta różnica może też być przypadkiem.</li>

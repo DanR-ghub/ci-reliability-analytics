@@ -49,7 +49,7 @@
 <section aria-labelledby="road">
 <h2 id="road">How the study got here</h2>
 {% macro milestone(n, now=false) -%}
-<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Milestone {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>finishing with this write-up</span>{% endif %}</li>
+<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Milestone {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>in progress</span>{% endif %}</li>
 {%- endmacro %}
 <p>The study did not start with ten projects. It started with a question and a pilot, and each step changed the next one. The steps below run from the idea to the milestones of the project, each a release on GitHub. The marks link to the moments where I changed my plan, found something in the data, or found an error of mine.</p>
 <ol class="timeline">
@@ -70,8 +70,12 @@
 <li><div><strong>Six months of data.</strong> Every project from {{ F.backfill_start|day }}, with the comparisons fixed before I read the new weeks. <a class="tag discovery" href="#over-time">Discovery</a></div></li>
 <li><div><strong>The recommendations checked again.</strong> Against the newest weeks, which changed their rules. <a class="tag decision" href="#new-rules">Decision</a></div></li>
 <li><div><strong>This write-up.</strong> The whole study on one page, built from the same data as the report.</div></li>
-{{ milestone(4, now=true) }}
+{{ milestone(4) }}
+<li><div><strong>No paid service.</strong> I planned to run the pipeline in Microsoft Fabric, worked out the cost, and stayed with free tools. A Power BI template loads the latest data when it is opened. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decision</a></div></li>
+<li><div><strong>Why jobs fail at random.</strong> Every week, rules read the logs of the random failures before GitHub deletes them. <a class="tag discovery" href="#causes">Discovery</a></div></li>
+<li><div><strong>Advice that names what to fix.</strong> A test or a job to start with, and no longer a test that has stopped failing. <a class="tag decision" href="#concrete-advice">Decision</a> <a class="tag error" href="#stopped-tests">Error</a></div></li>
 <li><div><strong>Which differences could be chance.</strong> Wider intervals, an adjustment for many comparisons, and another check of the causes. <a class="tag discovery" href="#few-changes">Discovery</a> <a class="tag error" href="#wrong-causes">Error</a></div></li>
+{{ milestone(5, now=true) }}
 <li class="later" aria-label="More to come"><div>…</div></li>
 </ol>
 
@@ -318,10 +322,13 @@
 
 <section aria-labelledby="next">
 <h2 id="next">What comes next</h2>
+<p>In the next milestone, <a href="{{ F.milestones[5].url }}">{{ F.milestones[5].tag }}</a>, I want to find out what happened to the tests that failed at random:</p>
 <ul>
-<li>More projects and the other kinds of runs, such as merge queues.</li>
-<li>Naming the tests behind the jobs to fix. The logs often show which tests fail in them, but the advice names a test only in a project with no job to fix.</li>
+<li><strong>What stopped failing, and why.</strong> Some of these tests have been quiet for weeks. The data cannot say whether a project fixed them, skipped them, or removed them. I will look up the reason in the history of each project and check whether the job around the test fails less often since then.</li>
+<li><strong>The test behind the job.</strong> The logs often show which tests fail in the jobs to fix, but the advice names a test only in a project with no job to fix.</li>
+<li><strong>The end of the PyTorch sample.</strong> I will either find a complete way to list the runs after {{ P.pytorch.last_day|day }} or explain why there is none.</li>
 </ul>
+<p>More projects and the other kinds of runs, such as merge queues, would show how far the results reach, but I have not planned them.</p>
 <p>The six months leave some questions open:</p>
 <ul>
 <li>Whether containerd really turned fewer rerun failures green in the autumn than in the summer. The difference can also be chance.</li>
