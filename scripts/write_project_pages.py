@@ -139,7 +139,8 @@ def stopped(job, start, end):
     if recent >= min(25, job["random_failures"] / 2 * 28 / (end - start).days):
         return (f"{code(job['job_group'])} failed at random {times(job['random_failures'])}, {recent:,} of them in the last four "
                 f"weeks of the data, the last time on {last:%B} {last.day}. But in {recent - job['recent_without_stopped_tests']:,} of these "
-                f"{recent:,}, the logs name only tests that did not fail at random in the last week, so I give no recommendation for it.")
+                f"{recent:,}, the logs name only tests that have [stopped failing](../rerun-study-protocol.md#recommendations), "
+                "so I give no recommendation for it.")
     text = (f"{code(job['job_group'])} failed at random {times(job['random_failures'])}, but "
             + (f"only {times(recent)}" if recent else "not once") + " in the last four weeks of the data")
     if last >= end - timedelta(days=14):
@@ -161,6 +162,17 @@ def stopped_tests(tests):
     ] if tests else []
 
 
+def fixed_tests(project, tests):
+    """Say why tests that the project has fixed get no recommendation."""
+    return [
+        f"These tests failed at random in the last four weeks of the data, but {project} has fixed them since, so I do not "
+        "recommend them. Their failures also do not count when I choose a job to fix or to start with.",
+        table(["Test", "Fixed", "Last failed"],
+              [[code(test["test"]), f"[{test['fixed_at']:%B} {test['fixed_at'].day}]({test['link']})",
+                f"{test['last_failure']:%B} {test['last_failure'].day}"] for test in tests]),
+    ] if tests else []
+
+
 def not_confirmed(recommendations, comparison):
     """Say if the difference behind the advice on second reruns can also be chance."""
     if not comparison or comparison["holds"] or not any(
@@ -171,7 +183,8 @@ def not_confirmed(recommendations, comparison):
             f"an [adjustment for many comparisons](../rerun-study-protocol.md#many-comparisons) (p = {comparison['adjusted_p_value']:.3f})."]
 
 
-def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_jobs, random_jobs, intervals, comparison):
+def page(project, details, recommendations, stopped_jobs, quiet_tests, fixed, repeated_jobs, random_jobs, intervals,
+         comparison):
     repository = project["repository"]
     failed, rerun, green = project["failed_runs"], project["rerun_runs"], project["recovered_runs"]
     first, last = details["window_start"], details["window_end"] - timedelta(days=1)
@@ -187,6 +200,7 @@ def page(project, details, recommendations, stopped_jobs, quiet_tests, repeated_
         *not_confirmed(recommendations, comparison),
         *[stopped(job, details["window_start"], details["window_end"]) for job in stopped_jobs],
         *stopped_tests(quiet_tests),
+        *fixed_tests(PROJECTS[repository], fixed),
         *([NOTES[repository]] if repository in NOTES else []),
         "## Do reruns help?",
         table(["Measure", "Result"], [
@@ -265,8 +279,10 @@ def main():
         recommendations = rows(db, "select * from analytics.rerun_recommendations order by repository, priority")
         stopped_jobs = rows(db, "select * from analytics.rerun_fix_job_candidates where not still_failing "
                                 "order by repository, random_failures desc, job_group")
+        fixed = rows(db, "select * from analytics.rerun_fixed_tests where recent order by repository, last_failure desc, test")
         # The advice names a test only in the projects without a job to fix, so only they need the reason.
         quiet_tests = rows(db, "select * from analytics.rerun_random_failure_tests where not still_failing "
+                               "and (repository, test) not in (select (repository, test) from analytics.rerun_fixed_tests) "
                                "and repository not in (select repository from analytics.rerun_fix_job_candidates "
                                "where still_failing) order by repository, rank")
         intervals = {(row["repository"], row["share"]): row for row in rows(db, "select * from analytics.rerun_rate_intervals")}
@@ -282,8 +298,10 @@ def main():
         name = repository.split("/")[1] + ".md"
         old = [job for job in stopped_jobs if job["repository"] == repository]
         old_tests = [test for test in quiet_tests if test["repository"] == repository]
+        own_fixed = [test for test in fixed if test["repository"] == repository]
         shares = {share: row for (project_of, share), row in intervals.items() if project_of == repository}
-        text = page(project, details[repository], own, old, old_tests, *jobs[repository], shares, comparisons.get(repository))
+        text = page(project, details[repository], own, old, old_tests, own_fixed, *jobs[repository], shares,
+                    comparisons.get(repository))
         (PAGES / name).write_text(text, encoding="utf-8", newline="\n")
         link = f"[{PROJECTS[repository]}](recommendations/{name})"
         summary += [f"| {link} | {advice(item['recommendation'])} | {item['reason']} |" for item in own]

@@ -6,7 +6,7 @@ Pull request runs of [microsoft/vscode](https://github.com/microsoft/vscode) fro
 
 - **Fix this test first: `Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open`.** It failed in 8 runs of 8 pull requests in the four weeks to December 13, the last time on December 10.
 
-`Linux / Electron-Smoke` failed at random 390 times, 35 of them in the last four weeks of the data, the last time on December 4. But in 25 of these 35, the logs name only tests that did not fail at random in the last week, so I give no recommendation for it.
+`Linux / Electron-Smoke` failed at random 390 times, 35 of them in the last four weeks of the data, the last time on December 4. But in 25 of these 35, the logs name only tests that have [stopped failing](../rerun-study-protocol.md#recommendations), so I give no recommendation for it.
 
 `Windows / Electron` failed at random 379 times, but not once in the last four weeks of the data, the last time on November 3. It may be fixed, renamed, or removed, so I give no recommendation for it.
 

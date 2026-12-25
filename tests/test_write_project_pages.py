@@ -20,8 +20,8 @@ class StoppedTests(unittest.TestCase):
     def test_a_job_that_failed_mostly_because_of_stopped_tests(self):
         self.assertEqual(
             "`linux \\| test` failed at random 390 times, 35 of them in the last four weeks of the data, the last time on "
-            "December 4. But in 25 of these 35, the logs name only tests that did not fail at random in the last week, so I "
-            "give no recommendation for it.",
+            "December 4. But in 25 of these 35, the logs name only tests that have "
+            "[stopped failing](../rerun-study-protocol.md#recommendations), so I give no recommendation for it.",
             pages.stopped(job(390, 35, 10, datetime(2026, 12, 4, tzinfo=timezone.utc)), START, END))
 
     def test_a_job_that_fails_less_often_than_before(self):
@@ -40,6 +40,14 @@ class StoppedTests(unittest.TestCase):
         self.assertEqual(2, len(text))
         self.assertIn("| `TestOne` | 18 | 17 | November 25 |\n| `TestTwo` |", text[1])
         self.assertEqual([], pages.stopped_tests([]))
+
+    def test_fixed_tests_link_the_fix(self):
+        test = {"test": "TestOne", "fixed_at": datetime(2026, 12, 20, 15, 58, tzinfo=timezone.utc), "link": "https://example.com/1",
+                "last_failure": datetime(2026, 12, 19, tzinfo=timezone.utc)}
+        text = pages.fixed_tests("Trino", [test])
+        self.assertIn("but Trino has fixed them since", text[0])
+        self.assertIn("| `TestOne` | [December 20](https://example.com/1) | December 19 |", text[1])
+        self.assertEqual([], pages.fixed_tests("Trino", []))
 
 
 class Certainty(unittest.TestCase):

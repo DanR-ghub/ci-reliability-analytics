@@ -44,6 +44,38 @@ seeds:
         description: The commit or pull request that made the job fail on purpose.
         data_tests: [not_null]
 
+  - name: confirmed_fixes
+    description: >
+      Tests that failed at random and that their project has fixed. I add a test by hand after reading the change that
+      fixed it. The advice leaves the test out until it fails at random in a run created after the fix. See
+      docs/analysis/rerun-study-protocol.md.
+    config:
+      column_types: {repository: varchar, test: varchar, fixed_at: timestamptz, change: varchar, link: varchar}
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, test)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('projects')
+                field: repository
+      - name: test
+        description: Name of the test in the log.
+        data_tests: [not_null]
+      - name: fixed_at
+        description: When the change that fixed the test was merged, in UTC.
+        data_tests: [not_null]
+      - name: change
+        description: What the project changed.
+        data_tests: [not_null]
+      - name: link
+        description: The pull request or commit that fixed the test.
+        data_tests: [not_null]
+
   - name: trend_notes
     description: >
       Why the trend of a project changed. I check each change against the history of the project's workflow file and the
