@@ -54,6 +54,7 @@ Each project has its own page with all of its numbers. The same [rules](rerun-st
 | December 23 | **Error:** the logs of 110 failures in VS Code [showed a killed program](rerun-study-protocol.md#how-i-check-the-rules), and I had counted them as downloads. The rules also called too many failures unknown. | The cause changed in 471 of the 6,198 failures with a log. The unknown ones fell from 12.9% to 7.3%. No recommendation changed. |
 | December 23 | The 95% intervals [allow for runs of the same week](rerun-study-protocol.md#how-certain-the-rates-are) that fail together. | They are wider in nine projects, the most in PyTorch. The rates and the recommendations did not change. |
 | December 23 | I [adjusted the comparisons](rerun-study-protocol.md#many-comparisons) for their number. | 64 of 106 differences are confirmed, but only 1 of 22 between two months. The others can be chance. |
+| December 25 | The advice leaves out a test that its project [has fixed](#a-test-that-was-fixed-after-its-last-failure), even if it failed in the last week. | No recommendation changed. With the runs of December 14 to 20, that of Trino would have named a fixed test. |
 | December 23 | I added the missing prices of [two kinds of GitHub machines](rerun-study-protocol.md#cost-repeated-jobs-and-second-reruns). | The reruns of June cost $10 more in CPython, and four months in Angular cost $4 more together. |
 
 ## Do reruns help?
@@ -402,6 +403,19 @@ Two weeks were also too long for the tests. Without that job, the advice would h
 The recommendations of the other nine projects stay the same. The new advice for VS Code rests on 8 runs, so a weekly refresh can change it soon.
 
 I chose these numbers after seeing the data. With 10 or 12 days instead of a week, the advice for VS Code would name another test. The shorter time has a price: about a third of the tests that had been quiet for one to two weeks [failed at random again](rerun-study-protocol.md#recommendations) in the next four weeks.
+
+### A test that was fixed after its last failure
+
+**What I found.** On December 25, 2026, I tried the next weekly refresh on a copy of the repository, with the runs of December 14 to 20. It asked Trino to fix `TestFlociAzureTls.testClientTrustIsIsolated`, which had failed at random in 6 runs of 6 pull requests, the last time on December 19. But Trino had [fixed it](https://github.com/trinodb/trino/pull/32586) on December 20. The rule for stopped tests cannot see this, because it waits for a week without a failure.
+
+**What I changed.** The seed [`confirmed_fixes.csv`](../../dbt/seeds/confirmed_fixes.csv) lists tests that their project has fixed, with the time of the fix and a link. The [rules](rerun-study-protocol.md#recommendations) treat a test on this list as stopped until it fails at random in a run created after the fix. The other test on the list so far is the one that [Trino fixed in November](#a-test-that-had-stopped-failing). dbt tests fail if the advice names a fixed test, or if the name of a test on the list does not match the logs. The project pages name the fixed tests and link the fixes.
+
+| Project | Data up to | Before | Now |
+| --- | --- | --- | --- |
+| Trino | December 13 | Start with `build-pt` | Start with `build-pt` |
+| Trino | December 20 | Fix `TestFlociAzureTls.testClientTrustIsIsolated` first | Start with `build-pt` |
+
+The recommendations of the other nine projects stay the same with both. From now on, I check the advice of [each refresh](../data-refresh.md#review-the-pull-request) against the history of the projects before I merge it.
 
 ## Rebuild the results
 

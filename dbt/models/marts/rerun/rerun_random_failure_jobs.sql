@@ -2,8 +2,11 @@
 -- run parts of the same tests, so they count as one job.
 with stopped_tests as (
     select repository, list(test) as tests
-    from {{ ref('rerun_random_failure_tests') }}
-    where not still_failing
+    from (
+        select repository, test from {{ ref('rerun_random_failure_tests') }} where not still_failing
+        union
+        select repository, test from {{ ref('rerun_fixed_tests') }}
+    )
     group by repository
 ),
 

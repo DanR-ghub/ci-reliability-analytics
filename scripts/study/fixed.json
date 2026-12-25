@@ -577,6 +577,10 @@
     "value": 25,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-job-that-failed-because-of-stopped-tests"
   },
+  "fixed_test": {
+    "value": "TestFlociAzureTls.testClientTrustIsIsolated",
+    "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-results.md#a-test-that-was-fixed-after-its-last-failure"
+  },
   "quiet_tests": {
     "value": 81,
     "source": "https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#recommendations"

@@ -564,6 +564,29 @@ models:
       - name: tests
         description: Their names. Empty if more than 10 tests failed, because then one problem broke them together.
 
+  - name: rerun_fixed_tests
+    description: >
+      Tests of the seed confirmed_fixes that have not failed at random in a run created after the fix. The advice does
+      not name them, and failures that come only from them do not count for a job.
+    data_tests:
+      - unique:
+          column_name: "concat_ws('|', repository, test)"
+    columns:
+      - name: repository
+        description: "{{ doc('repository') }}"
+        data_tests: [not_null]
+      - name: test
+        description: Name of the test in the log.
+        data_tests: [not_null]
+      - name: fixed_at
+        description: When the change that fixed the test was merged, in UTC.
+      - name: link
+        description: The pull request or commit that fixed the test.
+      - name: last_failure
+        description: When the last run in which the test failed at random was created, in UTC.
+      - name: recent
+        description: Whether the test failed at random in the last four weeks of the data.
+
   - name: rerun_random_failure_tests
     description: >
       Tests that failed at random in at least 5 runs of at least 3 pull requests in the last four weeks of the data. The
@@ -587,7 +610,7 @@ models:
       - name: last_failure
         description: When the last of these runs was created, in UTC.
       - name: still_failing
-        description: Whether the test failed in the last week of the data.
+        description: Whether the test failed in the last week of the data and is not in rerun_fixed_tests.
       - name: rank
         description: 1 for the test that failed in the most runs.
 

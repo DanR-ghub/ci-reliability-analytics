@@ -1,7 +1,8 @@
 {{ config(enabled=var('rerun_kpis', false), tags=['rerun_kpis']) }}
 
 -- Counts again which jobs still fail at random, straight from the logs. A failure of the last four weeks counts unless
--- its log names tests and all of them are often failing tests that stayed quiet in the last week.
+-- its log names tests and all of them are often failing tests that stayed quiet in the last week, or tests that their
+-- project has fixed since they last failed.
 with failures as (
     select c.repository, c.run_id, c.job_name, c.pull_request, c.created_at, c.tests, p.window_start, p.window_end
     from {{ ref('rerun_random_failure_causes') }} as c
@@ -14,6 +15,13 @@ quiet_tests as (
     group by repository, test
     having count(distinct run_id) >= 5 and count(distinct pull_request) >= 3
         and max(created_at) < any_value(window_end) - interval 7 day
+    union
+    select x.repository, x.test
+    from {{ ref('confirmed_fixes') }} as x
+    where not exists (
+        select 1 from failures as f
+        where f.repository = x.repository and list_contains(f.tests, x.test) and f.created_at >= x.fixed_at
+    )
 ),
 
 -- One row for each test that a log names, or a single row without a test.

@@ -9,11 +9,12 @@ Pull request runs of [trinodb/trino](https://github.com/trinodb/trino) from June
 
 The second rerun succeeds less often than the first, and their 95% intervals do not overlap, so the rule gives the advice. But the difference can also be chance: with the runs up to December 13, 2026, it was not confirmed after an [adjustment for many comparisons](../rerun-study-protocol.md#many-comparisons) (p = 0.076).
 
-I give no recommendation for tests that failed at random often in the last four weeks of the data, but not in the last week. They may be fixed, renamed, removed, or only quiet for now. Their failures also do not count when I choose a job to fix or to start with.
+These tests failed at random in the last four weeks of the data, but Trino has fixed them since, so I do not recommend them. Their failures also do not count when I choose a job to fix or to start with.
 
-| Test | Failed runs | Pull requests | Last failed |
-| --- | ---: | ---: | ---: |
-| `TestWorkerRestart.testStartDuringQuery` | 18 | 17 | November 25 |
+| Test | Fixed | Last failed |
+| --- | ---: | ---: |
+| `TestWorkerRestart.testStartDuringQuery` | [November 25](https://github.com/trinodb/trino/pull/32274) | November 25 |
+| `TestFlociAzureTls.testClientTrustIsIsolated` | [December 20](https://github.com/trinodb/trino/pull/32586) | November 24 |
 
 ## Do reruns help?
 
