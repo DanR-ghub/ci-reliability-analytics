@@ -49,7 +49,7 @@
 <section aria-labelledby="road">
 <h2 id="road">How the study got here</h2>
 {% macro milestone(n, now=false) -%}
-<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Milestone {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>finishing with this write-up</span>{% endif %}</li>
+<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Milestone {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>in progress</span>{% endif %}</li>
 {%- endmacro %}
 <p>The study did not start with ten projects. It started with a question and a pilot, and each step changed the next one. The steps below run from the idea to the milestones of the project, each a release on GitHub. The marks link to the moments where I changed my plan, found something in the data, or found an error of mine.</p>
 <ol class="timeline">
@@ -70,8 +70,12 @@
 <li><div><strong>Six months of data.</strong> Every project from {{ F.backfill_start|day }}, with the comparisons fixed before I read the new weeks. <a class="tag discovery" href="#over-time">Discovery</a></div></li>
 <li><div><strong>The recommendations checked again.</strong> Against the newest weeks, which changed their rules. <a class="tag decision" href="#new-rules">Decision</a></div></li>
 <li><div><strong>This write-up.</strong> The whole study on one page, built from the same data as the report.</div></li>
-{{ milestone(4, now=true) }}
+{{ milestone(4) }}
+<li><div><strong>No paid service.</strong> I planned to run the pipeline in Microsoft Fabric, worked out the cost, and stayed with free tools. A Power BI template loads the latest data when it is opened. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decision</a></div></li>
+<li><div><strong>Why jobs fail at random.</strong> Every week, rules read the logs of the random failures before GitHub deletes them. <a class="tag discovery" href="#causes">Discovery</a></div></li>
+<li><div><strong>Advice that names what to fix.</strong> A test or a job to start with, and no longer a test that has stopped failing. <a class="tag decision" href="#concrete-advice">Decision</a> <a class="tag error" href="#stopped-tests">Error</a></div></li>
 <li><div><strong>Which differences could be chance.</strong> Wider intervals, an adjustment for many comparisons, and another check of the causes. <a class="tag discovery" href="#few-changes">Discovery</a> <a class="tag error" href="#wrong-causes">Error</a></div></li>
+{{ milestone(5, now=true) }}
 <li class="later" aria-label="More to come"><div>…</div></li>
 </ol>
 
@@ -149,7 +153,7 @@
 <p class="limits">The study measures recovery among the failures that people or bots chose to rerun.</p>
 
 <h3 id="second-rerun">Does a second rerun help?</h3>
-<p class="answer"><strong>In {{ second_projects|listing }}, much less often than the first.</strong> Elsewhere the two rates are close. {{ ref("second") }} shows the projects with at least {{ F.min_runs }} second reruns.{% if second_by_bots %} It leaves out {{ second_by_bots|listing }}, because bots start most of the reruns there.{% endif %}</p>
+<p class="answer"><strong>In {{ second_projects|listing }}, much less often than the first.</strong> Elsewhere the 95% intervals of the two rates overlap, so the data shows no clear difference. {{ ref("second") }} shows the projects with at least {{ F.min_runs }} second reruns.{% if second_by_bots %} It leaves out {{ second_by_bots|listing }}, because bots start most of the reruns there.{% endif %}</p>
 {% if second_unconfirmed %}<p>In {{ second_unconfirmed|listing }}, the difference can also be chance: it is not confirmed after the <a href="#comparisons">adjustment for many comparisons</a>. The advice stays, because its rule asks only that the two 95% intervals do not overlap.</p>
 {% endif %}
 {% call figure("second") %}Share of the first reruns that succeeded, and of the second reruns after a first one that failed again.{% endcall %}
@@ -197,7 +201,7 @@
 <h3 id="automatic">Do automatic reruns pay off?</h3>
 <p class="answer"><strong>Most clearly in {{ auto_projects|listing }}.</strong> There, a failed run typically waits more than an hour before someone reruns it, and one automatic rerun of the failed jobs would remove that wait at an estimated extra cost of less than {{ F.auto_max_usd|usd(0) }} for each run that turns green sooner, even if none of the failures that nobody reran would pass.</p>
 {% call figure("automatic") %}The typical wait that one automatic rerun after every failure would remove, and its cost per run that turns green sooner, if none of the failures that nobody reran would pass.{% endcall %}
-<p>Netty waits longest, {{ P.netty.auto_wait|dur }}, but few of its runs would turn green sooner, so each would cost about {{ P.netty.auto_per_run|usd(0) }}. VS Code and Next.js gain little: people there already rerun within minutes, and the extra reruns would cost {{ P.vscode.auto_usd|usd(0) }} and {{ P.nextjs.auto_usd|usd(0) }} a week, more than in any other project. Airflow has no cost, because in the original window three ways to estimate its extra job time gave from {{ F.auto_airflow_low_hours|num }} to {{ F.auto_airflow_high_hours|num }} hours a week. PyTorch is missing, because bots start most of its reruns, and the rules give no answer then.</p>
+<p>Netty waits longest, {{ P.netty.auto_wait|dur }}, but few of its runs would turn green sooner, so each would cost about {{ P.netty.auto_per_run|usd(0) }}. VS Code and Next.js gain little: people there already rerun within minutes, and the extra reruns would cost {{ P.vscode.auto_usd|usd(0) }} and {{ P.nextjs.auto_usd|usd(0) }} a week. Airflow has no cost, because in the original window three ways to estimate its extra job time gave from {{ F.auto_airflow_low_hours|num }} to {{ F.auto_airflow_high_hours|num }} hours a week. PyTorch is missing, because bots start most of its reruns, and the rules give no answer then.</p>
 <p class="limits">The extra job time is estimated from a random sample of {{ F.failed_jobs_sample }} failures per project that nobody reran, and the wait includes nights and weekends.</p>
 
 <h3 id="over-time">Do the results hold over six months?</h3>
@@ -296,7 +300,7 @@
 {% endcall %}
 <p>The logs now also shape the advice. A project with no job to fix gets the advice that fits the most common cause of its random failures in the last four weeks, if that cause has at least {{ F.min_runs }} cases and at least half of those with a log: fix a test that keeps failing, move long jobs off Spot machines, or make downloads more reliable (<a href="#causes">Why do jobs fail at random?</a>).</p>
 <p id="concrete-advice">On {{ F.concrete_day|day }}, I replaced the advice to find the tests that fail at random, because it named nothing to fix. A project whose logs are gone or point to nothing to fix now gets a job to start with, the one with the most random failures in the last four weeks of its data. {% if bot_test_projects %}In {{ bot_test_projects|listing }}, I also looked at what the bots rerun. Of the reruns after a failed test, {{ bot_tests_rate|pct }} succeeded, and after a failed build, {{ bot_builds_rate|pct }}. A build may fail because of an error in the code, which a rerun does not change, but without the logs I could not check that. {% endif %}I wrote these rules after seeing the data too.</p>
-<p id="stopped-tests">On {{ F.stopped_day|day }}, I found that the advice could name something that was already fixed. Trino was asked to fix <code>{{ F.stopped_test }}</code>, which had failed in {{ F.stopped_runs }} runs, but the project had <a href="https://github.com/trinodb/trino/pull/32274">fixed it</a> on {{ F.stopped_last|day }}, and it had not failed at random since. VS Code was asked to fix <code>{{ F.stopped_job }}</code>, which had failed at random {{ F.stopped_job_failures }} times in the last four weeks of the data, but in {{ F.stopped_job_quiet }} of these failures the logs name only tests that did not fail at random in the last week. Such tests now count as stopped: the advice does not name them, and their failures no longer count when the rules choose a job to fix or to start with. This has a price. Of the tests that had been quiet for one to two weeks, {{ (F.quiet_failed_again / F.quiet_tests)|pct(0) }} failed at random again in the next four weeks, so the advice can leave out a test that will come back. It can name the test again once it fails. This rule came after seeing the data as well.</p>
+<p id="stopped-tests">On {{ F.stopped_day|day }}, I found that the advice could name something that was already fixed. Trino was asked to fix <code>{{ F.stopped_test }}</code>, which had failed in {{ F.stopped_runs }} runs, but the project had <a href="https://github.com/trinodb/trino/pull/32274">fixed it</a> on {{ F.stopped_last|day }}, and it had not failed at random since. VS Code was asked to fix <code>{{ F.stopped_job }}</code>, which had failed at random {{ F.stopped_job_failures }} times in the last four weeks of the data, but in {{ F.stopped_job_quiet }} of these failures the logs name only tests that did not fail at random in the last week. Such tests now count as stopped: the advice does not name them, and their failures no longer count when the rules choose a job to fix or to start with. This has a price. Of the tests that had been quiet for one to two weeks, {{ (F.quiet_failed_again / F.quiet_tests)|pct(0) }} failed at random again in the next four weeks, so the advice can leave out a test that will come back. It can name the test again once it fails, and a job can come back in the same way when its tests fail again. This rule came after seeing the data as well.</p>
 {% call table("recommendations") %}What each project should do, and why.{% endcall %}
 </section>
 
@@ -318,10 +322,13 @@
 
 <section aria-labelledby="next">
 <h2 id="next">What comes next</h2>
+<p>In the next milestone, <a href="{{ F.milestones[5].url }}">{{ F.milestones[5].tag }}</a>, I want to find out what happened to the tests that failed at random:</p>
 <ul>
-<li>More projects and the other kinds of runs, such as merge queues.</li>
-<li>Naming the tests behind the jobs to fix. The logs often show which tests fail in them, but the advice names a test only in a project with no job to fix.</li>
+<li><strong>What stopped failing, and why.</strong> Some of these tests have been quiet for weeks. The data cannot say whether a project fixed them, skipped them, or removed them. I will look up the reason in the history of each project and check whether the job around the test fails less often since then.</li>
+<li><strong>The test behind the job.</strong> The logs often show which tests fail in the jobs to fix, but the advice names a test only in a project with no job to fix.</li>
+<li><strong>The end of the PyTorch sample.</strong> I will either find a complete way to list the runs after {{ P.pytorch.last_day|day }} or explain why there is none.</li>
 </ul>
+<p>More projects and the other kinds of runs, such as merge queues, would show how far the results reach, but I have not planned them.</p>
 <p>The six months leave some questions open:</p>
 <ul>
 <li>Whether containerd really turned fewer rerun failures green in the autumn than in the summer. The difference can also be chance.</li>

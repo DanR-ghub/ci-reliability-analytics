@@ -51,7 +51,7 @@
 <section aria-labelledby="road">
 <h2 id="road">Jak doszło do tego badania</h2>
 {% macro milestone(n, now=false) -%}
-<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Kamień milowy {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>kończy się tym opracowaniem</span>{% endif %}</li>
+<li class="milestone{{ ' now' if now }}"><a href="{{ F.milestones[n - 1].url }}">Kamień milowy {{ n }} · {{ F.milestones[n - 1].tag }}</a>{% if now %}<span>w toku</span>{% endif %}</li>
 {%- endmacro %}
 <p>Badanie nie zaczęło się od dziesięciu projektów. Zaczęło się od pytania i pilotażu, a każdy krok zmieniał następny. Kroki poniżej prowadzą od pomysłu przez kamienie milowe projektu, z których każdy jest wydaniem na GitHubie. Znaczniki prowadzą do momentów, w których zmieniłem plan, odkryłem coś w danych albo znalazłem własny błąd.</p>
 <ol class="timeline">
@@ -72,8 +72,12 @@
 <li><div><strong>Sześć miesięcy danych.</strong> Każdy projekt od {{ F.backfill_start|day }}, z porównaniami ustalonymi, zanim przeczytałem nowe tygodnie. <a class="tag discovery" href="#over-time">Odkrycie</a></div></li>
 <li><div><strong>Rekomendacje sprawdzone ponownie.</strong> Na najnowszych tygodniach, co zmieniło ich reguły. <a class="tag decision" href="#new-rules">Decyzja</a></div></li>
 <li><div><strong>To opracowanie.</strong> Całe badanie na jednej stronie, zbudowane z tych samych danych co raport.</div></li>
-{{ milestone(4, now=true) }}
+{{ milestone(4) }}
+<li><div><strong>Bez płatnej usługi.</strong> Planowałem uruchomić potok danych w Microsoft Fabric, policzyłem koszt i zostałem przy darmowych narzędziach. Szablon Power BI wczytuje najnowsze dane po otwarciu. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decyzja</a></div></li>
+<li><div><strong>Dlaczego joby padają losowo.</strong> Co tydzień reguły czytają logi losowych awarii, zanim GitHub je usunie. <a class="tag discovery" href="#causes">Odkrycie</a></div></li>
+<li><div><strong>Rady, które mówią, co naprawić.</strong> Test albo job na początek i już nie test, który przestał padać. <a class="tag decision" href="#concrete-advice">Decyzja</a> <a class="tag error" href="#stopped-tests">Błąd</a></div></li>
 <li><div><strong>Które różnice mogą być przypadkiem.</strong> Szersze przedziały, poprawka na wiele porównań i ponowne sprawdzenie przyczyn. <a class="tag discovery" href="#few-changes">Odkrycie</a> <a class="tag error" href="#wrong-causes">Błąd</a></div></li>
+{{ milestone(5, now=true) }}
 <li class="later" aria-label="Ciąg dalszy nastąpi"><div>…</div></li>
 </ol>
 
@@ -151,7 +155,7 @@
 <p class="limits">Badanie mierzy skuteczność wśród awarii, które ludzie albo boty postanowili ponowić.</p>
 
 <h3 id="second-rerun">Czy drugie ponowienie pomaga?</h3>
-<p class="answer"><strong>W {{ second_projects|listing }} dużo rzadziej niż pierwsze.</strong> W pozostałych projektach oba odsetki są zbliżone. {{ ref("second") }} pokazuje projekty, w których było co najmniej {{ F.min_runs }} drugich ponowień.{% if second_by_bots %} Pomija {{ second_by_bots|listing }}, bo większość ponowień uruchamiają tam boty.{% endif %}</p>
+<p class="answer"><strong>W {{ second_projects|listing }} dużo rzadziej niż pierwsze.</strong> W pozostałych projektach przedziały 95% obu odsetków się nakładają, więc dane nie pokazują wyraźnej różnicy. {{ ref("second") }} pokazuje projekty, w których było co najmniej {{ F.min_runs }} drugich ponowień.{% if second_by_bots %} Pomija {{ second_by_bots|listing }}, bo większość ponowień uruchamiają tam boty.{% endif %}</p>
 {% if second_unconfirmed %}<p>W {{ second_unconfirmed|listing }} różnica może też być przypadkiem: <a href="#comparisons">poprawka na wiele porównań</a> jej nie potwierdza. Rada zostaje, bo jej reguła wymaga tylko, żeby oba przedziały 95% się nie nakładały.</p>
 {% endif %}
 {% call figure("second") %}Odsetek pierwszych ponowień, które się udały, i drugich ponowień po pierwszym, które znowu się nie powiodło.{% endcall %}
@@ -199,7 +203,7 @@
 <h3 id="automatic">Czy automatyczne ponowienia się opłacają?</h3>
 <p class="answer"><strong>Najwyraźniej w {{ auto_projects|listing }}.</strong> Tam nieudany przebieg zwykle czeka ponad godzinę, zanim ktoś go ponowi, a jedno automatyczne ponowienie jobów, które padły, usunęłoby to czekanie za szacunkowy dodatkowy koszt poniżej {{ F.auto_max_usd|usd(0) }} na każdy przebieg, który wcześniej przejdzie na zielono, nawet jeśli żadna z awarii, których nikt nie ponowił, by nie przeszła.</p>
 {% call figure("automatic") %}Typowe czekanie, które usunęłoby jedno automatyczne ponowienie po każdej awarii, i jego koszt na przebieg, który wcześniej przejdzie na zielono, jeśli żadna z awarii, których nikt nie ponowił, by nie przeszła.{% endcall %}
-<p>Netty czeka najdłużej, {{ P.netty.auto_wait|dur }}, ale niewiele jego przebiegów przeszłoby wcześniej na zielono, więc każdy kosztowałby około {{ P.netty.auto_per_run|usd(0) }}. VS Code i Next.js zyskują niewiele: ludzie ponawiają tam już po kilku minutach, a dodatkowe ponowienia kosztowałyby {{ P.vscode.auto_usd|usd(0) }} i {{ P.nextjs.auto_usd|usd(0) }} tygodniowo, więcej niż w jakimkolwiek innym projekcie. Airflow nie ma kosztu, bo w pierwotnym oknie trzy sposoby szacowania dodatkowego czasu jobów dały od {{ F.auto_airflow_low_hours|num }} do {{ F.auto_airflow_high_hours|num }} godzin tygodniowo. PyTorch nie ma tu wyniku, bo większość jego ponowień uruchamiają boty, a wtedy reguły nie dają odpowiedzi.</p>
+<p>Netty czeka najdłużej, {{ P.netty.auto_wait|dur }}, ale niewiele jego przebiegów przeszłoby wcześniej na zielono, więc każdy kosztowałby około {{ P.netty.auto_per_run|usd(0) }}. VS Code i Next.js zyskują niewiele: ludzie ponawiają tam już po kilku minutach, a dodatkowe ponowienia kosztowałyby {{ P.vscode.auto_usd|usd(0) }} i {{ P.nextjs.auto_usd|usd(0) }} tygodniowo. Airflow nie ma kosztu, bo w pierwotnym oknie trzy sposoby szacowania dodatkowego czasu jobów dały od {{ F.auto_airflow_low_hours|num }} do {{ F.auto_airflow_high_hours|num }} godzin tygodniowo. PyTorch nie ma tu wyniku, bo większość jego ponowień uruchamiają boty, a wtedy reguły nie dają odpowiedzi.</p>
 <p class="limits">Dodatkowy czas jobów jest szacowany z losowej próby {{ F.failed_jobs_sample }} awarii na projekt, których nikt nie ponowił, a czekanie obejmuje noce i weekendy.</p>
 
 <h3 id="over-time">Czy wyniki utrzymują się przez sześć miesięcy?</h3>
@@ -298,7 +302,7 @@
 {% endcall %}
 <p>Teraz rady zależą też od logów. Projekt bez joba do naprawy dostaje radę, która pasuje do najczęstszej przyczyny jego losowych awarii w ostatnich czterech tygodniach, jeśli ta przyczyna ma co najmniej {{ F.min_runs }} przypadków i co najmniej połowę tych z logiem: naprawić test, który wciąż pada, przenieść długie joby z maszyn Spot albo zadbać o niezawodność pobierania (<a href="#causes">Dlaczego joby padają losowo?</a>).</p>
 <p id="concrete-advice">{{ F.concrete_day|day }} zastąpiłem radę, żeby znaleźć testy, które padają losowo, bo nie wskazywała niczego do naprawy. Projekt, którego logów już nie ma albo nie wskazują, co naprawić, dostaje teraz job, od którego warto zacząć: ten z największą liczbą losowych awarii w ostatnich czterech tygodniach swoich danych. {% if bot_test_projects %}W {{ bot_test_projects|listing }} sprawdziłem też, co ponawiają boty. Po awarii testu udało się {{ bot_tests_rate|pct }} ponowień, a po awarii buildu {{ bot_builds_rate|pct }}. Build może padać przez błąd w kodzie, którego ponowienie nie zmienia, ale bez logów nie dało się tego sprawdzić. {% endif %}Te reguły też napisałem po zobaczeniu danych.</p>
-<p id="stopped-tests">{{ F.stopped_day|day }} zauważyłem, że rada mogła wskazywać coś, co jest już naprawione. W Trino zalecała naprawić <code>{{ F.stopped_test }}</code>. Padł on w {{ F.stopped_runs }} przebiegach, ale {{ F.stopped_last|day }} projekt <a href="https://github.com/trinodb/trino/pull/32274">go naprawił</a> i od tego czasu nie padł już losowo ani razu. W VS Code rada zalecała naprawić <code>{{ F.stopped_job }}</code>. W ostatnich czterech tygodniach danych ten job padł losowo {{ F.stopped_job_failures }} razy, ale w {{ F.stopped_job_quiet }} z tych awarii logi wskazują tylko testy, które w ostatnim tygodniu nie padły losowo. Uznaję teraz, że takie testy przestały padać: rada ich nie wskazuje, a ich awarie nie liczą się przy wyborze joba do naprawy ani joba, od którego warto zacząć. Ma to swoją cenę. Spośród testów, które nie padały od tygodnia do dwóch, {{ (F.quiet_failed_again / F.quiet_tests)|pct(0) }} znowu padło losowo w kolejnych czterech tygodniach, więc rada może pominąć test, który jeszcze wróci. Może go znowu wskazać, gdy padnie. Ta reguła też powstała po zobaczeniu danych.</p>
+<p id="stopped-tests">{{ F.stopped_day|day }} zauważyłem, że rada mogła wskazywać coś, co jest już naprawione. W Trino zalecała naprawić <code>{{ F.stopped_test }}</code>. Padł on w {{ F.stopped_runs }} przebiegach, ale {{ F.stopped_last|day }} projekt <a href="https://github.com/trinodb/trino/pull/32274">go naprawił</a> i od tego czasu nie padł już losowo ani razu. W VS Code rada zalecała naprawić <code>{{ F.stopped_job }}</code>. W ostatnich czterech tygodniach danych ten job padł losowo {{ F.stopped_job_failures }} razy, ale w {{ F.stopped_job_quiet }} z tych awarii logi wskazują tylko testy, które w ostatnim tygodniu nie padły losowo. Uznaję teraz, że takie testy przestały padać: rada ich nie wskazuje, a ich awarie nie liczą się przy wyborze joba do naprawy ani joba, od którego warto zacząć. Ma to swoją cenę. Spośród testów, które nie padały od tygodnia do dwóch, {{ (F.quiet_failed_again / F.quiet_tests)|pct(0) }} znowu padło losowo w kolejnych czterech tygodniach, więc rada może pominąć test, który jeszcze wróci. Może go znowu wskazać, gdy padnie. Tak samo może wrócić job, gdy jego testy znowu zaczną padać. Ta reguła też powstała po zobaczeniu danych.</p>
 {% call table("recommendations") %}Co powinien zrobić każdy projekt i dlaczego.{% endcall %}
 </section>
 
@@ -320,10 +324,13 @@
 
 <section aria-labelledby="next">
 <h2 id="next">Co dalej</h2>
+<p>W następnym kamieniu milowym, <a href="{{ F.milestones[5].url }}">{{ F.milestones[5].tag }}</a>, chcę sprawdzić, co się stało z testami, które padały losowo:</p>
 <ul>
-<li>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania.</li>
-<li>Wskazanie testów, które stoją za jobami do naprawy. Logi często pokazują, które testy w nich padają, ale rada wskazuje test tylko w projekcie bez joba do naprawy.</li>
+<li><strong>Co przestało padać i dlaczego.</strong> Część tych testów milczy od tygodni. Dane nie mówią, czy projekt je naprawił, pominął czy usunął. Poszukam powodu w historii każdego projektu i sprawdzę, czy job z tym testem pada od tego czasu rzadziej.</li>
+<li><strong>Test, który stoi za jobem.</strong> Logi często pokazują, które testy padają w jobach do naprawy, ale rada wskazuje test tylko w projekcie bez joba do naprawy.</li>
+<li><strong>Koniec próby PyTorch.</strong> Albo znajdę pełny sposób na wypisanie przebiegów po {{ P.pytorch.last_day|day }}, albo wyjaśnię, dlaczego go nie ma.</li>
 </ul>
+<p>Więcej projektów i inne rodzaje przebiegów, na przykład kolejki scalania, pokazałyby, jak daleko sięgają wyniki, ale na razie ich nie planuję.</p>
 <p>Sześć miesięcy zostawia kilka otwartych pytań:</p>
 <ul>
 <li>Czy w containerd jesienią naprawdę przechodziło na zielono mniej ponowionych awarii niż latem. Ta różnica może też być przypadkiem.</li>

@@ -50,6 +50,7 @@ The pictures show the data up to December 13, 2026. The reports are updated ever
 | The SQL and the data model | [The dbt models](dbt/models) and [the data architecture](docs/data-architecture.md) |
 | How I chose, collected, and checked the data | [The collection](rerun_study/README.md) and [the study protocol](docs/analysis/rerun-study-protocol.md) |
 | What I published first and corrected later | [What I corrected and changed](docs/analysis/rerun-study-results.md#what-i-corrected-and-changed) |
+| What each release added, and what comes next | [The roadmap](docs/roadmap.md) |
 
 ## How it is built
 
@@ -82,7 +83,6 @@ The pilot uses selected public workflows from Microsoft TypeScript, Google Guava
 - [Run the pilot locally](docs/local-pipeline.md)
 - [Collect runs from GitHub](docs/resumable-ingestion.md)
 - [Go build cache experiment](docs/experiments/typescript-go-build-cache-results.md)
-- [Product roadmap](docs/roadmap.md)
 
 ## Project use
 
