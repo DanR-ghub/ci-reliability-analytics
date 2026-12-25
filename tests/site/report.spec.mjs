@@ -249,6 +249,15 @@ test("the language switch stays small and next to the theme switch at every widt
   }
 });
 
+test("the study fits a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const address of ["study.html", "pl/study.html"]) {
+    await page.goto(address);
+    // A long name of a test must break instead of making the page wider than the screen.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), address).toBeLessThanOrEqual(320);
+  }
+});
+
 test("the Polish study has no accessibility problems in either theme and links back to the report", async ({ page, isMobile }) => {
   await page.goto("pl/study.html");
   for (const link of await page.locator("nav.toc a[href^='#']").all()) {
