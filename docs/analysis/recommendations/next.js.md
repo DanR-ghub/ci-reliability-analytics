@@ -1,27 +1,27 @@
 # Next.js
 
-Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from June 1 to December 13, 2026.
+Pull request runs of [vercel/next.js](https://github.com/vercel/next.js) from June 1 to December 20, 2026.
 
 ## What to do
 
-- **Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build`.** Together, their shards ran again after 4,226 failures and passed 3,196 times on the same commit.
-- **Check the failure before a second rerun.** 115 of 312 second reruns succeeded, compared with 1,868 of 2,636 first ones.
+- **Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build`.** Together, their shards ran again after 4,403 failures and passed 3,320 times on the same commit.
+- **Check the failure before a second rerun.** 117 of 316 second reruns succeeded, compared with 1,990 of 2,785 first ones.
 
 ## Do reruns help?
 
 | Measure | Result |
 | --- | ---: |
-| Workflow runs | 30,576 |
-| Failed runs | 9,616 |
-| Failed runs that were rerun | 2,636 of 9,616 (27.4%) |
-| Turned green after a rerun | 2,041 of 2,636 (77.4%, 74.7–79.9%) |
-| First rerun succeeded | 1,868 of 2,636 (70.9%, 68.0–73.5%) |
-| Second rerun succeeded | 115 of 312 (36.9%, 28.4–46.2%) |
-| Green after a person reran it | 2,040 of 2,635 (77.4%) |
+| Workflow runs | 31,800 |
+| Failed runs | 9,985 |
+| Failed runs that were rerun | 2,785 of 9,985 (27.9%) |
+| Turned green after a rerun | 2,167 of 2,785 (77.8%, 75.2–80.3%) |
+| First rerun succeeded | 1,990 of 2,785 (71.5%, 68.6–74.2%) |
+| Second rerun succeeded | 117 of 316 (37.0%, 28.7–46.2%) |
+| Green after a person reran it | 2,166 of 2,784 (77.8%) |
 | Green after a bot reran it | 1 of 1 |
-| Typical time to green | 31 min |
-| Middle half of runs | 12 min – 2.1 h |
-| Typical wait before the successful rerun | 22 min |
+| Typical time to green | 29 min |
+| Middle half of runs | 12 min – 2.0 h |
+| Typical wait before the successful rerun | 20 min |
 | Typical length of that rerun | 5 min |
 
 The ranges are 95% intervals. They are wider where runs of the same week often fail together ([how certain the rates are](../rerun-study-protocol.md#how-certain-the-rates-are)).
@@ -42,16 +42,16 @@ These are list prices for November 2026, the last complete month of the data, an
 
 | Job | Partial reruns that included it |
 | --- | ---: |
-| `Test new and changed tests when deployed (1/5) / build` | 381 of 3,129 (12.2%) |
-| `Test new and changed tests when deployed (2/5) / build` | 352 of 3,129 (11.2%) |
-| `Test new and changed tests when deployed (3/5) / build` | 341 of 3,129 (10.9%) |
-| `Test new and changed tests when deployed (5/5) / build` | 341 of 3,129 (10.9%) |
-| `Test new and changed tests when deployed (4/5) / build` | 336 of 3,129 (10.7%) |
-| `test turbopack production (7/7) / build` | 268 of 3,129 (8.6%) |
-| `test turbopack dev (1/7) / build` | 264 of 3,129 (8.4%) |
-| `test turbopack production (5/7) / build` | 261 of 3,129 (8.3%) |
-| `test prod (10/10) / build` | 254 of 3,129 (8.1%) |
-| `test turbopack production (2/7) / build` | 250 of 3,129 (8.0%) |
+| `Test new and changed tests when deployed (1/5) / build` | 381 of 3,284 (11.6%) |
+| `Test new and changed tests when deployed (2/5) / build` | 352 of 3,284 (10.7%) |
+| `Test new and changed tests when deployed (3/5) / build` | 341 of 3,284 (10.4%) |
+| `Test new and changed tests when deployed (5/5) / build` | 341 of 3,284 (10.4%) |
+| `Test new and changed tests when deployed (4/5) / build` | 336 of 3,284 (10.2%) |
+| `test turbopack production (7/7) / build` | 277 of 3,284 (8.4%) |
+| `test turbopack production (5/7) / build` | 271 of 3,284 (8.3%) |
+| `test turbopack dev (1/7) / build` | 268 of 3,284 (8.2%) |
+| `test turbopack production (6/7) / build` | 264 of 3,284 (8.0%) |
+| `test turbopack production (2/7) / build` | 258 of 3,284 (7.9%) |
 
 ## Which jobs fail at random?
 
@@ -59,16 +59,16 @@ These jobs failed and then passed in a rerun of the same commit.
 
 | Job | Failed and ran again | Then passed |
 | --- | ---: | ---: |
-| `test cargo unit / build` | 193 | 155 (80%) |
-| `test turbopack dev (1/7) / build` | 184 | 149 (81%) |
-| `test prod (10/10) / build` | 160 | 126 (79%) |
-| `test turbopack dev (5/7) / build` | 147 | 120 (82%) |
-| `test prod (1/10) / build` | 145 | 112 (77%) |
-| `test prod (3/10) / build` | 133 | 110 (83%) |
-| `test prod (9/10) / build` | 142 | 107 (75%) |
-| `test prod (8/10) / build` | 132 | 105 (80%) |
-| `test prod (2/10) / build` | 141 | 104 (74%) |
-| `test prod (5/10) / build` | 128 | 104 (81%) |
+| `test cargo unit / build` | 203 | 165 (81%) |
+| `test turbopack dev (1/7) / build` | 185 | 150 (81%) |
+| `test prod (10/10) / build` | 162 | 128 (79%) |
+| `test turbopack dev (5/7) / build` | 148 | 121 (82%) |
+| `test prod (1/10) / build` | 149 | 115 (77%) |
+| `test dev (3/10) / build` | 132 | 112 (85%) |
+| `test prod (3/10) / build` | 135 | 112 (83%) |
+| `test prod (9/10) / build` | 145 | 109 (75%) |
+| `test dev (1/10) / build` | 119 | 107 (90%) |
+| `test prod (8/10) / build` | 135 | 107 (79%) |
 
 ## Would automatic reruns pay off?
 
@@ -76,12 +76,12 @@ This compares one automatic rerun after every failure with what people did.
 
 | Measure | Result |
 | --- | ---: |
-| Runs green sooner per week | 66.7 |
-| Typical wait removed | 17 min |
-| Extra job hours per week | 239 |
-| Extra cost per week | $459 |
-| Cost per run, if the failures nobody reran never pass | $6.88 |
-| Cost per run, if they pass half as often as the others | $2.96 |
-| Cost per run, if they pass as often as the others | $1.89 |
+| Runs green sooner per week | 68.6 |
+| Typical wait removed | 16 min |
+| Extra job hours per week | 232 |
+| Extra cost per week | $447 |
+| Cost per run, if the failures nobody reran never pass | $6.52 |
+| Cost per run, if they pass half as often as the others | $2.84 |
+| Cost per run, if they pass as often as the others | $1.82 |
 
 The [study results](../rerun-study-results.md) compare all projects, and the [protocol](../rerun-study-protocol.md) explains how I calculated the numbers.

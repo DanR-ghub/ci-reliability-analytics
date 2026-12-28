@@ -1,72 +1,72 @@
 repository,job,reruns_with_job,partial_reruns,rank
-angular/angular,adev,18,237,4
-angular/angular,artifacts,5,237,8
-angular/angular,devtools,32,237,2
-angular/angular,integration-tests,31,237,3
-angular/angular,lint,16,237,5
-angular/angular,test,161,237,1
-angular/angular,vscode-ng-language-service,16,237,6
-angular/angular,zone-js,8,237,7
-apache/airflow,Additional PROD image tests / Docker Compose quick start with PROD image verifying,76,980,6
-apache/airflow,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,65,980,8
-apache/airflow,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,103,980,2
-apache/airflow,Additional PROD image tests / Test examples of PROD image building,96,980,3
-apache/airflow,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,77,980,5
-apache/airflow,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test,80,980,4
-apache/airflow,Build PROD images / Build Airflow and provider distributions,59,980,10
-apache/airflow,CI image checks / Publish documentation and validate versions,67,980,7
-apache/airflow,CI image checks / Static checks,163,980,1
-apache/airflow,Generate constraints / Generate constraints for 3.11 on linux/amd64,62,980,9
-containerd/containerd,E2E / Kubernetes Node,193,793,1
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)",71,793,8
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",94,793,3
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",83,793,6
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",90,793,4
-containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04-arm, systemd)",69,793,9
-containerd/containerd,"VM integration (almalinux-8, cgroupfs, runc)",85,793,5
-containerd/containerd,"VM integration (almalinux-8, systemd, runc)",73,793,7
-containerd/containerd,"VM integration (almalinux-9, cgroupfs, runc)",66,793,10
-containerd/containerd,"Windows Integration (windows-2022, cgroupfs)",163,793,2
-microsoft/vscode,Compile & Hygiene,253,3308,7
-microsoft/vscode,Linux / Electron,429,3308,4
-microsoft/vscode,Linux / Electron-Smoke,475,3308,3
-microsoft/vscode,Linux / Remote,213,3308,10
-microsoft/vscode,Windows / Electron,621,3308,2
-microsoft/vscode,Windows / Electron-Smoke,323,3308,5
-microsoft/vscode,Windows / Remote,242,3308,8
-microsoft/vscode,macOS / Browser,239,3308,9
-microsoft/vscode,macOS / Electron,640,3308,1
-microsoft/vscode,macOS / Electron-Smoke,287,3308,6
-moby/moby,"test (amd64, graphdriver) / docker-py",120,633,1
-moby/moby,"test (amd64, graphdriver) / integration-cli (DockerSwarmSuite)",50,633,7
-moby/moby,"test (amd64, snapshotter) / docker-py",98,633,2
-moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04, rootless)",49,633,9
-moby/moby,"test (amd64, snapshotter) / integration-cli (DockerSwarmSuite)",49,633,10
-moby/moby,"test (arm64, snapshotter) / docker-py",65,633,4
-moby/moby,"test (arm64, snapshotter) / integration-cli (DockerSwarmSuite)",67,633,3
-moby/moby,validate (generate-files),50,633,8
-moby/moby,validate (golangci-lint),58,633,5
-moby/moby,validate (vendor),51,633,6
-netty/netty,linux-x86_64-java11-awslc build,31,336,8
-netty/netty,linux-x86_64-java11-boringssl build,35,336,5
-netty/netty,linux-x86_64-java21 build,37,336,4
-netty/netty,linux-x86_64-java25 build,55,336,2
-netty/netty,linux-x86_64-java25-graal build,27,336,9
-netty/netty,linux-x86_64-java26 build,27,336,10
-netty/netty,macos-aarch64-java11-boringssl  build,34,336,6
-netty/netty,macos-x86_64-java11-boringssl  build,34,336,7
-netty/netty,windows-x86_64-java11-boringssl,68,336,1
-netty/netty,windows-x86_64-java25-boringssl,42,336,3
-python/cpython,Android (x86_64),44,1109,10
-python/cpython,Docs / Check for removed HTML IDs / Check for removed HTML IDs,46,1109,9
-python/cpython,Sanitizers / ASan,51,1109,5
-python/cpython,Sanitizers / TSan (free-threading),204,1109,1
-python/cpython,"Windows (free-threading) / Build and test (x64, switch-case)",51,1109,6
-python/cpython,"Windows / Build and test (Win32, switch-case)",50,1109,7
-python/cpython,"Windows / Build and test (x64, switch-case)",67,1109,3
-python/cpython,iOS,63,1109,4
-python/cpython,macOS (free-threading) / build and test (macos-26),48,1109,8
-python/cpython,macOS / build and test (macos-26-intel),160,1109,2
+angular/angular,adev,18,242,4
+angular/angular,artifacts,5,242,8
+angular/angular,devtools,32,242,3
+angular/angular,integration-tests,34,242,2
+angular/angular,lint,16,242,5
+angular/angular,test,163,242,1
+angular/angular,vscode-ng-language-service,16,242,6
+angular/angular,zone-js,8,242,7
+apache/airflow,Additional PROD image tests / Docker Compose quick start with PROD image verifying,79,1020,5
+apache/airflow,Additional PROD image tests / Java SDK e2e tests with PROD image / Java SDK e2e test,67,1020,8
+apache/airflow,Additional PROD image tests / Test e2e integration tests with PROD image / Regular e2e test,107,1020,2
+apache/airflow,Additional PROD image tests / Test examples of PROD image building,99,1020,3
+apache/airflow,Additional PROD image tests / WebKit UI e2e tests with PROD image / WebKit UI e2e tests,77,1020,6
+apache/airflow,Additional PROD image tests / XCom object storage backend tests with PROD image / XCom object storage backend e2e test,83,1020,4
+apache/airflow,Build PROD images / Build Airflow and provider distributions,59,1020,10
+apache/airflow,CI image checks / Publish documentation and validate versions,71,1020,7
+apache/airflow,CI image checks / Static checks,174,1020,1
+apache/airflow,Generate constraints / Generate constraints for 3.11 on linux/amd64,63,1020,9
+containerd/containerd,E2E / Kubernetes Node,220,872,1
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, cgroupfs)",75,872,8
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-22.04, systemd)",100,872,3
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, cgroupfs)",85,872,6
+containerd/containerd,"Linux Integration (io.containerd.runc.v2, runc, ubuntu-24.04, systemd)",93,872,4
+containerd/containerd,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, cgroupfs)",75,872,9
+containerd/containerd,"Linux Integration (io.containerd.runc.v2-rs, runc, ubuntu-24.04, systemd)",74,872,10
+containerd/containerd,"VM integration (almalinux-8, cgroupfs, runc)",88,872,5
+containerd/containerd,"VM integration (almalinux-8, systemd, runc)",77,872,7
+containerd/containerd,"Windows Integration (windows-2022, cgroupfs)",177,872,2
+microsoft/vscode,Compile & Hygiene,253,3343,7
+microsoft/vscode,Linux / Electron,429,3343,4
+microsoft/vscode,Linux / Electron-Smoke,475,3343,3
+microsoft/vscode,Linux / Remote,213,3343,10
+microsoft/vscode,Windows / Electron,621,3343,2
+microsoft/vscode,Windows / Electron-Smoke,323,3343,5
+microsoft/vscode,Windows / Remote,242,3343,8
+microsoft/vscode,macOS / Browser,239,3343,9
+microsoft/vscode,macOS / Electron,640,3343,1
+microsoft/vscode,macOS / Electron-Smoke,287,3343,6
+moby/moby,"test (amd64, graphdriver) / docker-py",120,640,1
+moby/moby,"test (amd64, graphdriver) / integration-cli (DockerSwarmSuite)",50,640,7
+moby/moby,"test (amd64, snapshotter) / docker-py",98,640,2
+moby/moby,"test (amd64, snapshotter) / integration (amd64, ubuntu-22.04, rootless)",49,640,10
+moby/moby,"test (amd64, snapshotter) / integration-cli (DockerSwarmSuite)",50,640,8
+moby/moby,"test (arm64, snapshotter) / docker-py",65,640,4
+moby/moby,"test (arm64, snapshotter) / integration-cli (DockerSwarmSuite)",67,640,3
+moby/moby,validate (generate-files),50,640,9
+moby/moby,validate (golangci-lint),58,640,5
+moby/moby,validate (vendor),51,640,6
+netty/netty,linux-x86_64-java11-awslc build,31,338,8
+netty/netty,linux-x86_64-java11-boringssl build,35,338,5
+netty/netty,linux-x86_64-java21 build,37,338,4
+netty/netty,linux-x86_64-java25 build,55,338,2
+netty/netty,linux-x86_64-java25-graal build,28,338,9
+netty/netty,linux-x86_64-java26 build,27,338,10
+netty/netty,macos-aarch64-java11-boringssl  build,34,338,6
+netty/netty,macos-x86_64-java11-boringssl  build,34,338,7
+netty/netty,windows-x86_64-java11-boringssl,68,338,1
+netty/netty,windows-x86_64-java25-boringssl,44,338,3
+python/cpython,Android (x86_64),44,1126,10
+python/cpython,Docs / Check for removed HTML IDs / Check for removed HTML IDs,47,1126,9
+python/cpython,Sanitizers / ASan,51,1126,5
+python/cpython,Sanitizers / TSan (free-threading),204,1126,1
+python/cpython,"Windows (free-threading) / Build and test (x64, switch-case)",51,1126,6
+python/cpython,"Windows / Build and test (Win32, switch-case)",50,1126,7
+python/cpython,"Windows / Build and test (x64, switch-case)",67,1126,3
+python/cpython,iOS,65,1126,4
+python/cpython,macOS (free-threading) / build and test (macos-26),49,1126,8
+python/cpython,macOS / build and test (macos-26-intel),168,1126,2
 pytorch/pytorch,linux-docs / build-docs-cpp-false,45,472,6
 pytorch/pytorch,linux-docs / build-docs-python-false,47,472,5
 pytorch/pytorch,linux-jammy-aarch64-py3.10 / build-osdc,53,472,3
@@ -77,23 +77,23 @@ pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 5, 8, mt-l-x86iam
 pytorch/pytorch,"linux-jammy-py3.10-gcc11 / test (distributed, 6, 8, mt-l-x86iamx-8-64)",49,472,4
 pytorch/pytorch,linux-jammy-rocm-py3.10 / build,41,472,7
 pytorch/pytorch,linux-noble-xpu-n-py3.10 / build,39,472,9
-trinodb/trino,pt (SuiteCompatibility),29,733,5
-trinodb/trino,pt (SuiteHdfsImpersonation),26,733,10
-trinodb/trino,pt (SuiteHiveTransactional),27,733,8
-trinodb/trino,pt (SuiteTpcds),42,733,3
-trinodb/trino,test (plugin/trino-bigquery),27,733,9
-trinodb/trino,test (plugin/trino-hive),28,733,6
-trinodb/trino,test (plugin/trino-iceberg),38,733,4
-trinodb/trino,test (plugin/trino-postgresql),44,733,2
-trinodb/trino,test (testing/trino-tests),92,733,1
-trinodb/trino,test-other-modules,28,733,7
-vercel/next.js,Test new and changed tests when deployed (1/5) / build,381,3129,1
-vercel/next.js,Test new and changed tests when deployed (2/5) / build,352,3129,2
-vercel/next.js,Test new and changed tests when deployed (3/5) / build,341,3129,3
-vercel/next.js,Test new and changed tests when deployed (4/5) / build,336,3129,5
-vercel/next.js,Test new and changed tests when deployed (5/5) / build,341,3129,4
-vercel/next.js,test prod (10/10) / build,254,3129,9
-vercel/next.js,test turbopack dev (1/7) / build,264,3129,7
-vercel/next.js,test turbopack production (2/7) / build,250,3129,10
-vercel/next.js,test turbopack production (5/7) / build,261,3129,8
-vercel/next.js,test turbopack production (7/7) / build,268,3129,6
+trinodb/trino,pt (SuiteCompatibility),33,781,5
+trinodb/trino,pt (SuiteHdfsImpersonation),29,781,8
+trinodb/trino,pt (SuiteHiveTransactional),31,781,7
+trinodb/trino,pt (SuiteTpcds),45,781,2
+trinodb/trino,test (plugin/trino-bigquery),28,781,10
+trinodb/trino,test (plugin/trino-hive),29,781,9
+trinodb/trino,test (plugin/trino-iceberg),40,781,4
+trinodb/trino,test (plugin/trino-postgresql),45,781,3
+trinodb/trino,test (testing/trino-tests),93,781,1
+trinodb/trino,test-other-modules,32,781,6
+vercel/next.js,Test new and changed tests when deployed (1/5) / build,381,3284,1
+vercel/next.js,Test new and changed tests when deployed (2/5) / build,352,3284,2
+vercel/next.js,Test new and changed tests when deployed (3/5) / build,341,3284,3
+vercel/next.js,Test new and changed tests when deployed (4/5) / build,336,3284,5
+vercel/next.js,Test new and changed tests when deployed (5/5) / build,341,3284,4
+vercel/next.js,test turbopack dev (1/7) / build,268,3284,8
+vercel/next.js,test turbopack production (2/7) / build,258,3284,10
+vercel/next.js,test turbopack production (5/7) / build,271,3284,7
+vercel/next.js,test turbopack production (6/7) / build,264,3284,9
+vercel/next.js,test turbopack production (7/7) / build,277,3284,6
