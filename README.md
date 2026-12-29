@@ -37,7 +37,7 @@ The data covers 188,933 runs up to December 20, 2026, from June 1, 2026, or from
 </tr>
 </table>
 
-The pictures show the data up to December 13, 2026. The reports are updated every week.
+The pictures show the data up to December 20, 2026. The reports are updated every week.
 
 ## Where to look
 

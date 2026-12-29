@@ -9,6 +9,8 @@ Pull request runs of [python/cpython](https://github.com/python/cpython) from Ju
 
 `Sanitizers / TSan (free-threading)` failed at random 140 times, 13 of them in the last four weeks of the data, the last time on December 13. But in 5 of these 13, the logs name only tests that have [stopped failing](../rerun-study-protocol.md#recommendations), so I give no recommendation for it.
 
+Since late November 2026, `macOS / build and test (macos-26-intel)` has failed at random mostly because its machine lost the connection to GitHub, not because of a test. Of its 14 failures that were rerun in the four weeks to December 20, only the first four came from a test. The other 10 ended after 45 to 57 minutes with a note that the connection was lost, and left [no log](../rerun-study-protocol.md#why-jobs-fail-at-random). GitHub says that a job can cause this itself, for example if it uses up the processor or the memory, so I do not know whether the job or the machine is to blame. On December 19, the project [made the setup of this job faster](https://github.com/python/cpython/pull/164006), because the job often ran out of time. But from December 21 to 28, at least 18 runs that already had this change lost the connection in the same way. A member of the project also wrote that [the Intel Macs will go away soon](https://github.com/python/cpython/pull/164329).
+
 ## Do reruns help?
 
 | Measure | Result |

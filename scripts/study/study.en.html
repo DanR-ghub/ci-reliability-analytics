@@ -71,11 +71,11 @@
 <li><div><strong>The recommendations checked again.</strong> Against the newest weeks, which changed their rules. <a class="tag decision" href="#new-rules">Decision</a></div></li>
 <li><div><strong>This write-up.</strong> The whole study on one page, built from the same data as the report.</div></li>
 {{ milestone(4) }}
-<li><div><strong>No paid service.</strong> I planned to run the pipeline in Microsoft Fabric, worked out the cost, and stayed with free tools. A Power BI template loads the latest data when it is opened. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decision</a></div></li>
+<li><div><strong>No paid service.</strong> I planned to run the pipeline in Microsoft Fabric, worked out the cost, and chose a free alternative: I stayed with GitHub Actions. Like Fabric, it refreshes the data on a schedule, and it also tests every change and publishes the website. A Power BI template loads the latest data when it is opened. <a class="tag decision" href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/fabric-cost.md">Decision</a></div></li>
 <li><div><strong>Why jobs fail at random.</strong> Every week, rules read the logs of the random failures before GitHub deletes them. <a class="tag discovery" href="#causes">Discovery</a></div></li>
 <li><div><strong>Advice that names what to fix.</strong> A test or a job to start with, and no longer a test that has stopped failing. <a class="tag decision" href="#concrete-advice">Decision</a> <a class="tag error" href="#stopped-tests">Error</a></div></li>
 <li><div><strong>Which differences could be chance.</strong> Wider intervals, an adjustment for many comparisons, and another check of the causes. <a class="tag discovery" href="#few-changes">Discovery</a> <a class="tag error" href="#wrong-causes">Error</a></div></li>
-{{ milestone(5, now=true) }}
+{{ milestone(5) }}
 <li class="later" aria-label="More to come"><div>…</div></li>
 </ol>
 
@@ -313,7 +313,7 @@
 <li><strong>Only pull request runs.</strong> Runs on the main branch or in merge queues may behave differently.</li>
 <li><strong>List prices.</strong> The costs cover one month, leave out the projects' own machines, and ignore any discounts.</li>
 <li><strong>Estimated times.</strong> GitHub does not publish when an attempt ended.</li>
-<li><strong>Logs disappear.</strong> GitHub deletes logs after {{ F.log_days }} days, so I know the cause of only some random failures: rules have read the logs of {{ read_logs|num }} of {{ all_random|num }} failures{% if no_logs %}, and of none in {{ no_logs|listing }}{% endif %}.</li>
+<li><strong>Logs disappear.</strong> GitHub deletes logs after {{ F.log_days }} days, so I know the cause of only some random failures: rules have read the logs of {{ read_logs|num }} of {{ all_random|num }} failures{% if no_logs %}, and of none in {{ no_logs|listing }}{% endif %}. A job whose machine loses its connection to GitHub may also leave no log, so the study shows fewer lost machines than there were. In the four weeks to {{ F.no_log_last_day|day }}, this was the reason in {{ F.no_log_lost }} of the {{ F.no_log_cases }} failures without a log in the projects that are still updated (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#why-jobs-fail-at-random">what I checked</a>).</li>
 <li><strong>PyTorch is a sample</strong> of {{ P.pytorch.listed_runs|num }} runs that ends on {{ P.pytorch.last_day|day }} and is not updated.</li>
 <li><strong>Rules written after the results.</strong> The recommendations and some measures came after I had seen the data (<a href="#after-results">Chosen after seeing the results</a>).</li>
 <li><strong>The intervals are estimates too.</strong> Runs of the same week often fail for the same reason, so I made the 95% intervals wider than for independent runs. In PyTorch, the recovery has {{ interval(P.pytorch.low, P.pytorch.high) }} instead of {{ interval(P.pytorch.plain_low, P.pytorch.plain_high) }}. How much wider they should be rests on only {{ P.pytorch.weeks }} to {{ P.angular.weeks }} weeks for each project (<a href="https://github.com/DanR-ghub/ci-reliability-analytics/blob/main/docs/analysis/rerun-study-protocol.md#how-certain-the-rates-are">how I calculate it</a>).</li>
