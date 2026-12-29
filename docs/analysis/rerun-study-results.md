@@ -4,7 +4,7 @@
 
 **In the nine projects where people start most reruns, 58–89% of rerun failures turned green.** The typical time from a failed run to a green one is 27 min to 3.4 h, depending on the project. One month of reruns in nine projects cost an estimated $885 at GitHub list prices, not counting the projects' own machines. People choose which failures to rerun, so these rates do not apply to every failure.
 
-These are the numbers up to December 13, 2026, and they are rebuilt every week. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) shows all the current results.
+These are the numbers up to December 20, 2026, and they are rebuilt every week. The [full study](https://danr-ghub.github.io/ci-reliability-analytics/study.html) shows all the current results.
 
 <!-- End of the generated text -->
 
@@ -18,24 +18,24 @@ This table and the project pages are rebuilt every week ([Weekly data refresh](.
 
 | Project | Recommendation | Why |
 | --- | --- | --- |
-| [Airflow](recommendations/airflow.md) | Move long jobs off Spot machines | The machine was lost in 236 of 286 random failures. |
-| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 18 of 72 second reruns succeeded, compared with 569 of 914 first ones. |
-| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 131 failures and passed 79 times on the same commit, the last time on December 7. |
-| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 144 failures and passed 130 times on the same commit, the last time on December 9. |
-| [containerd](recommendations/containerd.md) | Then fix this job: `Windows Integration (windows-2022, cgroupfs)` | It ran again after 131 failures and passed 118 times on the same commit, the last time on December 8. |
-| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.82 per run. |
-| [CPython](recommendations/cpython.md) | Fix this job first: `Sanitizers / TSan (free-threading)` | It ran again after 168 failures and passed 140 times on the same commit, the last time on December 13. |
-| [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 42 of 98 second reruns succeeded, compared with 791 of 1,026 first ones. |
-| [Moby](recommendations/moby.md) | Fix this test first: `TestRemoveDeadContainersOnDaemonRestart` | It failed in 28 runs of 28 pull requests since September 17, the last time on December 12. |
-| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.52 per run. |
-| [Netty](recommendations/netty.md) | Make downloads more reliable | 37 of 46 random failures came from a download or another server, not from a test. |
-| [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 4,226 failures and passed 3,196 times on the same commit. |
-| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 115 of 312 second reruns succeeded, compared with 1,868 of 2,636 first ones. |
+| [Airflow](recommendations/airflow.md) | Move long jobs off Spot machines | The machine was lost in 272 of 324 random failures. |
+| [Airflow](recommendations/airflow.md) | Check the failure before a second rerun | 18 of 73 second reruns succeeded, compared with 597 of 951 first ones. |
+| [Angular (Google)](recommendations/angular.md) | Fix this job first: `test` | It ran again after 133 failures and passed 81 times on the same commit, the last time on December 17. |
+| [containerd](recommendations/containerd.md) | Fix this job first: `E2E / Kubernetes Node` | It ran again after 162 failures and passed 145 times on the same commit, the last time on December 19. |
+| [containerd](recommendations/containerd.md) | Then fix this job: `Windows Integration (windows-2022, cgroupfs)` | It ran again after 142 failures and passed 126 times on the same commit, the last time on December 18. |
+| [containerd](recommendations/containerd.md) | Rerun the failed jobs once, automatically | People typically wait 1.5 hours to rerun. Removing the wait costs about $1.68 per run. |
+| [CPython](recommendations/cpython.md) | Fix this job first: `macOS / build and test (macos-26-intel)` | It ran again after 147 failures and passed 139 times on the same commit, the last time on December 19. |
+| [CPython](recommendations/cpython.md) | Check the failure before a second rerun | 44 of 100 second reruns succeeded, compared with 803 of 1,041 first ones. |
+| [Moby](recommendations/moby.md) | Fix this test first: `TestRemoveDeadContainersOnDaemonRestart` | It failed in 5 runs of 5 pull requests in the four weeks to December 20, the last time on December 18. |
+| [Moby](recommendations/moby.md) | Rerun the failed jobs once, automatically | People typically wait 1.7 hours to rerun. Removing the wait costs about $1.51 per run. |
+| [Netty](recommendations/netty.md) | Make downloads more reliable | 28 of 39 random failures came from a download or another server, not from a test. |
+| [Next.js](recommendations/next.js.md) | Fix these jobs first: `test prod / build`, `test dev / build`, `test turbopack dev / build`, `test turbopack production / build` | Together, their shards ran again after 4,403 failures and passed 3,320 times on the same commit. |
+| [Next.js](recommendations/next.js.md) | Check the failure before a second rerun | 117 of 316 second reruns succeeded, compared with 1,990 of 2,785 first ones. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Let bots rerun tests, but not builds | 65 of 93 bot reruns succeeded after a failed test, but only 34 of 222 after a failed build. The build reruns that failed again took 292 job hours. |
 | [PyTorch (Meta)](recommendations/pytorch.md) | Start with this job: `linux-jammy-py3.10-clang21-asan / test (default, mt-l-x86iavx512-16-128) (all shards)` | It had 11 of the 68 random failures in the four weeks to September 20. |
-| [Trino](recommendations/trino.md) | Check the failure before a second rerun | 31 of 50 second reruns succeeded, compared with 560 of 686 first ones. |
-| [Trino](recommendations/trino.md) | Start with this job: `build-pt` | It had 11 of the 81 random failures in the four weeks to December 13. |
-| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this test first: `Markdown editor pull diagnostics › validates and clears diagnostics with only a custom-editor tab open` | It failed in 8 runs of 8 pull requests in the four weeks to December 13, the last time on December 10. |
+| [Trino](recommendations/trino.md) | Check the failure before a second rerun | 32 of 52 second reruns succeeded, compared with 599 of 732 first ones. |
+| [Trino](recommendations/trino.md) | Start with this job: `build-pt` | It had 13 of the 107 random failures in the four weeks to December 20. |
+| [VS Code (Microsoft)](recommendations/vscode.md) | Fix this job first: `Linux / Electron-Smoke (all shards)` | It ran again after 500 failures and passed 405 times on the same commit, the last time on December 20. |
 
 Each project has its own page with all of its numbers. The same [rules](rerun-study-protocol.md#recommendations) apply to every project, and each needs at least 25 cases, except for a test to fix and the job to start with.
 
