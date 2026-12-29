@@ -109,6 +109,8 @@ GitHub keeps logs for 90 days. I first saved the logs of the jobs that failed at
 
 A test that fails because a server does not answer counts as a test, because the test depends on that server.
 
+**Machines that leave no log.** On December 29, 2026, I looked up why some random failures have no log. If a machine loses its connection to GitHub, the job may end with only a note on its page on GitHub. The rules read logs and not these notes, so the case counts as one without a log and not as a lost machine. In the four weeks to December 20, 2026, this was the reason in 23 of the 24 cases without a log in the nine projects that are still updated: 14 in CPython, four each in Airflow and VS Code, and one in Trino. I did not change the rules, so the reports show fewer lost machines than there were.
+
 **Which tests count.** CPython and Next.js run failed tests again in the same job, so only the tests that failed in the end count. Next.js names them by file. If more than 10 tests fail in one log, one problem broke them together. The case still counts as a test failure, but I do not count its tests one by one.
 
 **When I name a test.** The reports list a test if it failed in at least 5 runs of at least 3 pull requests in the last four weeks. Without the second condition, a test that is broken in one pull request could look random. I added the four weeks on December 16, 2026, after the first count, because two of the tests that had failed most often had not failed since the beginning of November. The reports also show the day of the last failure, and a [recommendation](#recommendations) names a test only if it also failed in the last week of the data.
